@@ -1,0 +1,81 @@
+# Renault 5 E-Tech : ce que dit la prise OBD
+
+*English version: [README.md](README.md)*
+
+Une investigation ouverte des bus de diagnostic de la Renault 5 E-Tech électrique (plateforme AmpR Small, année-modèle 2026, 52 kWh) : quels calculateurs répondent sur la prise OBD, quels identifiants ils laissent lire, et ce que ces identifiants signifient.
+
+Le but est d'aider les propriétaires et les développeurs à comprendre la voiture et de leur fournir un inventaire des paramètres lisibles (PIDs), pour des usages comme la planification de trajet, le suivi de la batterie ou des tableaux de bord. Tout ce qui est ici a été obtenu en lecture seule, avec un téléphone et un adaptateur Bluetooth.
+
+## Ce qu'on trouve ici
+
+| | |
+|---|---|
+| **23 calculateurs** | 8 sur le bus 29 bits, 15 sur le bus 11 bits, avec fonction, fournisseur, références de pièce et de logiciel |
+| **2 761 identifiants lisibles** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits |
+| **696 identifiés, 452 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 613 sont encore inconnus |
+| **Une méthode** | Comment trouver les calculateurs, balayer les identifiants, et confirmer leur signification par des relevés en roulant et en charge |
+| **Des fichiers prêts à l'emploi** | Listes de capteurs Car Scanner, une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
+
+## Par où commencer
+
+- Vous voulez les valeurs de batterie, de vitesse ou de charge pour une application : les [résultats](docs/fr/04-findings.md), puis la fiche du calculateur dans [docs/fr/pids/](docs/fr/pids/).
+- Vous utilisez A Better Routeplanner : [la configuration](docs/fr/07-abrp.md).
+- Vous voulez poursuivre le travail sur votre propre voiture : [méthode](docs/fr/01-method.md), [protocole d'essais](docs/fr/05-test-protocol.md), [outils](docs/fr/06-tools.md), [questions ouvertes](docs/fr/08-open-questions.md).
+
+## Contenu
+
+| Chemin | Contenu |
+|---|---|
+| [docs/fr/01-method.md](docs/fr/01-method.md) | Périmètre, règles, statuts et indice de certitude, pièges |
+| [docs/fr/02-ecus.md](docs/fr/02-ecus.md) | Inventaire des calculateurs des deux bus |
+| [docs/fr/03-11-bit-bus.md](docs/fr/03-11-bit-bus.md) | Comment les calculateurs 11 bits ont été trouvés, adresses essayées |
+| [docs/fr/04-findings.md](docs/fr/04-findings.md) | Ce qui est compris, calculateur par calculateur |
+| [docs/fr/05-test-protocol.md](docs/fr/05-test-protocol.md) | Essais à l'arrêt, en charge et sur route |
+| [docs/fr/06-tools.md](docs/fr/06-tools.md) | Pelican, Car Scanner, scripts : formats et pièges |
+| [docs/fr/07-abrp.md](docs/fr/07-abrp.md) | Configuration A Better Routeplanner |
+| [docs/fr/08-open-questions.md](docs/fr/08-open-questions.md) | Ce qui reste à faire |
+| [docs/fr/history.md](docs/fr/history.md) | Ordre des évènements |
+| [docs/fr/pids/](docs/fr/pids/) | Une fiche par calculateur 29 bits, générée à partir du CSV |
+| [docs/en/](docs/en/) | Les mêmes documents en anglais |
+| [data/pids-29bit.csv](data/pids-29bit.csv) | L'inventaire des DIDs, seule source des statuts |
+| [data/ecus.csv](data/ecus.csv) | L'inventaire des calculateurs |
+| [data/carscanner/](data/carscanner/) | Listes de capteurs personnalisés pour Car Scanner (valeurs brutes) |
+| [tools/](tools/) | Scripts de sondage 11 bits, générateur de fiches |
+
+### Colonnes de `data/pids-29bit.csv`
+
+`ecu` (adresse cible), `request_id` (identifiant CAN de la requête), `did`, `length_bytes` (longueur des données de la réponse), `status` (`identified`, `probable`, `unknown`), `confidence` (1 à 5), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`.
+
+Après une modification du CSV, régénérer les fiches avec `python3 tools/build_sheets.py`.
+
+## Aucune donnée de la voiture
+
+Ce dépôt décrit un modèle, pas un véhicule. Rien de ce qui a été lu sur la voiture étudiée n'est publié :
+
+- ni VIN, ni numéro de série, ni position, ni kilométrage, ni compteur, ni historique de charge, ni échantillon de mesure, ni code défaut ;
+- la colonne `example` et les exemples des documents utilisent des **valeurs inventées**, choisies seulement pour illustrer une formule ;
+- les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs sont conservés : ils décrivent le modèle et son niveau de logiciel, et ils aident les autres à vérifier si leur voiture correspond.
+
+Si vous contribuez, appliquez la même règle. Les fichiers de scan bruts et les enregistrements des applications contiennent le VIN, des numéros de série et parfois des positions GPS : ne jamais les committer.
+
+## Lecture seule, à vos risques
+
+La méthode n'envoie que des requêtes de lecture (UDS `22`, `3E 00`, modes OBD-II `01` et `09`). Vous branchez malgré tout un appareil sur votre propre voiture sous votre propre responsabilité. Ne manipulez pas un téléphone en conduisant, et retirez l'adaptateur après chaque séance. Rien ici n'est approuvé par Renault ni par un fournisseur. Les résultats viennent d'une seule voiture et d'un seul niveau de logiciel, et beaucoup d'entrées sont des hypothèses : vérifiez le statut et l'indice de certitude avant de vous fier à une valeur.
+
+## Remerciements
+
+Ce travail s'appuie sur des projets ouverts :
+
+- [OBDb](https://github.com/OBDb), en particulier le signalset Renault R 5 E-Tech, et l'application Pelican de Clutch Engineering. Si vous construisez une application, un outil ou un service à partir de données OBDb, OBDb vous demande de prendre contact avant de publier (obdb@clutch.engineering, ou le Discord de Pelican).
+- [CanZE](https://github.com/fesch/CanZE), pour les définitions de la Zoe Ph2.
+- [ddt4all](https://github.com/cedricp/ddt4all), pour la table d'adressage Renault.
+- Les [listes de PIDs d'ABRP](https://github.com/iternio/ev-obd-pids).
+- Car Scanner, pour ses capteurs personnalisés et ses enregistrements CSV.
+
+## Licence
+
+Documentation et données : [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Scripts : [MIT](LICENSE-MIT.txt). Voir [LICENSE](LICENSE).
+
+## Contribuer
+
+Les corrections, les confirmations sur d'autres voitures (autres finitions, batterie de 40 kWh, autres niveaux de logiciel) et les nouveaux décodages sont bienvenus par des issues et des pull requests. Dites comment le résultat a été obtenu et dans quel état du véhicule, et donnez un statut et un indice de certitude tels que définis dans la [méthode](docs/fr/01-method.md).

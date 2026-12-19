@@ -1,0 +1,24 @@
+bus,request_id,response_id,renault_address,function_en,function_fr,ddt_acronym,supplier,network_name_f011,part_number_f187,software_number_f188,hardware_number_f191,vdiag_f1a0,readable_dids,confidence
+29-bit,18DA2DF1,18DAF12D,2D,"Integrated brake system: ABS, ESC and booster (Continental MK C2)","Freinage intégré : ABS, ESC et assistance (Continental MK C2)",ABS-VDC,Continental (CAS),RCONTIEBA2,476609701R,476609701R,285J95274R,07,204,5
+29-bit,18DA98F1,18DAF198,98,"Second thermal ECU (HVAC2): heat pump or battery thermal management","Second calculateur thermique (HVAC2) : pompe à chaleur ou gestion thermique de la batterie",HVAC2,A427 (probably Denso),RDENSHVAC2,285259091R,,285J94992R,04,82,3
+29-bit,18DAD4F1,18DAF1D4,D4,Secure gateway,Passerelle sécurisée,S-GW,Bosch (B408),RBOSCSGW02,284Z10857R,284Z10857R,285J94784R,0C,118,5
+29-bit,18DADAF1,18DAF1DA,DA,"EV supervisor (HEVC), powertrain control module","Superviseur véhicule électrique (HEVC), calculateur groupe motopropulseur",EVC-HCM-VCM,Bosch,RBOSCHEVC3,237D40976R,237D52288R,237D40975R,21,1040,5
+29-bit,18DADBF1,18DAF1DB,DB,"Traction battery BMS, energy control module","BMS de la batterie de traction, calculateur d'énergie",LBC,e2cad,RE2CADBMS3,293A00375R,293867558R,293A03395R,06,428,5
+29-bit,18DADCF1,18DAF1DC,DC,"Secondary BMS entity (LBC2): insulation measurement, same unit as DB","Seconde entité BMS (LBC2) : mesure d'isolement, même boîtier que DB",LBC2,E2CAD,RE2CADBMS3,293A08154R,293868428R,293A04450R,06,93,4
+29-bit,18DADDF1,18DAF1DD,DD,On-board charger and DC/DC converter,Chargeur embarqué et convertisseur DC/DC,BCB-OBC / DCDC,EVTECH,RZJEVDCDC2,296054290R,296E27502R,296052212R,11,133,4
+29-bit,18DADFF1,18DAF1DF,DF,Traction motor inverter (PEB),Onduleur du moteur de traction (PEB),INV-ME,Vitesco,RVITESPEB2,291A51801R,291D71598R,291A53019R,20,663,5
+11-bit,70C,700,25,Chassis dynamics module,Module de dynamique châssis,IDM-CDM,A701,N1PANA0540,285T35415R,285T35415R,285J95694R,44,,2
+11-bit,714,734,,Multimedia unit (OpenR Link),Unité multimédia (OpenR Link),MIU,Visteon,RVISTEMIU2,681035259R,253F81984R,285J94793R,22,,5
+11-bit,723,735,2B,"Front radar (adaptive cruise control, emergency braking)","Radar avant (régulateur adaptatif, freinage d'urgence)",FRRAD,Bosch,RBOSCHFRD3,284470820R,285479683R,285J96712R,60,,4
+11-bit,73F,761,81,Pedestrian warning sounder (AVAS),Bruiteur piétons (AVAS),VSP,U2F,RAPTIVSP02,285N70366R,285R72665R,285J90296R,08,,5
+11-bit,742,762,04,Electric power steering,Direction assistée électrique,EPS,NSK,RNSKEPS001,488107381R,285042242R,285007121R,21,,5
+11-bit,743,763,51,Instrument cluster,Combiné d'instruments,TDB,Visteon,RVISTECLU3,248099127R,248B34985R,285J94146R,3C,,5
+11-bit,744,764,29,Climate control (ECU and front panel),Climatisation (calculateur et façade),HVAC,BHTC,RBHTCCLIM2,285258982R,275313375R,285J95047R,14,,5
+11-bit,745,765,26,Body control module,Calculateur habitacle,UCH/BCM,Continental,RCONTIBCM3,284B21329R,284B38580R,284B26951R,95,,5
+11-bit,74D,76D,27,12 V power distribution and switching unit,Boîtier de distribution et de commutation de puissance 12 V,USM/UPC,D807,RLEARUSM01,284B76050R,284M10143R,285J91374R,64,,5
+11-bit,74E,76E,0E,Ultrasonic parking aid,Aide au stationnement à ultrasons,UPA,Valeo,RVALESONA1,284L04153R,284S99645R,285J94509R,09,,5
+11-bit,752,772,2C,Airbags and pretensioners,Airbags et prétensionneurs,Airbag-SRS,255414,,285557552R,285A41416R,285J94908R,04,,5
+11-bit,799,7B9,C0,Hands-free access and start,Accès et démarrage mains libres,HFM,Continental,RCONTIHFM4,285E21393R,285J76316R,285E21161R,0B,,5
+11-bit,7CA,7DA,77,"Telematics unit (IVC, eCall, connected services)","Boîtier télématique (IVC, eCall, services connectés)",TCU/IVC,Valeo,RVALEOIVC2,2591A3544R,282774091R,282A77851R,34,,5
+11-bit,7D8,7C8,,Charging PLC modem (communication with the charging station),Modem CPL de charge (communication avec la borne),PLC-PLGW,LG Innotek,RLGINCPLC2,283G04733R,283G88389R,285J99194R,05,,5
+11-bit,7DC,7DD,62,Front driver-assistance camera,Caméra frontale d'aides à la conduite,FCAM,ZF,RZFFRCAMA2,284625188R,284A69314R,285J90186R,06,,5

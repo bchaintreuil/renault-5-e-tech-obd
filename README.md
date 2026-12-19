@@ -1,0 +1,81 @@
+# Renault 5 E-Tech: what the OBD socket tells
+
+*Version française : [README.fr.md](README.fr.md)*
+
+An open investigation of the diagnostic buses of the Renault 5 E-Tech electric (AmpR Small platform, model year 2026, 52 kWh): which ECUs answer on the OBD socket, which identifiers they let you read, and what those identifiers mean.
+
+The aim is to help owners and developers understand the car and to give them an inventory of the readable parameters (PIDs), for uses such as trip planning, battery monitoring or dashboards. Everything here was obtained by reading only, with a phone and a Bluetooth adapter.
+
+## What is in here
+
+| | |
+|---|---|
+| **23 ECUs** | 8 on the 29-bit bus, 15 on the 11-bit bus, with function, supplier, part and software references |
+| **2 761 readable identifiers** | Every DID that answers UDS service `22` on the eight 29-bit ECUs |
+| **696 identified, 452 probable** | Each with its decoding, a confidence index and the evidence. 1 613 are still unknown |
+| **A method** | How to find ECUs, sweep identifiers, and confirm their meaning by logging while driving and charging |
+| **Ready-to-use files** | Car Scanner sensor lists, an A Better Routeplanner configuration, a probe script for the 11-bit bus |
+
+## Where to start
+
+- You want the battery, speed or charging values for an app: [findings](docs/en/04-findings.md), then the sheet of the ECU in [docs/en/pids/](docs/en/pids/).
+- You use A Better Routeplanner: [the configuration](docs/en/07-abrp.md).
+- You want to continue the work on your own car: [method](docs/en/01-method.md), [test protocol](docs/en/05-test-protocol.md), [tools](docs/en/06-tools.md), [open questions](docs/en/08-open-questions.md).
+
+## Contents
+
+| Path | Content |
+|---|---|
+| [docs/en/01-method.md](docs/en/01-method.md) | Scope, rules, statuses and confidence index, pitfalls |
+| [docs/en/02-ecus.md](docs/en/02-ecus.md) | ECU inventory of both buses |
+| [docs/en/03-11-bit-bus.md](docs/en/03-11-bit-bus.md) | How the 11-bit ECUs were found, addresses tried |
+| [docs/en/04-findings.md](docs/en/04-findings.md) | What is understood, ECU by ECU |
+| [docs/en/05-test-protocol.md](docs/en/05-test-protocol.md) | Standstill, charging and road tests |
+| [docs/en/06-tools.md](docs/en/06-tools.md) | Pelican, Car Scanner, scripts: formats and traps |
+| [docs/en/07-abrp.md](docs/en/07-abrp.md) | A Better Routeplanner configuration |
+| [docs/en/08-open-questions.md](docs/en/08-open-questions.md) | What remains to be done |
+| [docs/en/history.md](docs/en/history.md) | Order of events |
+| [docs/en/pids/](docs/en/pids/) | One sheet per 29-bit ECU, generated from the CSV |
+| [docs/fr/](docs/fr/) | The same documents in French |
+| [data/pids-29bit.csv](data/pids-29bit.csv) | The DID inventory, single source of truth for statuses |
+| [data/ecus.csv](data/ecus.csv) | The ECU inventory |
+| [data/carscanner/](data/carscanner/) | Custom sensor lists for Car Scanner (raw values) |
+| [tools/](tools/) | 11-bit probe scripts, sheet generator |
+
+### Columns of `data/pids-29bit.csv`
+
+`ecu` (target address), `request_id` (CAN identifier of the request), `did`, `length_bytes` (data length of the response), `status` (`identified`, `probable`, `unknown`), `confidence` (1 to 5), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`.
+
+After editing the CSV, regenerate the sheets with `python3 tools/build_sheets.py`.
+
+## No data from the car
+
+This repository describes a model, not a vehicle. Nothing read on the car that was studied is published:
+
+- no VIN, no serial number, no position, no odometer reading, no counter, no charge history, no measurement sample, no fault code;
+- the `example` column and the examples in the documents use **made-up values**, chosen only to illustrate a formula;
+- part numbers, software references, supplier codes and network names of the ECUs are kept: they describe the model and its software level, and they help others check whether their car matches.
+
+If you contribute, apply the same rule. Raw scan files and app recordings contain the VIN, serial numbers and sometimes GPS positions: never commit them.
+
+## Read only, at your own risk
+
+The method sends only read requests (UDS `22`, `3E 00`, OBD-II modes `01` and `09`). Even so, you plug a device into your own car under your own responsibility. Do not handle a phone while driving, and remove the adapter after each session. Nothing here is endorsed by Renault or by any supplier. Results come from a single car and a single software level, and many entries are hypotheses: check the status and the confidence index before relying on a value.
+
+## Credits
+
+This work stands on open projects:
+
+- [OBDb](https://github.com/OBDb), in particular the Renault R 5 E-Tech signalset, and the Pelican app by Clutch Engineering. If you build an app, a tool or a service from OBDb data, OBDb asks you to get in touch before shipping (obdb@clutch.engineering, or the Pelican Discord).
+- [CanZE](https://github.com/fesch/CanZE), for the Zoe Ph2 definitions.
+- [ddt4all](https://github.com/cedricp/ddt4all), for the Renault addressing table.
+- [ABRP PID lists](https://github.com/iternio/ev-obd-pids).
+- Car Scanner, for its custom sensors and CSV recordings.
+
+## Licence
+
+Documentation and data: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Scripts: [MIT](LICENSE-MIT.txt). See [LICENSE](LICENSE).
+
+## Contributing
+
+Corrections, confirmations on other cars (other trims, the 40 kWh battery, other software levels) and new decodings are welcome through issues and pull requests. Say how the result was obtained and in which vehicle state, and give a status and a confidence index as defined in the [method](docs/en/01-method.md).

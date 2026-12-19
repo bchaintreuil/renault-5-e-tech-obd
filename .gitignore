@@ -1,0 +1,15 @@
+# Raw scans and app recordings contain the VIN, serial numbers or positions.
+# Never commit them.
+*.pidinvestigation
+*.scanlogs
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.ecumap
+recordings/
+enregistrements/
+resultats/
+resultats-11bits/
+__pycache__/
+*.pyc
+.DS_Store

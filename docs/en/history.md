@@ -1,0 +1,36 @@
+# History of the investigation
+
+French version: [../fr/history.md](../fr/history.md)
+
+A short log of what was done and in which order. It shows how the understanding evolved, including the dead ends.
+
+## 16 December 2026: inventory and static scans
+
+- Complete 29-bit sweep with Pelican's PID Detector: discovery on the 256 addresses, services `21` and `22` on the eight ECUs that answer. About seven hours. Service `21` is refused everywhere.
+- ECU scan with Car Scanner on both buses: the same eight 29-bit ECUs, thirteen 11-bit ECUs.
+- Short Pelican sweep (`22 F180`-`F1A0`) on the thirteen 11-bit ECUs.
+- First ECU inventory, with the Renault acronyms taken from the ddt4all and CanZE tables. Five Car Scanner names turn out to be wrong.
+- First sort of the 2 761 DIDs by ECU against open sources. Finding: Zoe Ph2 names fit the BMS but not the supervisor or the inverter.
+- List of 11-bit candidate addresses drawn from the Renault addressing table.
+- Test protocol written (standstill, charging, road).
+- Battery signals of the OBDb signalset checked on the 2026 car: most answer; two formulas are corrected (`9005`, `9006`); five commands do not answer.
+- ABRP configuration analysed, extended to the supervisor (odometer, speed, outside temperature) and tried at standstill and during an AC charge.
+
+## 17 December 2026: first drive
+
+- Sign of the battery current confirmed on a trip. ABRP does not take regeneration for charging.
+
+## 19 December 2026: live logging
+
+- Provisional signals prepared for Pelican, first for the inverter and the supervisor, then for every supervisor DID at the owner's request (work one ECU at a time, starting with the supervisor).
+- Pelican does not load the forked signalset, whatever its content. After several reductions down to a file identical to upstream, the approach is abandoned.
+- Switch to Car Scanner custom sensors, generated from the DID list. Import, 29-bit headers and CSV export validated in a few short recordings.
+- Elimination pass on the supervisor (standstill, road, DC fast charge): about three quarters of the DIDs are constant.
+- Drive with announced actions: first named states (selector, brake pedal, parking brake).
+- Standstill state test: brake pedal, selector, reverse, gear engaged, parking brake identified.
+- Full re-sweep while driving: regeneration level and auto hold are not on the supervisor.
+- Validation drive of the named sensors against standard PIDs.
+- AC charge seen from the supervisor, then from the charger: mains voltage and frequency, high voltage, 14 V network confirmed; charger state, power and currents proposed.
+- Session review: several guesses made from the static scan are contradicted and withdrawn.
+- 11-bit probe by script with every response listened to: fourteen ECUs, two of them new (multimedia unit, charging PLC modem). The airbag ECU does not answer `3E 00`.
+- Audit of all documents before publication; this repository is created from the audited material, with every reading from the car removed.

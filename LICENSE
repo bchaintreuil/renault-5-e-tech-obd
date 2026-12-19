@@ -1,0 +1,11 @@
+This repository uses two licences.
+
+- Documentation and data (README files, docs/, data/): Creative Commons
+  Attribution-ShareAlike 4.0 International. Full text in
+  LICENSE-CC-BY-SA-4.0.txt.
+- Scripts (tools/): MIT License. Full text in LICENSE-MIT.txt.
+
+Copyright (c) 2026 The renault-5-e-tech-obd contributors.
+
+Names and definitions quoted from other open projects (OBDb, CanZE, ddt4all)
+remain under the licences of those projects.

@@ -1,0 +1,95 @@
+# Outils
+
+English version: [../en/06-tools.md](../en/06-tools.md)
+
+Tout a été fait avec un téléphone, un adaptateur OBD Bluetooth et quelques scripts. Aucun outil de concession, aucune prise CAN derrière la passerelle.
+
+| Outil | Usage |
+|---|---|
+| Adaptateur vLinker (jeu de commandes ELM327 v2.3, Bluetooth LE) | Tout l'accès à la prise OBD |
+| Pelican (iOS), PID Detector | Balayage exhaustif du service `22` sur chaque calculateur |
+| Car Scanner (iOS) | Premier inventaire des calculateurs ; relevés en direct avec des capteurs personnalisés |
+| Scripts Python | Sondage 11 bits, analyse des journaux, génération des listes de capteurs et des fiches par calculateur |
+| A Better Routeplanner (ABRP) | Usage final : télémétrie en direct pour la planification de trajet, voir [07-abrp.md](07-abrp.md) |
+
+## PID Detector de Pelican
+
+- Balaie un service sur une plage de DIDs, sur les calculateurs qu'il découvre ou sur ceux qu'on sélectionne. Le balayage 29 bits complet (découverte, services `21` et `22` de `0000` à `FFFF`, huit calculateurs) a pris environ sept heures.
+- Export : un fichier `.pidinvestigation`, un zip qui contient `configuration.json`, `metadata.json` (liste des balayages), `results.ecumap` (le condensé) et `db.sqlite` (le journal brut).
+- **Compter à partir de `db.sqlite`, pas de `results.ecumap`.** Le condensé omet les DIDs dont la réponse longue a été tronquée. Dans le journal brut, la table `ZCOMMANDRESPONSE` a une ligne par échange ; trier par `ZTIMESTAMP`, pas par clé primaire.
+- Pièges de lecture : la commande journalisée porte un chiffre final qui est le nombre de trames attendu (`22F1901`), et une réponse peut commencer par `7F 22 78` (réponse en attente) avant la vraie réponse. Les réponses sur plusieurs trames sont à réassembler (ISO-TP).
+- **Vie privée : la table `ZSESSION` contient le VIN**, et plusieurs DIDs renvoient des numéros de série. Ne jamais publier un fichier d'investigation brut.
+- Les sessions de scan s'exportent dans le même schéma (`sessions.scanlogs/db.sqlite`).
+- Cadence observée : les commandes placées sous un filtre de débogage pour l'année-modèle du véhicule sont lues par salves toutes les 30 s, quelle que soit la fréquence demandée.
+
+### Signalsets personnalisés : non chargés
+
+Pelican peut prendre ses définitions de signaux dans un fork d'un dépôt OBDb (Parameters, Change source), sur la branche par défaut du fork. Nous n'avons jamais réussi à lui faire charger le nôtre. Les exports de session ne montrent ni évènement de chargement de signalset ni requête `22` Renault, seulement des PIDs normalisés, avec :
+
+- la liste complète de signaux provisoires (environ 1 000 commandes) ;
+- une liste de 23 ;
+- le fichier d'origine plus un seul signal, avec ou sans cas de test, puis en candidat `dbg` à la manière dont le dépôt d'origine ajoute les nouvelles commandes ;
+- une branche par défaut strictement identique à l'origine.
+
+La cause est inconnue (liste d'autorisation côté serveur, cache ou validation sont tous possibles). À noter : `raw.githubusercontent.com` peut servir la version précédente d'un fichier pendant une à quelques minutes après un push, ce qui rend les tests rapides trompeurs. Si vous prévoyez des relevés en direct par Pelican avec vos propres signaux, vérifiez d'abord que votre fork est chargé.
+
+## Car Scanner
+
+### Scan des calculateurs
+
+Essaie une liste interne d'adresses (37 en 29 bits et 68 en 11 bits sur ce profil) et nomme ce qui répond. Les noms viennent d'une table interne, souvent héritée de Nissan, et sont faux ou trompeurs pour cinq des treize calculateurs 11 bits. Se fier plutôt à l'identification du calculateur lui-même. Le scan envoie des demandes de session et des services de lecture de défauts en plus des lectures.
+
+### Capteurs personnalisés
+
+L'application importe et exporte les capteurs personnalisés dans un fichier `.csp`, un tableau JSON avec un objet par capteur. Champs qui comptent :
+
+| Champ | Signification |
+|---|---|
+| `NM`, `SNM` | Nom et nom court |
+| `HDR` | En-tête : `DADAF1` adresse le superviseur en 29 bits (octet de priorité `18` implicite) |
+| `CMD` | Commande, par exemple `22F449` |
+| `FR` | Formule sur les octets de données `A`, `B`, `C`, `D`... |
+| `UN` | Code d'unité (`0` aucune, `1` km/h ; autres codes non explorés) |
+| `MIN`, `MAX` | Bornes d'affichage |
+| `SkipCycles` | N - 1 pour la priorité 1/N affichée dans l'éditeur |
+| `Id` | Identifiant ; l'import les renumérote |
+
+Les autres champs ont été recopiés tels quels depuis un capteur exporté par l'application.
+
+Comportement observé :
+
+- Les en-têtes 29 bits fonctionnent. Tous les capteurs importés sont lus, pas seulement ceux visibles à l'écran, à 14 à 22 lectures par seconde.
+- Le profil de base du véhicule continue d'être lu en parallèle tant qu'il n'est pas désactivé ; il prenait l'essentiel de chaque cycle.
+- Priorités : seules les valeurs proposées par le menu de l'éditeur ont été utilisées (1/1, 1/4, 1/10, 1/25, 1/50, 1/100).
+- L'enregistrement est un CSV avec une ligne par lecture ; la colonne de temps est en secondes depuis minuit, heure locale.
+- Les enregistrements peuvent inclure la latitude et la longitude. Les retirer avant de partager.
+
+Deux listes sont fournies dans [`data/carscanner/`](../../data/carscanner/) : `r5-da-raw.csp` (les 1 034 DIDs du superviseur qui peuvent être lus sans risque, plus trois repères du frein) et `r5-dd-raw.csp` (131 DIDs du chargeur). Toutes deux renvoient des valeurs brutes non signées et excluent le VIN (`F190`, `F802`) et le numéro de série (`F18C`). Les capteurs s'appellent `ECUDA <DID>` et `ECUDD <DID>`. Attention, `DD` `F010` renvoie une partie d'un numéro de série : ne pas publier sa valeur.
+
+## Scripts d'identification 11 bits
+
+[`tools/identify_ecus_11bit/`](../../tools/identify_ecus_11bit/) contient deux versions du même sondage en lecture seule, décrit dans [03-11-bit-bus.md](03-11-bit-bus.md) :
+
+- une version pour ordinateur (Python 3 avec `bleak`, testée sur macOS) ;
+- une version iPhone pour Pythonista.
+
+Toutes deux trouvent l'adaptateur en Bluetooth LE, sondent `700`-`7FF`, lisent les DIDs d'identification et écrivent un résumé, deux fichiers CSV et le journal ELM brut. Le VIN et les numéros de série sont masqués par défaut. Les messages et les noms d'options sont en français.
+
+Notes d'écriture :
+
+- Le vLinker expose un port série ELM327 en BLE sur le service `18F0` (notification `2AF0`, écriture `2AF1`). Les scripts essaient d'abord les paires ELM327 connues, puis toutes les autres caractéristiques, jusqu'à ce que `ATI` réponde.
+- Un adaptateur déjà connecté à une autre application ne s'annonce plus : fermer d'abord les autres applications.
+- Dans la version de Pythonista que nous avons utilisée, `cb.write_characteristic_value` échoue (problème connu, corrigé seulement dans la bêta), donc la version iPhone parle directement à CoreBluetooth par `objc_util`, le module `cb` étant gardé en secours.
+- Seule la version iPhone a tourné sur la vraie voiture. La version pour ordinateur n'a été testée qu'en simulation.
+
+## Générateur de fiches
+
+[`tools/build_sheets.py`](../../tools/build_sheets.py) lit `data/pids-29bit.csv` et écrit les seize pages par calculateur (anglais et français). Bibliothèque standard seulement. Modifier le CSV, jamais les pages générées.
+
+## Références ouvertes utilisées
+
+- Signalsets OBDb : https://github.com/OBDb (Renault R 5 E-Tech, Zoe, Megane E-Tech, Captur, Scenic, Nissan Ariya, Qashqai, Leaf)
+- CanZE : https://github.com/fesch/CanZE
+- ddt4all : https://github.com/cedricp/ddt4all
+- Listes de PIDs d'ABRP : https://github.com/iternio/ev-obd-pids
+- ISO 14229 (UDS), ISO 15765-2 (ISO-TP), SAE J1979 (OBD-II)

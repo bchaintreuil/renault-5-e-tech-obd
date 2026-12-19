@@ -1,0 +1,36 @@
+# Historique de l'investigation
+
+English version: [../en/history.md](../en/history.md)
+
+Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la compréhension a évolué, impasses comprises.
+
+## 16 décembre 2026 : inventaire et scans statiques
+
+- Balayage 29 bits complet avec le PID Detector de Pelican : découverte sur les 256 adresses, services `21` et `22` sur les huit calculateurs qui répondent. Environ sept heures. Le service `21` est refusé partout.
+- Scan des calculateurs avec Car Scanner sur les deux bus : les mêmes huit calculateurs 29 bits, treize calculateurs 11 bits.
+- Court balayage Pelican (`22 F180`-`F1A0`) sur les treize calculateurs 11 bits.
+- Premier inventaire des calculateurs, avec les sigles Renault tirés des tables de ddt4all et de CanZE. Cinq noms Car Scanner se révèlent faux.
+- Premier tri des 2 761 DIDs par calculateur face aux sources ouvertes. Constat : les noms de la Zoe Ph2 conviennent au BMS mais pas au superviseur ni à l'onduleur.
+- Liste d'adresses candidates 11 bits tirée de la table d'adressage Renault.
+- Protocole d'essais rédigé (arrêt, charge, route).
+- Signaux batterie du signalset OBDb vérifiés sur la voiture 2026 : la plupart répondent ; deux formules sont corrigées (`9005`, `9006`) ; cinq commandes ne répondent pas.
+- Configuration ABRP analysée, étendue au superviseur (odomètre, vitesse, température extérieure) et essayée à l'arrêt et pendant une charge AC.
+
+## 17 décembre 2026 : premier trajet
+
+- Signe du courant de la batterie confirmé sur un trajet. ABRP ne prend pas la régénération pour une recharge.
+
+## 19 décembre 2026 : relevés en direct
+
+- Signaux provisoires préparés pour Pelican, d'abord pour l'onduleur et le superviseur, puis pour tous les DIDs du superviseur à la demande du propriétaire (travail un calculateur à la fois, en commençant par le superviseur).
+- Pelican ne charge pas le signalset forké, quel que soit son contenu. Après plusieurs réductions jusqu'à un fichier identique à l'origine, l'approche est abandonnée.
+- Bascule vers les capteurs personnalisés de Car Scanner, générés à partir de la liste de DIDs. Import, en-têtes 29 bits et export CSV validés en quelques enregistrements courts.
+- Passage d'élimination sur le superviseur (arrêt, route, charge rapide DC) : environ les trois quarts des DIDs sont constants.
+- Trajet avec actions annoncées : premiers états nommés (sélecteur, pédale de frein, frein de parking).
+- Essai d'états à l'arrêt : pédale de frein, sélecteur, marche arrière, rapport engagé, frein de parking identifiés.
+- Rebalayage complet en roulant : le niveau de régénération et l'auto hold ne sont pas sur le superviseur.
+- Trajet de validation des capteurs nommés face aux PIDs normalisés.
+- Charge AC vue du superviseur, puis du chargeur : tension et fréquence du secteur, haute tension, réseau 14 V confirmés ; état du chargeur, puissance et courants proposés.
+- Bilan de la séance : plusieurs suppositions tirées du scan statique sont contredites et retirées.
+- Sondage 11 bits par script en écoutant toutes les réponses : quatorze calculateurs, dont deux nouveaux (unité multimédia, modem CPL de charge). Le calculateur d'airbag ne répond pas à `3E 00`.
+- Audit de tous les documents avant publication ; ce dépôt est créé à partir du matériau audité, toutes les lectures faites sur la voiture étant retirées.

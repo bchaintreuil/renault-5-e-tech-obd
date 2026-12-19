@@ -1,0 +1,218 @@
+# Test protocol
+
+French version: [../fr/05-test-protocol.md](../fr/05-test-protocol.md)
+
+Goal: change one thing at a time on the car, record what the ECUs answer, and deduce the meaning of the identifiers that are still unknown. This is step 4 of the [method](01-method.md).
+
+The protocol was written before any live test. The part that was actually carried out, and what it taught, is in the last section.
+
+## 1. Safety rules
+
+- Read only: `22` and `3E 00`, nothing else. No write, no fault clearing, no actuator command, no session opening.
+- No handling of the phone while driving. Either a passenger does it, or everything is started at standstill before leaving and stopped at standstill afterwards.
+- Manoeuvres (firm acceleration, lift-off, hard braking) are done on a clear, dry road, with nobody behind, within speed limits. A test that cannot be done cleanly is postponed, not forced.
+- Driver aids stay on. No test requires switching them off.
+- Standstill tests are done with the parking brake applied, on flat ground away from traffic. N does not lock the wheels.
+- While charging, do not touch the cable or the station during a recording. Stop the charge from the car or the station before unplugging.
+- Remove the adapter from the socket after each session.
+- If a warning appears on the dashboard during a recording, stop, remove the adapter, and note the message and the time.
+
+## 2. What the tools allow
+
+Throughput measured with a vLinker adapter (ELM327 v2.3) on this car:
+
+| Situation | Throughput |
+|---|---|
+| Pelican PID Detector sweep, identifier refused | 45 ms per request, about 20 requests per second |
+| PID Detector sweep, short response | about 60 ms |
+| PID Detector sweep, multi-frame response | about 90 ms |
+| Pelican normal monitoring (scan session) | 75 to 110 ms per request, about 10 reads per second |
+| Switching ECU during monitoring | 0.25 to 0.4 s (3 to 6 adapter commands) |
+| Car Scanner custom sensors | 14 to 22 reads per second |
+
+Consequences:
+
+- You cannot follow everything fast. Following 20 identifiers gives one value every 1 to 2 s each; following 1 000 gives one value per minute.
+- States must therefore be stable and held long enough for each identifier to be read at least twice. Road tests are built as plateaus for that reason.
+- Group reads by ECU: each switch between two ECUs costs 3 or 4 reads.
+- One application at a time on the adapter.
+
+## 3. Three recording methods
+
+### M1. Snapshot by range (Pelican PID Detector)
+
+Run the PID Detector on one ECU and a reduced DID range. The result is a photograph of every identifier of the range at one moment; compare the photographs of two states.
+
+- For: no preparation, nothing forgotten, twice the throughput of monitoring.
+- Against: one ECU and one range at a time, restarted by hand; needs a passenger on the road.
+- Settings: 29-bit strategy, service `22` only, ECU discovery off.
+
+| Code | ECU | Range | Requests | Estimated time | Content |
+|---|---|---|---|---|---|
+| B1 | `DA` | `E100`-`E1FF` | 256 | 15 s | 118 DIDs |
+| B2 | `DA` | `0100`-`04FF` | 1 024 | 1 min | 447 DIDs |
+| B3 | `DA` | `3000`-`34FF` | 1 280 | 1 min 10 | 327 DIDs |
+| B4 | `DA` | `5000`-`50FF` | 256 | 15 s | 45 DIDs, charging and preconditioning |
+| B5 | `DF` | `7000`-`71FF` | 512 | 30 s | 138 DIDs, inverter measurements |
+| B6 | `DF` | `E000`-`E1FF` | 512 | 30 s | 186 DIDs, including the float values |
+| B7 | `DF` | `FD00`-`FDFF` | 256 | 15 s | 112 DIDs |
+| B8 | `DD` | `3000`-`30FF` | 256 | 15 s | 27 DIDs, DC/DC |
+| B9 | `DD` | `5000`-`50FF` | 256 | 15 s | 52 DIDs, charger |
+| B10 | `98` | `3000`-`30FF` | 256 | 15 s | 37 DIDs, thermal |
+| B11 | `2D` | `4A00`-`4DFF` | 1 024 | 55 s | 174 DIDs, braking |
+| B12 | `DB` | `9000`-`92FF` | 768 | 50 s | 364 DIDs, BMS |
+
+Full set B1 to B12: about 6 min. Reduced set (B1, B2, B5, B6): about 2 min 15. Charge set (B4, B8, B9, B12, B1): about 2 min.
+
+### M2. Continuous monitoring with provisional signals (Pelican scan session)
+
+Declare the identifiers to follow as provisional signals in a fork of the OBDb signalset, let Pelican read them in a loop while driving, and export the session.
+
+This method did not work for us: Pelican never loaded our fork, even when it was identical to the upstream repository (see [06-tools.md](06-tools.md)). It is described because it may work for others.
+
+### M3. Custom sensors in Car Scanner
+
+The method actually used.
+
+- An import file (`.csp`, a JSON array) holds one sensor per DID: header `DADAF1` for the supervisor, command `22` + DID, formula giving the unsigned raw value of the first four bytes at most, no unit. Ready-made lists are in [`data/carscanner/`](../../data/carscanner/).
+- Sensors are named `ECU` + address + DID (`ECUDA F449`) so that the display can be filtered on one ECU. Disable the app's base profile, otherwise its 150 or so sensors are read at every cycle.
+- Pace: the priority 1/N of the editor is the field `SkipCycles` = N - 1. References at every cycle, 2- and 4-byte values 1/4, single bytes 1/10, tables 1/50, identification 1/100.
+- A first full turn of about 1 000 DIDs takes a little over a minute; references then come back every 2 to 3 s.
+- The recording exports as CSV, one line per read (`SECONDS`, `PID`, `VALUE`, `UNITS`), time in seconds since local midnight. Stop the recording before leaving the app.
+- The export can contain GPS positions when standard sensors are displayed. Remove them before sharing a file.
+
+## 4. References
+
+A short set of signals already understood, read fast, to anchor everything else:
+
+| ECU | DID | Quantity | Decoding |
+|---|---|---|---|
+| `DA` | `F449` | Accelerator pedal | raw / 2.55, % |
+| `DA` | `F40D` | Speed | raw, km/h |
+| `DB` | `9284` | Battery current | -(signed raw) / 1000, A |
+| `DB` | `9005` | Battery voltage | raw / 10, V |
+| `2D` | `4B04` | Vehicle speed | raw / 100, km/h |
+| `2D` | `4B07` | Longitudinal acceleration | (raw - 127) x 0.1, m/s² |
+| `2D` | `4B0E` | Brake pressure | raw, bar |
+
+Current times voltage gives the electrical power, the main reference for finding torque, motor speed and power. Standard Mode 01 PIDs read in parallel (speed, pedal, state of charge, pack voltage and current) are independent references too.
+
+## 5. What to note alongside
+
+OBD recordings are only worth what they are compared with.
+
+- At standstill, for each state: time to the second (clock of the phone that records), displayed state of charge and range, odometer, outside temperature, exact state (plugged or not, ready or not, selector, drive mode, regeneration level, consumers on), and while charging the power shown by the station or the car.
+- On the road, write nothing. Announce each manoeuvre aloud ("plateau 90", "lift-off level 2") into a voice recorder or a dashboard video; the sound track is the notebook.
+- Synchronisation: at standstill, before leaving, give three firm presses on the brake pedal one second apart. They are found in the brake DIDs and in the recording, and give the offset between the announcements and the data clock.
+
+## 6. Phase 0: rehearsal at standstill
+
+Validate the tooling once before anything else: that a restricted sweep works and how long it takes, that several sweeps chain in one file and that the export can be read back, that a recording session exports in a usable format, and that the synchronisation works. Also worth trying: a multi-DID read (`22` followed by two DIDs) on one ECU. If accepted, throughput could double; a refusal has no consequence.
+
+## 7. Phase A: standstill tests
+
+Change only one thing between two states. Wait 30 s after each change.
+
+### A1. Power states
+
+| No. | State | Looking for |
+|---|---|---|
+| S1 | Unplugged, ignition off, just after opening the door | Which ECUs answer |
+| S2 | Unplugged, ignition on without being ready to drive | Wake-up states, HV contactors open |
+| S3 | Unplugged, ready to drive, N, parking brake, all consumers off | Baseline for all the following tests |
+| S3b | Same state ten minutes later | What drifts by itself (counters, temperatures) |
+
+### A2. Driver controls (ready to drive, parking brake applied)
+
+| No. | Action | Looking for |
+|---|---|---|
+| S4 | Selector N, D, R, foot on the brake | Selector position, direction |
+| S5 | In N: accelerator at 0, about 25, 50 and 100 %, held 20 s | Raw pedal position, torque demand |
+| S6 | Brake pedal released, light, firm, held 20 s | Pressure, pedal travel, stop-lamp switch |
+| S7 | Steering wheel straight, half a turn left, half a turn right | Steering angle, to validate `2D` |
+| S8 | Each drive mode | Drive mode, power limit in Eco |
+| S9 | Each regeneration level, in D with the foot on the brake | Requested regeneration level, One Pedal |
+| S10 | Parking brake applied, released | Parking brake states |
+
+### A3. Consumers (ready to drive, N), one at a time, two minutes each
+
+Heating at maximum; air conditioning at coldest; climate Eco setting; rear then front defrost; low beam, high beam, hazard lights; heated seats and steering wheel. The references are the DC/DC output (`DD` `3005`) and the battery current.
+
+### A4. AC charging
+
+| No. | State | Looking for |
+|---|---|---|
+| S20 | Flap open, cable not plugged | Flap state |
+| S21 | Plugged, charge finished or limit reached | Comparison point on the same day |
+| S22 | Charging for five minutes at full power, twice five minutes apart | AC current and power, charging state, sign of the battery current |
+| S23 | Charge limit changed during the charge | The end-of-charge target must follow |
+| S24 | Scheduled charge, plugged and waiting | Waiting state |
+| S25 | Within two minutes after the end of the charge | State changes, new line in the charge history |
+| S26 | Cabin preconditioning started from the app, car plugged in | Heating on mains power |
+
+If possible, repeat S22 on a three-phase 11 kW station: the three phase currents of the charger then stand apart.
+
+### A5. DC fast charging
+
+One session is enough, ideally from a low state of charge to 80 % to cross the whole power curve: before the charge starts (which ECUs are present, charging modem), every five minutes during the charge (charge power, admitted power limit, temperatures, voltage and current requested from the station), and within two minutes after it stops. A photo of the station screen at each pass gives the comparison values.
+
+### A6. Optional
+
+V2L with a load of known power; a cold-soaked car; a full battery (regeneration limit near zero).
+
+## 8. Phase B: road tests
+
+Before leaving, at standstill: baseline state, synchronisation, recording started. Comfort mode, heating and air conditioning off unless stated, so that the measured power is the traction power.
+
+| No. | Test | Looking for |
+|---|---|---|
+| R1 | Speed plateaus with cruise control (30, 50, 70, 90, 110 km/h), at least one minute or two list turns each | Motor speed (exactly proportional to road speed: the easiest identifier to find), torque and power in steady state |
+| R2 | The same plateaus in the other direction | Removes wind and slope |
+| R3 | 0 to 50 km/h at half pedal, three times | Motor torque, phase currents |
+| R4 | 50 to 90 km/h at full pedal, three times | Maximum torque and power |
+| R5 | R4 in Eco, then in Sport | Torque limitation by mode |
+| R6 | 90 to 30 km/h foot off, for each regeneration level | Negative torque, sign of each quantity, regeneration level |
+| R7 | 70 to 30 km/h, light constant braking | Regenerative and hydraulic shares |
+| R8 | 70 to 30 km/h, firm braking | Switch to hydraulic braking |
+| R9 | One Pedal from 50 km/h to a complete stop | End of regeneration at low speed, hold |
+| R10 | Stop in D for 20 s, then creep | Creep torque |
+| R11 | Stop on a slope, hold, restart | Hill start assist, slope |
+| R12 | Reverse over 20 m | Sign of speed and motor speed |
+| R13 | A full turn of a roundabout at constant speed | Left/right wheel difference, yaw rate, lateral acceleration |
+| R14 | Steady climb then descent at 70 km/h | Sustained positive and negative power |
+| R15 | Free trip of 20 to 30 km, trip computer reset | Energy counters, distance, average consumption |
+| R16 | 15 min of motorway with heating or air conditioning | Motor, inverter and battery temperatures |
+
+Cruise control disables the regeneration paddles: set the level before engaging it.
+
+If time is short, three recordings carry most of the value: S3 (unplugged, ready to drive), S22 (AC charge in progress) and R1 (speed plateaus).
+
+## 9. Analysis
+
+- Static states: table of identifiers whose value changes between two states, with the action that changes them. An identifier that changes in no state leaves the candidate list.
+- Plateaus: regression of each candidate against speed, electrical power and acceleration. A strong correlation gives both the meaning and the scale.
+- Manoeuvres: the sign (traction or regeneration, forward or reverse) and the response time separate the remaining candidates.
+- Charges: comparison with the station's values and with the supervisor's charge history.
+
+An identifier is promoted only if it was seen in at least two independent situations and matches a displayed or computed value.
+
+Raw files stay out of any public repository: Pelican logs contain the VIN, some identifiers return serial numbers, and app recordings may contain positions.
+
+## 10. What was actually done
+
+With method M3, on the supervisor `DA` then on the charger `DD`:
+
+1. **Elimination pass.** All supervisor DIDs logged at standstill, on a half-hour drive and during a DC fast charge. About three quarters of the DIDs never moved. A reduced list of about 300 moving DIDs came out of it.
+2. **Announced actions.** A drive with the reduced list, each action announced aloud (selector, brake, parking brake, air conditioning, regeneration level and so on).
+3. **Standstill state test.** One action at a time on the DIDs that only change at transitions.
+4. **Full re-sweep while driving**, to look for settings that the reduced list had discarded (regeneration, auto hold, climate).
+5. **Validation drive** with the named sensors, standard Mode 01 PIDs read in parallel.
+6. **AC charge** seen from the supervisor, compared with the DC fast charge.
+7. **AC charge seen from the charger**, with a stop, an unplug and a restart.
+
+Lessons:
+
+- The elimination pass is worth doing first, but it discards DIDs that only change with a setting not touched that day. Regeneration level and auto hold were searched again in the full list, and are not on the supervisor.
+- State DIDs read only every 30 s are useless for announced actions: read them at every cycle.
+- Voice announcements ran 15 to 40 s ahead of the recording clock, differently in each log. Re-align each log on a measured event.
+- A single static read produces convincing but wrong guesses (a value that falls in the 12 V range, a byte that happens to equal the cell count). See [04-findings.md](04-findings.md).
