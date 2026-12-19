@@ -53,6 +53,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 | [data/ecus.csv](data/ecus.csv) | The ECU inventory |
 | [data/carscanner/](data/carscanner/) | Custom sensor lists for Car Scanner (raw values) |
 | [tools/](tools/) | 11-bit probe scripts, sheet generator |
+| [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) | How to contribute; instructions for AI coding assistants |
 
 ### Columns of `data/pids-29bit.csv`
 

@@ -53,6 +53,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 | [data/ecus.csv](data/ecus.csv) | L'inventaire des calculateurs |
 | [data/carscanner/](data/carscanner/) | Listes de capteurs personnalisés pour Car Scanner (valeurs brutes) |
 | [tools/](tools/) | Scripts de sondage 11 bits, générateur de fiches |
+| [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md), [AGENTS.md](AGENTS.md) | Comment contribuer ; consignes pour les assistants de programmation IA |
 
 ### Colonnes de `data/pids-29bit.csv`
 
