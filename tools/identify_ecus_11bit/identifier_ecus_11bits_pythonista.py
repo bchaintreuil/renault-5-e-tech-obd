@@ -12,8 +12,12 @@ Utilise Core Bluetooth par objc_util, fourni avec Pythonista : rien à installer
     DID d'identification F011, F18A, F187, F188, F191, F194, F195, F197, F1A0,
     F190, F18C.
 
+Étape 3, PIDs normalisés : masques de support du Mode 01 (01 00, 01 20...) en
+    adresse diffusée, en 11 bits (7DF) puis en 29 bits (18DB33F1), puis lecture
+    de chaque PID annoncé en notant quel calculateur répond.
+
 Lecture seule : uniquement les services UDS 3E (Tester Present) et 22
-(ReadDataByIdentifier). Aucun service d'écriture, de session, de routine ni
+(ReadDataByIdentifier), et le Mode 01 de l'OBD-II (données courantes). Aucun service d'écriture, de session, de routine ni
 d'effacement de défauts.
 
 Mode d'emploi : ouvrir ce fichier dans Pythonista, appuyer sur ▶. Le script
@@ -39,6 +43,7 @@ NOMS_ADAPTATEUR = ["vlink"]   # fragments du nom Bluetooth, sans tenir compte de
 DUREE_SCAN = 15               # secondes de recherche Bluetooth
 DEBUT, FIN = 0x700, 0x7FF     # plage des adresses de requête sondées
 PASSES = 1                    # nombre de passes de sondage (2 = union de deux passes)
+MODE01 = True                 # True : étape 3, PIDs normalisés (OBD-II Mode 01), environ 30 s
 MONTRER_PRIVES = False        # True : VIN et numéros de série en clair (ne pas publier)
 FORCER = False                # True : continuer même si une autre app semble utiliser l'adaptateur
 SIMULATION = False            # True : essai sans voiture ni Bluetooth
@@ -454,6 +459,120 @@ def remettre_en_etat(elm):
 
 
 # --------------------------------------------------------------------------
+# Étape 3 : PIDs normalisés (OBD-II, Mode 01)
+# --------------------------------------------------------------------------
+
+# Les deux bus où une requête OBD-II diffusée peut aboutir. Sur cette voiture,
+# l'OBD-II légal répond en 29 bits (18DB33F1) ; le 11 bits (7DF) est essayé aussi.
+BUS_OBD = [
+    {"nom": "11 bits", "protocole": "ATSP6", "entete": ["ATSH7DF"], "requete": "7DF", "long_id": 3},
+    {"nom": "29 bits", "protocole": "ATSP7", "entete": ["ATCP18", "ATSHDB33F1"], "requete": "18DB33F1",
+     "long_id": 8},
+]
+MASQUES_MODE01 = [0x00, 0x20, 0x40, 0x60, 0x80, 0xA0, 0xC0]
+ST_MODE01 = 0x32         # 50 x 4 ms = 200 ms d'écoute par requête
+
+NOMS_PID = {
+    0x01: "État des moniteurs depuis l'effacement des défauts", 0x03: "État du circuit carburant",
+    0x04: "Charge moteur calculée", 0x05: "Température du liquide de refroidissement",
+    0x0C: "Régime moteur", 0x0D: "Vitesse du véhicule", 0x11: "Position du papillon",
+    0x1C: "Norme OBD respectée", 0x1F: "Durée depuis le démarrage",
+    0x21: "Distance parcourue témoin allumé", 0x2F: "Niveau de carburant",
+    0x30: "Démarrages depuis l'effacement des défauts", 0x31: "Distance depuis l'effacement des défauts",
+    0x33: "Pression atmosphérique", 0x41: "État des moniteurs sur ce cycle",
+    0x42: "Tension du module de commande", 0x45: "Position relative du papillon",
+    0x46: "Température de l'air ambiant", 0x49: "Position de la pédale d'accélérateur D",
+    0x4A: "Position de la pédale d'accélérateur E", 0x4D: "Durée de roulage témoin allumé",
+    0x4E: "Durée depuis l'effacement des défauts", 0x51: "Type de carburant",
+    0x5B: "Durée de vie restante de la batterie hybride ou de traction",
+    0x5C: "Température de l'huile moteur", 0x61: "Couple demandé par le conducteur",
+    0x62: "Couple moteur réel", 0x63: "Couple moteur de référence",
+    0x7F: "Durée de fonctionnement du moteur", 0x8E: "Couple de frottement moteur",
+    0x9A: "Données du système hybride ou électrique, tension et courant de batterie",
+    0xA6: "Odomètre",
+}
+
+
+def trames_obd(lignes, long_id):
+    """Comme trames(), pour un identifiant de 3 (11 bits) ou 8 (29 bits) chiffres."""
+    res = []
+    for l in lignes:
+        s = l.replace(" ", "").upper()
+        if len(s) < long_id + 2 or (len(s) - long_id) % 2 or re.search(r"[^0-9A-F]", s):
+            continue
+        res.append((s[:long_id], bytes.fromhex(s[long_id:])))
+    return res
+
+
+def reponses_mode01(lignes, long_id, pid):
+    """Rend {répondeur: octets de données} pour une requête 01 <pid>."""
+    liste = trames_obd(lignes, long_id)
+    res = {}
+    for ident in sorted(set(i for i, _ in liste)):
+        for m, complet in reassembler(liste, ident):
+            if len(m) >= 2 and m[0] == 0x41 and m[1] == pid:
+                res[ident] = (bytes(m[2:]), complet)
+    return res
+
+
+def mode01(elm, etat):
+    """Étape 3 : masques de support du Mode 01 en adresse diffusée, puis lecture
+    de chaque PID annoncé, en notant quel identifiant répond. Lecture seule."""
+    dire("Étape 3 : PIDs normalisés (Mode 01)")
+    resultat = etat["mode01"]
+    # Retour au contrôle de flux et aux filtres automatiques après l'étape 2.
+    for c in ("ATFCSM0", "ATCRA", "ATAR"):
+        elm.cmd_ok(c, indispensable=False)
+    elm.cmd_ok("ATST%02X" % ST_MODE01)
+    attente = ST_MODE01 * 0.004 + 4.0
+    try:
+        for bus in BUS_OBD:
+            if not elm.cmd_ok(bus["protocole"], indispensable=False):
+                resultat["notes"].append("%s : protocole refusé par l'adaptateur" % bus["nom"])
+                continue
+            for c in bus["entete"]:
+                elm.cmd_ok(c, indispensable=False)
+            elm.cmd_ok("ATAR", indispensable=False)
+            supportes = {}          # répondeur -> ensemble de PIDs annoncés
+            for base in MASQUES_MODE01:
+                lignes = elm.cmd("01%02X" % base, attente=attente)
+                rep = reponses_mode01(lignes, bus["long_id"], base)
+                if base == 0 and not rep:
+                    resultat["notes"].append("%s (requête %s) : aucune réponse à 01 00 (%s)"
+                                             % (bus["nom"], bus["requete"], " | ".join(lignes) or "vide"))
+                    break
+                for ident, (d, _) in rep.items():
+                    resultat["lignes"].append({"bus": bus["nom"], "requete": bus["requete"],
+                                               "repondeur": ident, "pid": "%02X" % base,
+                                               "nom": "Masque des PIDs %02X à %02X" % (base + 1, base + 0x20),
+                                               "octets": len(d), "hex": hexa(d)})
+                    for n in range(min(len(d), 4) * 8):
+                        if d[n // 8] & (0x80 >> (n % 8)):
+                            supportes.setdefault(ident, set()).add(base + 1 + n)
+            if not supportes:
+                continue
+            a_lire = sorted(set().union(*supportes.values()) - set(b for b in MASQUES_MODE01) - {0xE0})
+            dire("  %s : %s ; %d PID à lire" % (bus["nom"], " ; ".join(
+                "%s annonce %d PID" % (i, len(p)) for i, p in sorted(supportes.items())), len(a_lire)))
+            for pid in a_lire:
+                lignes = elm.cmd("01%02X" % pid, attente=attente)
+                rep = reponses_mode01(lignes, bus["long_id"], pid)
+                attendus = [i for i, p in sorted(supportes.items()) if pid in p]
+                for ident in sorted(set(attendus) | set(rep)):
+                    d, complet = rep.get(ident, (b"", True))
+                    resultat["lignes"].append({
+                        "bus": bus["nom"], "requete": bus["requete"], "repondeur": ident,
+                        "pid": "%02X" % pid, "nom": NOMS_PID.get(pid, ""),
+                        "octets": len(d),
+                        "hex": (hexa(d) + ("" if complet else " (tronqué)")) if ident in rep
+                        else "(annoncé, pas de réponse)"})
+    finally:
+        # Retour au bus 11 bits, comme au début.
+        elm.cmd_ok("ATSP6", indispensable=False)
+    resultat["termine"] = True
+
+
+# --------------------------------------------------------------------------
 # Fichiers de sortie
 # --------------------------------------------------------------------------
 
@@ -464,6 +583,7 @@ def ecrire_sorties(etat, journal, dossier, horodatage, montrer_prives):
     f_csv = dossier / (base + ".csv")
     f_resume = dossier / (base + "-resume.txt")
     f_journal = dossier / (base + "-journal-elm.log")
+    f_mode01 = dossier / (base + "-mode01.csv")
 
     with open(f_sondage, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -528,6 +648,18 @@ def ecrire_sorties(etat, journal, dossier, horodatage, montrer_prives):
             else:
                 valeur = "(%s : %s) %s" % (l["statut"], l["note"], l["texte"] or l["hex"])
             r.append("    %s  %-20s : %s" % (l["did"], l["libelle"], valeur))
+    m01 = etat["mode01"]
+    if m01["lignes"] or m01["notes"]:
+        with open(f_mode01, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["bus", "requete", "repondeur", "pid", "nom", "octets", "hex"])
+            w.writeheader()
+            w.writerows(m01["lignes"])
+        r.append("")
+        r.append("PIDs normalisés (Mode 01, requête diffusée)%s" % ("" if m01["termine"] else " : passe interrompue"))
+        for n in m01["notes"]:
+            r.append("    " + n)
+        for l in m01["lignes"]:
+            r.append("    %s  %s  01 %s  %-24s  %s" % (l["bus"], l["repondeur"], l["pid"], l["hex"], l["nom"]))
     if etat["autres_trames"]:
         r.append("")
         r.append("Autres trames 7xx vues pendant le sondage (ni réponse positive ni refus) :")
@@ -538,7 +670,10 @@ def ecrire_sorties(etat, journal, dossier, horodatage, montrer_prives):
         r.extend("    " + t for t in etat["erreurs"][:50])
     f_resume.write_text("\n".join(r) + "\n", encoding="utf-8")
     f_journal.write_text("\n".join(journal.lignes) + "\n", encoding="utf-8")
-    return f_resume, f_csv, f_sondage, f_journal, "\n".join(r)
+    fichiers = [f_resume, f_csv, f_sondage, f_journal]
+    if m01["lignes"] or m01["notes"]:
+        fichiers.append(f_mode01)
+    return fichiers, "\n".join(r)
 
 
 # --------------------------------------------------------------------------
@@ -1001,8 +1136,29 @@ class Simulateur:
         if c.startswith("ATCRA"):
             self.cra = int(c[5:], 16) if len(c) > 5 else None
             return ["OK"]
+        if c in ("ATSP6", "ATSP7"):
+            self.proto = int(c[-1])
+            return ["OK"]
         if c.startswith("AT"):
             return ["OK"]
+        if c.startswith("01"):
+            if getattr(self, "proto", 6) != 7 or self.sh != 0xDB33F1:
+                return ["NO DATA"]
+            pid, res = int(c[2:4], 16), []
+            obd = {"18 DA F1 DA": {0x0D: b"\x00", 0x42: b"\x35\x2A", 0xA6: b"\x00\x01\x86\xA0"},
+                   "18 DA F1 DB": {0x5B: b"\xFF", 0x42: b"\x35\x10"}}
+            for ident, pids in sorted(obd.items()):
+                if pid % 0x20 == 0:
+                    connus = set(pids) | set(b for b in range(0x20, max(pids) + 1, 0x20))
+                    masque = 0
+                    for q in connus:
+                        if pid < q <= pid + 0x20:
+                            masque |= 1 << (pid + 0x20 - q)
+                    if pid == 0 or pid in connus:
+                        res.append("%s 06 41 %02X %s" % (ident, pid, hexa(masque.to_bytes(4, "big"))))
+                elif pid in pids:
+                    res.append("%s %02X 41 %02X %s" % (ident, len(pids[pid]) + 2, pid, hexa(pids[pid])))
+            return res or ["NO DATA"]
         res = []
         for rep, dids, mode in self.ecus.get(self.sh, []):
             if self.cra is not None and rep != self.cra:
@@ -1040,7 +1196,7 @@ def principal():
     maintenant = dt.datetime.now()
     etat = {"debut": maintenant.strftime("%d/%m/%Y %H:%M:%S"), "plage": (DEBUT, FIN),
             "passes": PASSES, "sondage": {}, "identification": [], "autres_trames": [],
-            "erreurs": []}
+            "erreurs": [], "mode01": {"lignes": [], "notes": [], "termine": False}}
     liaison = None
     console = None
     code = OK
@@ -1063,6 +1219,8 @@ def principal():
         initialiser(elm, etat)
         sonder(elm, etat, DEBUT, FIN, PASSES)
         identifier(elm, etat, MONTRER_PRIVES)
+        if MODE01:
+            mode01(elm, etat)
     except ArretScript as e:
         code, message = e.code, str(e)
     except DelaiDepasse as e:
@@ -1091,13 +1249,13 @@ def principal():
         fichiers = ecrire_sorties(etat, journal, dossier, horodatage, MONTRER_PRIVES)
         archive = dossier / ("identification-11bits-%s.zip" % horodatage)
         with zipfile.ZipFile(str(archive), "w", zipfile.ZIP_DEFLATED) as z:
-            for f in fichiers[:4]:
+            for f in fichiers[0]:
                 z.write(str(f), f.name)
         dire("")
-        dire(fichiers[4])
+        dire(fichiers[1])
         dire("")
         dire("Fichiers écrits dans %s :" % dossier)
-        for f in list(fichiers[:4]) + [archive]:
+        for f in list(fichiers[0]) + [archive]:
             dire("  " + f.name)
         if console is not None and PARTAGER:
             try:

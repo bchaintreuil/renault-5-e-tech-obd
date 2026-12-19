@@ -73,7 +73,7 @@ Two lists are provided in [`data/carscanner/`](../../data/carscanner/): `r5-da-r
 - a desktop version (Python 3 with `bleak`, tested on macOS);
 - an iPhone version for Pythonista.
 
-Both find the adapter over Bluetooth LE, probe `700`-`7FF`, read the identification DIDs and write a summary, two CSV files and the raw ELM log. The VIN and serial numbers are masked by default. Messages and option names are in French.
+Both find the adapter over Bluetooth LE, probe `700`-`7FF`, read the identification DIDs, then read the standard Mode 01 PIDs with the broadcast request (11-bit `7DF`, then 29-bit `18DB33F1`) and record which ECU answers each one. They write a summary, three CSV files and the raw ELM log. The Mode 01 pass was added after the run on the car and has only been tested in simulation. The VIN and serial numbers are masked by default. Messages and option names are in French.
 
 Notes from writing them:
 
