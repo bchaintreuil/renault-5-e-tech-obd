@@ -2,7 +2,7 @@
 
 English version: [../en/02-ecus.md](../en/02-ecus.md)
 
-Véhicule : Renault 5 E-Tech, année-modèle 2026, 52 kWh, plateforme AmpR Small, architecture électronique SWEET400. Version lisible par une machine : [`data/ecus.csv`](../../data/ecus.csv).
+Véhicule : Renault 5 E-Tech électrique, année-modèle 2026, finition techno, autonomie confort 52 kWh - 150 ch (110 kW), plateforme AmpR Small, architecture électronique SWEET400. Version lisible par une machine : [`data/ecus.csv`](../../data/ecus.csv).
 
 Les numéros de série et le VIN sont volontairement absents : ils identifient la voiture.
 

@@ -2,7 +2,7 @@
 
 French version: [../fr/02-ecus.md](../fr/02-ecus.md)
 
-Vehicle: Renault 5 E-Tech, model year 2026, 52 kWh, AmpR Small platform, SWEET400 electronic architecture. Machine-readable version: [`data/ecus.csv`](../../data/ecus.csv).
+Vehicle: Renault 5 E-Tech electric, model year 2026, techno trim, comfort range 52 kWh - 150 hp (110 kW), AmpR Small platform, SWEET400 electronic architecture. Machine-readable version: [`data/ecus.csv`](../../data/ecus.csv).
 
 Serial numbers and the VIN are left out on purpose: they identify the car.
 

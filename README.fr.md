@@ -6,6 +6,18 @@ Une investigation ouverte des bus de diagnostic de la Renault 5 E-Tech électriq
 
 Le but est d'aider les propriétaires et les développeurs à comprendre la voiture et de leur fournir un inventaire des paramètres lisibles (PIDs), pour des usages comme la planification de trajet, le suivi de la batterie ou des tableaux de bord. Tout ce qui est ici a été obtenu en lecture seule, avec un téléphone et un adaptateur Bluetooth.
 
+## Véhicule étudié
+
+| | |
+|---|---|
+| Modèle | Renault 5 E-Tech électrique (plateforme AmpR Small) |
+| Année-modèle | 2026 |
+| Finition | techno |
+| Batterie et moteur | autonomie confort 52 kWh - 150 ch (110 kW) |
+| Marché | France |
+
+La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech electric techno comfort range 52 kWh - 150 hp »). Le niveau de logiciel de chaque calculateur est donné par les références de l'[inventaire des calculateurs](docs/fr/02-ecus.md). Les autres finitions, la batterie autonomie urbaine 40 kWh, les autres marchés et les autres niveaux de logiciel peuvent différer.
+
 ## Ce qu'on trouve ici
 
 | | |
@@ -78,4 +90,4 @@ Documentation et données : [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Scripts : 
 
 ## Contribuer
 
-Les corrections, les confirmations sur d'autres voitures (autres finitions, batterie de 40 kWh, autres niveaux de logiciel) et les nouveaux décodages sont bienvenus par des issues et des pull requests. Dites comment le résultat a été obtenu et dans quel état du véhicule, et donnez un statut et un indice de certitude tels que définis dans la [méthode](docs/fr/01-method.md).
+Les corrections, les confirmations sur d'autres voitures (autres finitions, batterie de 40 kWh, autres niveaux de logiciel) et les nouveaux décodages sont bienvenus par des issues et des pull requests. Lisez d'abord [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) : il explique la règle de confidentialité, les preuves attendues et la façon de modifier l'inventaire.

@@ -6,6 +6,18 @@ An open investigation of the diagnostic buses of the Renault 5 E-Tech electric (
 
 The aim is to help owners and developers understand the car and to give them an inventory of the readable parameters (PIDs), for uses such as trip planning, battery monitoring or dashboards. Everything here was obtained by reading only, with a phone and a Bluetooth adapter.
 
+## Vehicle studied
+
+| | |
+|---|---|
+| Model | Renault 5 E-Tech electric (AmpR Small platform) |
+| Model year | 2026 |
+| Trim | techno |
+| Battery and motor | comfort range 52 kWh - 150 hp (110 kW) |
+| Market | France |
+
+The designation follows Renault's own naming (in French: « Renault 5 E-Tech électrique techno autonomie confort 52 kWh - 150 ch »). The software level of each ECU is given by the references in the [ECU inventory](docs/en/02-ecus.md). Other trims, the urban range 40 kWh battery, other markets and other software levels may differ.
+
 ## What is in here
 
 | | |
@@ -78,4 +90,4 @@ Documentation and data: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Scripts: [MIT]
 
 ## Contributing
 
-Corrections, confirmations on other cars (other trims, the 40 kWh battery, other software levels) and new decodings are welcome through issues and pull requests. Say how the result was obtained and in which vehicle state, and give a status and a confidence index as defined in the [method](docs/en/01-method.md).
+Corrections, confirmations on other cars (other trims, the 40 kWh battery, other software levels) and new decodings are welcome through issues and pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it explains the privacy rule, the evidence expected and how to edit the inventory.
