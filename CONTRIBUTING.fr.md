@@ -30,7 +30,7 @@ Ouvrez une issue ou une pull request avec :
 
 ## Modifier l'inventaire
 
-- [`data/pids-29bit.csv`](data/pids-29bit.csv) est la seule source des statuts. Modifiez le CSV, puis lancez `python3 tools/build_sheets.py` et committez avec lui les fiches régénérées. Ne modifiez jamais à la main les fichiers de `docs/en/pids/` et `docs/fr/pids/`.
+- [`data/pids-29bit.csv`](data/pids-29bit.csv) est la seule source des statuts des DIDs 29 bits (les DIDs des calculateurs 11 bits n'ont pas encore été balayés et n'ont pas de fichier). Modifiez le CSV, puis lancez `python3 tools/build_sheets.py` et committez avec lui les fiches régénérées. Ne modifiez jamais à la main les fichiers de `docs/en/pids/` et `docs/fr/pids/`.
 - Les statuts et l'indice de certitude sont définis dans la [méthode](docs/fr/01-method.md). N'utilisez `identified` que si la valeur a été vérifiée face à une lecture indépendante ou vient d'une source ouverte concordante avec la même longueur de réponse. Dans le doute, utilisez `probable` avec un indice bas.
 - Une formule reflète la nature de la valeur : signé seulement pour les grandeurs signées.
 - Gardez la colonne `example` fictive.

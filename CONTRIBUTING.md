@@ -30,7 +30,7 @@ Open an issue or a pull request with:
 
 ## Editing the inventory
 
-- [`data/pids-29bit.csv`](data/pids-29bit.csv) is the single source of truth for statuses. Edit the CSV, then run `python3 tools/build_sheets.py` and commit the regenerated sheets with it. Never edit the files in `docs/en/pids/` and `docs/fr/pids/` by hand.
+- [`data/pids-29bit.csv`](data/pids-29bit.csv) is the single source of truth for the statuses of the 29-bit DIDs (the DIDs of the 11-bit ECUs have not been swept yet and have no file). Edit the CSV, then run `python3 tools/build_sheets.py` and commit the regenerated sheets with it. Never edit the files in `docs/en/pids/` and `docs/fr/pids/` by hand.
 - Statuses and the confidence index are defined in the [method](docs/en/01-method.md). Use `identified` only when the value was checked against an independent reading or comes from a matching open source with the same response length. When in doubt, use `probable` with a low index.
 - A formula reflects the nature of the value: signed only for signed quantities.
 - Keep the `example` column fictitious.

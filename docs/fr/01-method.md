@@ -19,7 +19,7 @@ English version: [../en/01-method.md](../en/01-method.md)
 
 ## Statuts et indice de certitude
 
-Chaque DID a exactement un statut, tenu dans [`data/pids-29bit.csv`](../../data/pids-29bit.csv). Les fiches par calculateur de [pids/](pids/) sont générées à partir de ce fichier.
+Chaque DID des calculateurs 29 bits a exactement un statut, tenu dans [`data/pids-29bit.csv`](../../data/pids-29bit.csv). Les fiches par calculateur de [pids/](pids/) sont générées à partir de ce fichier.
 
 | Statut | Signification |
 |---|---|

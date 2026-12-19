@@ -19,7 +19,7 @@ French version: [../fr/01-method.md](../fr/01-method.md)
 
 ## Statuses and confidence
 
-Each DID has exactly one status, held in [`data/pids-29bit.csv`](../../data/pids-29bit.csv). The per-ECU sheets in [pids/](pids/) are generated from that file.
+Each DID of the 29-bit ECUs has exactly one status, held in [`data/pids-29bit.csv`](../../data/pids-29bit.csv). The per-ECU sheets in [pids/](pids/) are generated from that file.
 
 | Status | Meaning |
 |---|---|

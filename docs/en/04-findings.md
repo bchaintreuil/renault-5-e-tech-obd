@@ -2,7 +2,7 @@
 
 French version: [../fr/04-findings.md](../fr/04-findings.md)
 
-This page summarises what is understood so far, ECU by ECU. The reference is [`data/pids-29bit.csv`](../../data/pids-29bit.csv) and the generated sheets in [pids/](pids/): if this page and the CSV disagree, the CSV wins.
+This page summarises what is understood so far, ECU by ECU. The DID inventory covers the eight ECUs of the 29-bit bus only; on the 11-bit bus, only identification was read. For the 29-bit ECUs, the reference is [`data/pids-29bit.csv`](../../data/pids-29bit.csv) and the generated sheets in [pids/](pids/): if this page and the CSV disagree, the CSV wins.
 
 No reading from the studied car appears here. Evidence is described in words ("matches the Mode 01 pack voltage"), and encodings of states (`2` = R) are kept because they are part of the decoding.
 
@@ -18,7 +18,7 @@ No reading from the studied car appears here. Evidence is described in words ("m
 | `2D` | Brake system | 204 | 10 | 154 | 40 | three DIDs used as references |
 | `98` | Second thermal ECU | 82 | 15 | 24 | 43 | no |
 | `D4` | Gateway | 118 | 15 | 14 | 89 | no |
-| Total | | 2 761 | 696 | 452 | 1 613 | |
+| Total, 29-bit bus | | 2 761 | 696 | 452 | 1 613 | |
 
 Most "identified" DIDs outside `DA`, `DB` and `DD` are identification data, DID tables or standard mirrors, not measurements. Most "probable" DIDs of `2D` come from a CanZE match with the same length and have not been seen moving.
 

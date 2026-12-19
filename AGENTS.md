@@ -14,7 +14,7 @@ This repository documents what the OBD socket of the Renault 5 E-Tech electric l
 
 ## Single source of truth
 
-- `data/pids-29bit.csv` holds the status of every DID. The sheets in `docs/en/pids/` and `docs/fr/pids/` are generated: edit the CSV, run `python3 tools/build_sheets.py`, and commit the CSV and the sheets together. Never edit the sheets by hand.
+- `data/pids-29bit.csv` holds the status of every DID of the eight 29-bit ECUs, and only those. The 11-bit ECUs are identified but their DIDs have not been swept: never present this file, or the figure of 2 761 DIDs, as the complete PID inventory of the car. The sheets in `docs/en/pids/` and `docs/fr/pids/` are generated: edit the CSV, run `python3 tools/build_sheets.py`, and commit the CSV and the sheets together. Never edit the sheets by hand.
 - `data/ecus.csv` is the machine-readable ECU inventory; keep it consistent with `docs/*/02-ecus.md`.
 - If a narrative document and the CSV disagree, fix the document.
 - Totals quoted in the README files and in `docs/*/04-findings.md` (per ECU and overall) must be recomputed from the CSV after any status change.

@@ -4,7 +4,7 @@
 
 Une investigation ouverte des bus de diagnostic de la Renault 5 E-Tech électrique (plateforme AmpR Small, année-modèle 2026, 52 kWh) : quels calculateurs répondent sur la prise OBD, quels identifiants ils laissent lire, et ce que ces identifiants signifient.
 
-Le but est d'aider les propriétaires et les développeurs à comprendre la voiture et de leur fournir un inventaire des paramètres lisibles (PIDs), pour des usages comme la planification de trajet, le suivi de la batterie ou des tableaux de bord. Tout ce qui est ici a été obtenu en lecture seule, avec un téléphone et un adaptateur Bluetooth.
+Le but est d'aider les propriétaires et les développeurs à comprendre la voiture et de leur fournir un inventaire des paramètres lisibles (PIDs) des huit calculateurs du bus 29 bits, pour des usages comme la planification de trajet, le suivi de la batterie ou des tableaux de bord. Tout ce qui est ici a été obtenu en lecture seule, avec un téléphone et un adaptateur Bluetooth.
 
 ## Véhicule étudié
 
@@ -23,7 +23,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 | | |
 |---|---|
 | **23 calculateurs** | 8 sur le bus 29 bits, 15 sur le bus 11 bits, avec fonction, fournisseur, références de pièce et de logiciel |
-| **2 761 identifiants lisibles** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits |
+| **2 761 identifiants lisibles, bus 29 bits seulement** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits. Les 15 calculateurs du bus 11 bits sont identifiés, mais leurs DIDs n'ont pas été balayés : il n'existe pas encore d'inventaire de PIDs pour eux |
 | **696 identifiés, 452 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 613 sont encore inconnus |
 | **Une méthode** | Comment trouver les calculateurs, balayer les identifiants, et confirmer leur signification par des relevés en roulant et en charge |
 | **Des fichiers prêts à l'emploi** | Listes de capteurs Car Scanner, une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
@@ -47,9 +47,9 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 | [docs/fr/07-abrp.md](docs/fr/07-abrp.md) | Configuration A Better Routeplanner |
 | [docs/fr/08-open-questions.md](docs/fr/08-open-questions.md) | Ce qui reste à faire |
 | [docs/fr/history.md](docs/fr/history.md) | Ordre des évènements |
-| [docs/fr/pids/](docs/fr/pids/) | Une fiche par calculateur 29 bits, générée à partir du CSV |
+| [docs/fr/pids/](docs/fr/pids/) | Une fiche par calculateur 29 bits, générée à partir du CSV. Aucune fiche pour les calculateurs 11 bits |
 | [docs/en/](docs/en/) | Les mêmes documents en anglais |
-| [data/pids-29bit.csv](data/pids-29bit.csv) | L'inventaire des DIDs, seule source des statuts |
+| [data/pids-29bit.csv](data/pids-29bit.csv) | L'inventaire des DIDs des huit calculateurs 29 bits (rien pour les calculateurs 11 bits), seule source de leurs statuts |
 | [data/ecus.csv](data/ecus.csv) | L'inventaire des calculateurs |
 | [data/carscanner/](data/carscanner/) | Listes de capteurs personnalisés pour Car Scanner (valeurs brutes) |
 | [tools/](tools/) | Scripts de sondage 11 bits, générateur de fiches |

@@ -2,7 +2,7 @@
 
 English version: [../en/04-findings.md](../en/04-findings.md)
 
-Cette page résume ce qui est compris à ce jour, calculateur par calculateur. La référence est [`data/pids-29bit.csv`](../../data/pids-29bit.csv) et les fiches générées de [pids/](pids/) : si cette page et le CSV divergent, le CSV l'emporte.
+Cette page résume ce qui est compris à ce jour, calculateur par calculateur. L'inventaire des DIDs ne couvre que les huit calculateurs du bus 29 bits ; sur le bus 11 bits, seule l'identification a été lue. Pour les calculateurs 29 bits, la référence est [`data/pids-29bit.csv`](../../data/pids-29bit.csv) et les fiches générées de [pids/](pids/) : si cette page et le CSV divergent, le CSV l'emporte.
 
 Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont décrites en mots (« égale à la tension du pack du Mode 01 »), et les codages d'états (`2` = R) sont conservés parce qu'ils font partie du décodage.
 
@@ -18,7 +18,7 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 | `2D` | Système de freinage | 204 | 10 | 154 | 40 | trois DIDs utilisés comme repères |
 | `98` | Second calculateur thermique | 82 | 15 | 24 | 43 | non |
 | `D4` | Passerelle | 118 | 15 | 14 | 89 | non |
-| Total | | 2 761 | 696 | 452 | 1 613 | |
+| Total, bus 29 bits | | 2 761 | 696 | 452 | 1 613 | |
 
 La plupart des DIDs « identifiés » hors `DA`, `DB` et `DD` sont des données d'identification, des tables de DIDs ou des miroirs normalisés, pas des mesures. La plupart des DIDs « probables » de `2D` viennent d'une correspondance CanZE de même longueur et n'ont pas été vus bouger.
 

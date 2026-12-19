@@ -4,7 +4,7 @@
 
 An open investigation of the diagnostic buses of the Renault 5 E-Tech electric (AmpR Small platform, model year 2026, 52 kWh): which ECUs answer on the OBD socket, which identifiers they let you read, and what those identifiers mean.
 
-The aim is to help owners and developers understand the car and to give them an inventory of the readable parameters (PIDs), for uses such as trip planning, battery monitoring or dashboards. Everything here was obtained by reading only, with a phone and a Bluetooth adapter.
+The aim is to help owners and developers understand the car and to give them an inventory of the readable parameters (PIDs) of the eight ECUs of the 29-bit bus, for uses such as trip planning, battery monitoring or dashboards. Everything here was obtained by reading only, with a phone and a Bluetooth adapter.
 
 ## Vehicle studied
 
@@ -23,7 +23,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 | | |
 |---|---|
 | **23 ECUs** | 8 on the 29-bit bus, 15 on the 11-bit bus, with function, supplier, part and software references |
-| **2 761 readable identifiers** | Every DID that answers UDS service `22` on the eight 29-bit ECUs |
+| **2 761 readable identifiers, 29-bit bus only** | Every DID that answers UDS service `22` on the eight 29-bit ECUs. The 15 ECUs of the 11-bit bus are identified, but their DIDs have not been swept: no PID inventory exists for them yet |
 | **696 identified, 452 probable** | Each with its decoding, a confidence index and the evidence. 1 613 are still unknown |
 | **A method** | How to find ECUs, sweep identifiers, and confirm their meaning by logging while driving and charging |
 | **Ready-to-use files** | Car Scanner sensor lists, an A Better Routeplanner configuration, a probe script for the 11-bit bus |
@@ -47,9 +47,9 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 | [docs/en/07-abrp.md](docs/en/07-abrp.md) | A Better Routeplanner configuration |
 | [docs/en/08-open-questions.md](docs/en/08-open-questions.md) | What remains to be done |
 | [docs/en/history.md](docs/en/history.md) | Order of events |
-| [docs/en/pids/](docs/en/pids/) | One sheet per 29-bit ECU, generated from the CSV |
+| [docs/en/pids/](docs/en/pids/) | One sheet per 29-bit ECU, generated from the CSV. No sheet for the 11-bit ECUs |
 | [docs/fr/](docs/fr/) | The same documents in French |
-| [data/pids-29bit.csv](data/pids-29bit.csv) | The DID inventory, single source of truth for statuses |
+| [data/pids-29bit.csv](data/pids-29bit.csv) | The DID inventory of the eight 29-bit ECUs (nothing for the 11-bit ECUs), single source of truth for their statuses |
 | [data/ecus.csv](data/ecus.csv) | The ECU inventory |
 | [data/carscanner/](data/carscanner/) | Custom sensor lists for Car Scanner (raw values) |
 | [tools/](tools/) | 11-bit probe scripts, sheet generator |
