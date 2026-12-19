@@ -11,12 +11,12 @@ Le but est d'aider les propriétaires et les développeurs à comprendre la voit
 | | |
 |---|---|
 | Modèle | Renault 5 E-Tech électrique (plateforme AmpR Small) |
-| Année-modèle | 2026 |
+| Année-modèle | 2026, avant la mise à jour de gamme annoncée fin août 2026 (appelée « 26a » ici) |
 | Finition | techno |
 | Batterie et moteur | autonomie confort 52 kWh - 150 ch (110 kW) |
 | Marché | France |
 
-La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech electric techno comfort range 52 kWh - 150 hp »). Le niveau de logiciel de chaque calculateur est donné par les références de l'[inventaire des calculateurs](docs/fr/02-ecus.md). Les autres finitions, la batterie autonomie urbaine 40 kWh, les autres marchés et les autres niveaux de logiciel peuvent différer.
+La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech electric techno comfort range 52 kWh - 150 hp »). Le niveau de logiciel de chaque calculateur est donné par les références de l'[inventaire des calculateurs](docs/fr/02-ecus.md). La mise à jour de la mi-2026 a apporté plus d'autonomie, que Renault attribue en partie à une optimisation de l'électronique de la batterie : les voitures produites après elle peuvent porter d'autres références de logiciel et répondre différemment. Les autres finitions, la batterie autonomie urbaine 40 kWh, les autres marchés et les autres niveaux de logiciel peuvent différer aussi.
 
 ## Ce qu'on trouve ici
 

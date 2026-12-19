@@ -7,7 +7,7 @@ French version: [../fr/01-method.md](../fr/01-method.md)
 - Read only. The sweeps, the probe script and the live logs send only UDS `22` (ReadDataByIdentifier), `3E 00` (TesterPresent) and the standard OBD-II modes `01` and `09`. No write, no actuator test, no security access, no extended session.
 - One exception to know about: the built-in ECU scan of Car Scanner, used once for the first inventory, also tries session requests (`10 C0`, `10 81`) and fault-reading services on every address, and the app clears fault codes when asked to. This is the app's own behaviour, not part of the method.
 - Everything goes through the OBD socket, with an ELM327-compatible Bluetooth adapter and off-the-shelf phone apps.
-- One car was studied: a Renault 5 E-Tech electric, model year 2026, techno trim, comfort range 52 kWh - 150 hp (110 kW), as sold in France. Other trims, batteries (urban range 40 kWh), markets or software levels may differ.
+- One car was studied: a Renault 5 E-Tech electric, model year 2026 before the range update of mid-2026 ("26a"), techno trim, comfort range 52 kWh - 150 hp (110 kW), as sold in France. Other trims, batteries (urban range 40 kWh), markets or software levels may differ.
 - No value read on that car is published here. The VIN, serial numbers, positions, odometer readings, counters and measurement samples have been removed. Where an example helps, it uses made-up values and says so. Part numbers, software references, supplier codes and network names of the ECUs are kept, because they describe the model and its software level.
 
 ## Four steps

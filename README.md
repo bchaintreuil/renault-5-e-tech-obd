@@ -11,12 +11,12 @@ The aim is to help owners and developers understand the car and to give them an 
 | | |
 |---|---|
 | Model | Renault 5 E-Tech electric (AmpR Small platform) |
-| Model year | 2026 |
+| Model year | 2026, before the range update announced at the end of August 2026 (called "26a" here) |
 | Trim | techno |
 | Battery and motor | comfort range 52 kWh - 150 hp (110 kW) |
 | Market | France |
 
-The designation follows Renault's own naming (in French: « Renault 5 E-Tech électrique techno autonomie confort 52 kWh - 150 ch »). The software level of each ECU is given by the references in the [ECU inventory](docs/en/02-ecus.md). Other trims, the urban range 40 kWh battery, other markets and other software levels may differ.
+The designation follows Renault's own naming (in French: « Renault 5 E-Tech électrique techno autonomie confort 52 kWh - 150 ch »). The software level of each ECU is given by the references in the [ECU inventory](docs/en/02-ecus.md). The mid-2026 update brought more range, which Renault attributes in part to an optimisation of the battery electronics: cars built after it may carry other software references and may answer differently. Other trims, the urban range 40 kWh battery, other markets and other software levels may differ too.
 
 ## What is in here
 
