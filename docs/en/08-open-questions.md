@@ -24,19 +24,19 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 ## Decoding
 
-13. **Regeneration level, auto hold, One Pedal, drive mode:** not found on the supervisor, including at standstill with one action at a time. Look on the brake ECU `2D` (204 DIDs) and on the 11-bit side.
+13. **Regeneration level, auto hold, One Pedal, drive mode:** not found on the supervisor, at standstill with one action at a time or on the road. Look on the brake ECU `2D` (204 DIDs) and on the 11-bit side.
 14. **Inverter `DF`** (663 DIDs, never live-logged): motor speed, torque, phase currents, temperatures. Check the float hypothesis on the `E1xx` range.
 15. **Brake ECU `2D`:** wheel speeds, regenerative versus friction braking, parking brake states, yaw-rate scale.
 16. **Charger `DD` in DC fast charge**, and on a three-phase station.
 17. **Supervisor with ignition off and no charge:** done at standstill for the DIDs that are constant on a trip, which showed twelve states to be specific to AC charging. Still to do for the DIDs that vary on a trip.
 18. Supervisor charge history `3063` to `3070`: several fields are not decoded.
-19. The supposed temperatures of `DA` and `DD` (raw - 40, or raw / 10 - 40): confirm against a known temperature change.
+19. The supposed temperatures of `DA` and `DD` (raw - 40, or raw / 10 - 40): five on `DA` equal the BMS battery temperatures; confirm the others against a known temperature change.
 20. Heating: five supervisor DIDs change with the air conditioning system without telling cooling from heating. Cabin preconditioning, V2L: nothing observed yet.
 
 ## Battery
 
 21. Pack voltage at 100 %, to settle the maximum cell voltage.
-22. What do `9243` (energy charged), `9210` and `9215` (charge counters) really count? Read them before and after a charge.
+22. What do `9243` (energy charged), `9210` and `9215` (charge counters) really count? Read them before and after a charge. Same question for `9245` and `9247`, which count more over a trip than voltage times current.
 23. Origin of the constant offset between the pack mileage `91CF` and the odometer.
 24. Current `9284` at high power and in DC fast charge, against a reference.
 25. `9013`, `9014`: are they really the minimum and maximum of the 12 probes?

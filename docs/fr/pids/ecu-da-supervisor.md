@@ -15,7 +15,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 015A | 4 | 5/5 | Temps absolu depuis la 1re mise sous tension (min) | raw-0xFF800000 [min] |  | même DID sur l'onduleur, décalé du temps écoulé entre les deux scans ; cohérent avec DADB 229261 ; +1 par minute en suivi direct |
 | 015B | 4 | 5/5 | Temps absolu depuis la 1re mise sous tension (s) | raw-0x80000000 [s] |  | +1 par seconde entre deux lectures ; même DID sur l'onduleur avec l'écart de temps attendu ; varie entre deux lectures ; +1 par seconde sur 30 min de relevé |
 | 01B9 | 1 | 5/5 | État de charge affiché (%, entier) | raw |  | égal à l'état de charge du tableau de bord pendant une charge rapide et sur un trajet ; pas une température |
-| 01F0 | 2 | 5/5 | Vitesse véhicule (km/h) | raw/100 |  | concorde avec la vitesse du calculateur de frein (pente à moins de 1 % de l'unité) |
+| 01F0 | 2 | 5/5 | Vitesse véhicule (km/h) | raw/100 |  | concorde avec la vitesse du calculateur de frein (pente à moins de 1 % de l'unité) ; égale à la vitesse du calculateur de frein (DA2D 224B04) à sa résolution près sur les tronçons stables d'un relevé sur route, sans retard mesurable |
 | 01F3 | 1 | 5/5 | Pédale de frein enfoncée | 0 relâchée, 1 enfoncée |  | tous les appuis annoncés retrouvés sur quatre relevés |
 | 020D | 1 | 5/5 | Position du sélecteur | 2 = R, 3 = N, 4 = D |  | toutes les manœuvres annoncées retrouvées sur quatre relevés |
 | 020F | 1 | 5/5 | Position du sélecteur | 1 = R, 2 = N, 3 = D |  | mêmes instants que 22020D |
@@ -25,7 +25,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0296 | 1 | 5/5 | Frein de parking serré | 1 serré, 0 desserré |  | serrages et desserrages annoncés retrouvés sur quatre relevés |
 | 02BE | 2 | 5/5 | Tension cellule mini (V) | raw/100 [V] | 0x0186 -> 3.9 V | varie entre deux lectures ; égales à la tension du pack divisée par 92, à quelques mV près |
 | 02BF | 2 | 5/5 | Tension cellule maxi (V) | raw/100 [V] | 0x0186 -> 3.9 V | égales à la tension du pack divisée par 92, à quelques mV près |
-| 02C1 | 2 | 5/5 | Tension HT batterie (V) | raw/10 [V] | 0x0E10 -> 360 V | dans la plage de la tension du pack lue sur le BMS pendant le scan ; concorde avec la tension du Mode 01 à une fraction de volt près, en roulage et en charge |
+| 02C1 | 2 | 5/5 | Tension HT batterie (V) | raw/10 [V] | 0x0E10 -> 360 V | dans la plage de la tension du pack lue sur le BMS pendant le scan ; concorde avec la tension du Mode 01 à une fraction de volt près, en roulage et en charge ; égale à la tension du pack lue sur le BMS (DADB 229005) à 0,1 V près sur les tronçons stables d'un relevé sur route, sans retard mesurable |
 | 0390 | 2 | 5/5 | Pédale de frein enfoncée | 0 relâchée, 36864 enfoncée (32768 et 45056 transitoires) |  | mêmes instants que 2201F3 ; autre valeur en charge contact coupé |
 | 03F5 | 1 | 5/5 | Pédale de frein enfoncée | 1 relâchée, 4 enfoncée |  | mêmes instants que 2201F3 (accord supérieur à 96 %) |
 | 03F7 | 1 | 5/5 | Pédale de frein enfoncée | 1 relâchée, 2 enfoncée |  | mêmes instants que 2201F3 |
@@ -55,7 +55,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | F449 | 1 | 5/5 | PID OBD $49 : Position pédale d'accélérateur D (%, raw/2.55) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; suit le PID normalisé de position de pédale en roulage |
 | F44A | 1 | 5/5 | PID OBD $4A : Position pédale d'accélérateur E (%, raw/2.55) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; suit le PID normalisé de position de pédale en roulage |
 | F45B | 1 | 5/5 | PID OBD $5B : Charge restante batterie hybride/VE (%, raw/2.55) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; concorde avec l'état de charge du Mode 01 à un point près en roulage |
-| F49A | 6 | 5/5 | PID OBD $9A : Données système hybride/VE (tension HT = octets 3-4 / 64) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
+| F49A | 6 | 5/5 | PID OBD $9A : Données système hybride/VE (tension HT = octets 3-4 / 64) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; les octets 5-6, signés, / 10 donnent le courant du pack en A, positif en décharge : concorde avec le courant du BMS (DADB 229284) sur les tronçons stables d'un relevé sur route ; tension et courant retardent tous deux d'environ une demi-seconde sur les lectures du BMS |
 | F4A6 | 4 | 5/5 | PID OBD $A6 : Odomètre (km, raw/10) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; confirmé sur trois trajets |
 | 0106 | 1 | 4/5 | Contact coupé | 7 coupé, 0 mis |  | inverse de 22E16A, mêmes instants |
 | 0129 | 2 | 4/5 | Tension réseau 12 V (V) | raw/100 [V] | 0x0546 -> 13.5 V | identique au miroir du PID OBD F442 ; même DID sur l'onduleur ; suit 22F442 et la tension mesurée par l'adaptateur au repos, en charge rapide et en charge alternative |
@@ -70,7 +70,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 01EC | 2 | 4/5 | Pédale d'accélérateur, piste 2 (brut, mV ?) | raw |  | vaut la moitié de la piste 1 (r > 0,999) |
 | 0219 | 1 | 4/5 | Prêt à rouler | 1 prêt, 0 sinon |  | bascule avec 22012C ; 220319 vaut aussi 1 en charge |
 | 0256 | 1 | 4/5 | État combiné : prêt à rouler ou charge | 170 prêt à rouler, 85 charge alternative, 43 charge rapide, 0 sinon |  | bascule avec 22012C et dans les deux types de charge |
-| 026F | 2 | 4/5 | État de charge (%) | raw x 100 / 65535 |  | concorde avec l'état de charge du Mode 01 à un point près, comme 22F45B |
+| 026F | 2 | 4/5 | État de charge (%) | raw x 100 / 65535 |  | concorde avec l'état de charge du Mode 01 à un point près, comme 22F45B ; égal à l'état de charge utilisateur du BMS (DADB 229002) au centième de point près sur un relevé sur route |
 | 02C5 | 1 | 4/5 | Contact mis | 1 mis, 0 coupé |  | mise et coupure du contact retrouvées sur deux relevés |
 | 0319 | 1 | 4/5 | Prêt à rouler | 1 prêt, 0 sinon |  | bascule avec 22012C ; 220319 vaut aussi 1 en charge |
 | 033E | 1 | 4/5 | Contact coupé | 1 coupé, 0 mis ; 3 en charge contact coupé |  | inverse de 22E16A, mêmes instants |
@@ -147,12 +147,12 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 031E | 1 | 3/5 | Ceinture du conducteur détachée | 1 détachée, 0 bouclée |  | ne réagit pas à la porte seule ; une autre valeur vue une fois porte ouverte, état de la ceinture non noté ; suit les actions annoncées dans deux relevés |
 | 032C | 1 | 3/5 | Limiteur de vitesse armé, autre codage | 2 armé, 0 coupé |  | change en même temps que 2202C6 ; suit les actions annoncées dans deux relevés |
 | 032F | 1 | 3/5 | Champ de bits : neutre, pédale de frein, régulateur ou limiteur | bit 4 = sélecteur en N, bit 2 = pédale de frein enfoncée, bit 0 = régulateur ou limiteur de vitesse armé |  | remplace la lecture antérieure « frein et sélecteur » ; suit les actions annoncées dans deux relevés |
-| 0338 | 1 | 3/5 | Régulateur de vitesse armé | 3 armé, 0 coupé |  | une autre valeur apparaît brièvement quand la voiture devient prête ; suit les actions annoncées dans deux relevés |
+| 0338 | 1 | 3/5 | Régulateur de vitesse armé | 3 armé, 0 coupé |  | une autre valeur apparaît brièvement quand la voiture devient prête ; suit les actions annoncées dans deux relevés ; prend deux autres valeurs dans un relevé sur route, l'une lue pendant une phase de régulation et l'autre après, vues une seule fois chacune |
 | 034C | 1 | 3/5 | Porte conducteur ouverte | 1 ouverte, 0 fermée |  | suit les actions annoncées dans deux relevés |
 | 0393 | 2 | 3/5 | Champ de bits : fin de course de l'accélérateur, limiteur de vitesse | bit 10 = pédale en fin de course, bit 11 = limiteur de vitesse armé |  | les autres bits n'ont pas changé ; suit les actions annoncées dans deux relevés |
 | 0442 | 1 | 3/5 | Réglage de réponse du groupe motopropulseur, autre codage | 1 normale, 3 éco, 2 sport |  | change en même temps que 220299 ; suit les actions annoncées dans deux relevés |
 | 1086 | 1 | 3/5 | Pas prête à rouler, autre codage | 1 prête, 2 sinon, 0 brièvement pendant une transition |  | suit 220193 dans deux relevés |
-| 3011 | 1 | 3/5 | État de charge réel (%) | raw/2 |  | égal au SOC réel du BMS (DADB 229001), quelques points au-dessus du SOC affiché |
+| 3011 | 1 | 3/5 | État de charge réel (%) | raw/2 |  | égal au SOC réel du BMS (DADB 229001), quelques points au-dessus du SOC affiché ; suit le SOC réel du BMS à un demi-point près sur un relevé sur route |
 | 3049 | 2 | 3/5 | Courant de charge rapide (A) | raw |  | proche du courant batterie pendant une charge rapide ; nul en charge alternative |
 | 304B | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
 | 304E | 2 | 3/5 | Tension du secteur (V) | raw |  | valeur de l'ordre du secteur en charge alternative, nulle en charge rapide et hors charge ; le chargeur lit la même tension du secteur (DADD 225000) |
@@ -166,8 +166,13 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 3076 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
 | 3083 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
 | 3089 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
+| 3093 | 1 | 3/5 | Température batterie, moyenne (°C) | raw-40 |  | égale la moyenne des températures batterie du BMS (DADB 229012) au degré entier sur un relevé sur route |
 | 30A4 | 1 | 3/5 | Verrouillage centralisé | 1 verrouillé, 0 déverrouillé |  | suit le verrouillage annoncé dans deux relevés ; vaut aussi 1 un instant à l'ouverture de la porte conducteur |
+| 30B3 | 1 | 3/5 | Température batterie, maximum (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale le maximum des températures batterie du BMS (DADB 229014) au degré entier sur un relevé sur route |
+| 30B4 | 1 | 3/5 | Température batterie, minimum (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale le minimum des températures batterie du BMS (DADB 229013) au degré entier sur un relevé sur route |
+| 30B6 | 1 | 3/5 | Température du liquide de la batterie (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale la température du liquide en entrée de batterie du BMS (DADB 2291CD) au degré entier sur un relevé sur route |
 | 30EE | 1 | 3/5 | Pas prête à rouler, autre codage | 30 prête, 35 sinon |  | suit 220193 dans deux relevés |
+| 3145 | 1 | 3/5 | Température du liquide de la batterie (°C) | raw-40 |  | égale la température du liquide en entrée de batterie du BMS (DADB 2291CD) au degré entier sur un relevé sur route |
 | 5003 | 40 | 3/5 | Historique (10 entrées) : temps absolu (min), évènement de charge ou de préconditionnement | 10 x 4 octets |  | valeurs proches du temps absolu courant |
 | 5004 | 40 | 3/5 | Historique (10 entrées) : temps absolu (min) | 10 x 4 octets |  | première entrée identique à 5003 |
 | 5023 | 2 | 3/5 | Courant de charge rapide (A) | (raw-20000)/10 |  | suit 223049 pendant une charge rapide ; nul en charge alternative |
@@ -233,15 +238,10 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 306A | 10 | 1/5 | Historique des 10 dernières charges : température (°C), autre capteur | 10 x 1 octet, raw-40 |  | tout à 0x28, valeur de repos des tables voisines |
 | 3075 | 2 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
 | 308C | 1 | 1/5 | Seuil ou consigne lié au roulage | raw |  | un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge |
-| 3093 | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 30A2 | 1 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
 | 30A3 | 1 | 1/5 | Grandeur du côté alternatif de la charge | raw |  | non nul en charge alternative seulement ; 223052 ne vaut pas la limite de courant alternatif lue sur le chargeur |
-| 30B3 | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 30B3 à 30B6, dans une plage de température plausible |
-| 30B4 | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 30B3 à 30B6, dans une plage de température plausible |
-| 30B6 | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 30B3 à 30B6, dans une plage de température plausible |
 | 30BA | 1 | 1/5 | Tension du réseau 12 V ? | brut / 4 ? |  | même comportement que 220259 |
 | 30BC | 1 | 1/5 | Seuil ou consigne lié au roulage | raw |  | un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge |
-| 3145 | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 31D6 | 4 | 1/5 | Compteur lié à la charge ? | raw |  | avance pendant une charge rapide seulement |
 | 501E | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 501F | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
@@ -636,7 +636,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 303B | 1 |  |
 | 303C | 1 | tout à zéro au scan à l'arrêt |
 | 3041 | 1 | tout à zéro au scan à l'arrêt |
-| 3042 | 2 |  |
+| 3042 | 2 | constant sur un relevé sur route |
 | 3043 | 1 |  |
 | 3044 | 1 | tout à zéro au scan à l'arrêt |
 | 3045 | 1 | tout à zéro au scan à l'arrêt |

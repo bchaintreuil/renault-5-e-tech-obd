@@ -15,7 +15,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 015A | 4 | 5/5 | Absolute time since first power-up (min) | raw-0xFF800000 [min] |  | same DID on the inverter, offset by the time elapsed between the two scans ; consistent with DADB 229261 ; +1 per minute in live logging |
 | 015B | 4 | 5/5 | Absolute time since first power-up (s) | raw-0x80000000 [s] |  | +1 per second between two reads ; same DID on the inverter with the expected time offset ; changes between two reads ; +1 per second over a 30 min log |
 | 01B9 | 1 | 5/5 | Displayed state of charge (%, integer) | raw |  | equals the dashboard state of charge during a DC fast charge and on a trip; the earlier 'temperature' guess is dropped ; not a temperature |
-| 01F0 | 2 | 5/5 | Vehicle speed (km/h) | raw/100 |  | matches the brake ECU speed (slope within 1 % of unity) |
+| 01F0 | 2 | 5/5 | Vehicle speed (km/h) | raw/100 |  | matches the brake ECU speed (slope within 1 % of unity) ; equal to the brake ECU speed (DA2D 224B04) within its resolution on steady stretches of a road log, with no measurable lag |
 | 01F3 | 1 | 5/5 | Brake pedal pressed | 0 released, 1 pressed |  | every announced press found in four logs |
 | 020D | 1 | 5/5 | Selector position | 2 = R, 3 = N, 4 = D |  | every announced selector change found in four logs |
 | 020F | 1 | 5/5 | Selector position | 1 = R, 2 = N, 3 = D |  | same instants as 22020D |
@@ -25,7 +25,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0296 | 1 | 5/5 | Parking brake applied | 1 applied, 0 released |  | every announced apply and release found in four logs |
 | 02BE | 2 | 5/5 | Minimum cell voltage (V) | raw/100 [V] | 0x0186 -> 3.9 V | changes between two reads ; equal to the pack voltage divided by 92, within a few mV |
 | 02BF | 2 | 5/5 | Maximum cell voltage (V) | raw/100 [V] | 0x0186 -> 3.9 V | equal to the pack voltage divided by 92, within a few mV |
-| 02C1 | 2 | 5/5 | HV battery voltage (V) | raw/10 [V] | 0x0E10 -> 360 V | within the range of the BMS pack voltage during the scan ; matches the Mode 01 pack voltage within a fraction of a volt, driving and charging |
+| 02C1 | 2 | 5/5 | HV battery voltage (V) | raw/10 [V] | 0x0E10 -> 360 V | within the range of the BMS pack voltage during the scan ; matches the Mode 01 pack voltage within a fraction of a volt, driving and charging ; equal to the BMS pack voltage (DADB 229005) within 0.1 V on steady stretches of a road log, with no measurable lag |
 | 0390 | 2 | 5/5 | Brake pedal pressed | 0 released, 36864 pressed (32768 and 45056 transient) |  | same instants as 2201F3 ; another value while charging with ignition off |
 | 03F5 | 1 | 5/5 | Brake pedal pressed | 1 released, 4 pressed |  | same instants as 2201F3 (agreement above 96 %) |
 | 03F7 | 1 | 5/5 | Brake pedal pressed | 1 released, 2 pressed |  | same instants as 2201F3 |
@@ -55,7 +55,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F449 | 1 | 5/5 | OBD PID $49: accelerator pedal position D (%, raw/2.55) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; follows the standard pedal position PID while driving |
 | F44A | 1 | 5/5 | OBD PID $4A: accelerator pedal position E (%, raw/2.55) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; follows the standard pedal position PID while driving |
 | F45B | 1 | 5/5 | OBD PID $5B: hybrid/EV battery pack remaining charge (%, raw/2.55) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs ; matches the Mode 01 state of charge within one point while driving |
-| F49A | 6 | 5/5 | OBD PID $9A: hybrid/EV system data (HV voltage = bytes 3-4 / 64) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs |
+| F49A | 6 | 5/5 | OBD PID $9A: hybrid/EV system data (HV voltage = bytes 3-4 / 64) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs ; bytes 5-6, signed, / 10 give the pack current in A, positive out of the battery: agrees with the BMS current (DADB 229284) on steady stretches of a road log ; voltage and current both lag the BMS readings by about half a second |
 | F4A6 | 4 | 5/5 | OBD PID $A6: odometer (km, raw/10) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs ; confirmed on three trips |
 | 0106 | 1 | 4/5 | Ignition off | 7 off, 0 on |  | inverse of 22E16A, same instants |
 | 0129 | 2 | 4/5 | 12 V network voltage (V) | raw/100 [V] | 0x0546 -> 13.5 V | identical to the OBD PID mirror F442 ; same DID on the inverter ; follows 22F442 and the voltage measured by the adapter at rest, in DC fast charge and in AC charge |
@@ -70,7 +70,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 01EC | 2 | 4/5 | Accelerator pedal, track 2 (raw, mV?) | raw |  | half of track 1 (r > 0.999) |
 | 0219 | 1 | 4/5 | Ready to drive | 1 ready, 0 otherwise |  | switches together with 22012C ; 220319 is also 1 while charging |
 | 0256 | 1 | 4/5 | Combined state: ready to drive or charging | 170 ready to drive, 85 AC charge, 43 DC fast charge, 0 otherwise |  | switches together with 22012C and in both charge types |
-| 026F | 2 | 4/5 | State of charge (%) | raw x 100 / 65535 |  | matches the Mode 01 state of charge within one point, like 22F45B |
+| 026F | 2 | 4/5 | State of charge (%) | raw x 100 / 65535 |  | matches the Mode 01 state of charge within one point, like 22F45B ; equal to the BMS user state of charge (DADB 229002) within a hundredth of a point over a road log |
 | 02C5 | 1 | 4/5 | Ignition on | 1 on, 0 off |  | ignition on and off found in two logs |
 | 0319 | 1 | 4/5 | Ready to drive | 1 ready, 0 otherwise |  | switches together with 22012C ; 220319 is also 1 while charging |
 | 033E | 1 | 4/5 | Ignition off | 1 off, 0 on; 3 while charging with ignition off |  | inverse of 22E16A, same instants |
@@ -147,12 +147,12 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 031E | 1 | 3/5 | Driver seat belt unfastened | 1 unfastened, 0 fastened |  | does not react to the door alone ; another value seen once with the door open, belt state not recorded ; follows the announced actions in two logs |
 | 032C | 1 | 3/5 | Speed limiter armed, other coding | 2 armed, 0 off |  | changes together with 2202C6 ; follows the announced actions in two logs |
 | 032F | 1 | 3/5 | Bit field: neutral, brake pedal, cruise control or limiter | bit 4 = selector in N, bit 2 = brake pedal pressed, bit 0 = cruise control or speed limiter armed |  | replaces the earlier reading "brake and selector" ; follows the announced actions in two logs |
-| 0338 | 1 | 3/5 | Cruise control armed | 3 armed, 0 off |  | another value appears briefly when the car becomes ready ; follows the announced actions in two logs |
+| 0338 | 1 | 3/5 | Cruise control armed | 3 armed, 0 off |  | another value appears briefly when the car becomes ready ; follows the announced actions in two logs ; takes two other values in one road log, one read during a regulation phase and one after it, each seen once |
 | 034C | 1 | 3/5 | Driver door open | 1 open, 0 closed |  | follows the announced actions in two logs |
 | 0393 | 2 | 3/5 | Bit field: accelerator end of travel, speed limiter | bit 10 = pedal at end of travel, bit 11 = speed limiter armed |  | the other bits did not change ; follows the announced actions in two logs |
 | 0442 | 1 | 3/5 | Powertrain response setting, other coding | 1 normal, 3 eco, 2 sport |  | changes together with 220299 ; follows the announced actions in two logs |
 | 1086 | 1 | 3/5 | Not ready to drive, other coding | 1 ready, 2 otherwise, 0 briefly during a transition |  | follows 220193 in two logs |
-| 3011 | 1 | 3/5 | Real state of charge (%) | raw/2 |  | equals the BMS real SOC (DADB 229001), a few points above the displayed SOC |
+| 3011 | 1 | 3/5 | Real state of charge (%) | raw/2 |  | equals the BMS real SOC (DADB 229001), a few points above the displayed SOC ; follows the BMS real SOC within half a point over a road log |
 | 3049 | 2 | 3/5 | DC fast charge current (A) | raw |  | close to the battery current during a DC fast charge ; zero during AC charging |
 | 304B | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
 | 304E | 2 | 3/5 | Mains voltage (V) | raw |  | mains-level value during AC charging, zero in DC fast charge and when not charging ; the charger reads the same mains voltage (DADD 225000) |
@@ -166,8 +166,13 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 3076 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
 | 3083 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
 | 3089 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
+| 3093 | 1 | 3/5 | Battery temperature, mean (°C) | raw-40 |  | equals the mean battery temperature of the BMS (DADB 229012) to the whole degree over one road log |
 | 30A4 | 1 | 3/5 | Central locking | 1 locked, 0 unlocked |  | follows announced locking in two logs ; also 1 for a moment when the driver door opens |
+| 30B3 | 1 | 3/5 | Battery temperature, maximum (°C) | raw-40 [°C] | 0x3C -> 20 °C | equals the maximum battery temperature of the BMS (DADB 229014) to the whole degree over one road log |
+| 30B4 | 1 | 3/5 | Battery temperature, minimum (°C) | raw-40 [°C] | 0x3C -> 20 °C | equals the minimum battery temperature of the BMS (DADB 229013) to the whole degree over one road log |
+| 30B6 | 1 | 3/5 | Battery coolant temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | equals the battery inlet coolant temperature of the BMS (DADB 2291CD) to the whole degree over one road log |
 | 30EE | 1 | 3/5 | Not ready to drive, other coding | 30 ready, 35 otherwise |  | follows 220193 in two logs |
+| 3145 | 1 | 3/5 | Battery coolant temperature (°C) | raw-40 |  | equals the battery inlet coolant temperature of the BMS (DADB 2291CD) to the whole degree over one road log |
 | 5003 | 40 | 3/5 | History (10 entries): absolute time (min), charge or preconditioning event | 10 x 4 bytes |  | values close to the current absolute time |
 | 5004 | 40 | 3/5 | History (10 entries): absolute time (min) | 10 x 4 bytes |  | first entry identical to 5003 |
 | 5023 | 2 | 3/5 | DC fast charge current (A) | (raw-20000)/10 |  | follows 223049 during a DC fast charge ; zero during AC charging |
@@ -233,15 +238,10 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 306A | 10 | 1/5 | History of the last 10 charges: temperature (°C), other sensor | 10 x 1 byte, raw-40 |  | all 0x28, the rest value of the neighbouring tables |
 | 3075 | 2 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
 | 308C | 1 | 1/5 | Driving-related threshold or setpoint | raw |  | one level at standstill, a higher one while driving, an intermediate one while charging |
-| 3093 | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 30A2 | 1 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
 | 30A3 | 1 | 1/5 | AC-side charge quantity | raw |  | non-zero during AC charging only ; 223052 does not equal the AC current limit read on the charger |
-| 30B3 | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 30B3 to 30B6, in a plausible temperature range |
-| 30B4 | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 30B3 to 30B6, in a plausible temperature range |
-| 30B6 | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 30B3 to 30B6, in a plausible temperature range |
 | 30BA | 1 | 1/5 | 12 V network voltage? | raw / 4 ? |  | same behaviour as 220259 |
 | 30BC | 1 | 1/5 | Driving-related threshold or setpoint | raw |  | one level at standstill, a higher one while driving, an intermediate one while charging |
-| 3145 | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 31D6 | 4 | 1/5 | Charge-related counter? | raw |  | increases during a DC fast charge only |
 | 501E | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 501F | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
@@ -636,7 +636,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 303B | 1 |  |
 | 303C | 1 | all zero in the standstill scan |
 | 3041 | 1 | all zero in the standstill scan |
-| 3042 | 2 |  |
+| 3042 | 2 | constant over a road log |
 | 3043 | 1 |  |
 | 3044 | 1 | all zero in the standstill scan |
 | 3045 | 1 | all zero in the standstill scan |

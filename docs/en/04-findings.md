@@ -12,7 +12,7 @@ No reading from the studied car appears here. Evidence is described in words ("m
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 305 | 34 | 89 | partly (through apps) |
 | `DC` | BMS, second entity | 93 | 56 | 14 | 23 | no |
-| `DA` | Supervisor (HEVC) | 1 040 | 95 | 142 | 803 | yes, ten logs |
+| `DA` | Supervisor (HEVC) | 1 040 | 95 | 142 | 803 | yes, eleven logs |
 | `DD` | Charger and DC/DC | 133 | 30 | 53 | 50 | yes, one log (AC charge) |
 | `DF` | Inverter | 663 | 170 | 44 | 449 | no |
 | `2D` | Brake system | 204 | 10 | 154 | 40 | three DIDs used as references |
@@ -86,6 +86,36 @@ The most useful ECU and the largest: 1 040 DIDs, about 850 of which stay constan
 | Charge power | `3048` | Whole kW, AC and DC |
 | Time | `015B` (s), `015A` (min), `F0D3`, `0430`, `30DF`, `30E2`, `318A`, `318B` | Counters |
 
+### Same quantity on the supervisor, on the source ECU and in Mode 01
+
+One road log read the same quantities on several ECUs in the same polling cycle. The reference is the ECU that produces the value; the other reading is compared with the reference interpolated at the same instant, on stretches where the reference is steady. The lag is the time shift that gives the best agreement, to a quarter of a second.
+
+| Quantity | Reference | Other reading | Agreement on steady stretches | Lag |
+|---|---|---|---|---|
+| Speed | `2D` `4B04` | `DA` `01F0` | within the resolution of 0.01 km/h | none |
+| | | `DA` `F40D`, Mode 01 `0D` | whole km/h, truncated: reads low by a third of a km/h on average | none |
+| | | `DA` `30CE`, `11C8`, `DF` `F40D`, wheel speeds `2D` `4B00` to `4B03` | within half a km/h | not measurable at their polling rate |
+| Pack voltage | `DB` `9005` | `DA` `02C1` | within 0.1 V | none |
+| | | `DA` `F49A`, Mode 01 `9A` | within 0.1 V | 0.5 to 0.75 s |
+| Pack current | `DB` `9284` | `DA` `F49A` (bytes 5-6, signed, / 10), Mode 01 `9A` | within about 1 A, resolution 0.1 A against 0.005 A | 0.5 to 0.75 s |
+| User state of charge | `DB` `9002` | `DA` `026F` | within 0.01 point | |
+| | | `DA` `F45B` | within 0.2 point, steps of 1/255 | |
+| | | Mode 01 `5B` (answered by the BMS), `DB` `F45B` | truncated to 1/255: reads low by half a point on average | |
+| Real state of charge | `DB` `9001` | `DA` `3011` | within half a point | |
+| Odometer | `DB` `925F` | `DA` `F4A6` | within 0.05 km | |
+| Battery temperature | `DB` `9012`, `9013`, `9014` | `DA` `3093`, `30B4`, `30B3` | whole degree against 1/16 degree | |
+| Battery coolant | `DB` `91CD` | `DA` `30B6`, `3145` | whole degree | |
+| Accelerator | `DA` `F449` | Mode 01 `49` | identical | none |
+| Parking brake | `DA` `0296` | `2D` `4D11`, `4D12` | change within one read of each other | |
+
+What follows from it:
+
+- Speed, pack voltage, user state of charge, odometer and battery temperature can be read on the supervisor with no loss against the ECU that produces them.
+- Pack current is the exception: the only reading without lag is the BMS one. No other supervisor DID was found to carry the pack current.
+- The Mode 01 state of charge is not a rounding of the BMS value but a truncation, hence the constant low reading.
+- Energy over the trip, integrated from voltage times current, agrees within 3 % between the BMS, the supervisor mirror and Mode 01, and with the trip computer. The polling period of 2 s does not allow a finer ranking. The BMS energy counters (`9245` minus `9247`) count about 7 % more; the cause is not established.
+- Charging states, charge type and state of health were not compared: this needs a log while charging.
+
 ### Probable
 
 - Charging in progress: `304B`, `3050`, `3058`, `3076`, `3083`, `3089`, `E177`.
@@ -97,13 +127,14 @@ The most useful ECU and the largest: 1 040 DIDs, about 850 of which stay constan
 - Converter voltage or setpoint: `012B`, `012D`, `012E`, `0138`.
 - Hazard lights `02D2`; accelerator released `0295`.
 - Accelerator: pedal travel `02A8`, `02A9`, driver demand `029F`, end of travel `01FA` and bit 10 of `0393`.
-- Cruise control armed `0338`; speed limiter armed `02C6`, `032C` and bit 11 of `0393`; bit 0 of `032F` for either.
+- Cruise control armed `0338` (two more values appear during and after a regulation phase on the road, read once); speed limiter armed `02C6`, `032C` and bit 11 of `0393`; bit 0 of `032F` for either.
 - Power state (off, ignition on without ready, ready): `01C2`, `02D3`, `01EF`, `0272`, `1086`, `30EE`, each with its own coding.
 - Powertrain response setting `0299`, `0442`: they follow the response chosen in the custom drive mode, not the drive mode itself.
 - Driver door `034C`, driver seat belt `031E`, central locking `30A4`.
 - Air conditioning system running `0186`, `018F`, `0401`, `3072`, `E157` (weak): the five change together, with the same values for cold air and hot air.
 - 12 V network load `013C` (weak).
-- Temperatures read as raw - 40 (`304C`, `3093`, `30B3`, `30B4`, `30B6`, `3145`, `501E`, `5025` to `5027`, `0324`): plausible, neither confirmed nor contradicted. Two of them rise during a fast charge.
+- Battery temperatures read as raw - 40: mean `3093`, maximum `30B3`, minimum `30B4`, coolant `30B6` and `3145`; each equals the BMS value to the whole degree over one road log.
+- Other temperatures read as raw - 40 (`304C`, `501E`, `5025` to `5027`, `0324`): plausible, neither confirmed nor contradicted.
 
 ### Earlier guesses that live logs contradicted
 
@@ -120,7 +151,7 @@ Kept here because the same traps will catch others:
 
 ### Not found on `DA`
 
-Regeneration level (including One Pedal), auto hold, steering angle, low beams, automatic wipers: no DID follows the announced actions, on the road or at standstill with one action at a time. The drive mode itself was not found either, only the powertrain response setting.
+Regeneration level (including One Pedal), auto hold, steering angle, low beams, automatic wipers: no DID follows the announced actions, on the road (regeneration levels and drive modes changed at stops) or at standstill with one action at a time. The drive mode itself was not found either, only the powertrain response setting.
 
 ## Charger and DC/DC `DD`
 

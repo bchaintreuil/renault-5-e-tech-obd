@@ -669,7 +669,7 @@ DA,18DADAF1,01EC,2,identified,4,"Accelerator pedal, track 2 (raw, mV?)","Pédale
 DA,18DADAF1,01ED,2,unknown,,,,,,,,
 DA,18DADAF1,01EE,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,01EF,1,probable,3,Ignition on without ready,Contact mis sans être prête,"3 in that state, 0 otherwise","3 dans cet état, 0 sinon",,follows 22E16A and 220193 in two logs,suit 22E16A et 220193 dans deux relevés
-DA,18DADAF1,01F0,2,identified,5,Vehicle speed (km/h),Vitesse véhicule (km/h),raw/100,raw/100,,matches the brake ECU speed (slope within 1 % of unity),concorde avec la vitesse du calculateur de frein (pente à moins de 1 % de l'unité)
+DA,18DADAF1,01F0,2,identified,5,Vehicle speed (km/h),Vitesse véhicule (km/h),raw/100,raw/100,,"matches the brake ECU speed (slope within 1 % of unity) ; equal to the brake ECU speed (DA2D 224B04) within its resolution on steady stretches of a road log, with no measurable lag","concorde avec la vitesse du calculateur de frein (pente à moins de 1 % de l'unité) ; égale à la vitesse du calculateur de frein (DA2D 224B04) à sa résolution près sur les tronçons stables d'un relevé sur route, sans retard mesurable"
 DA,18DADAF1,01F3,1,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"0 released, 1 pressed","0 relâchée, 1 enfoncée",,every announced press found in four logs,tous les appuis annoncés retrouvés sur quatre relevés
 DA,18DADAF1,01F5,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,01FA,1,probable,3,Accelerator pedal at end of travel,Pédale d'accélérateur en fin de course,"1 at full travel, 0 otherwise","1 en fin de course, 0 sinon",,follows the announced actions in two logs,suit les actions annoncées dans deux relevés
@@ -719,7 +719,7 @@ DA,18DADAF1,026B,1,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"
 DA,18DADAF1,026C,2,unknown,,,,,,,,
 DA,18DADAF1,026D,1,unknown,,,,,,,"toggles during climate actions without a clear link, in three logs","bascule pendant les actions sur la climatisation sans lien net, dans trois relevés"
 DA,18DADAF1,026E,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,026F,2,identified,4,State of charge (%),État de charge (%),raw x 100 / 65535,raw x 100 / 65535,,"matches the Mode 01 state of charge within one point, like 22F45B","concorde avec l'état de charge du Mode 01 à un point près, comme 22F45B"
+DA,18DADAF1,026F,2,identified,4,State of charge (%),État de charge (%),raw x 100 / 65535,raw x 100 / 65535,,"matches the Mode 01 state of charge within one point, like 22F45B ; equal to the BMS user state of charge (DADB 229002) within a hundredth of a point over a road log","concorde avec l'état de charge du Mode 01 à un point près, comme 22F45B ; égal à l'état de charge utilisateur du BMS (DADB 229002) au centième de point près sur un relevé sur route"
 DA,18DADAF1,0270,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0271,1,unknown,,,,,,,,
 DA,18DADAF1,0272,1,probable,3,Not ready to drive,Pas prête à rouler,"1 ready, 3 otherwise","1 prête, 3 sinon",,follows 220193 in two logs,suit 220193 dans deux relevés
@@ -763,7 +763,7 @@ DA,18DADAF1,02B8,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,02BD,2,unknown,,,,,,,,
 DA,18DADAF1,02BE,2,identified,5,Minimum cell voltage (V),Tension cellule mini (V),raw/100 [V],raw/100 [V],0x0186 -> 3.9 V,"changes between two reads ; equal to the pack voltage divided by 92, within a few mV","varie entre deux lectures ; égales à la tension du pack divisée par 92, à quelques mV près"
 DA,18DADAF1,02BF,2,identified,5,Maximum cell voltage (V),Tension cellule maxi (V),raw/100 [V],raw/100 [V],0x0186 -> 3.9 V,"equal to the pack voltage divided by 92, within a few mV","égales à la tension du pack divisée par 92, à quelques mV près"
-DA,18DADAF1,02C1,2,identified,5,HV battery voltage (V),Tension HT batterie (V),raw/10 [V],raw/10 [V],0x0E10 -> 360 V,"within the range of the BMS pack voltage during the scan ; matches the Mode 01 pack voltage within a fraction of a volt, driving and charging","dans la plage de la tension du pack lue sur le BMS pendant le scan ; concorde avec la tension du Mode 01 à une fraction de volt près, en roulage et en charge"
+DA,18DADAF1,02C1,2,identified,5,HV battery voltage (V),Tension HT batterie (V),raw/10 [V],raw/10 [V],0x0E10 -> 360 V,"within the range of the BMS pack voltage during the scan ; matches the Mode 01 pack voltage within a fraction of a volt, driving and charging ; equal to the BMS pack voltage (DADB 229005) within 0.1 V on steady stretches of a road log, with no measurable lag","dans la plage de la tension du pack lue sur le BMS pendant le scan ; concorde avec la tension du Mode 01 à une fraction de volt près, en roulage et en charge ; égale à la tension du pack lue sur le BMS (DADB 229005) à 0,1 V près sur les tronçons stables d'un relevé sur route, sans retard mesurable"
 DA,18DADAF1,02C2,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,02C3,1,unknown,,,,,,,,
 DA,18DADAF1,02C4,1,unknown,,,,,,,,
@@ -806,7 +806,7 @@ DA,18DADAF1,0334,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,0335,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0336,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0337,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,0338,1,probable,3,Cruise control armed,Régulateur de vitesse armé,"3 armed, 0 off","3 armé, 0 coupé",,another value appears briefly when the car becomes ready ; follows the announced actions in two logs,une autre valeur apparaît brièvement quand la voiture devient prête ; suit les actions annoncées dans deux relevés
+DA,18DADAF1,0338,1,probable,3,Cruise control armed,Régulateur de vitesse armé,"3 armed, 0 off","3 armé, 0 coupé",,"another value appears briefly when the car becomes ready ; follows the announced actions in two logs ; takes two other values in one road log, one read during a regulation phase and one after it, each seen once","une autre valeur apparaît brièvement quand la voiture devient prête ; suit les actions annoncées dans deux relevés ; prend deux autres valeurs dans un relevé sur route, l'une lue pendant une phase de régulation et l'autre après, vues une seule fois chacune"
 DA,18DADAF1,0339,2,unknown,,,,,,,,
 DA,18DADAF1,033A,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,033B,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -981,12 +981,12 @@ DA,18DADAF1,1245,4,unknown,,,,,,,,
 DA,18DADAF1,1246,4,unknown,,,,,,,,
 DA,18DADAF1,3006,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3007,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,3011,1,probable,3,Real state of charge (%),État de charge réel (%),raw/2,raw/2,,"equals the BMS real SOC (DADB 229001), a few points above the displayed SOC","égal au SOC réel du BMS (DADB 229001), quelques points au-dessus du SOC affiché"
+DA,18DADAF1,3011,1,probable,3,Real state of charge (%),État de charge réel (%),raw/2,raw/2,,"equals the BMS real SOC (DADB 229001), a few points above the displayed SOC ; follows the BMS real SOC within half a point over a road log","égal au SOC réel du BMS (DADB 229001), quelques points au-dessus du SOC affiché ; suit le SOC réel du BMS à un demi-point près sur un relevé sur route"
 DA,18DADAF1,3031,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,303B,1,unknown,,,,,,,,
 DA,18DADAF1,303C,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3041,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,3042,2,unknown,,,,,,,,
+DA,18DADAF1,3042,2,unknown,,,,,,,constant over a road log,constant sur un relevé sur route
 DA,18DADAF1,3043,1,unknown,,,,,,,,
 DA,18DADAF1,3044,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3045,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -1062,7 +1062,7 @@ DA,18DADAF1,308E,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,308F,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3091,1,unknown,,,,,,,,
 DA,18DADAF1,3092,1,unknown,,,,,,,,
-DA,18DADAF1,3093,1,probable,1,Temperature (°C),Température (°C),raw-40,raw-40,,"value within the plausible range for this quantity during the scan, no other evidence","valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve"
+DA,18DADAF1,3093,1,probable,3,"Battery temperature, mean (°C)","Température batterie, moyenne (°C)",raw-40,raw-40,,equals the mean battery temperature of the BMS (DADB 229012) to the whole degree over one road log,égale la moyenne des températures batterie du BMS (DADB 229012) au degré entier sur un relevé sur route
 DA,18DADAF1,3094,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3095,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3096,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -1084,10 +1084,10 @@ DA,18DADAF1,30AF,4,unknown,,,,,,,,
 DA,18DADAF1,30B0,4,unknown,,,,,,,,
 DA,18DADAF1,30B1,4,unknown,,,,,,,,
 DA,18DADAF1,30B2,1,unknown,,,,,,,"slow, narrow range ; not a temperature with an offset of 40","lent, plage étroite ; pas une température avec un décalage de 40"
-DA,18DADAF1,30B3,1,probable,1,Temperature (°C),Température (°C),raw-40 [°C],raw-40 [°C],0x3C -> 20 °C,"group 30B3 to 30B6, in a plausible temperature range","groupe 30B3 à 30B6, dans une plage de température plausible"
-DA,18DADAF1,30B4,1,probable,1,Temperature (°C),Température (°C),raw-40 [°C],raw-40 [°C],0x3C -> 20 °C,"group 30B3 to 30B6, in a plausible temperature range","groupe 30B3 à 30B6, dans une plage de température plausible"
+DA,18DADAF1,30B3,1,probable,3,"Battery temperature, maximum (°C)","Température batterie, maximum (°C)",raw-40 [°C],raw-40 [°C],0x3C -> 20 °C,equals the maximum battery temperature of the BMS (DADB 229014) to the whole degree over one road log,égale le maximum des températures batterie du BMS (DADB 229014) au degré entier sur un relevé sur route
+DA,18DADAF1,30B4,1,probable,3,"Battery temperature, minimum (°C)","Température batterie, minimum (°C)",raw-40 [°C],raw-40 [°C],0x3C -> 20 °C,equals the minimum battery temperature of the BMS (DADB 229013) to the whole degree over one road log,égale le minimum des températures batterie du BMS (DADB 229013) au degré entier sur un relevé sur route
 DA,18DADAF1,30B5,1,unknown,,,,,,,,
-DA,18DADAF1,30B6,1,probable,1,Temperature (°C),Température (°C),raw-40 [°C],raw-40 [°C],0x3C -> 20 °C,"group 30B3 to 30B6, in a plausible temperature range","groupe 30B3 à 30B6, dans une plage de température plausible"
+DA,18DADAF1,30B6,1,probable,3,Battery coolant temperature (°C),Température du liquide de la batterie (°C),raw-40 [°C],raw-40 [°C],0x3C -> 20 °C,equals the battery inlet coolant temperature of the BMS (DADB 2291CD) to the whole degree over one road log,égale la température du liquide en entrée de batterie du BMS (DADB 2291CD) au degré entier sur un relevé sur route
 DA,18DADAF1,30B7,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,30B8,1,unknown,,,,,,,,
 DA,18DADAF1,30B9,1,unknown,,,,,,,,
@@ -1197,7 +1197,7 @@ DA,18DADAF1,313F,160,unknown,,,,,,,table or structure,table ou structure
 DA,18DADAF1,3141,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3142,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3144,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,3145,1,probable,1,Temperature (°C),Température (°C),raw-40,raw-40,,"value within the plausible range for this quantity during the scan, no other evidence","valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve"
+DA,18DADAF1,3145,1,probable,3,Battery coolant temperature (°C),Température du liquide de la batterie (°C),raw-40,raw-40,,equals the battery inlet coolant temperature of the BMS (DADB 2291CD) to the whole degree over one road log,égale la température du liquide en entrée de batterie du BMS (DADB 2291CD) au degré entier sur un relevé sur route
 DA,18DADAF1,3146,3,unknown,,,,,,,"truncated response, to be read again","réponse tronquée, à relire"
 DA,18DADAF1,3147,80,unknown,,,,,,,table or structure,table ou structure
 DA,18DADAF1,3148,80,unknown,,,,,,,table or structure,table ou structure
@@ -1528,7 +1528,7 @@ DA,18DADAF1,F460,4,identified,4,OBD PID $60: supported PIDs 61-80,PID OBD $60 : 
 DA,18DADAF1,F461,1,identified,4,"OBD PID $61: driver demanded torque (%, raw-125)","PID OBD $61 : Couple demandé par le conducteur (%, raw-125)",,,,UDS mirror (22 F4xx) of the SAE J1979 PIDs ; constant while driving and in every selector position: present but not populated,miroir UDS (22 F4xx) des PIDs SAE J1979 ; constant en roulage et dans toutes les positions du sélecteur : présent mais non alimenté
 DA,18DADAF1,F465,2,identified,4,OBD PID $65: auxiliary inputs/outputs,PID OBD $65 : Entrées/sorties auxiliaires,,,,UDS mirror (22 F4xx) of the SAE J1979 PIDs,miroir UDS (22 F4xx) des PIDs SAE J1979
 DA,18DADAF1,F480,4,identified,4,OBD PID $80: supported PIDs 81-A0,PID OBD $80 : PIDs supportés 81-A0,,,,UDS mirror (22 F4xx) of the SAE J1979 PIDs,miroir UDS (22 F4xx) des PIDs SAE J1979
-DA,18DADAF1,F49A,6,identified,5,OBD PID $9A: hybrid/EV system data (HV voltage = bytes 3-4 / 64),PID OBD $9A : Données système hybride/VE (tension HT = octets 3-4 / 64),,,,UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs,miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs
+DA,18DADAF1,F49A,6,identified,5,OBD PID $9A: hybrid/EV system data (HV voltage = bytes 3-4 / 64),PID OBD $9A : Données système hybride/VE (tension HT = octets 3-4 / 64),,,,"UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs ; bytes 5-6, signed, / 10 give the pack current in A, positive out of the battery: agrees with the BMS current (DADB 229284) on steady stretches of a road log ; voltage and current both lag the BMS readings by about half a second","miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; les octets 5-6, signés, / 10 donnent le courant du pack en A, positif en décharge : concorde avec le courant du BMS (DADB 229284) sur les tronçons stables d'un relevé sur route ; tension et courant retardent tous deux d'environ une demi-seconde sur les lectures du BMS"
 DA,18DADAF1,F4A0,4,identified,4,OBD PID $A0: supported PIDs A1-C0,PID OBD $A0 : PIDs supportés A1-C0,,,,UDS mirror (22 F4xx) of the SAE J1979 PIDs,miroir UDS (22 F4xx) des PIDs SAE J1979
 DA,18DADAF1,F4A4,4,identified,4,OBD PID $A4: transmission actual gear,PID OBD $A4 : Rapport de transmission engagé,,,,UDS mirror (22 F4xx) of the SAE J1979 PIDs ; constant while driving and in every selector position: present but not populated,miroir UDS (22 F4xx) des PIDs SAE J1979 ; constant en roulage et dans toutes les positions du sélecteur : présent mais non alimenté
 DA,18DADAF1,F4A6,4,identified,5,"OBD PID $A6: odometer (km, raw/10)","PID OBD $A6 : Odomètre (km, raw/10)",,,,UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs ; confirmed on three trips,miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; confirmé sur trois trajets

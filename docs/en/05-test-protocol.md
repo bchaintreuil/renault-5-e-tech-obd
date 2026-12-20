@@ -215,6 +215,7 @@ With method M3, on the supervisor `DA` then on the charger `DD`:
 7. **AC charge seen from the charger**, with a stop, an unplug and a restart.
 8. **State test at standstill on the DIDs that had never moved.** About 800 supervisor DIDs read on every list turn, and about thirty actions done one at a time (selector, pedals, steering, drive modes, regeneration levels, parking brake, climate, lights, cruise control and limiter, seat belt, door, power states), each held for a minute.
 9. **Quick confirmation.** The DIDs that reacted, renamed with their hypothesis and read every 3 s, while the owner repeated the actions and checked the values on screen.
+10. **Road log of duplicated quantities.** About 400 sensors on a free drive of some 20 km: the quantities read in several places every cycle, the other duplicates every fourth cycle, the varying supervisor DIDs more rarely. Regeneration levels, drive modes and cruise control announced by voice.
 
 Lessons:
 
@@ -226,4 +227,7 @@ Lessons:
 - Actions done less than a list turn apart cannot be told apart afterwards.
 - Naming each sensor with its DID and its hypothesis, expected values included, lets the person in the car confirm or reject it on screen in seconds.
 - The selector of this car has no P position: the rest state is N with the parking brake applied.
+- Put the readings to compare in the every-cycle group, next to each other: two readings taken 50 ms apart can be compared in transients, two readings taken seconds apart only on steady stretches.
+- With 14 every-cycle sensors and about 390 slower ones, the every-cycle period was 2 s in the median and several seconds whenever a slow group came up. This is enough to rank sources and to measure a lag to a quarter of a second, not to integrate energy precisely.
+- Check that the app's built-in profile is switched off: its dozen Mode 01 requests were still read every cycle and cost almost a second each time.
 - A single static read produces convincing but wrong guesses (a value that falls in the 12 V range, a byte that happens to equal the cell count). See [04-findings.md](04-findings.md).

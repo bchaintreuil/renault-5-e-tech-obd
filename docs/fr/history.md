@@ -35,3 +35,4 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - Sondage 11 bits par script en écoutant toutes les réponses : quatorze calculateurs, dont deux nouveaux (unité multimédia, modem CPL de charge). Le calculateur d'airbag ne répond pas à `3E 00`.
 - Audit de tous les documents avant publication ; ce dépôt est créé à partir du matériau audité, toutes les lectures faites sur la voiture étant retirées.
 - Contrôle de l'outillage Car Scanner (durée de lecture, ordre de lecture, priorités), puis essai d'états à l'arrêt sur les DIDs du superviseur qui n'avaient jamais bougé, et confirmation rapide à l'écran : 27 DIDs proposés en plus, trois lectures antérieures corrigées.
+- Relevé sur route des grandeurs lisibles à plusieurs endroits : les copies du superviseur pour la vitesse, la tension du pack, l'état de charge, le kilométrage et la température batterie égalent le calculateur source, et seul le courant du pack se lit mieux sur le BMS.

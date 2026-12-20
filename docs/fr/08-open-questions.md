@@ -24,19 +24,19 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 
 ## Décodage
 
-13. **Niveau de régénération, auto hold, One Pedal, mode de conduite :** non trouvés sur le superviseur, y compris à l'arrêt avec une action à la fois. Chercher sur le calculateur de frein `2D` (204 DIDs) et du côté 11 bits.
+13. **Niveau de régénération, auto hold, One Pedal, mode de conduite :** non trouvés sur le superviseur, à l'arrêt avec une action à la fois comme sur route. Chercher sur le calculateur de frein `2D` (204 DIDs) et du côté 11 bits.
 14. **Onduleur `DF`** (663 DIDs, jamais relevé en direct) : régime moteur, couple, courants de phase, températures. Vérifier l'hypothèse des flottants sur la plage `E1xx`.
 15. **Calculateur de frein `2D` :** vitesses de roue, freinage régénératif ou par friction, états du frein de parking, échelle de la vitesse de lacet.
 16. **Chargeur `DD` en charge rapide DC**, et sur une borne triphasée.
 17. **Superviseur contact coupé et hors charge :** fait à l'arrêt pour les DIDs constants sur un trajet, ce qui a montré que douze états sont propres à la charge alternative. Reste à faire pour les DIDs qui varient sur un trajet.
 18. Historique des charges du superviseur, `3063` à `3070` : plusieurs champs ne sont pas décodés.
-19. Les températures supposées de `DA` et `DD` (brut - 40, ou brut / 10 - 40) : les confirmer face à un changement de température connu.
+19. Les températures supposées de `DA` et `DD` (brut - 40, ou brut / 10 - 40) : cinq sur `DA` égalent les températures batterie du BMS ; confirmer les autres face à un changement de température connu.
 20. Chauffage : cinq DIDs du superviseur changent avec le conditionnement d'air sans distinguer le froid du chaud. Préconditionnement de l'habitacle, V2L : rien d'observé à ce jour.
 
 ## Batterie
 
 21. Tension du pack à 100 %, pour fixer la tension maximale par cellule.
-22. Que comptent réellement `9243` (énergie chargée), `9210` et `9215` (compteurs de charges) ? Les lire avant et après une charge.
+22. Que comptent réellement `9243` (énergie chargée), `9210` et `9215` (compteurs de charges) ? Les lire avant et après une charge. Même question pour `9245` et `9247`, qui comptent plus sur un trajet que tension fois courant.
 23. Origine de l'écart constant entre le kilométrage du pack `91CF` et l'odomètre.
 24. Courant `9284` à forte puissance et en charge rapide DC, face à une référence.
 25. `9013`, `9014` : sont-ils vraiment le minimum et le maximum des 12 sondes ?

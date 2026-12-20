@@ -12,7 +12,7 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 305 | 34 | 89 | en partie (par des applications) |
 | `DC` | BMS, seconde entité | 93 | 56 | 14 | 23 | non |
-| `DA` | Superviseur (HEVC) | 1 040 | 95 | 142 | 803 | oui, dix relevés |
+| `DA` | Superviseur (HEVC) | 1 040 | 95 | 142 | 803 | oui, onze relevés |
 | `DD` | Chargeur et DC/DC | 133 | 30 | 53 | 50 | oui, un relevé (charge AC) |
 | `DF` | Onduleur | 663 | 170 | 44 | 449 | non |
 | `2D` | Système de freinage | 204 | 10 | 154 | 40 | trois DIDs utilisés comme repères |
@@ -86,6 +86,36 @@ Le calculateur le plus utile et le plus gros : 1 040 DIDs, dont environ 850 rest
 | Puissance de charge | `3048` | kW entiers, AC et DC |
 | Temps | `015B` (s), `015A` (min), `F0D3`, `0430`, `30DF`, `30E2`, `318A`, `318B` | Compteurs |
 
+### Même grandeur sur le superviseur, sur le calculateur source et en Mode 01
+
+Un relevé sur route a lu les mêmes grandeurs sur plusieurs calculateurs dans le même cycle d'interrogation. La référence est le calculateur qui produit la valeur ; l'autre lecture est comparée à la référence interpolée au même instant, sur les tronçons où la référence est stable. Le retard est le décalage de temps qui donne le meilleur accord, au quart de seconde.
+
+| Grandeur | Référence | Autre lecture | Accord sur les tronçons stables | Retard |
+|---|---|---|---|---|
+| Vitesse | `2D` `4B04` | `DA` `01F0` | à la résolution de 0,01 km/h près | aucun |
+| | | `DA` `F40D`, Mode 01 `0D` | km/h entier, tronqué : lit un tiers de km/h trop bas en moyenne | aucun |
+| | | `DA` `30CE`, `11C8`, `DF` `F40D`, vitesses de roue `2D` `4B00` à `4B03` | à un demi-km/h près | non mesurable à leur cadence |
+| Tension du pack | `DB` `9005` | `DA` `02C1` | à 0,1 V près | aucun |
+| | | `DA` `F49A`, Mode 01 `9A` | à 0,1 V près | 0,5 à 0,75 s |
+| Courant du pack | `DB` `9284` | `DA` `F49A` (octets 5-6, signés, / 10), Mode 01 `9A` | à environ 1 A près, résolution 0,1 A contre 0,005 A | 0,5 à 0,75 s |
+| État de charge utilisateur | `DB` `9002` | `DA` `026F` | à 0,01 point près | |
+| | | `DA` `F45B` | à 0,2 point près, pas de 1/255 | |
+| | | Mode 01 `5B` (répondu par le BMS), `DB` `F45B` | tronqué à 1/255 : lit un demi-point trop bas en moyenne | |
+| État de charge réel | `DB` `9001` | `DA` `3011` | à un demi-point près | |
+| Kilométrage | `DB` `925F` | `DA` `F4A6` | à 0,05 km près | |
+| Température batterie | `DB` `9012`, `9013`, `9014` | `DA` `3093`, `30B4`, `30B3` | degré entier contre 1/16 de degré | |
+| Liquide de la batterie | `DB` `91CD` | `DA` `30B6`, `3145` | degré entier | |
+| Accélérateur | `DA` `F449` | Mode 01 `49` | identique | aucun |
+| Frein de parking | `DA` `0296` | `2D` `4D11`, `4D12` | changent à une lecture d'écart | |
+
+Ce qui en découle :
+
+- Vitesse, tension du pack, état de charge utilisateur, kilométrage et température batterie se lisent sur le superviseur sans perte par rapport au calculateur qui les produit.
+- Le courant du pack fait exception : la seule lecture sans retard est celle du BMS. Aucun autre DID du superviseur ne s'est révélé porter le courant du pack.
+- L'état de charge du Mode 01 n'est pas un arrondi de la valeur du BMS mais une troncature, d'où la lecture constamment basse.
+- L'énergie du trajet, intégrée à partir de tension fois courant, concorde à 3 % près entre le BMS, le miroir du superviseur et le Mode 01, et avec l'ordinateur de bord. La période d'interrogation de 2 s ne permet pas un classement plus fin. Les compteurs d'énergie du BMS (`9245` moins `9247`) comptent environ 7 % de plus ; la cause n'est pas établie.
+- Les états de charge en cours, le type de charge et l'état de santé n'ont pas été comparés : il faut un relevé en charge.
+
 ### Probable
 
 - Charge en cours : `304B`, `3050`, `3058`, `3076`, `3083`, `3089`, `E177`.
@@ -97,13 +127,14 @@ Le calculateur le plus utile et le plus gros : 1 040 DIDs, dont environ 850 rest
 - Tension ou consigne du convertisseur : `012B`, `012D`, `012E`, `0138`.
 - Feux de détresse `02D2` ; accélérateur relâché `0295`.
 - Accélérateur : course de la pédale `02A8`, `02A9`, demande du conducteur `029F`, fin de course `01FA` et bit 10 de `0393`.
-- Régulateur de vitesse armé `0338` ; limiteur de vitesse armé `02C6`, `032C` et bit 11 de `0393` ; bit 0 de `032F` pour l'un ou l'autre.
+- Régulateur de vitesse armé `0338` (deux autres valeurs apparaissent pendant et après une phase de régulation sur route, lues une fois) ; limiteur de vitesse armé `02C6`, `032C` et bit 11 de `0393` ; bit 0 de `032F` pour l'un ou l'autre.
 - État d'alimentation (éteinte, contact mis sans être prête, prête) : `01C2`, `02D3`, `01EF`, `0272`, `1086`, `30EE`, chacun avec son codage.
 - Réglage de réponse du groupe motopropulseur `0299`, `0442` : ils suivent la réponse choisie dans le mode de conduite personnalisé, pas le mode de conduite lui-même.
 - Porte conducteur `034C`, ceinture du conducteur `031E`, verrouillage centralisé `30A4`.
 - Conditionnement d'air en marche `0186`, `018F`, `0401`, `3072`, `E157` (faible) : les cinq changent ensemble, avec les mêmes valeurs en air froid et en air chaud.
 - Charge du réseau 12 V `013C` (faible).
-- Températures lues en brut - 40 (`304C`, `3093`, `30B3`, `30B4`, `30B6`, `3145`, `501E`, `5025` à `5027`, `0324`) : plausibles, ni confirmées ni contredites. Deux d'entre elles montent pendant une charge rapide.
+- Températures batterie lues en brut - 40 : moyenne `3093`, maximum `30B3`, minimum `30B4`, liquide `30B6` et `3145` ; chacune égale la valeur du BMS au degré entier sur un relevé sur route.
+- Autres températures lues en brut - 40 (`304C`, `501E`, `5025` à `5027`, `0324`) : plausibles, ni confirmées ni contredites.
 
 ### Suppositions antérieures contredites par les relevés en direct
 
@@ -120,7 +151,7 @@ Gardées ici parce que les mêmes pièges en attraperont d'autres :
 
 ### Non trouvé sur `DA`
 
-Niveau de régénération (One Pedal compris), auto hold, angle du volant, feux de croisement, essuie-glaces automatiques : aucun DID ne suit les actions annoncées, sur route ou à l'arrêt avec une action à la fois. Le mode de conduite lui-même n'a pas été trouvé non plus, seulement le réglage de réponse du groupe motopropulseur.
+Niveau de régénération (One Pedal compris), auto hold, angle du volant, feux de croisement, essuie-glaces automatiques : aucun DID ne suit les actions annoncées, sur route (niveaux de régénération et modes de conduite changés aux arrêts) ou à l'arrêt avec une action à la fois. Le mode de conduite lui-même n'a pas été trouvé non plus, seulement le réglage de réponse du groupe motopropulseur.
 
 ## Chargeur et DC/DC `DD`
 

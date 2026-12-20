@@ -215,6 +215,7 @@ Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 7. **Charge AC vue du chargeur**, avec un arrêt, un débranchement et une reprise.
 8. **Essai d'états à l'arrêt sur les DIDs qui n'avaient jamais bougé.** Environ 800 DIDs du superviseur lus à chaque tour de liste, et une trentaine d'actions faites une à la fois (sélecteur, pédales, direction, modes de conduite, niveaux de régénération, frein de parking, climatisation, feux, régulateur et limiteur, ceinture, porte, états d'alimentation), chacune tenue une minute.
 9. **Confirmation rapide.** Les DIDs qui ont réagi, renommés avec leur hypothèse et lus toutes les 3 s, pendant que le propriétaire refaisait les actions et vérifiait les valeurs à l'écran.
+10. **Relevé sur route des grandeurs en double.** Environ 400 capteurs sur un roulage libre d'une vingtaine de kilomètres : les grandeurs lues à plusieurs endroits à chaque cycle, les autres doublons un cycle sur quatre, les DIDs variables du superviseur plus rarement. Niveaux de régénération, modes de conduite et régulateur annoncés à la voix.
 
 Enseignements :
 
@@ -226,4 +227,7 @@ Enseignements :
 - Des actions faites à moins d'un tour de liste d'écart ne se distinguent plus après coup.
 - Nommer chaque capteur avec son DID et son hypothèse, valeurs attendues comprises, permet à la personne dans la voiture de le confirmer ou de le rejeter à l'écran en quelques secondes.
 - Le sélecteur de cette voiture n'a pas de position P : l'état de repos est N avec le frein de parking serré.
+- Mettre les lectures à comparer dans le groupe lu à chaque cycle, l'une à côté de l'autre : deux lectures prises à 50 ms d'écart se comparent en transitoire, deux lectures prises à plusieurs secondes d'écart seulement sur les tronçons stables.
+- Avec 14 capteurs lus à chaque cycle et environ 390 plus lents, la période du groupe rapide était de 2 s en médiane et de plusieurs secondes dès qu'un groupe lent passait. Cela suffit pour classer des sources et mesurer un retard au quart de seconde, pas pour intégrer une énergie avec précision.
+- Vérifier que le profil intégré de l'application est désactivé : sa douzaine de requêtes Mode 01 était encore lue à chaque cycle et coûtait près d'une seconde à chaque fois.
 - Une seule lecture statique produit des suppositions convaincantes mais fausses (une valeur qui tombe dans la plage du 12 V, un octet qui vaut par hasard le nombre de cellules). Voir [04-findings.md](04-findings.md).

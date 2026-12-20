@@ -114,6 +114,10 @@ Déduit, non vérifié :
 | `power`, `speed`, `capacity` | aucun | Calculées ou fournies par ABRP |
 | `soc_bms`, `soc_factor` | aucun | Présentes dans l'éditeur, dans aucune liste officielle ; rôle inconnu |
 
+## Sources comparées sur route
+
+La configuration ci-dessus est antérieure à un relevé sur route qui a comparé chaque grandeur sur le superviseur, sur le calculateur qui la produit et en Mode 01 ([04-findings.md](04-findings.md)). Elle n'a pas encore été révisée. En bref : vitesse, tension du pack, état de charge, kilométrage et température batterie se lisent de la même façon sur le superviseur que sur le BMS, donc le BMS n'est nécessaire que pour le courant, l'énergie et l'état de santé ; `01F0` donne la vitesse à 0,01 km/h là où `F40D` donne des km/h entiers.
+
 ## Reste à vérifier
 
 1. `vehicle_reported_speed` face au compteur à vitesse stabilisée.
