@@ -78,6 +78,9 @@ La méthode réellement utilisée.
 - Les capteurs sont nommés `ECU` + adresse + DID (`ECUDA F449`) pour pouvoir filtrer l'affichage sur un calculateur. Désactiver le profil de base de l'application, sinon ses quelque 150 capteurs sont lus à chaque cycle.
 - Cadence : la priorité 1/N de l'éditeur est le champ `SkipCycles` = N - 1. Repères à chaque cycle, valeurs de 2 et 4 octets 1/4, octets seuls 1/10, tables 1/50, identification 1/100.
 - Un premier tour complet d'environ 1 000 DIDs prend un peu plus d'une minute ; les repères reviennent ensuite toutes les 2 à 3 s.
+- Mesuré plus tard : environ 45 ms par lecture sur un même calculateur, et 50 à 85 ms de plus quand la lecture suivante va à un autre calculateur. Les capteurs sont lus dans l'ordre du fichier d'import, et tous les capteurs filtrés sont lus, quelle que soit la partie de la liste affichée.
+- Tous les capteurs d'une même priorité sont lus dans le même cycle, et les capteurs lus à chaque cycle attendent pendant ce temps. Répartir un groupe lent sur plusieurs priorités (1/10, 1/15, 1/25) pour raccourcir ces salves.
+- Une commande n'est envoyée qu'une fois par cycle même quand plusieurs capteurs l'utilisent : répéter un capteur repère dans la liste ne le fait pas lire plus souvent. Les formules peuvent utiliser des octets au-delà du quatrième.
 - L'enregistrement s'exporte en CSV, une ligne par lecture (`SECONDS`, `PID`, `VALUE`, `UNITS`), l'heure en secondes depuis minuit, heure locale. Arrêter l'enregistrement avant de quitter l'application.
 - L'export peut contenir des positions GPS quand des capteurs standard sont affichés. Les retirer avant de partager un fichier.
 
@@ -210,10 +213,17 @@ Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 5. **Trajet de validation** avec les capteurs nommés, les PIDs normalisés du Mode 01 lus en parallèle.
 6. **Charge AC** vue du superviseur, comparée à la charge rapide DC.
 7. **Charge AC vue du chargeur**, avec un arrêt, un débranchement et une reprise.
+8. **Essai d'états à l'arrêt sur les DIDs qui n'avaient jamais bougé.** Environ 800 DIDs du superviseur lus à chaque tour de liste, et une trentaine d'actions faites une à la fois (sélecteur, pédales, direction, modes de conduite, niveaux de régénération, frein de parking, climatisation, feux, régulateur et limiteur, ceinture, porte, états d'alimentation), chacune tenue une minute.
+9. **Confirmation rapide.** Les DIDs qui ont réagi, renommés avec leur hypothèse et lus toutes les 3 s, pendant que le propriétaire refaisait les actions et vérifiait les valeurs à l'écran.
 
 Enseignements :
 
 - Le passage d'élimination vaut la peine d'être fait en premier, mais il écarte des DIDs qui ne changent qu'avec un réglage non touché ce jour-là. Le niveau de régénération et l'auto hold ont été recherchés dans la liste complète, et ne sont pas sur le superviseur.
 - Des DIDs d'état lus seulement toutes les 30 s ne servent à rien pour des actions annoncées : les lire à chaque cycle.
 - Les annonces vocales précédaient l'horloge de l'enregistrement de 15 à 40 s, différemment sur chaque relevé. Recaler chaque relevé sur un évènement mesuré.
+- Sur environ 800 DIDs constants sur un trajet, environ 760 n'ont réagi à aucune des trente actions. L'essai élimine bien plus qu'il ne trouve, et c'est son intérêt.
+- Un tour de liste d'une demi-minute date une action à une demi-minute près, et un appui de 5 s sur le frein utilisé comme marqueur est manqué la plupart du temps. Tenir le marqueur plus longtemps qu'un tour de liste, ou garder une liste assez courte pour tourner en quelques secondes.
+- Des actions faites à moins d'un tour de liste d'écart ne se distinguent plus après coup.
+- Nommer chaque capteur avec son DID et son hypothèse, valeurs attendues comprises, permet à la personne dans la voiture de le confirmer ou de le rejeter à l'écran en quelques secondes.
+- Le sélecteur de cette voiture n'a pas de position P : l'état de repos est N avec le frein de parking serré.
 - Une seule lecture statique produit des suppositions convaincantes mais fausses (une valeur qui tombe dans la plage du 12 V, un octet qui vaut par hasard le nombre de cellules). Voir [04-findings.md](04-findings.md).

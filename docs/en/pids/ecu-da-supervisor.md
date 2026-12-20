@@ -2,7 +2,7 @@
 
 Request `18DADAF1`, response `18DAF1DA`, UDS service `22`. Network name (`F011`): `RBOSCHEVC3`.
 
-1040 DIDs answer: 95 identified, 115 probable, 830 unknown.
+1040 DIDs answer: 95 identified, 142 probable, 803 unknown.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
@@ -108,10 +108,12 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F80F | 17 | 4/5 | OBD InfoType $0F: type approval number |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
 | F810 | 1 | 4/5 | OBD InfoType $10: protocol identification |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
 
-## Probable (115)
+## Probable (142)
 
 | DID | Bytes | Confidence | Meaning | Decoding | Example | Evidence and remarks |
 |---|---|---|---|---|---|---|
+| 0295 | 1 | 4/5 | Accelerator pedal released | 1 foot off the pedal, 0 otherwise |  | opposite of the pedal read on 22F449 in three logs |
+| 02D2 | 1 | 4/5 | Hazard lights on | 1 on, 0 off |  | follows the announced hazard lights in three logs |
 | 0330 | 1 | 4/5 | Bit field: parking brake and reverse | value 16 = parking brake applied, value 2 = R |  | follows 220296 and 220215 |
 | 3061 | 4 | 4/5 | Cumulative energy charged (kWh)? | raw-0x80000000 |  | within a few kWh of the BMS counter (DADB 229243) ; increases by whole kWh during a DC fast charge and during an AC charge ; cross-checks DADB 229243 |
 | 3063 | 40 | 4/5 | History of the last 10 charges: start time (min, absolute time) | 10 x 4 bytes |  | sequence of decreasing absolute times ; end minus start equals the duration read in 3064 |
@@ -127,13 +129,29 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F1A1 | 10 | 4/5 | Part number (Nissan variant) | 237D40976R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A2 | 10 | 4/5 | Configuration file reference | 237D32101R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F817 | 16 | 4/5 | InfoType $17: recent and cumulative distances (0.1 km) | two 16-bit words, 0.1 km each: recent distance, cumulative distance |  | cumulative word within about 1 km of the odometer ; the first word (0.1 km) advances like the odometer on two trips |
-| 0116 | 2 | 3/5 | Powertrain state | 0 to 28 depending on the start-up and driving phase, 256 or 257 while charging |  | sequence 1, 0, 4, 8, 12, 26 at start-up ; 257 in both charge types |
+| 0116 | 2 | 3/5 | Powertrain state | 0 to 28 depending on the start-up and driving phase, 256 or 257 while charging |  | sequence 1, 0, 4, 8, 12, 26 at start-up ; 257 in both charge types ; bit 2 follows the brake pedal and bit 3 an engaged gear in one log, so this is a bit field |
 | 012B | 2 | 3/5 | Voltage or setpoint of the 14 V converter (V) | raw/100 |  | round values, higher while charging, identical to the output read on DADD 223004 |
 | 012D | 2 | 3/5 | Voltage or setpoint of the 14 V converter (V) | raw/100 |  | round values, higher while charging, identical to the output read on DADD 223004 |
-| 012E | 2 | 3/5 | Voltage or setpoint of the 14 V converter (V) | raw/100 |  | round values, higher while charging, identical to the output read on DADD 223004 |
+| 012E | 2 | 3/5 | Voltage or setpoint of the 14 V converter (V) | raw/100 |  | round values, higher while charging, identical to the output read on DADD 223004 ; drops slightly as soon as the car is no longer ready, in one log |
 | 0138 | 2 | 3/5 | Voltage or setpoint of the 14 V converter (V) | raw/100 |  | round values, higher while charging, identical to the output read on DADD 223004 |
-| 0295 | 1 | 3/5 | Accelerator pedal released | 1 foot off the pedal, 0 otherwise |  | agrees 95 % of the time with the pedal at rest |
-| 02D2 | 1 | 3/5 | Hazard lights on | 1 on, 0 off |  | two occurrences, confirmed by the owner |
+| 01C2 | 1 | 3/5 | Power state | 1 ready to drive, 2 off, 0 ignition on without ready |  | follows 22E16A and 220193 through repeated off, ignition and ready cycles in two logs |
+| 01EF | 1 | 3/5 | Ignition on without ready | 3 in that state, 0 otherwise |  | follows 22E16A and 220193 in two logs |
+| 01FA | 1 | 3/5 | Accelerator pedal at end of travel | 1 at full travel, 0 otherwise |  | follows the announced actions in two logs |
+| 0272 | 1 | 3/5 | Not ready to drive | 1 ready, 3 otherwise |  | follows 220193 in two logs |
+| 0299 | 1 | 3/5 | Powertrain response setting | 0 normal, 1 eco, 2 sport |  | follows the powertrain response chosen in the custom drive mode, not the drive mode itself ; follows the announced actions in two logs |
+| 029F | 1 | 3/5 | Driver demand from the accelerator (%) | raw, 0 at rest to 100 at full travel |  | rises faster than pedal travel at mid-stroke, so probably taken after the pedal map ; follows the announced actions in two logs |
+| 02A8 | 1 | 3/5 | Accelerator pedal travel | raw, 0 at rest to about 250 at full travel |  | proportional to pedal travel ; follows the announced actions in two logs |
+| 02A9 | 1 | 3/5 | Accelerator pedal travel, second track | raw, 0 at rest to 255 at full travel |  | proportional to pedal travel ; follows the announced actions in two logs |
+| 02C6 | 1 | 3/5 | Speed limiter armed | 1 armed, 0 off |  | changes together with 22032C ; follows the announced actions in two logs |
+| 02D3 | 1 | 3/5 | Power state, other coding | 6 ready to drive, 2 off, 3 ignition on without ready |  | follows 22E16A and 220193 through repeated off, ignition and ready cycles in two logs |
+| 031E | 1 | 3/5 | Driver seat belt unfastened | 1 unfastened, 0 fastened |  | does not react to the door alone ; another value seen once with the door open, belt state not recorded ; follows the announced actions in two logs |
+| 032C | 1 | 3/5 | Speed limiter armed, other coding | 2 armed, 0 off |  | changes together with 2202C6 ; follows the announced actions in two logs |
+| 032F | 1 | 3/5 | Bit field: neutral, brake pedal, cruise control or limiter | bit 4 = selector in N, bit 2 = brake pedal pressed, bit 0 = cruise control or speed limiter armed |  | replaces the earlier reading "brake and selector" ; follows the announced actions in two logs |
+| 0338 | 1 | 3/5 | Cruise control armed | 3 armed, 0 off |  | another value appears briefly when the car becomes ready ; follows the announced actions in two logs |
+| 034C | 1 | 3/5 | Driver door open | 1 open, 0 closed |  | follows the announced actions in two logs |
+| 0393 | 2 | 3/5 | Bit field: accelerator end of travel, speed limiter | bit 10 = pedal at end of travel, bit 11 = speed limiter armed |  | the other bits did not change ; follows the announced actions in two logs |
+| 0442 | 1 | 3/5 | Powertrain response setting, other coding | 1 normal, 3 eco, 2 sport |  | changes together with 220299 ; follows the announced actions in two logs |
+| 1086 | 1 | 3/5 | Not ready to drive, other coding | 1 ready, 2 otherwise, 0 briefly during a transition |  | follows 220193 in two logs |
 | 3011 | 1 | 3/5 | Real state of charge (%) | raw/2 |  | equals the BMS real SOC (DADB 229001), a few points above the displayed SOC |
 | 3049 | 2 | 3/5 | DC fast charge current (A) | raw |  | close to the battery current during a DC fast charge ; zero during AC charging |
 | 304B | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
@@ -148,9 +166,13 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 3076 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
 | 3083 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
 | 3089 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
+| 30A4 | 1 | 3/5 | Central locking | 1 locked, 0 unlocked |  | follows announced locking in two logs ; also 1 for a moment when the driver door opens |
+| 30EE | 1 | 3/5 | Not ready to drive, other coding | 30 ready, 35 otherwise |  | follows 220193 in two logs |
 | 5003 | 40 | 3/5 | History (10 entries): absolute time (min), charge or preconditioning event | 10 x 4 bytes |  | values close to the current absolute time |
 | 5004 | 40 | 3/5 | History (10 entries): absolute time (min) | 10 x 4 bytes |  | first entry identical to 5003 |
 | 5023 | 2 | 3/5 | DC fast charge current (A) | (raw-20000)/10 |  | follows 223049 during a DC fast charge ; zero during AC charging |
+| E10F | 2 | 3/5 | Ignition-related state | one value at rest, another with ignition on |  | changes about 30 s after ignition off and returns when ignition comes back, in three logs |
+| E138 | 1 | 3/5 | Ignition-related state | one value at rest, another with ignition on |  | changes about 30 s after ignition off and returns when ignition comes back, in three logs |
 | E177 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
 | F013 | 10 | 3/5 | Secondary Operational Reference |  |  | same DID named in CanZE (ABS-VDC) |
 | F0A5 | 1 | 3/5 | FOTA cancel counter |  |  | same DID named in CanZE (LBC2) |
@@ -167,36 +189,42 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F8A5 | 1 | 3/5 | OBD InfoType $A5 (SAE J1979-2 usage counters, not decoded) |  |  | F8xx range mirrors the OBD InfoTypes |
 | F8A6 | 2 | 3/5 | OBD InfoType $A6 (SAE J1979-2 usage counters, not decoded) |  |  | F8xx range mirrors the OBD InfoTypes |
 | F8A7 | 2 | 3/5 | OBD InfoType $A7 (SAE J1979-2 usage counters, not decoded) |  |  | F8xx range mirrors the OBD InfoTypes |
-| 0186 | 1 | 2/5 | Air conditioning requested? | 6 on, 1 off |  | follows the announced switch-off and switch-on in one log |
-| 018F | 1 | 2/5 | Air conditioning requested? | 6 on, 1 off |  | follows the announced switch-off and switch-on in one log |
+| 012F | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 013C | 1 | 2/5 | 12 V network load | raw |  | rises with the brake pedal, steering, blower and rear defrost, falls with the car off, in one log ; unit unknown |
+| 0186 | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 6 on, 1 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established ; also takes the running value with the car off in one log, unexplained |
+| 018F | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 6 on, 1 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established ; also takes the running value with the car off in one log, unexplained |
 | 019F | 2 | 2/5 | Longitudinal acceleration? | raw, centred near 10240 |  | correlation of 0.86 with the brake ECU acceleration |
 | 01D3 | 40 | 2/5 | Table of odometer values (km) | 10 x 4 bytes, raw-0xFF800000 |  | equals the odometer within 1 km |
-| 032F | 1 | 2/5 | Bit field: brake and selector | raw |  | values 1, 5, 16, 17, 20, 21 depending on brake and selector |
-| 0401 | 1 | 2/5 | Air conditioning running? | 40 on, 10 off |  | follows the announced switch-off and switch-on, and the ignition |
+| 0265 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 02AA | 1 | 2/5 | Accelerator pedal, other scale | raw, 0 at rest to 255 at full travel |  | follows the pedal but not proportionally to 2202A8 ; follows the announced actions in two logs |
+| 032D | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 032E | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 03E2 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 03E3 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 03E4 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 03E7 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 03FA | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 0401 | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 40 on, 10 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established |
+| 0408 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
 | 3068 | 10 | 2/5 | History of the last 10 charges: temperature (°C), start or battery | 10 x 1 byte, raw-40 |  | plausible temperature range once 40 is subtracted |
 | 3069 | 10 | 2/5 | History of the last 10 charges: temperature (°C), end or inlet | 10 x 1 byte, raw-40 |  | plausible temperature range ; 0x28 (0 °C) in empty entries |
-| 3072 | 1 | 2/5 | Air conditioning running? | 245 on, 25 off |  | follows 220401 |
+| 3072 | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 245 on, 25 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established |
+| 3087 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 308B | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
 | 3185 | 1 | 2/5 | Charge type, other coding | 2 AC, 1 DC, 0 or 4 not charging |  | one charge of each type observed |
+| 31D2 | 1 | 2/5 | State related to the driver seat belt | 2 at rest, 1 around belt actions |  | changed once without 22031E changing |
 | 5029 | 2 | 2/5 | DC fast charge current setpoint or limit (A) | raw/10 |  | starts high then steps down during a DC fast charge ; zero during AC charging |
 | 502D | 2 | 2/5 | Charge current quantity | raw/10 ? |  | follows the charge current level in both charge types, scale not understood |
-| E10F | 2 | 2/5 | Ignition-related state | one value at rest, another with ignition on |  | return to their rest value about 30 s after ignition off |
-| E138 | 1 | 2/5 | Ignition-related state | one value at rest, another with ignition on |  | return to their rest value about 30 s after ignition off |
-| E157 | 2 | 2/5 | Air conditioning running? | 9599 on, 999 off |  | follows 220401 |
+| E157 | 2 | 2/5 | Air conditioning system running (cooling or heating)? | 9599 on, 999 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established |
 | F4B7 | 7 | 2/5 | OBD PID $B7: temperatures (°C)? | raw-40 per byte |  | bytes in a plausible temperature range once 40 is subtracted |
-| 012F | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
 | 01A1 | 2 | 1/5 | Follows the pack voltage | raw |  | correlation of 0.975 with 2202C1, scale not understood |
-| 0265 | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
+| 0259 | 1 | 1/5 | 12 V network voltage? | raw / 4 ? |  | falls by one step under a heavy 12 V load, in one log |
 | 0324 | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
-| 032D | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
-| 032E | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
-| 03E2 | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
-| 03E3 | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
-| 03E4 | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
-| 03E7 | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
-| 03FA | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
-| 0408 | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
+| 0386 | 1 | 1/5 | Transient event of the driver-assistance control | 0, non-zero during one read cycle |  | non-zero for one cycle when cruise control or the limiter is switched, in two logs |
+| 03F2 | 1 | 1/5 | Transient event of the driver-assistance control | 0, non-zero during one read cycle |  | non-zero for one cycle when cruise control or the limiter is switched, in two logs |
 | 10D4 | 2 | 1/5 | Driving-related threshold or setpoint | raw |  | one level at standstill, a higher one while driving, an intermediate one while charging |
 | 1153 | 2 | 1/5 | Follows the pack voltage | raw |  | correlation of 0.975 with 2202C1, scale not understood |
+| 123F | 1 | 1/5 | Heating request? | raw |  | non-zero with heating at maximum in one log, and once without an announced action |
 | 304C | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 3052 | 1 | 1/5 | AC-side charge quantity | raw |  | non-zero during AC charging only ; 223052 does not equal the AC current limit read on the charger |
 | 3053 | 1 | 1/5 | AC-side charge quantity | raw |  | non-zero during AC charging only ; 223052 does not equal the AC current limit read on the charger |
@@ -204,8 +232,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 3056 | 1 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
 | 306A | 10 | 1/5 | History of the last 10 charges: temperature (°C), other sensor | 10 x 1 byte, raw-40 |  | all 0x28, the rest value of the neighbouring tables |
 | 3075 | 2 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
-| 3087 | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
-| 308B | 1 | 1/5 | State specific to AC charging or to ignition off | raw |  | changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart |
 | 308C | 1 | 1/5 | Driving-related threshold or setpoint | raw |  | one level at standstill, a higher one while driving, an intermediate one while charging |
 | 3093 | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 30A2 | 1 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
@@ -213,6 +239,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 30B3 | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 30B3 to 30B6, in a plausible temperature range |
 | 30B4 | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 30B3 to 30B6, in a plausible temperature range |
 | 30B6 | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 30B3 to 30B6, in a plausible temperature range |
+| 30BA | 1 | 1/5 | 12 V network voltage? | raw / 4 ? |  | same behaviour as 220259 |
 | 30BC | 1 | 1/5 | Driving-related threshold or setpoint | raw |  | one level at standstill, a higher one while driving, an intermediate one while charging |
 | 3145 | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 31D6 | 4 | 1/5 | Charge-related counter? | raw |  | increases during a DC fast charge only |
@@ -228,7 +255,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | E149 | 2 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
 | E187 | 2 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
 
-## Unknown (830)
+## Unknown (803)
 
 | DID | Bytes | Remarks |
 |---|---|---|
@@ -248,7 +275,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0133 | 1 |  |
 | 0134 | 1 |  |
 | 0137 | 1 |  |
-| 013C | 1 |  |
 | 013E | 2 |  |
 | 013F | 1 |  |
 | 0153 | 1 | all zero in the standstill scan |
@@ -294,7 +320,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 019C | 2 |  |
 | 019E | 2 | all zero in the standstill scan |
 | 01A2 | 4 |  |
-| 01A3 | 1 |  |
+| 01A3 | 1 | slow, narrow range ; not a temperature with an offset of 40 |
 | 01A4 | 1 |  |
 | 01A5 | 1 |  |
 | 01A6 | 1 | all zero in the standstill scan |
@@ -318,7 +344,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 01B8 | 2 | all zero in the standstill scan |
 | 01BE | 2 |  |
 | 01BF | 2 |  |
-| 01C2 | 1 | all zero in the standstill scan |
 | 01C3 | 1 |  |
 | 01C4 | 4 |  |
 | 01C5 | 20 | table or structure |
@@ -355,9 +380,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 01EA | 2 |  |
 | 01ED | 2 |  |
 | 01EE | 1 | all zero in the standstill scan |
-| 01EF | 1 |  |
 | 01F5 | 2 | all zero in the standstill scan |
-| 01FA | 1 | all zero in the standstill scan |
 | 01FB | 1 | all zero in the standstill scan |
 | 0204 | 1 |  |
 | 0205 | 1 | all zero in the standstill scan |
@@ -383,7 +406,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 024A | 2 | all zero in the standstill scan |
 | 0257 | 4 | all zero in the standstill scan |
 | 0258 | 2 |  |
-| 0259 | 1 |  |
 | 025D | 4 |  |
 | 025E | 2 | all zero in the standstill scan |
 | 025F | 1 |  |
@@ -394,11 +416,10 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0267 | 2 | all zero in the standstill scan |
 | 0269 | 4 |  |
 | 026C | 2 |  |
-| 026D | 1 |  |
+| 026D | 1 | toggles during climate actions without a clear link, in three logs |
 | 026E | 2 | all zero in the standstill scan |
 | 0270 | 2 | all zero in the standstill scan |
 | 0271 | 1 |  |
-| 0272 | 1 |  |
 | 0273 | 1 | all zero in the standstill scan |
 | 0274 | 1 | all zero in the standstill scan |
 | 0275 | 1 | all zero in the standstill scan |
@@ -421,24 +442,18 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0291 | 1 | all zero in the standstill scan |
 | 0292 | 1 |  |
 | 0293 | 1 |  |
-| 0299 | 1 | all zero in the standstill scan |
 | 029D | 2 |  |
 | 029E | 2 |  |
-| 029F | 1 | all zero in the standstill scan |
 | 02A1 | 2 |  |
 | 02A2 | 2 | all zero in the standstill scan |
 | 02A3 | 2 | all zero in the standstill scan |
 | 02A6 | 1 |  |
 | 02A7 | 1 | all zero in the standstill scan |
-| 02A8 | 1 | all zero in the standstill scan |
-| 02A9 | 1 | all zero in the standstill scan |
-| 02AA | 1 | all zero in the standstill scan |
 | 02B8 | 2 | all zero in the standstill scan |
 | 02BD | 2 |  |
 | 02C2 | 1 | all zero in the standstill scan |
 | 02C3 | 1 |  |
 | 02C4 | 1 |  |
-| 02C6 | 1 | all zero in the standstill scan |
 | 02C7 | 1 |  |
 | 02C8 | 1 |  |
 | 02CA | 1 | all zero in the standstill scan |
@@ -446,13 +461,11 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 02CD | 1 | all zero in the standstill scan |
 | 02CE | 1 |  |
 | 02CF | 1 | all zero in the standstill scan |
-| 02D3 | 1 |  |
 | 02D4 | 1 |  |
 | 02D5 | 1 | all zero in the standstill scan |
 | 0317 | 1 |  |
 | 0318 | 1 |  |
 | 031A | 1 |  |
-| 031E | 1 | all zero in the standstill scan |
 | 0323 | 2 |  |
 | 0325 | 1 | all zero in the standstill scan |
 | 0326 | 2 |  |
@@ -461,7 +474,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0329 | 1 |  |
 | 032A | 2 | all zero in the standstill scan |
 | 032B | 2 | all zero in the standstill scan |
-| 032C | 1 | all zero in the standstill scan |
 | 0331 | 2 | all zero in the standstill scan |
 | 0332 | 1 | all zero in the standstill scan |
 | 0333 | 2 | all zero in the standstill scan |
@@ -469,7 +481,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0335 | 2 | all zero in the standstill scan |
 | 0336 | 1 | all zero in the standstill scan |
 | 0337 | 1 | all zero in the standstill scan |
-| 0338 | 1 |  |
 | 0339 | 2 |  |
 | 033A | 2 | all zero in the standstill scan |
 | 033B | 1 | all zero in the standstill scan |
@@ -484,7 +495,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0346 | 1 | all zero in the standstill scan |
 | 0347 | 1 | all zero in the standstill scan |
 | 0348 | 2 | all zero in the standstill scan |
-| 034C | 1 | all zero in the standstill scan |
 | 034D | 1 | all zero in the standstill scan |
 | 034F | 1 | all zero in the standstill scan |
 | 0355 | 1 | all zero in the standstill scan |
@@ -527,7 +537,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0383 | 2 | all zero in the standstill scan |
 | 0384 | 1 |  |
 | 0385 | 2 | all zero in the standstill scan |
-| 0386 | 1 | all zero in the standstill scan |
 | 0387 | 1 |  |
 | 0388 | 1 | all zero in the standstill scan |
 | 0389 | 1 | all zero in the standstill scan |
@@ -538,7 +547,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 038F | 2 |  |
 | 0391 | 2 |  |
 | 0392 | 1 | all zero in the standstill scan |
-| 0393 | 2 |  |
 | 0394 | 2 |  |
 | 0395 | 2 | all zero in the standstill scan |
 | 0396 | 2 | all 0xFF |
@@ -570,7 +578,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 03EF | 1 | all zero in the standstill scan |
 | 03F0 | 1 | all zero in the standstill scan |
 | 03F1 | 1 | all zero in the standstill scan |
-| 03F2 | 1 | all zero in the standstill scan |
 | 03F3 | 1 | all zero in the standstill scan |
 | 03F4 | 2 | all zero in the standstill scan |
 | 03F6 | 1 | all zero in the standstill scan |
@@ -613,15 +620,12 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 043E | 4 | all zero in the standstill scan |
 | 043F | 4 |  |
 | 0441 | 2 | all zero in the standstill scan |
-| 0442 | 1 |  |
 | 0445 | 1 | all zero in the standstill scan |
 | 0447 | 1 | all zero in the standstill scan |
 | 045F | 2 |  |
-| 1086 | 1 | all zero in the standstill scan |
 | 1087 | 2 | all 0xFF |
 | 11CD | 1 | all zero in the standstill scan |
 | 11F4 | 1 | all zero in the standstill scan |
-| 123F | 1 | all zero in the standstill scan |
 | 1243 | 4 |  |
 | 1244 | 4 |  |
 | 1245 | 4 |  |
@@ -686,18 +690,16 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 309D | 1 |  |
 | 309E | 1 | all zero in the standstill scan |
 | 309F | 1 |  |
-| 30A4 | 1 |  |
 | 30A5 | 2 |  |
 | 30AE | 1 | all zero in the standstill scan |
 | 30AF | 4 |  |
 | 30B0 | 4 |  |
 | 30B1 | 4 |  |
-| 30B2 | 1 |  |
+| 30B2 | 1 | slow, narrow range ; not a temperature with an offset of 40 |
 | 30B5 | 1 |  |
 | 30B7 | 2 | all zero in the standstill scan |
 | 30B8 | 1 |  |
 | 30B9 | 1 |  |
-| 30BA | 1 |  |
 | 30BB | 2 | all zero in the standstill scan |
 | 30BD | 16 | table or structure |
 | 30BE | 1 |  |
@@ -716,7 +718,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 30E3 | 1 | all zero in the standstill scan |
 | 30E4 | 1 | all zero in the standstill scan |
 | 30E5 | 1 | all zero in the standstill scan |
-| 30EE | 1 |  |
 | 30EF | 1 |  |
 | 30F0 | 1 | all zero in the standstill scan |
 | 30F1 | 1 |  |
@@ -884,7 +885,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 31CB | 1 |  |
 | 31CE | 2 |  |
 | 31D0 | 1 | all zero in the standstill scan |
-| 31D2 | 1 |  |
 | 31D3 | 4 |  |
 | 31D4 | 4 |  |
 | 31D5 | 4 |  |

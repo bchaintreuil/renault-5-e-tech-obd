@@ -12,13 +12,13 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 305 | 34 | 89 | en partie (par des applications) |
 | `DC` | BMS, seconde entité | 93 | 56 | 14 | 23 | non |
-| `DA` | Superviseur (HEVC) | 1 040 | 95 | 115 | 830 | oui, sept relevés |
+| `DA` | Superviseur (HEVC) | 1 040 | 95 | 142 | 803 | oui, dix relevés |
 | `DD` | Chargeur et DC/DC | 133 | 30 | 53 | 50 | oui, un relevé (charge AC) |
 | `DF` | Onduleur | 663 | 170 | 44 | 449 | non |
 | `2D` | Système de freinage | 204 | 10 | 154 | 40 | trois DIDs utilisés comme repères |
 | `98` | Second calculateur thermique | 82 | 15 | 24 | 43 | non |
 | `D4` | Passerelle | 118 | 15 | 14 | 89 | non |
-| Total, bus 29 bits | | 2 761 | 696 | 452 | 1 613 | |
+| Total, bus 29 bits | | 2 761 | 696 | 479 | 1 586 | |
 
 La plupart des DIDs « identifiés » hors `DA`, `DB` et `DD` sont des données d'identification, des tables de DIDs ou des miroirs normalisés, pas des mesures. La plupart des DIDs « probables » de `2D` viennent d'une correspondance CanZE de même longueur et n'ont pas été vus bouger.
 
@@ -95,7 +95,14 @@ Le calculateur le plus utile et le plus gros : 1 040 DIDs, dont environ 850 rest
 - Consigne de fin de charge `502E` ; énergie chargée cumulée `3061` ; SOC réel `3011` (/ 2).
 - Historique des charges : `3063` à `3070` contiennent les dix dernières charges (heure de début, durée, odomètre dans `306E`, et des champs non décodés).
 - Tension ou consigne du convertisseur : `012B`, `012D`, `012E`, `0138`.
-- Feux de détresse `02D2` ; accélérateur relâché `0295` ; climatisation `0186`, `018F`, `0401`, `3072`, `E157` (faible).
+- Feux de détresse `02D2` ; accélérateur relâché `0295`.
+- Accélérateur : course de la pédale `02A8`, `02A9`, demande du conducteur `029F`, fin de course `01FA` et bit 10 de `0393`.
+- Régulateur de vitesse armé `0338` ; limiteur de vitesse armé `02C6`, `032C` et bit 11 de `0393` ; bit 0 de `032F` pour l'un ou l'autre.
+- État d'alimentation (éteinte, contact mis sans être prête, prête) : `01C2`, `02D3`, `01EF`, `0272`, `1086`, `30EE`, chacun avec son codage.
+- Réglage de réponse du groupe motopropulseur `0299`, `0442` : ils suivent la réponse choisie dans le mode de conduite personnalisé, pas le mode de conduite lui-même.
+- Porte conducteur `034C`, ceinture du conducteur `031E`, verrouillage centralisé `30A4`.
+- Conditionnement d'air en marche `0186`, `018F`, `0401`, `3072`, `E157` (faible) : les cinq changent ensemble, avec les mêmes valeurs en air froid et en air chaud.
+- Charge du réseau 12 V `013C` (faible).
 - Températures lues en brut - 40 (`304C`, `3093`, `30B3`, `30B4`, `30B6`, `3145`, `501E`, `5025` à `5027`, `0324`) : plausibles, ni confirmées ni contredites. Deux d'entre elles montent pendant une charge rapide.
 
 ### Suppositions antérieures contredites par les relevés en direct
@@ -107,10 +114,13 @@ Gardées ici parce que les mêmes pièges en attraperont d'autres :
 - `30D3` lisait par hasard 92 et a été pris pour le nombre de cellules ; il dérive d'un jour à l'autre.
 - `E179`, `E17C`, `E17E`, `0196`, `015D` tombaient dans la plage du 12 V sur une lecture ; aucun ne suit le réseau 12 V.
 - `E14D`, `E150` ressemblaient à « véhicule immobile » mais ne s'accordent avec lui que 85 % du temps.
+- `032F` était lu comme « frein et sélecteur » ; ses bits sont le neutre, la pédale de frein, et le régulateur ou le limiteur armé.
+- `0116` était lu comme un état simple ; c'est un champ de bits où la pédale de frein et un rapport engagé ont chacun un bit.
+- Douze états (`012F`, `0265`, `032D`, `032E`, `03E2` à `03E4`, `03E7`, `03FA`, `0408`, `3087`, `308B`) étaient décrits comme « charge alternative ou contact coupé » ; ils restent constants sur des cycles répétés éteinte, contact, prête, donc ils relèvent de la charge alternative.
 
 ### Non trouvé sur `DA`
 
-Niveau de régénération, auto hold, ceinture, verrouillage des portes : aucun DID ne suit les actions annoncées. One Pedal, modes de conduite et chauffage n'ont pas été essayés.
+Niveau de régénération (One Pedal compris), auto hold, angle du volant, feux de croisement, essuie-glaces automatiques : aucun DID ne suit les actions annoncées, sur route ou à l'arrêt avec une action à la fois. Le mode de conduite lui-même n'a pas été trouvé non plus, seulement le réglage de réponse du groupe motopropulseur.
 
 ## Chargeur et DC/DC `DD`
 

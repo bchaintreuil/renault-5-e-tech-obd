@@ -523,7 +523,7 @@ DC,18DADCF1,FD01,256,identified,4,Supplier reserved1,Supplier reserved1,raw [bit
 DA,18DADAF1,0106,1,identified,4,Ignition off,Contact coupé,"7 off, 0 on","7 coupé, 0 mis",,"inverse of 22E16A, same instants","inverse de 22E16A, mêmes instants"
 DA,18DADAF1,0107,1,unknown,,,,,,,,
 DA,18DADAF1,0108,1,unknown,,,,,,,,
-DA,18DADAF1,0116,2,probable,3,Powertrain state,État de la chaîne de traction,"0 to 28 depending on the start-up and driving phase, 256 or 257 while charging","0 à 28 selon la phase de démarrage et de roulage, 256 ou 257 en charge",,"sequence 1, 0, 4, 8, 12, 26 at start-up ; 257 in both charge types","séquence 1, 0, 4, 8, 12, 26 au démarrage ; 257 dans les deux types de charge"
+DA,18DADAF1,0116,2,probable,3,Powertrain state,État de la chaîne de traction,"0 to 28 depending on the start-up and driving phase, 256 or 257 while charging","0 à 28 selon la phase de démarrage et de roulage, 256 ou 257 en charge",,"sequence 1, 0, 4, 8, 12, 26 at start-up ; 257 in both charge types ; bit 2 follows the brake pedal and bit 3 an engaged gear in one log, so this is a bit field","séquence 1, 0, 4, 8, 12, 26 au démarrage ; 257 dans les deux types de charge ; le bit 2 suit la pédale de frein et le bit 3 un rapport engagé dans un relevé, c'est donc un champ de bits"
 DA,18DADAF1,0117,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0118,4,unknown,,,,,,,,
 DA,18DADAF1,0119,4,unknown,,,,,,,,
@@ -536,8 +536,8 @@ DA,18DADAF1,012A,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,012B,2,probable,3,Voltage or setpoint of the 14 V converter (V),Tension ou consigne du convertisseur 14 V (V),raw/100,raw/100,,"round values, higher while charging, identical to the output read on DADD 223004","valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004"
 DA,18DADAF1,012C,1,identified,4,Vehicle wake state,État d'éveil du véhicule,"0 asleep (also while charging with ignition off), 1 awake, 3 ready to drive","0 veille (y compris en charge contact coupé), 1 éveillé, 3 prêt à rouler",,the change to 3 does not depend on selecting D,le passage à 3 ne dépend pas de la position D
 DA,18DADAF1,012D,2,probable,3,Voltage or setpoint of the 14 V converter (V),Tension ou consigne du convertisseur 14 V (V),raw/100,raw/100,,"round values, higher while charging, identical to the output read on DADD 223004","valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004"
-DA,18DADAF1,012E,2,probable,3,Voltage or setpoint of the 14 V converter (V),Tension ou consigne du convertisseur 14 V (V),raw/100,raw/100,,"round values, higher while charging, identical to the output read on DADD 223004","valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004"
-DA,18DADAF1,012F,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
+DA,18DADAF1,012E,2,probable,3,Voltage or setpoint of the 14 V converter (V),Tension ou consigne du convertisseur 14 V (V),raw/100,raw/100,,"round values, higher while charging, identical to the output read on DADD 223004 ; drops slightly as soon as the car is no longer ready, in one log","valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 ; baisse légèrement dès que la voiture n'est plus prête, dans un relevé"
+DA,18DADAF1,012F,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
 DA,18DADAF1,0130,2,unknown,,,,,,,,
 DA,18DADAF1,0131,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0132,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -545,7 +545,7 @@ DA,18DADAF1,0133,1,unknown,,,,,,,,
 DA,18DADAF1,0134,1,unknown,,,,,,,,
 DA,18DADAF1,0137,1,unknown,,,,,,,,
 DA,18DADAF1,0138,2,probable,3,Voltage or setpoint of the 14 V converter (V),Tension ou consigne du convertisseur 14 V (V),raw/100,raw/100,,"round values, higher while charging, identical to the output read on DADD 223004","valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004"
-DA,18DADAF1,013C,1,unknown,,,,,,,,
+DA,18DADAF1,013C,1,probable,2,12 V network load,Charge du réseau 12 V,raw,brut,,"rises with the brake pedal, steering, blower and rear defrost, falls with the car off, in one log ; unit unknown","monte avec la pédale de frein, la direction, la ventilation et le dégivrage arrière, baisse voiture éteinte, dans un relevé ; unité inconnue"
 DA,18DADAF1,013E,2,unknown,,,,,,,,
 DA,18DADAF1,013F,1,unknown,,,,,,,,
 DA,18DADAF1,0153,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -574,7 +574,7 @@ DA,18DADAF1,0182,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,0183,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0184,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0185,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,0186,1,probable,2,Air conditioning requested?,Climatisation demandée ?,"6 on, 1 off","6 active, 1 coupée",,follows the announced switch-off and switch-on in one log,suit la coupure et la remise annoncées sur un relevé
+DA,18DADAF1,0186,1,probable,2,Air conditioning system running (cooling or heating)?,Conditionnement d'air en marche (froid ou chaud) ?,"6 on, 1 off","6 active, 1 coupée",,"same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established ; also takes the running value with the car off in one log, unexplained","mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi ; prend aussi la valeur de marche voiture éteinte dans un relevé, inexpliqué"
 DA,18DADAF1,0187,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0189,2,unknown,,,,,,,,
 DA,18DADAF1,018A,4,unknown,,,,,,,,
@@ -582,7 +582,7 @@ DA,18DADAF1,018B,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,018C,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,018D,2,unknown,,,,,,,,
 DA,18DADAF1,018E,2,unknown,,,,,,,all 0xFF,tout à 0xFF
-DA,18DADAF1,018F,1,probable,2,Air conditioning requested?,Climatisation demandée ?,"6 on, 1 off","6 active, 1 coupée",,follows the announced switch-off and switch-on in one log,suit la coupure et la remise annoncées sur un relevé
+DA,18DADAF1,018F,1,probable,2,Air conditioning system running (cooling or heating)?,Conditionnement d'air en marche (froid ou chaud) ?,"6 on, 1 off","6 active, 1 coupée",,"same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established ; also takes the running value with the car off in one log, unexplained","mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi ; prend aussi la valeur de marche voiture éteinte dans un relevé, inexpliqué"
 DA,18DADAF1,0190,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0191,1,unknown,,,,,,,,
 DA,18DADAF1,0192,1,unknown,,,,,,,,
@@ -601,7 +601,7 @@ DA,18DADAF1,019E,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,019F,2,probable,2,Longitudinal acceleration?,Accélération longitudinale ?,"raw, centred near 10240","raw, centré vers 10240",,correlation of 0.86 with the brake ECU acceleration,"corrélation de 0,86 avec l'accélération du calculateur de frein"
 DA,18DADAF1,01A1,2,probable,1,Follows the pack voltage,Suit la tension du pack,raw,raw,,"correlation of 0.975 with 2202C1, scale not understood","corrélation de 0,975 avec 2202C1, échelle non comprise"
 DA,18DADAF1,01A2,4,unknown,,,,,,,,
-DA,18DADAF1,01A3,1,unknown,,,,,,,,
+DA,18DADAF1,01A3,1,unknown,,,,,,,"slow, narrow range ; not a temperature with an offset of 40","lent, plage étroite ; pas une température avec un décalage de 40"
 DA,18DADAF1,01A4,1,unknown,,,,,,,,
 DA,18DADAF1,01A5,1,unknown,,,,,,,,
 DA,18DADAF1,01A6,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -627,7 +627,7 @@ DA,18DADAF1,01B9,1,identified,5,"Displayed state of charge (%, integer)","État 
 DA,18DADAF1,01BA,1,identified,4,Ready to drive,Prêt à rouler,"1 ready, 0 otherwise","1 prêt, 0 sinon",,switches together with 22012C ; 220319 is also 1 while charging,bascule avec 22012C ; 220319 vaut aussi 1 en charge
 DA,18DADAF1,01BE,2,unknown,,,,,,,,
 DA,18DADAF1,01BF,2,unknown,,,,,,,,
-DA,18DADAF1,01C2,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,01C2,1,probable,3,Power state,État d'alimentation,"1 ready to drive, 2 off, 0 ignition on without ready","1 prête à rouler, 2 éteinte, 0 contact mis sans être prête",,"follows 22E16A and 220193 through repeated off, ignition and ready cycles in two logs","suit 22E16A et 220193 sur des cycles répétés éteinte, contact, prête dans deux relevés"
 DA,18DADAF1,01C3,1,unknown,,,,,,,,
 DA,18DADAF1,01C4,4,unknown,,,,,,,,
 DA,18DADAF1,01C5,20,unknown,,,,,,,table or structure,table ou structure
@@ -668,11 +668,11 @@ DA,18DADAF1,01EB,2,identified,4,"Accelerator pedal, track 1 (raw, mV?)","Pédale
 DA,18DADAF1,01EC,2,identified,4,"Accelerator pedal, track 2 (raw, mV?)","Pédale d'accélérateur, piste 2 (brut, mV ?)",raw,raw,,half of track 1 (r > 0.999),"vaut la moitié de la piste 1 (r > 0,999)"
 DA,18DADAF1,01ED,2,unknown,,,,,,,,
 DA,18DADAF1,01EE,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,01EF,1,unknown,,,,,,,,
+DA,18DADAF1,01EF,1,probable,3,Ignition on without ready,Contact mis sans être prête,"3 in that state, 0 otherwise","3 dans cet état, 0 sinon",,follows 22E16A and 220193 in two logs,suit 22E16A et 220193 dans deux relevés
 DA,18DADAF1,01F0,2,identified,5,Vehicle speed (km/h),Vitesse véhicule (km/h),raw/100,raw/100,,matches the brake ECU speed (slope within 1 % of unity),concorde avec la vitesse du calculateur de frein (pente à moins de 1 % de l'unité)
 DA,18DADAF1,01F3,1,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"0 released, 1 pressed","0 relâchée, 1 enfoncée",,every announced press found in four logs,tous les appuis annoncés retrouvés sur quatre relevés
 DA,18DADAF1,01F5,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,01FA,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,01FA,1,probable,3,Accelerator pedal at end of travel,Pédale d'accélérateur en fin de course,"1 at full travel, 0 otherwise","1 en fin de course, 0 sinon",,follows the announced actions in two logs,suit les actions annoncées dans deux relevés
 DA,18DADAF1,01FB,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0204,1,unknown,,,,,,,,
 DA,18DADAF1,0205,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -703,26 +703,26 @@ DA,18DADAF1,024A,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,0256,1,identified,4,Combined state: ready to drive or charging,État combiné : prêt à rouler ou charge,"170 ready to drive, 85 AC charge, 43 DC fast charge, 0 otherwise","170 prêt à rouler, 85 charge alternative, 43 charge rapide, 0 sinon",,switches together with 22012C and in both charge types,bascule avec 22012C et dans les deux types de charge
 DA,18DADAF1,0257,4,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0258,2,unknown,,,,,,,,
-DA,18DADAF1,0259,1,unknown,,,,,,,,
+DA,18DADAF1,0259,1,probable,1,12 V network voltage?,Tension du réseau 12 V ?,raw / 4 ?,brut / 4 ?,,"falls by one step under a heavy 12 V load, in one log","baisse d'un pas sous forte charge 12 V, dans un relevé"
 DA,18DADAF1,025D,4,unknown,,,,,,,,
 DA,18DADAF1,025E,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,025F,1,unknown,,,,,,,,
 DA,18DADAF1,0261,1,unknown,,,,,,,,
 DA,18DADAF1,0262,4,unknown,,,,,,,all 0xFF,tout à 0xFF
 DA,18DADAF1,0264,1,unknown,,,,,,,,
-DA,18DADAF1,0265,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
+DA,18DADAF1,0265,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
 DA,18DADAF1,0266,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0267,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0269,4,unknown,,,,,,,,
 DA,18DADAF1,026A,1,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"1 released, 4 pressed","1 relâchée, 4 enfoncée",,same instants as 2201F3 (agreement above 96 %),mêmes instants que 2201F3 (accord supérieur à 96 %)
 DA,18DADAF1,026B,1,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"0 released, 1 pressed","0 relâchée, 1 enfoncée",,every announced press found in four logs,tous les appuis annoncés retrouvés sur quatre relevés
 DA,18DADAF1,026C,2,unknown,,,,,,,,
-DA,18DADAF1,026D,1,unknown,,,,,,,,
+DA,18DADAF1,026D,1,unknown,,,,,,,"toggles during climate actions without a clear link, in three logs","bascule pendant les actions sur la climatisation sans lien net, dans trois relevés"
 DA,18DADAF1,026E,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,026F,2,identified,4,State of charge (%),État de charge (%),raw x 100 / 65535,raw x 100 / 65535,,"matches the Mode 01 state of charge within one point, like 22F45B","concorde avec l'état de charge du Mode 01 à un point près, comme 22F45B"
 DA,18DADAF1,0270,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0271,1,unknown,,,,,,,,
-DA,18DADAF1,0272,1,unknown,,,,,,,,
+DA,18DADAF1,0272,1,probable,3,Not ready to drive,Pas prête à rouler,"1 ready, 3 otherwise","1 prête, 3 sinon",,follows 220193 in two logs,suit 220193 dans deux relevés
 DA,18DADAF1,0273,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0274,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0275,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -745,20 +745,20 @@ DA,18DADAF1,028D,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,0291,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0292,1,unknown,,,,,,,,
 DA,18DADAF1,0293,1,unknown,,,,,,,,
-DA,18DADAF1,0295,1,probable,3,Accelerator pedal released,Accélérateur relâché,"1 foot off the pedal, 0 otherwise","1 pied levé, 0 sinon",,agrees 95 % of the time with the pedal at rest,accord de 95 % avec la pédale au repos
+DA,18DADAF1,0295,1,probable,4,Accelerator pedal released,Accélérateur relâché,"1 foot off the pedal, 0 otherwise","1 pied levé, 0 sinon",,opposite of the pedal read on 22F449 in three logs,opposé de la pédale lue sur 22F449 dans trois relevés
 DA,18DADAF1,0296,1,identified,5,Parking brake applied,Frein de parking serré,"1 applied, 0 released","1 serré, 0 desserré",,every announced apply and release found in four logs,serrages et desserrages annoncés retrouvés sur quatre relevés
-DA,18DADAF1,0299,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,0299,1,probable,3,Powertrain response setting,Réglage de réponse du groupe motopropulseur,"0 normal, 1 eco, 2 sport","0 normale, 1 éco, 2 sport",,"follows the powertrain response chosen in the custom drive mode, not the drive mode itself ; follows the announced actions in two logs","suit la réponse moteur choisie dans le mode de conduite personnalisé, pas le mode lui-même ; suit les actions annoncées dans deux relevés"
 DA,18DADAF1,029D,2,unknown,,,,,,,,
 DA,18DADAF1,029E,2,unknown,,,,,,,,
-DA,18DADAF1,029F,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,029F,1,probable,3,Driver demand from the accelerator (%),Demande du conducteur à l'accélérateur (%),"raw, 0 at rest to 100 at full travel","brut, 0 au repos à 100 en fin de course",,"rises faster than pedal travel at mid-stroke, so probably taken after the pedal map ; follows the announced actions in two logs","monte plus vite que la course de la pédale à mi-course, donc sans doute pris après la loi de pédale ; suit les actions annoncées dans deux relevés"
 DA,18DADAF1,02A1,2,unknown,,,,,,,,
 DA,18DADAF1,02A2,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,02A3,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,02A6,1,unknown,,,,,,,,
 DA,18DADAF1,02A7,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,02A8,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,02A9,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,02AA,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,02A8,1,probable,3,Accelerator pedal travel,Course de la pédale d'accélérateur,"raw, 0 at rest to about 250 at full travel","brut, 0 au repos à environ 250 en fin de course",,proportional to pedal travel ; follows the announced actions in two logs,proportionnel à la course de la pédale ; suit les actions annoncées dans deux relevés
+DA,18DADAF1,02A9,1,probable,3,"Accelerator pedal travel, second track","Course de la pédale d'accélérateur, seconde piste","raw, 0 at rest to 255 at full travel","brut, 0 au repos à 255 en fin de course",,proportional to pedal travel ; follows the announced actions in two logs,proportionnel à la course de la pédale ; suit les actions annoncées dans deux relevés
+DA,18DADAF1,02AA,1,probable,2,"Accelerator pedal, other scale","Pédale d'accélérateur, autre échelle","raw, 0 at rest to 255 at full travel","brut, 0 au repos à 255 en fin de course",,follows the pedal but not proportionally to 2202A8 ; follows the announced actions in two logs,suit la pédale mais pas proportionnellement à 2202A8 ; suit les actions annoncées dans deux relevés
 DA,18DADAF1,02B8,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,02BD,2,unknown,,,,,,,,
 DA,18DADAF1,02BE,2,identified,5,Minimum cell voltage (V),Tension cellule mini (V),raw/100 [V],raw/100 [V],0x0186 -> 3.9 V,"changes between two reads ; equal to the pack voltage divided by 92, within a few mV","varie entre deux lectures ; égales à la tension du pack divisée par 92, à quelques mV près"
@@ -768,7 +768,7 @@ DA,18DADAF1,02C2,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,02C3,1,unknown,,,,,,,,
 DA,18DADAF1,02C4,1,unknown,,,,,,,,
 DA,18DADAF1,02C5,1,identified,4,Ignition on,Contact mis,"1 on, 0 off","1 mis, 0 coupé",,ignition on and off found in two logs,mise et coupure du contact retrouvées sur deux relevés
-DA,18DADAF1,02C6,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,02C6,1,probable,3,Speed limiter armed,Limiteur de vitesse armé,"1 armed, 0 off","1 armé, 0 coupé",,changes together with 22032C ; follows the announced actions in two logs,change en même temps que 22032C ; suit les actions annoncées dans deux relevés
 DA,18DADAF1,02C7,1,unknown,,,,,,,,
 DA,18DADAF1,02C8,1,unknown,,,,,,,,
 DA,18DADAF1,02CA,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -776,15 +776,15 @@ DA,18DADAF1,02CC,1,unknown,,,,,,,,
 DA,18DADAF1,02CD,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,02CE,1,unknown,,,,,,,,
 DA,18DADAF1,02CF,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,02D2,1,probable,3,Hazard lights on,Feux de détresse allumés,"1 on, 0 off","1 allumés, 0 éteints",,"two occurrences, confirmed by the owner","deux occurrences, confirmées par le propriétaire"
-DA,18DADAF1,02D3,1,unknown,,,,,,,,
+DA,18DADAF1,02D2,1,probable,4,Hazard lights on,Feux de détresse allumés,"1 on, 0 off","1 allumés, 0 éteints",,follows the announced hazard lights in three logs,suit les feux de détresse annoncés dans trois relevés
+DA,18DADAF1,02D3,1,probable,3,"Power state, other coding","État d'alimentation, autre codage","6 ready to drive, 2 off, 3 ignition on without ready","6 prête à rouler, 2 éteinte, 3 contact mis sans être prête",,"follows 22E16A and 220193 through repeated off, ignition and ready cycles in two logs","suit 22E16A et 220193 sur des cycles répétés éteinte, contact, prête dans deux relevés"
 DA,18DADAF1,02D4,1,unknown,,,,,,,,
 DA,18DADAF1,02D5,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0317,1,unknown,,,,,,,,
 DA,18DADAF1,0318,1,unknown,,,,,,,,
 DA,18DADAF1,0319,1,identified,4,Ready to drive,Prêt à rouler,"1 ready, 0 otherwise","1 prêt, 0 sinon",,switches together with 22012C ; 220319 is also 1 while charging,bascule avec 22012C ; 220319 vaut aussi 1 en charge
 DA,18DADAF1,031A,1,unknown,,,,,,,,
-DA,18DADAF1,031E,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,031E,1,probable,3,Driver seat belt unfastened,Ceinture du conducteur détachée,"1 unfastened, 0 fastened","1 détachée, 0 bouclée",,"does not react to the door alone ; another value seen once with the door open, belt state not recorded ; follows the announced actions in two logs","ne réagit pas à la porte seule ; une autre valeur vue une fois porte ouverte, état de la ceinture non noté ; suit les actions annoncées dans deux relevés"
 DA,18DADAF1,0323,2,unknown,,,,,,,,
 DA,18DADAF1,0324,1,probable,1,Temperature (°C),Température (°C),raw-40,raw-40,,"value within the plausible range for this quantity during the scan, no other evidence","valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve"
 DA,18DADAF1,0325,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -794,10 +794,10 @@ DA,18DADAF1,0328,1,unknown,,,,,,,,
 DA,18DADAF1,0329,1,unknown,,,,,,,,
 DA,18DADAF1,032A,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,032B,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,032C,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,032D,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
-DA,18DADAF1,032E,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
-DA,18DADAF1,032F,1,probable,2,Bit field: brake and selector,Champ de bits : frein et sélecteur,raw,raw,,"values 1, 5, 16, 17, 20, 21 depending on brake and selector","valeurs 1, 5, 16, 17, 20, 21 selon le frein et le sélecteur"
+DA,18DADAF1,032C,1,probable,3,"Speed limiter armed, other coding","Limiteur de vitesse armé, autre codage","2 armed, 0 off","2 armé, 0 coupé",,changes together with 2202C6 ; follows the announced actions in two logs,change en même temps que 2202C6 ; suit les actions annoncées dans deux relevés
+DA,18DADAF1,032D,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
+DA,18DADAF1,032E,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
+DA,18DADAF1,032F,1,probable,3,"Bit field: neutral, brake pedal, cruise control or limiter","Champ de bits : neutre, pédale de frein, régulateur ou limiteur","bit 4 = selector in N, bit 2 = brake pedal pressed, bit 0 = cruise control or speed limiter armed","bit 4 = sélecteur en N, bit 2 = pédale de frein enfoncée, bit 0 = régulateur ou limiteur de vitesse armé",,"replaces the earlier reading ""brake and selector"" ; follows the announced actions in two logs",remplace la lecture antérieure « frein et sélecteur » ; suit les actions annoncées dans deux relevés
 DA,18DADAF1,0330,1,probable,4,Bit field: parking brake and reverse,Champ de bits : frein de parking et marche arrière,"value 16 = parking brake applied, value 2 = R","valeur 16 = frein de parking serré, valeur 2 = R",,follows 220296 and 220215,suit 220296 et 220215
 DA,18DADAF1,0331,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0332,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -806,7 +806,7 @@ DA,18DADAF1,0334,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,0335,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0336,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0337,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,0338,1,unknown,,,,,,,,
+DA,18DADAF1,0338,1,probable,3,Cruise control armed,Régulateur de vitesse armé,"3 armed, 0 off","3 armé, 0 coupé",,another value appears briefly when the car becomes ready ; follows the announced actions in two logs,une autre valeur apparaît brièvement quand la voiture devient prête ; suit les actions annoncées dans deux relevés
 DA,18DADAF1,0339,2,unknown,,,,,,,,
 DA,18DADAF1,033A,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,033B,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -823,7 +823,7 @@ DA,18DADAF1,0346,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,0347,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0348,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0349,1,identified,4,Ready to drive,Prêt à rouler,"2 ready, 0 otherwise","2 prêt, 0 sinon",,switches together with 22012C,bascule avec 22012C
-DA,18DADAF1,034C,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,034C,1,probable,3,Driver door open,Porte conducteur ouverte,"1 open, 0 closed","1 ouverte, 0 fermée",,follows the announced actions in two logs,suit les actions annoncées dans deux relevés
 DA,18DADAF1,034D,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,034F,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0355,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -866,7 +866,7 @@ DA,18DADAF1,0382,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,0383,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0384,1,unknown,,,,,,,,
 DA,18DADAF1,0385,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,0386,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,0386,1,probable,1,Transient event of the driver-assistance control,Évènement fugitif de la commande des aides à la conduite,"0, non-zero during one read cycle","0, non nul pendant un cycle de lecture",,"non-zero for one cycle when cruise control or the limiter is switched, in two logs","non nul pendant un cycle quand le régulateur ou le limiteur est manœuvré, dans deux relevés"
 DA,18DADAF1,0387,1,unknown,,,,,,,,
 DA,18DADAF1,0388,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0389,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -878,7 +878,7 @@ DA,18DADAF1,038F,2,unknown,,,,,,,,
 DA,18DADAF1,0390,2,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"0 released, 36864 pressed (32768 and 45056 transient)","0 relâchée, 36864 enfoncée (32768 et 45056 transitoires)",,same instants as 2201F3 ; another value while charging with ignition off,mêmes instants que 2201F3 ; autre valeur en charge contact coupé
 DA,18DADAF1,0391,2,unknown,,,,,,,,
 DA,18DADAF1,0392,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,0393,2,unknown,,,,,,,,
+DA,18DADAF1,0393,2,probable,3,"Bit field: accelerator end of travel, speed limiter","Champ de bits : fin de course de l'accélérateur, limiteur de vitesse","bit 10 = pedal at end of travel, bit 11 = speed limiter armed","bit 10 = pédale en fin de course, bit 11 = limiteur de vitesse armé",,the other bits did not change ; follows the announced actions in two logs,les autres bits n'ont pas changé ; suit les actions annoncées dans deux relevés
 DA,18DADAF1,0394,2,unknown,,,,,,,,
 DA,18DADAF1,0395,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0396,2,unknown,,,,,,,all 0xFF,tout à 0xFF
@@ -898,12 +898,12 @@ DA,18DADAF1,03DD,42,unknown,,,,,,,table or structure,table ou structure
 DA,18DADAF1,03DE,84,unknown,,,,,,,table or structure,table ou structure
 DA,18DADAF1,03DF,84,unknown,,,,,,,table or structure,table ou structure
 DA,18DADAF1,03E1,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,03E2,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
-DA,18DADAF1,03E3,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
-DA,18DADAF1,03E4,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
+DA,18DADAF1,03E2,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
+DA,18DADAF1,03E3,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
+DA,18DADAF1,03E4,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
 DA,18DADAF1,03E5,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03E6,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,03E7,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
+DA,18DADAF1,03E7,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
 DA,18DADAF1,03E8,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03E9,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03EA,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -914,7 +914,7 @@ DA,18DADAF1,03EE,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,03EF,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03F0,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03F1,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,03F2,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,03F2,1,probable,1,Transient event of the driver-assistance control,Évènement fugitif de la commande des aides à la conduite,"0, non-zero during one read cycle","0, non nul pendant un cycle de lecture",,"non-zero for one cycle when cruise control or the limiter is switched, in two logs","non nul pendant un cycle quand le régulateur ou le limiteur est manœuvré, dans deux relevés"
 DA,18DADAF1,03F3,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03F4,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03F5,1,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"1 released, 4 pressed","1 relâchée, 4 enfoncée",,same instants as 2201F3 (agreement above 96 %),mêmes instants que 2201F3 (accord supérieur à 96 %)
@@ -922,20 +922,20 @@ DA,18DADAF1,03F6,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,03F7,1,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"1 released, 2 pressed","1 relâchée, 2 enfoncée",,same instants as 2201F3,mêmes instants que 2201F3
 DA,18DADAF1,03F8,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03F9,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,03FA,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
+DA,18DADAF1,03FA,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
 DA,18DADAF1,03FB,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03FC,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03FD,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03FE,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,03FF,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,0401,1,probable,2,Air conditioning running?,Climatisation en fonctionnement ?,"40 on, 10 off","40 active, 10 coupée",,"follows the announced switch-off and switch-on, and the ignition","suit la coupure et la remise annoncées, et le contact"
+DA,18DADAF1,0401,1,probable,2,Air conditioning system running (cooling or heating)?,Conditionnement d'air en marche (froid ou chaud) ?,"40 on, 10 off","40 active, 10 coupée",,"same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established","mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi"
 DA,18DADAF1,0402,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0403,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0404,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0405,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0406,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0407,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,0408,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
+DA,18DADAF1,0408,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
 DA,18DADAF1,0409,46,unknown,,,,,,,table or structure,table ou structure
 DA,18DADAF1,040A,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,040B,1,unknown,,,,,,,,
@@ -963,18 +963,18 @@ DA,18DADAF1,043D,4,unknown,,,,,,,,
 DA,18DADAF1,043E,4,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,043F,4,unknown,,,,,,,,
 DA,18DADAF1,0441,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,0442,1,unknown,,,,,,,,
+DA,18DADAF1,0442,1,probable,3,"Powertrain response setting, other coding","Réglage de réponse du groupe motopropulseur, autre codage","1 normal, 3 eco, 2 sport","1 normale, 3 éco, 2 sport",,changes together with 220299 ; follows the announced actions in two logs,change en même temps que 220299 ; suit les actions annoncées dans deux relevés
 DA,18DADAF1,0445,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,0447,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,045F,2,unknown,,,,,,,,
-DA,18DADAF1,1086,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,1086,1,probable,3,"Not ready to drive, other coding","Pas prête à rouler, autre codage","1 ready, 2 otherwise, 0 briefly during a transition","1 prête, 2 sinon, 0 brièvement pendant une transition",,follows 220193 in two logs,suit 220193 dans deux relevés
 DA,18DADAF1,1087,2,unknown,,,,,,,all 0xFF,tout à 0xFF
 DA,18DADAF1,10D4,2,probable,1,Driving-related threshold or setpoint,Seuil ou consigne lié au roulage,raw,raw,,"one level at standstill, a higher one while driving, an intermediate one while charging","un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge"
 DA,18DADAF1,1153,2,probable,1,Follows the pack voltage,Suit la tension du pack,raw,raw,,"correlation of 0.975 with 2202C1, scale not understood","corrélation de 0,975 avec 2202C1, échelle non comprise"
 DA,18DADAF1,11C8,2,identified,5,Vehicle speed (km/h),Vitesse véhicule (km/h),raw/10,raw/10,,matches the brake ECU speed (slope within 1 % of unity),concorde avec la vitesse du calculateur de frein (pente à moins de 1 % de l'unité)
 DA,18DADAF1,11CD,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,11F4,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,123F,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
+DA,18DADAF1,123F,1,probable,1,Heating request?,Demande de chauffage ?,raw,brut,,"non-zero with heating at maximum in one log, and once without an announced action","non nul chauffage au maximum dans un relevé, et une fois sans action annoncée"
 DA,18DADAF1,1243,4,unknown,,,,,,,,
 DA,18DADAF1,1244,4,unknown,,,,,,,,
 DA,18DADAF1,1245,4,unknown,,,,,,,,
@@ -1031,7 +1031,7 @@ DA,18DADAF1,306E,40,probable,4,History of the last 10 charges: odometer (km),His
 DA,18DADAF1,306F,10,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3070,40,probable,4,"History of the last 10 charges: end time (min, absolute time)","Historique des 10 dernières charges : heure de fin (min, temps absolu)",10 x 4 bytes,10 x 4 octets,,end minus start equals the duration read in 3064,fin - début = durée lue en 3064
 DA,18DADAF1,3071,1,unknown,,,,,,,,
-DA,18DADAF1,3072,1,probable,2,Air conditioning running?,Climatisation en fonctionnement ?,"245 on, 25 off","245 active, 25 coupée",,follows 220401,suit 220401
+DA,18DADAF1,3072,1,probable,2,Air conditioning system running (cooling or heating)?,Conditionnement d'air en marche (froid ou chaud) ?,"245 on, 25 off","245 active, 25 coupée",,"same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established","mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi"
 DA,18DADAF1,3073,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3074,1,unknown,,,,,,,,
 DA,18DADAF1,3075,2,probable,1,Charge-related quantity,Grandeur liée à la charge,raw,raw,,"non-zero during both charges, not interpreted","valeur non nulle pendant les deux charges, non interprétée"
@@ -1051,11 +1051,11 @@ DA,18DADAF1,3083,1,probable,3,Charging in progress,Charge en cours,"1 while char
 DA,18DADAF1,3084,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3085,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3086,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,3087,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
+DA,18DADAF1,3087,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
 DA,18DADAF1,3088,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,3089,1,probable,3,Charging in progress,Charge en cours,"1 while charging, 0 otherwise","1 en charge, 0 sinon",,"1 during a DC fast charge and an AC charge, 0 in every other log","1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés"
 DA,18DADAF1,308A,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,308B,1,probable,1,State specific to AC charging or to ignition off,État propre à la charge alternative ou au contact coupé,raw,raw,,changes only during AC charging with ignition off ; needs a log with ignition off and no charge to tell the two apart,change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge
+DA,18DADAF1,308B,1,probable,2,State specific to AC charging,État propre à la charge alternative,raw,raw,,"changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading","ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé »"
 DA,18DADAF1,308C,1,probable,1,Driving-related threshold or setpoint,Seuil ou consigne lié au roulage,raw,raw,,"one level at standstill, a higher one while driving, an intermediate one while charging","un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge"
 DA,18DADAF1,308D,10,unknown,,,,,,,table or structure,table ou structure
 DA,18DADAF1,308E,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
@@ -1077,13 +1077,13 @@ DA,18DADAF1,309E,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,309F,1,unknown,,,,,,,,
 DA,18DADAF1,30A2,1,probable,1,Charge-related quantity,Grandeur liée à la charge,raw,raw,,"non-zero during both charges, not interpreted","valeur non nulle pendant les deux charges, non interprétée"
 DA,18DADAF1,30A3,1,probable,1,AC-side charge quantity,Grandeur du côté alternatif de la charge,raw,raw,,non-zero during AC charging only ; 223052 does not equal the AC current limit read on the charger,non nul en charge alternative seulement ; 223052 ne vaut pas la limite de courant alternatif lue sur le chargeur
-DA,18DADAF1,30A4,1,unknown,,,,,,,,
+DA,18DADAF1,30A4,1,probable,3,Central locking,Verrouillage centralisé,"1 locked, 0 unlocked","1 verrouillé, 0 déverrouillé",,follows announced locking in two logs ; also 1 for a moment when the driver door opens,suit le verrouillage annoncé dans deux relevés ; vaut aussi 1 un instant à l'ouverture de la porte conducteur
 DA,18DADAF1,30A5,2,unknown,,,,,,,,
 DA,18DADAF1,30AE,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,30AF,4,unknown,,,,,,,,
 DA,18DADAF1,30B0,4,unknown,,,,,,,,
 DA,18DADAF1,30B1,4,unknown,,,,,,,,
-DA,18DADAF1,30B2,1,unknown,,,,,,,,
+DA,18DADAF1,30B2,1,unknown,,,,,,,"slow, narrow range ; not a temperature with an offset of 40","lent, plage étroite ; pas une température avec un décalage de 40"
 DA,18DADAF1,30B3,1,probable,1,Temperature (°C),Température (°C),raw-40 [°C],raw-40 [°C],0x3C -> 20 °C,"group 30B3 to 30B6, in a plausible temperature range","groupe 30B3 à 30B6, dans une plage de température plausible"
 DA,18DADAF1,30B4,1,probable,1,Temperature (°C),Température (°C),raw-40 [°C],raw-40 [°C],0x3C -> 20 °C,"group 30B3 to 30B6, in a plausible temperature range","groupe 30B3 à 30B6, dans une plage de température plausible"
 DA,18DADAF1,30B5,1,unknown,,,,,,,,
@@ -1091,7 +1091,7 @@ DA,18DADAF1,30B6,1,probable,1,Temperature (°C),Température (°C),raw-40 [°C],
 DA,18DADAF1,30B7,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,30B8,1,unknown,,,,,,,,
 DA,18DADAF1,30B9,1,unknown,,,,,,,,
-DA,18DADAF1,30BA,1,unknown,,,,,,,,
+DA,18DADAF1,30BA,1,probable,1,12 V network voltage?,Tension du réseau 12 V ?,raw / 4 ?,brut / 4 ?,,same behaviour as 220259,même comportement que 220259
 DA,18DADAF1,30BB,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,30BC,1,probable,1,Driving-related threshold or setpoint,Seuil ou consigne lié au roulage,raw,raw,,"one level at standstill, a higher one while driving, an intermediate one while charging","un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge"
 DA,18DADAF1,30BD,16,unknown,,,,,,,table or structure,table ou structure
@@ -1117,7 +1117,7 @@ DA,18DADAF1,30E2,4,identified,4,Time counter (s),Compteur de temps (s),"raw, lar
 DA,18DADAF1,30E3,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,30E4,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,30E5,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,30EE,1,unknown,,,,,,,,
+DA,18DADAF1,30EE,1,probable,3,"Not ready to drive, other coding","Pas prête à rouler, autre codage","30 ready, 35 otherwise","30 prête, 35 sinon",,follows 220193 in two logs,suit 220193 dans deux relevés
 DA,18DADAF1,30EF,1,unknown,,,,,,,,
 DA,18DADAF1,30F0,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,30F1,1,unknown,,,,,,,,
@@ -1290,7 +1290,7 @@ DA,18DADAF1,31C4,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,31CB,1,unknown,,,,,,,,
 DA,18DADAF1,31CE,2,unknown,,,,,,,,
 DA,18DADAF1,31D0,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,31D2,1,unknown,,,,,,,,
+DA,18DADAF1,31D2,1,probable,2,State related to the driver seat belt,État lié à la ceinture du conducteur,"2 at rest, 1 around belt actions","2 au repos, 1 autour des actions sur la ceinture",,changed once without 22031E changing,a changé une fois sans que 22031E change
 DA,18DADAF1,31D3,4,unknown,,,,,,,,
 DA,18DADAF1,31D4,4,unknown,,,,,,,,
 DA,18DADAF1,31D5,4,unknown,,,,,,,,
@@ -1372,7 +1372,7 @@ DA,18DADAF1,E10A,2,unknown,,,,,,,,
 DA,18DADAF1,E10B,1,identified,5,Brake pedal pressed,Pédale de frein enfoncée,"0 released, 1 pressed","0 relâchée, 1 enfoncée",,every announced press found in four logs,tous les appuis annoncés retrouvés sur quatre relevés
 DA,18DADAF1,E10D,2,probable,1,Driving-related threshold or setpoint,Seuil ou consigne lié au roulage,raw,raw,,"one level at standstill, a higher one while driving, an intermediate one while charging","un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge"
 DA,18DADAF1,E10E,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,E10F,2,probable,2,Ignition-related state,État lié au contact,"one value at rest, another with ignition on","une valeur au repos, une autre contact mis",,return to their rest value about 30 s after ignition off,reviennent au repos environ 30 s après la coupure du contact
+DA,18DADAF1,E10F,2,probable,3,Ignition-related state,État lié au contact,"one value at rest, another with ignition on","une valeur au repos, une autre contact mis",,"changes about 30 s after ignition off and returns when ignition comes back, in three logs","change environ 30 s après la coupure du contact et revient à la remise du contact, dans trois relevés"
 DA,18DADAF1,E110,1,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,E111,2,unknown,,,,,,,,
 DA,18DADAF1,E112,1,unknown,,,,,,,,
@@ -1398,7 +1398,7 @@ DA,18DADAF1,E131,2,unknown,,,,,,,,
 DA,18DADAF1,E132,2,unknown,,,,,,,,
 DA,18DADAF1,E133,2,unknown,,,,,,,,
 DA,18DADAF1,E137,3,unknown,,,,,,,"truncated response, to be read again","réponse tronquée, à relire"
-DA,18DADAF1,E138,1,probable,2,Ignition-related state,État lié au contact,"one value at rest, another with ignition on","une valeur au repos, une autre contact mis",,return to their rest value about 30 s after ignition off,reviennent au repos environ 30 s après la coupure du contact
+DA,18DADAF1,E138,1,probable,3,Ignition-related state,État lié au contact,"one value at rest, another with ignition on","une valeur au repos, une autre contact mis",,"changes about 30 s after ignition off and returns when ignition comes back, in three logs","change environ 30 s après la coupure du contact et revient à la remise du contact, dans trois relevés"
 DA,18DADAF1,E139,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,E13A,1,unknown,,,,,,,,
 DA,18DADAF1,E13B,4,unknown,,,,,,,changes between two reads,varie entre deux lectures
@@ -1429,7 +1429,7 @@ DA,18DADAF1,E153,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro a
 DA,18DADAF1,E154,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,E155,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,E156,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
-DA,18DADAF1,E157,2,probable,2,Air conditioning running?,Climatisation en fonctionnement ?,"9599 on, 999 off","9599 active, 999 coupée",,follows 220401,suit 220401
+DA,18DADAF1,E157,2,probable,2,Air conditioning system running (cooling or heating)?,Conditionnement d'air en marche (froid ou chaud) ?,"9599 on, 999 off","9599 active, 999 coupée",,"same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established","mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi"
 DA,18DADAF1,E158,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,E159,2,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt
 DA,18DADAF1,E15A,4,unknown,,,,,,,all zero in the standstill scan,tout à zéro au scan à l'arrêt

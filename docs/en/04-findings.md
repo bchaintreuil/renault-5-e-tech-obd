@@ -12,13 +12,13 @@ No reading from the studied car appears here. Evidence is described in words ("m
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 305 | 34 | 89 | partly (through apps) |
 | `DC` | BMS, second entity | 93 | 56 | 14 | 23 | no |
-| `DA` | Supervisor (HEVC) | 1 040 | 95 | 115 | 830 | yes, seven logs |
+| `DA` | Supervisor (HEVC) | 1 040 | 95 | 142 | 803 | yes, ten logs |
 | `DD` | Charger and DC/DC | 133 | 30 | 53 | 50 | yes, one log (AC charge) |
 | `DF` | Inverter | 663 | 170 | 44 | 449 | no |
 | `2D` | Brake system | 204 | 10 | 154 | 40 | three DIDs used as references |
 | `98` | Second thermal ECU | 82 | 15 | 24 | 43 | no |
 | `D4` | Gateway | 118 | 15 | 14 | 89 | no |
-| Total, 29-bit bus | | 2 761 | 696 | 452 | 1 613 | |
+| Total, 29-bit bus | | 2 761 | 696 | 479 | 1 586 | |
 
 Most "identified" DIDs outside `DA`, `DB` and `DD` are identification data, DID tables or standard mirrors, not measurements. Most "probable" DIDs of `2D` come from a CanZE match with the same length and have not been seen moving.
 
@@ -95,7 +95,14 @@ The most useful ECU and the largest: 1 040 DIDs, about 850 of which stay constan
 - End-of-charge target `502E`; cumulative energy charged `3061`; real SOC `3011` (/ 2).
 - Charge history: `3063` to `3070` hold the last ten charges (start time, duration, odometer in `306E`, and fields not decoded).
 - Converter voltage or setpoint: `012B`, `012D`, `012E`, `0138`.
-- Hazard lights `02D2`; accelerator released `0295`; air conditioning `0186`, `018F`, `0401`, `3072`, `E157` (weak).
+- Hazard lights `02D2`; accelerator released `0295`.
+- Accelerator: pedal travel `02A8`, `02A9`, driver demand `029F`, end of travel `01FA` and bit 10 of `0393`.
+- Cruise control armed `0338`; speed limiter armed `02C6`, `032C` and bit 11 of `0393`; bit 0 of `032F` for either.
+- Power state (off, ignition on without ready, ready): `01C2`, `02D3`, `01EF`, `0272`, `1086`, `30EE`, each with its own coding.
+- Powertrain response setting `0299`, `0442`: they follow the response chosen in the custom drive mode, not the drive mode itself.
+- Driver door `034C`, driver seat belt `031E`, central locking `30A4`.
+- Air conditioning system running `0186`, `018F`, `0401`, `3072`, `E157` (weak): the five change together, with the same values for cold air and hot air.
+- 12 V network load `013C` (weak).
 - Temperatures read as raw - 40 (`304C`, `3093`, `30B3`, `30B4`, `30B6`, `3145`, `501E`, `5025` to `5027`, `0324`): plausible, neither confirmed nor contradicted. Two of them rise during a fast charge.
 
 ### Earlier guesses that live logs contradicted
@@ -107,10 +114,13 @@ Kept here because the same traps will catch others:
 - `30D3` happened to read 92 and was taken for the cell count; it drifts from day to day.
 - `E179`, `E17C`, `E17E`, `0196`, `015D` fell in the 12 V range in one read; none follows the 12 V network.
 - `E14D`, `E150` looked like "vehicle stationary" but agree with it only 85 % of the time.
+- `032F` was read as "brake and selector"; its bits are neutral, brake pedal, and cruise control or limiter armed.
+- `0116` was read as a simple state; it is a bit field in which the brake pedal and an engaged gear each have a bit.
+- Twelve states (`012F`, `0265`, `032D`, `032E`, `03E2` to `03E4`, `03E7`, `03FA`, `0408`, `3087`, `308B`) were described as "AC charging or ignition off"; they stay constant through repeated off, ignition and ready cycles, so they belong to AC charging.
 
 ### Not found on `DA`
 
-Regeneration level, auto hold, seat belt, door locking: no DID follows the announced actions. One Pedal, drive modes and heating were not tried.
+Regeneration level (including One Pedal), auto hold, steering angle, low beams, automatic wipers: no DID follows the announced actions, on the road or at standstill with one action at a time. The drive mode itself was not found either, only the powertrain response setting.
 
 ## Charger and DC/DC `DD`
 

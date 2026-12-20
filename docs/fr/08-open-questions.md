@@ -24,14 +24,14 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 
 ## Décodage
 
-13. **Niveau de régénération, auto hold, One Pedal, modes de conduite :** non trouvés sur le superviseur. Chercher sur le calculateur de frein `2D` (204 DIDs) et du côté 11 bits.
+13. **Niveau de régénération, auto hold, One Pedal, mode de conduite :** non trouvés sur le superviseur, y compris à l'arrêt avec une action à la fois. Chercher sur le calculateur de frein `2D` (204 DIDs) et du côté 11 bits.
 14. **Onduleur `DF`** (663 DIDs, jamais relevé en direct) : régime moteur, couple, courants de phase, températures. Vérifier l'hypothèse des flottants sur la plage `E1xx`.
 15. **Calculateur de frein `2D` :** vitesses de roue, freinage régénératif ou par friction, états du frein de parking, échelle de la vitesse de lacet.
 16. **Chargeur `DD` en charge rapide DC**, et sur une borne triphasée.
-17. **Superviseur contact coupé et hors charge**, pour séparer ce qui dépend du type de charge de ce qui dépend de l'état du contact.
+17. **Superviseur contact coupé et hors charge :** fait à l'arrêt pour les DIDs constants sur un trajet, ce qui a montré que douze états sont propres à la charge alternative. Reste à faire pour les DIDs qui varient sur un trajet.
 18. Historique des charges du superviseur, `3063` à `3070` : plusieurs champs ne sont pas décodés.
 19. Les températures supposées de `DA` et `DD` (brut - 40, ou brut / 10 - 40) : les confirmer face à un changement de température connu.
-20. Chauffage, préconditionnement de l'habitacle, V2L : rien d'observé à ce jour.
+20. Chauffage : cinq DIDs du superviseur changent avec le conditionnement d'air sans distinguer le froid du chaud. Préconditionnement de l'habitacle, V2L : rien d'observé à ce jour.
 
 ## Batterie
 

@@ -24,14 +24,14 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 ## Decoding
 
-13. **Regeneration level, auto hold, One Pedal, drive modes:** not found on the supervisor. Look on the brake ECU `2D` (204 DIDs) and on the 11-bit side.
+13. **Regeneration level, auto hold, One Pedal, drive mode:** not found on the supervisor, including at standstill with one action at a time. Look on the brake ECU `2D` (204 DIDs) and on the 11-bit side.
 14. **Inverter `DF`** (663 DIDs, never live-logged): motor speed, torque, phase currents, temperatures. Check the float hypothesis on the `E1xx` range.
 15. **Brake ECU `2D`:** wheel speeds, regenerative versus friction braking, parking brake states, yaw-rate scale.
 16. **Charger `DD` in DC fast charge**, and on a three-phase station.
-17. **Supervisor with ignition off and no charge**, to separate what depends on the charge type from what depends on the ignition state.
+17. **Supervisor with ignition off and no charge:** done at standstill for the DIDs that are constant on a trip, which showed twelve states to be specific to AC charging. Still to do for the DIDs that vary on a trip.
 18. Supervisor charge history `3063` to `3070`: several fields are not decoded.
 19. The supposed temperatures of `DA` and `DD` (raw - 40, or raw / 10 - 40): confirm against a known temperature change.
-20. Heating, cabin preconditioning, V2L: nothing observed yet.
+20. Heating: five supervisor DIDs change with the air conditioning system without telling cooling from heating. Cabin preconditioning, V2L: nothing observed yet.
 
 ## Battery
 
