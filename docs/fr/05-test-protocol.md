@@ -101,6 +101,7 @@ Le courant multiplié par la tension donne la puissance électrique, repère pri
 
 Les relevés OBD ne valent que par ce à quoi on les compare.
 
+- Pour chaque relevé : les références logicielles des calculateurs lus (`F188`, `F194`, `F195`, `F1A0`). Une mise à jour logicielle peut changer ce que renvoie un DID, donc un décodage est lié au niveau de logiciel sur lequel il a été observé. Garder les références à côté du relevé ; elles décrivent le niveau de logiciel, pas la voiture.
 - À l'arrêt, pour chaque état : heure à la seconde (horloge du téléphone qui enregistre), état de charge et autonomie affichés, kilométrage, température extérieure, état précis (branchée ou non, prête ou non, sélecteur, mode de conduite, niveau de régénération, consommateurs allumés), et en charge la puissance affichée par la borne ou la voiture.
 - Sur route, ne rien écrire. Annoncer chaque manœuvre à voix haute (« palier 90 », « lever de pied niveau 2 ») dans un dictaphone ou une vidéo du tableau de bord ; la bande son sert de carnet.
 - Synchronisation : à l'arrêt, avant de partir, donner trois appuis francs sur la pédale de frein à une seconde d'intervalle. Ils se retrouvent dans les DIDs de frein et dans l'enregistrement, et donnent le décalage entre les annonces et l'horloge des données.

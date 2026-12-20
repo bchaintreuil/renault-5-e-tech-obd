@@ -101,6 +101,7 @@ Current times voltage gives the electrical power, the main reference for finding
 
 OBD recordings are only worth what they are compared with.
 
+- For every recording: the software references of the ECUs it reads (`F188`, `F194`, `F195`, `F1A0`). A software update can change what a DID returns, so a decoding is tied to the software level it was observed on. Keep the references next to the recording; they describe the software level, not the car.
 - At standstill, for each state: time to the second (clock of the phone that records), displayed state of charge and range, odometer, outside temperature, exact state (plugged or not, ready or not, selector, drive mode, regeneration level, consumers on), and while charging the power shown by the station or the car.
 - On the road, write nothing. Announce each manoeuvre aloud ("plateau 90", "lift-off level 2") into a voice recorder or a dashboard video; the sound track is the notebook.
 - Synchronisation: at standstill, before leaving, give three firm presses on the brake pedal one second apart. They are found in the brake DIDs and in the recording, and give the offset between the announcements and the data clock.
