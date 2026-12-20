@@ -35,7 +35,7 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 
 ## Batterie
 
-21. Tension du pack à 100 %, pour fixer la tension maximale par cellule. Quel DID porte l'état de charge affiché en haut de plage ? À la fin d'une charge arrêtée à sa cible, le tableau de bord et la borne affichaient la valeur cible alors que l'état de charge utilisateur du BMS valait environ un point de moins.
+21. Tension du pack à 100 %, pour fixer la tension maximale par cellule. Quel DID porte l'état de charge affiché ? Sur huit relevés le tableau de bord est jusqu'à un point sous l'état de charge utilisateur du BMS à faible charge et jusqu'à un point au-dessus à forte charge, et il ne correspond ni à l'état de charge utilisateur ni à l'état de charge réel arrondis.
 22. Que comptent réellement `9243` (énergie chargée), `9210` et `9215` (compteurs de charges) ? Sur une charge rapide, `9243` monte d'environ 98 % de l'énergie comptée par la borne et le compteur de charges partielles `9215` d'une unité. Même question pour `9245` et `9247`, qui comptent plus sur un trajet que tension fois courant.
 23. Origine de l'écart constant entre le kilométrage du pack `91CF` et l'odomètre.
 24. Courant `9284` à forte puissance et en charge rapide DC, face à une référence.

@@ -35,7 +35,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 ## Battery
 
-21. Pack voltage at 100 %, to settle the maximum cell voltage. Which DID carries the displayed state of charge at the top of the range? At the end of a charge stopped at its target, dashboard and station showed the target value while the BMS user state of charge read about one point less.
+21. Pack voltage at 100 %, to settle the maximum cell voltage. Which DID carries the displayed state of charge? Over eight readings the dashboard is up to a point below the BMS user state of charge at low charge and up to a point above it at high charge, and it matches neither the user nor the real state of charge rounded.
 22. What do `9243` (energy charged), `9210` and `9215` (charge counters) really count? Over one DC fast charge `9243` rises by about 98 % of the energy metered by the station and the partial-charge counter `9215` by one. Same question for `9245` and `9247`, which count more over a trip than voltage times current.
 23. Origin of the constant offset between the pack mileage `91CF` and the odometer.
 24. Current `9284` at high power and in DC fast charge, against a reference.
