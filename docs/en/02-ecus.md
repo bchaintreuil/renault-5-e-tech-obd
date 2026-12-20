@@ -28,7 +28,7 @@ Serial numbers and the VIN are left out on purpose: they identify the car.
 
 ## What the scans establish
 
-- The 29-bit bus carries exactly 8 diagnostic ECUs. P29 tried the 256 target addresses with source `F1`: only `2D`, `98`, `D4`, `DA`, `DB`, `DC`, `DD`, `DF` answer. CS finds the same 8.
+- The 29-bit bus carries exactly 8 diagnostic ECUs. P29 tried the 256 target addresses with source `F1`: only `2D`, `98`, `D4`, `DA`, `DB`, `DC`, `DD`, `DF` answer. CS finds the same 8. A script probe (`3E 00` then `22 F1A0`, ignition on) finds the same 8 with source `F1` and nothing at all with tester sources `F2` and `F3`.
 - The 29-bit target address is the Renault functional address of the DDT table.
 - Three ECUs answer legislated OBD-II (functional request `18DB33F1`): `DA`, `DB`, `DD`. Nothing answers the 11-bit functional request `7DF`.
 - The 11-bit bus carries 16 identified ECUs: the 13 found by CS, plus `714`, `7D8` and `7AA` found by S11. A seventeenth pair, `7F1`/`7F9`, answers but is not identified. The second S11 run probed every address with `3E 00` and `22 F1A0`, so an ECU that ignores `3E 00` no longer escapes; one that answers neither, or only in another vehicle state, still would.
@@ -136,4 +136,4 @@ Notes:
 
 ## Expected and not found
 
-No ECU has been identified yet for: reversing camera, driver monitoring camera, rear corner radars, steering-wheel gear selector and stalks, electric parking brake (probably in `2D`), tyre pressure monitoring (probably in `745`). They are either integrated in a listed ECU, on an address that ignores `3E 00`, or out of reach behind the gateway. One lead is untested: the DDT table addresses several body and driver-assistance ECUs (stalks, steering column, driver monitoring camera, rear-view camera, side radars) on the 29-bit bus with tester source `F2` or `F3`, whereas P29 only used source `F1`. The table says what is reserved, not what is fitted.
+No ECU has been identified yet for: reversing camera, driver monitoring camera, rear corner radars, steering-wheel gear selector and stalks, electric parking brake (probably in `2D`), tyre pressure monitoring (probably in `745`). They are either integrated in a listed ECU, on an address that ignores `3E 00`, or out of reach behind the gateway. One lead was tested and closed: the DDT table addresses several body and driver-assistance ECUs (stalks, steering column, driver monitoring camera, rear-view camera, side radars) on the 29-bit bus with tester source `F2` or `F3`, whereas P29 only used source `F1`. Probing the 256 target addresses with each of these two sources returned no frame, while the same probe with `F1` returned the 8 known ECUs. Either the gateway does not relay these sources from the OBD socket, or these ECUs are not fitted: the test cannot tell which. One vehicle state only.
