@@ -31,7 +31,7 @@ Use the definitions of [docs/en/01-method.md](docs/en/01-method.md) and nothing 
 
 ## Formulas
 
-A formula reflects the nature of the value: signed only for signed quantities (current, motor speed), unsigned for an odometer, a voltage or a counter, even when the result would be the same. Battery quantities are read on the BMS (`DB`); general vehicle quantities (odometer, speed, outside temperature) on the supervisor (`DA`).
+A formula reflects the nature of the value: signed only for signed quantities (current, motor speed), unsigned for an odometer, a voltage or a counter, even when the result would be the same. When a quantity can be read in several places (Mode 01, the supervisor `DA`, the ECU that produces it), no source has priority by principle: compare the readings on precision, reliability and speed, keep the best overall choice, and record the measurements behind it.
 
 ## Languages
 
