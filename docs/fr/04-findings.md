@@ -12,7 +12,7 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 305 | 34 | 89 | en partie (par des applications) |
 | `DC` | BMS, seconde entité | 93 | 56 | 14 | 23 | non |
-| `DA` | Superviseur (HEVC) | 1 040 | 95 | 142 | 803 | oui, onze relevés |
+| `DA` | Superviseur (HEVC) | 1 040 | 95 | 142 | 803 | oui, douze relevés |
 | `DD` | Chargeur et DC/DC | 133 | 30 | 53 | 50 | oui, un relevé (charge AC) |
 | `DF` | Onduleur | 663 | 170 | 44 | 449 | non |
 | `2D` | Système de freinage | 204 | 10 | 154 | 40 | trois DIDs utilisés comme repères |
@@ -114,24 +114,26 @@ Ce qui en découle :
 - Le courant du pack fait exception : la seule lecture sans retard est celle du BMS. Aucun autre DID du superviseur ne s'est révélé porter le courant du pack.
 - L'état de charge du Mode 01 n'est pas un arrondi de la valeur du BMS mais une troncature, d'où la lecture constamment basse.
 - L'énergie du trajet, intégrée à partir de tension fois courant, concorde à 3 % près entre le BMS, le miroir du superviseur et le Mode 01, et avec l'ordinateur de bord. La période d'interrogation de 2 s ne permet pas un classement plus fin. Les compteurs d'énergie du BMS (`9245` moins `9247`) comptent environ 7 % de plus ; la cause n'est pas établie.
-- Les états de charge en cours, le type de charge et l'état de santé n'ont pas été comparés : il faut un relevé en charge.
+- En charge rapide, il en va de même : la tension du superviseur égale celle du BMS, la puissance de charge du superviseur `3048` égale tension fois courant du BMS au kW près, et les courants de charge du superviseur `3049` et `5023` égalent la valeur absolue du courant du BMS. La borne affiche quelques kW et environ 2 V de plus.
+- Énergie en charge rapide : le compteur du BMS `9243` monte d'environ 98 % de l'énergie comptée par la borne, il compte donc ce qui entre dans la batterie. L'énergie disponible `91C8` monte davantage pendant que la batterie se réchauffe, et c'est le niveau d'énergie que la voiture communique aux applications Android Automotive.
+- État de santé : seul le BMS `9003` porte une valeur ; le miroir du superviseur `F4B2` n'est pas alimenté.
 
 ### Probable
 
-- Charge en cours : `304B`, `3050`, `3058`, `3076`, `3083`, `3089`, `E177`.
-- Type de charge : `305A` (0 aucune, 1 AC, 2 DC). Une charge de chaque type observée.
-- Charge rapide DC seulement : courant `3049`, `5023`, consigne `5029`.
+- Charge en cours, 1 tant que le courant circule : `304B`, `3050`, `3076` (et `3088`, faible). Session de charge, 1 jusqu'au débranchement : `3083`, `3089`. Connecteur branché ou session, premier à monter et dernier à retomber : `3058`, `E177`. La distinction repose sur une seule charge rapide lue toutes les 20 s.
+- Type de charge : `305A` (0 aucune, 1 AC, 2 DC), conservé jusqu'au débranchement. Une charge alternative et deux charges rapides observées.
+- Charge rapide DC seulement : courant `3049`, `5023`. `5029` descend par paliers pendant la charge mais le courant réel reste au-dessus : ce n'est pas la consigne suivie.
 - Côté AC : tension du secteur `304E` (d'accord avec la lecture du chargeur lui-même).
 - Consigne de fin de charge `502E` ; énergie chargée cumulée `3061` ; SOC réel `3011` (/ 2).
 - Historique des charges : `3063` à `3070` contiennent les dix dernières charges (heure de début, durée, odomètre dans `306E`, et des champs non décodés).
 - Tension ou consigne du convertisseur : `012B`, `012D`, `012E`, `0138`.
 - Feux de détresse `02D2` ; accélérateur relâché `0295`.
 - Accélérateur : course de la pédale `02A8`, `02A9`, demande du conducteur `029F`, fin de course `01FA` et bit 10 de `0393`.
-- Régulateur de vitesse armé `0338` (deux autres valeurs apparaissent pendant et après une phase de régulation sur route, lues une fois) ; limiteur de vitesse armé `02C6`, `032C` et bit 11 de `0393` ; bit 0 de `032F` pour l'un ou l'autre.
+- État du régulateur de vitesse `0338` : 0 coupé, 3 armé, 6 en régulation, 4 suspendu avec une vitesse mémorisée (deux relevés sur route) ; limiteur de vitesse armé `02C6`, `032C` et bit 11 de `0393` ; bit 0 de `032F` pour l'un ou l'autre.
 - État d'alimentation (éteinte, contact mis sans être prête, prête) : `01C2`, `02D3`, `01EF`, `0272`, `1086`, `30EE`, chacun avec son codage.
 - Réglage de réponse du groupe motopropulseur `0299`, `0442` : ils suivent la réponse choisie dans le mode de conduite personnalisé, pas le mode de conduite lui-même.
 - Porte conducteur `034C`, ceinture du conducteur `031E`, verrouillage centralisé `30A4`.
-- Conditionnement d'air en marche `0186`, `018F`, `0401`, `3072`, `E157` (faible) : les cinq changent ensemble, avec les mêmes valeurs en air froid et en air chaud.
+- Conditionnement d'air en marche `0186`, `018F`, `0401`, `3072`, `E157` (faible) : les cinq changent ensemble, avec les mêmes valeurs en air froid et en air chaud. `3072` et `E157` se mettent aussi en marche quelques minutes au début d'une charge rapide, pendant que le liquide de la batterie se réchauffe.
 - Charge du réseau 12 V `013C` (faible).
 - Températures batterie lues en brut - 40 : moyenne `3093`, maximum `30B3`, minimum `30B4`, liquide `30B6` et `3145` ; chacune égale la valeur du BMS au degré entier sur un relevé sur route.
 - Autres températures lues en brut - 40 (`304C`, `501E`, `5025` à `5027`, `0324`) : plausibles, ni confirmées ni contredites.
@@ -147,7 +149,7 @@ Gardées ici parce que les mêmes pièges en attraperont d'autres :
 - `E14D`, `E150` ressemblaient à « véhicule immobile » mais ne s'accordent avec lui que 85 % du temps.
 - `032F` était lu comme « frein et sélecteur » ; ses bits sont le neutre, la pédale de frein, et le régulateur ou le limiteur armé.
 - `0116` était lu comme un état simple ; c'est un champ de bits où la pédale de frein et un rapport engagé ont chacun un bit.
-- Douze états (`012F`, `0265`, `032D`, `032E`, `03E2` à `03E4`, `03E7`, `03FA`, `0408`, `3087`, `308B`) étaient décrits comme « charge alternative ou contact coupé » ; ils restent constants sur des cycles répétés éteinte, contact, prête, donc ils relèvent de la charge alternative.
+- Douze états (`012F`, `0265`, `032D`, `032E`, `03E2` à `03E4`, `03E7`, `03FA`, `0408`, `3087`, `308B`) étaient décrits comme « charge alternative ou contact coupé », puis comme « propres à la charge alternative » parce qu'ils restent constants sur des cycles éteinte, contact, prête. Une charge rapide voiture éteinte a montré que neuf d'entre eux suivent la veille du superviseur (`012C` à 0), quel que soit le type de charge. `012F` et `3087` n'ont pas bougé pendant cette charge ; `308B` bouge dans d'autres situations et est retiré.
 
 ### Non trouvé sur `DA`
 

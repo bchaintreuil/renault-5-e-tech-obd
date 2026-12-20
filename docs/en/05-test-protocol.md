@@ -216,6 +216,7 @@ With method M3, on the supervisor `DA` then on the charger `DD`:
 8. **State test at standstill on the DIDs that had never moved.** About 800 supervisor DIDs read on every list turn, and about thirty actions done one at a time (selector, pedals, steering, drive modes, regeneration levels, parking brake, climate, lights, cruise control and limiter, seat belt, door, power states), each held for a minute.
 9. **Quick confirmation.** The DIDs that reacted, renamed with their hypothesis and read every 3 s, while the owner repeated the actions and checked the values on screen.
 10. **Road log of duplicated quantities.** About 400 sensors on a free drive of some 20 km: the quantities read in several places every cycle, the other duplicates every fourth cycle, the varying supervisor DIDs more rarely. Regeneration levels, drive modes and cruise control announced by voice.
+11. **DC fast charge log.** The whole supervisor, the BMS energy DIDs and the charger, from a short approach drive with navigation to the station until after unplugging. Charge readings taken as photos of the station screen. The car was switched off before plugging in; the socket kept answering while the supervisor reported itself asleep.
 
 Lessons:
 
@@ -230,4 +231,6 @@ Lessons:
 - Put the readings to compare in the every-cycle group, next to each other: two readings taken 50 ms apart can be compared in transients, two readings taken seconds apart only on steady stretches.
 - With 14 every-cycle sensors and about 390 slower ones, the every-cycle period was 2 s in the median and several seconds whenever a slow group came up. This is enough to rank sources and to measure a lag to a quarter of a second, not to integrate energy precisely.
 - Check that the app's built-in profile is switched off: its dozen Mode 01 requests were still read every cycle and cost almost a second each time.
+- Check the clock of the log before dating anything: the time column of the app's log ran about a minute ahead of the clock used for the announcements and the photos. An event visible on both sides (here the energy shown by the charging station against the BMS counter) gives the offset.
+- Photos of the charging station screen are a better charge record than dictated figures: power, voltage, current, energy and elapsed time at a known instant.
 - A single static read produces convincing but wrong guesses (a value that falls in the 12 V range, a byte that happens to equal the cell count). See [04-findings.md](04-findings.md).

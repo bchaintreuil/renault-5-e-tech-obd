@@ -12,7 +12,7 @@ No reading from the studied car appears here. Evidence is described in words ("m
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 305 | 34 | 89 | partly (through apps) |
 | `DC` | BMS, second entity | 93 | 56 | 14 | 23 | no |
-| `DA` | Supervisor (HEVC) | 1 040 | 95 | 142 | 803 | yes, eleven logs |
+| `DA` | Supervisor (HEVC) | 1 040 | 95 | 142 | 803 | yes, twelve logs |
 | `DD` | Charger and DC/DC | 133 | 30 | 53 | 50 | yes, one log (AC charge) |
 | `DF` | Inverter | 663 | 170 | 44 | 449 | no |
 | `2D` | Brake system | 204 | 10 | 154 | 40 | three DIDs used as references |
@@ -114,24 +114,26 @@ What follows from it:
 - Pack current is the exception: the only reading without lag is the BMS one. No other supervisor DID was found to carry the pack current.
 - The Mode 01 state of charge is not a rounding of the BMS value but a truncation, hence the constant low reading.
 - Energy over the trip, integrated from voltage times current, agrees within 3 % between the BMS, the supervisor mirror and Mode 01, and with the trip computer. The polling period of 2 s does not allow a finer ranking. The BMS energy counters (`9245` minus `9247`) count about 7 % more; the cause is not established.
-- Charging states, charge type and state of health were not compared: this needs a log while charging.
+- In a DC fast charge the same holds: the supervisor voltage equals the BMS one, the supervisor charge power `3048` equals BMS voltage times current to the kW, and the supervisor charge currents `3049` and `5023` equal the magnitude of the BMS current. The charging station displays a few kW and about 2 V more.
+- Energy in a DC fast charge: the BMS counter `9243` rises by about 98 % of the energy metered by the station, so it counts what enters the battery. The available energy `91C8` rises more than that while the battery warms up, and it is the energy level the car reports to Android Automotive apps.
+- State of health: only the BMS `9003` carries a value; the supervisor mirror `F4B2` is not fed.
 
 ### Probable
 
-- Charging in progress: `304B`, `3050`, `3058`, `3076`, `3083`, `3089`, `E177`.
-- Charge type: `305A` (0 none, 1 AC, 2 DC). One charge of each type observed.
-- DC fast charge only: current `3049`, `5023`, setpoint `5029`.
+- Charging in progress, 1 while the current flows: `304B`, `3050`, `3076` (and `3088`, weak). Charge session, 1 until unplugging: `3083`, `3089`. Connector plugged or session, first to rise and last to fall: `3058`, `E177`. The distinction rests on one DC fast charge read every 20 s.
+- Charge type: `305A` (0 none, 1 AC, 2 DC), kept until unplugging. One AC charge and two DC fast charges observed.
+- DC fast charge only: current `3049`, `5023`. `5029` steps down during the charge but the actual current stays above it: not the setpoint being followed.
 - AC side: mains voltage `304E` (agrees with the charger's own reading).
 - End-of-charge target `502E`; cumulative energy charged `3061`; real SOC `3011` (/ 2).
 - Charge history: `3063` to `3070` hold the last ten charges (start time, duration, odometer in `306E`, and fields not decoded).
 - Converter voltage or setpoint: `012B`, `012D`, `012E`, `0138`.
 - Hazard lights `02D2`; accelerator released `0295`.
 - Accelerator: pedal travel `02A8`, `02A9`, driver demand `029F`, end of travel `01FA` and bit 10 of `0393`.
-- Cruise control armed `0338` (two more values appear during and after a regulation phase on the road, read once); speed limiter armed `02C6`, `032C` and bit 11 of `0393`; bit 0 of `032F` for either.
+- Cruise control state `0338`: 0 off, 3 armed, 6 regulating, 4 suspended with a stored speed (two road logs); speed limiter armed `02C6`, `032C` and bit 11 of `0393`; bit 0 of `032F` for either.
 - Power state (off, ignition on without ready, ready): `01C2`, `02D3`, `01EF`, `0272`, `1086`, `30EE`, each with its own coding.
 - Powertrain response setting `0299`, `0442`: they follow the response chosen in the custom drive mode, not the drive mode itself.
 - Driver door `034C`, driver seat belt `031E`, central locking `30A4`.
-- Air conditioning system running `0186`, `018F`, `0401`, `3072`, `E157` (weak): the five change together, with the same values for cold air and hot air.
+- Air conditioning system running `0186`, `018F`, `0401`, `3072`, `E157` (weak): the five change together, with the same values for cold air and hot air. `3072` and `E157` also come on for a few minutes at the start of a DC fast charge, while the battery coolant warms up.
 - 12 V network load `013C` (weak).
 - Battery temperatures read as raw - 40: mean `3093`, maximum `30B3`, minimum `30B4`, coolant `30B6` and `3145`; each equals the BMS value to the whole degree over one road log.
 - Other temperatures read as raw - 40 (`304C`, `501E`, `5025` to `5027`, `0324`): plausible, neither confirmed nor contradicted.
@@ -147,7 +149,7 @@ Kept here because the same traps will catch others:
 - `E14D`, `E150` looked like "vehicle stationary" but agree with it only 85 % of the time.
 - `032F` was read as "brake and selector"; its bits are neutral, brake pedal, and cruise control or limiter armed.
 - `0116` was read as a simple state; it is a bit field in which the brake pedal and an engaged gear each have a bit.
-- Twelve states (`012F`, `0265`, `032D`, `032E`, `03E2` to `03E4`, `03E7`, `03FA`, `0408`, `3087`, `308B`) were described as "AC charging or ignition off"; they stay constant through repeated off, ignition and ready cycles, so they belong to AC charging.
+- Twelve states (`012F`, `0265`, `032D`, `032E`, `03E2` to `03E4`, `03E7`, `03FA`, `0408`, `3087`, `308B`) were described as "AC charging or ignition off", then as "specific to AC charging" because they stay constant through off, ignition and ready cycles. A DC fast charge with the car switched off showed nine of them following the supervisor sleep state (`012C` at 0), whatever the charge type. `012F` and `3087` did not move in that charge; `308B` moves in other situations and is withdrawn.
 
 ### Not found on `DA`
 

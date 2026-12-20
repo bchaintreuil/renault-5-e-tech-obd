@@ -76,7 +76,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 033E | 1 | 4/5 | Ignition off | 1 off, 0 on; 3 while charging with ignition off |  | inverse of 22E16A, same instants |
 | 0349 | 1 | 4/5 | Ready to drive | 2 ready, 0 otherwise |  | switches together with 22012C |
 | 0430 | 4 | 4/5 | Time counter (s) | raw, large offset |  | +1 per second in live logging |
-| 3048 | 2 | 4/5 | Charge power (whole kW) | raw |  | matches the charge power in DC fast charge and in AC charge (whole kW), zero when not charging |
+| 3048 | 2 | 4/5 | Charge power (whole kW) | raw |  | matches the charge power in DC fast charge and in AC charge (whole kW), zero when not charging ; equals BMS voltage times current to the kW throughout a second DC fast charge ; the charging station displays a few kW more |
 | 30C7 | 2 | 4/5 | Wheel speed (rpm) | raw |  | proportional to speed, with a ratio that matches the tyre circumference |
 | 30C8 | 2 | 4/5 | Wheel speed (rpm) | raw |  | proportional to speed, with a ratio that matches the tyre circumference |
 | 30DC | 2 | 4/5 | Motor speed (rpm), signed | signed 16-bit |  | overlays 22019D |
@@ -115,11 +115,13 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0295 | 1 | 4/5 | Accelerator pedal released | 1 foot off the pedal, 0 otherwise |  | opposite of the pedal read on 22F449 in three logs |
 | 02D2 | 1 | 4/5 | Hazard lights on | 1 on, 0 off |  | follows the announced hazard lights in three logs |
 | 0330 | 1 | 4/5 | Bit field: parking brake and reverse | value 16 = parking brake applied, value 2 = R |  | follows 220296 and 220215 |
+| 3049 | 2 | 4/5 | DC fast charge current (A) | raw |  | close to the battery current during a DC fast charge ; zero during AC charging ; equal to the magnitude of the BMS current (DADB 229284) throughout a second DC fast charge |
 | 3061 | 4 | 4/5 | Cumulative energy charged (kWh)? | raw-0x80000000 |  | within a few kWh of the BMS counter (DADB 229243) ; increases by whole kWh during a DC fast charge and during an AC charge ; cross-checks DADB 229243 |
 | 3063 | 40 | 4/5 | History of the last 10 charges: start time (min, absolute time) | 10 x 4 bytes |  | sequence of decreasing absolute times ; end minus start equals the duration read in 3064 |
 | 3064 | 20 | 4/5 | History of the last 10 charges: duration (min) | 10 x 2 bytes |  | equals 3070 minus 3063 for every entry checked |
 | 306E | 40 | 4/5 | History of the last 10 charges: odometer (km) | 10 x 4 bytes, raw-0x80000000 |  | first entry equals the current odometer |
 | 3070 | 40 | 4/5 | History of the last 10 charges: end time (min, absolute time) | 10 x 4 bytes |  | end minus start equals the duration read in 3064 |
+| 5023 | 2 | 4/5 | DC fast charge current (A) | (raw-20000)/10 |  | follows 223049 during a DC fast charge ; zero during AC charging ; equal to the magnitude of the BMS current (DADB 229284) throughout a second DC fast charge |
 | 502E | 1 | 4/5 | Target SOC for end of charge (%) | raw [%] | 0x32 -> 50 % | equals the charge limit set by the owner and the end SOC of the latest charges ; unchanged in every live log, the dashboard showing the same limit |
 | F010 | 16 | 4/5 | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F011 | 10 | 4/5 | IndexSrvData (name of the ECU diagnostic database) | RBOSCHEVC3 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
@@ -147,25 +149,24 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 031E | 1 | 3/5 | Driver seat belt unfastened | 1 unfastened, 0 fastened |  | does not react to the door alone ; another value seen once with the door open, belt state not recorded ; follows the announced actions in two logs |
 | 032C | 1 | 3/5 | Speed limiter armed, other coding | 2 armed, 0 off |  | changes together with 2202C6 ; follows the announced actions in two logs |
 | 032F | 1 | 3/5 | Bit field: neutral, brake pedal, cruise control or limiter | bit 4 = selector in N, bit 2 = brake pedal pressed, bit 0 = cruise control or speed limiter armed |  | replaces the earlier reading "brake and selector" ; follows the announced actions in two logs |
-| 0338 | 1 | 3/5 | Cruise control armed | 3 armed, 0 off |  | another value appears briefly when the car becomes ready ; follows the announced actions in two logs ; takes two other values in one road log, one read during a regulation phase and one after it, each seen once |
+| 0338 | 1 | 3/5 | Cruise control state | 0 off, 3 armed, 6 regulating, 4 suspended with a stored speed |  | another value appears briefly when the car becomes ready ; armed and off follow the announced actions in two logs at standstill ; 6 during the whole announced regulation phase and 4 after it in two road logs |
 | 034C | 1 | 3/5 | Driver door open | 1 open, 0 closed |  | follows the announced actions in two logs |
 | 0393 | 2 | 3/5 | Bit field: accelerator end of travel, speed limiter | bit 10 = pedal at end of travel, bit 11 = speed limiter armed |  | the other bits did not change ; follows the announced actions in two logs |
 | 0442 | 1 | 3/5 | Powertrain response setting, other coding | 1 normal, 3 eco, 2 sport |  | changes together with 220299 ; follows the announced actions in two logs |
 | 1086 | 1 | 3/5 | Not ready to drive, other coding | 1 ready, 2 otherwise, 0 briefly during a transition |  | follows 220193 in two logs |
 | 3011 | 1 | 3/5 | Real state of charge (%) | raw/2 |  | equals the BMS real SOC (DADB 229001), a few points above the displayed SOC ; follows the BMS real SOC within half a point over a road log |
-| 3049 | 2 | 3/5 | DC fast charge current (A) | raw |  | close to the battery current during a DC fast charge ; zero during AC charging |
-| 304B | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
+| 304B | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, 1 from the start to the end of the current, within the polling period of 20 s |
 | 304E | 2 | 3/5 | Mains voltage (V) | raw |  | mains-level value during AC charging, zero in DC fast charge and when not charging ; the charger reads the same mains voltage (DADD 225000) |
-| 3050 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
-| 3058 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
-| 305A | 1 | 3/5 | Charge type | 0 not charging, 1 AC, 2 DC |  | one charge of each type observed |
+| 3050 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, 1 from the start to the end of the current, within the polling period of 20 s |
+| 3058 | 1 | 3/5 | Charge connector plugged or charge session | 1 from plugging to unplugging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, goes to 1 before the other charge states and returns to 0 last, after unplugging |
+| 305A | 1 | 3/5 | Charge type | 0 not charging, 1 AC, 2 DC |  | one charge of each type observed ; second DC fast charge: 2 from the start of the charge until unplugging |
 | 3065 | 10 | 3/5 | History of the last 10 charges: SOC at start (%) | 10 x 1 byte |  | values below those of 306D for the same charge |
 | 306B | 20 | 3/5 | History of the last 10 charges: maximum power (kW) | 10 x 2 bytes |  | AC charges show low values, DC fast charges reach about the advertised DC maximum of the car (100 kW) |
 | 306C | 20 | 3/5 | History of the last 10 charges: average power (kW) | 10 x 2 bytes |  | equals 306B for AC charges, lower for DC fast charges |
 | 306D | 10 | 3/5 | History of the last 10 charges: SOC at end (%) | 10 x 1 byte |  | values plausible for an end-of-charge SOC ; the latest charges stop at the charge limit |
-| 3076 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
-| 3083 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
-| 3089 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
+| 3076 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, 1 from the start to the end of the current, within the polling period of 20 s |
+| 3083 | 1 | 3/5 | Charge session open | 1 from the start of the charge until unplugging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, stays at 1 after the current stops, until the connector is removed |
+| 3089 | 1 | 3/5 | Charge session open | 1 from the start of the charge until unplugging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, stays at 1 after the current stops, until the connector is removed |
 | 3093 | 1 | 3/5 | Battery temperature, mean (°C) | raw-40 |  | equals the mean battery temperature of the BMS (DADB 229012) to the whole degree over one road log |
 | 30A4 | 1 | 3/5 | Central locking | 1 locked, 0 unlocked |  | follows announced locking in two logs ; also 1 for a moment when the driver door opens |
 | 30B3 | 1 | 3/5 | Battery temperature, maximum (°C) | raw-40 [°C] | 0x3C -> 20 °C | equals the maximum battery temperature of the BMS (DADB 229014) to the whole degree over one road log |
@@ -175,10 +176,9 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 3145 | 1 | 3/5 | Battery coolant temperature (°C) | raw-40 |  | equals the battery inlet coolant temperature of the BMS (DADB 2291CD) to the whole degree over one road log |
 | 5003 | 40 | 3/5 | History (10 entries): absolute time (min), charge or preconditioning event | 10 x 4 bytes |  | values close to the current absolute time |
 | 5004 | 40 | 3/5 | History (10 entries): absolute time (min) | 10 x 4 bytes |  | first entry identical to 5003 |
-| 5023 | 2 | 3/5 | DC fast charge current (A) | (raw-20000)/10 |  | follows 223049 during a DC fast charge ; zero during AC charging |
 | E10F | 2 | 3/5 | Ignition-related state | one value at rest, another with ignition on |  | changes about 30 s after ignition off and returns when ignition comes back, in three logs |
 | E138 | 1 | 3/5 | Ignition-related state | one value at rest, another with ignition on |  | changes about 30 s after ignition off and returns when ignition comes back, in three logs |
-| E177 | 1 | 3/5 | Charging in progress | 1 while charging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log |
+| E177 | 1 | 3/5 | Charge connector plugged or charge session | 1 from plugging to unplugging, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, goes to 1 before the other charge states and returns to 0 last, after unplugging |
 | F013 | 10 | 3/5 | Secondary Operational Reference |  |  | same DID named in CanZE (ABS-VDC) |
 | F0A5 | 1 | 3/5 | FOTA cancel counter |  |  | same DID named in CanZE (LBC2) |
 | F4B2 | 1 | 3/5 | OBD PID $B2 (SAE J1979DA, content not decoded) |  |  | F4xx range mirrors the OBD PIDs ; PID missing from the reference table used |
@@ -194,33 +194,33 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F8A5 | 1 | 3/5 | OBD InfoType $A5 (SAE J1979-2 usage counters, not decoded) |  |  | F8xx range mirrors the OBD InfoTypes |
 | F8A6 | 2 | 3/5 | OBD InfoType $A6 (SAE J1979-2 usage counters, not decoded) |  |  | F8xx range mirrors the OBD InfoTypes |
 | F8A7 | 2 | 3/5 | OBD InfoType $A7 (SAE J1979-2 usage counters, not decoded) |  |  | F8xx range mirrors the OBD InfoTypes |
-| 012F | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 012F | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading ; did not change during a DC fast charge with the supervisor asleep |
 | 013C | 1 | 2/5 | 12 V network load | raw |  | rises with the brake pedal, steering, blower and rear defrost, falls with the car off, in one log ; unit unknown |
 | 0186 | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 6 on, 1 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established ; also takes the running value with the car off in one log, unexplained |
 | 018F | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 6 on, 1 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established ; also takes the running value with the car off in one log, unexplained |
 | 019F | 2 | 2/5 | Longitudinal acceleration? | raw, centred near 10240 |  | correlation of 0.86 with the brake ECU acceleration |
 | 01D3 | 40 | 2/5 | Table of odometer values (km) | 10 x 4 bytes, raw-0xFF800000 |  | equals the odometer within 1 km |
-| 0265 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 0265 | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
 | 02AA | 1 | 2/5 | Accelerator pedal, other scale | raw, 0 at rest to 255 at full travel |  | follows the pedal but not proportionally to 2202A8 ; follows the announced actions in two logs |
-| 032D | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
-| 032E | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
-| 03E2 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
-| 03E3 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
-| 03E4 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
-| 03E7 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
-| 03FA | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 032D | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
+| 032E | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
+| 03E2 | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
+| 03E3 | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
+| 03E4 | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
+| 03E7 | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
+| 03FA | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
 | 0401 | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 40 on, 10 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established |
-| 0408 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
+| 0408 | 1 | 2/5 | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep |
 | 3068 | 10 | 2/5 | History of the last 10 charges: temperature (°C), start or battery | 10 x 1 byte, raw-40 |  | plausible temperature range once 40 is subtracted |
 | 3069 | 10 | 2/5 | History of the last 10 charges: temperature (°C), end or inlet | 10 x 1 byte, raw-40 |  | plausible temperature range ; 0x28 (0 °C) in empty entries |
-| 3072 | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 245 on, 25 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established |
-| 3087 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
-| 308B | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading |
-| 3185 | 1 | 2/5 | Charge type, other coding | 2 AC, 1 DC, 0 or 4 not charging |  | one charge of each type observed |
+| 3072 | 1 | 2/5 | Air conditioning system running (cooling or heating)? | 245 on, 25 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established ; takes a value close to the running one for a few minutes at the start of a DC fast charge, car switched off, while the battery coolant temperature rises and 220401 stays off: may reflect a thermal request for the battery as well as cabin air conditioning |
+| 3087 | 1 | 2/5 | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading ; did not change during a DC fast charge with the supervisor asleep |
+| 3088 | 1 | 2/5 | Charging in progress (DC fast charge)? | 1 while charging, 0 otherwise |  | 1 from the start to the end of the current in one DC fast charge ; zero in every other log read so far |
+| 3185 | 1 | 2/5 | Charge type, other coding | 2 AC, 1 DC, 0 or 4 not charging |  | one charge of each type observed ; second DC fast charge: 1 only while the current flows |
 | 31D2 | 1 | 2/5 | State related to the driver seat belt | 2 at rest, 1 around belt actions |  | changed once without 22031E changing |
-| 5029 | 2 | 2/5 | DC fast charge current setpoint or limit (A) | raw/10 |  | starts high then steps down during a DC fast charge ; zero during AC charging |
+| 5029 | 2 | 2/5 | DC fast charge current setpoint or limit (A) | raw/10 |  | starts high then steps down during a DC fast charge ; zero during AC charging ; in a second DC fast charge the actual current stays above it for most of the charge: not the setpoint being followed |
 | 502D | 2 | 2/5 | Charge current quantity | raw/10 ? |  | follows the charge current level in both charge types, scale not understood |
-| E157 | 2 | 2/5 | Air conditioning system running (cooling or heating)? | 9599 on, 999 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established |
+| E157 | 2 | 2/5 | Air conditioning system running (cooling or heating)? | 9599 on, 999 off |  | same values for cold air and hot air ; changes together with 220186, 22018F, 220401, 223072 and 22E157 in three logs ; which component it reflects is not established ; takes a value close to the running one for a few minutes at the start of a DC fast charge, car switched off, while the battery coolant temperature rises and 220401 stays off: may reflect a thermal request for the battery as well as cabin air conditioning |
 | F4B7 | 7 | 2/5 | OBD PID $B7: temperatures (°C)? | raw-40 per byte |  | bytes in a plausible temperature range once 40 is subtracted |
 | 01A1 | 2 | 1/5 | Follows the pack voltage | raw |  | correlation of 0.975 with 2202C1, scale not understood |
 | 0259 | 1 | 1/5 | 12 V network voltage? | raw / 4 ? |  | falls by one step under a heavy 12 V load, in one log |
@@ -673,8 +673,8 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 3084 | 1 | all zero in the standstill scan |
 | 3085 | 1 | all zero in the standstill scan |
 | 3086 | 1 | all zero in the standstill scan |
-| 3088 | 1 | all zero in the standstill scan |
 | 308A | 1 | all zero in the standstill scan |
+| 308B | 1 | was read as "specific to AC charging" ; withdrawn: it also changes around switching off and at the start of a DC fast charge |
 | 308D | 10 | table or structure |
 | 308E | 1 | all zero in the standstill scan |
 | 308F | 2 | all zero in the standstill scan |

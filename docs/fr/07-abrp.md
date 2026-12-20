@@ -116,7 +116,7 @@ Déduit, non vérifié :
 
 ## Sources comparées sur route
 
-La configuration ci-dessus est antérieure à un relevé sur route qui a comparé chaque grandeur sur le superviseur, sur le calculateur qui la produit et en Mode 01 ([04-findings.md](04-findings.md)). Elle n'a pas encore été révisée. En bref : vitesse, tension du pack, état de charge, kilométrage et température batterie se lisent de la même façon sur le superviseur que sur le BMS, donc le BMS n'est nécessaire que pour le courant, l'énergie et l'état de santé ; `01F0` donne la vitesse à 0,01 km/h là où `F40D` donne des km/h entiers.
+La configuration ci-dessus est antérieure à un relevé sur route qui a comparé chaque grandeur sur le superviseur, sur le calculateur qui la produit et en Mode 01 ([04-findings.md](04-findings.md)). Elle n'a pas encore été révisée. En bref : vitesse, tension du pack, état de charge, kilométrage et température batterie se lisent de la même façon sur le superviseur que sur le BMS, donc le BMS n'est nécessaire que pour le courant, l'énergie et l'état de santé ; `01F0` donne la vitesse à 0,01 km/h là où `F40D` donne des km/h entiers. Un relevé de charge rapide a ensuite conforté les candidats ci-dessous pour `is_charging` (`304B` vaut 1 exactement tant que le courant circule), `is_dcfc` (`305A` vaut 2 jusqu'au débranchement) et `kwh_charged` (`9243` compte l'énergie qui entre dans la batterie).
 
 ## Reste à vérifier
 

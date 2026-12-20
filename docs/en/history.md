@@ -36,3 +36,4 @@ A short log of what was done and in which order. It shows how the understanding 
 - Audit of all documents before publication; this repository is created from the audited material, with every reading from the car removed.
 - Tooling check of Car Scanner (read time, read order, priorities), then a standstill state test on the supervisor DIDs that had never moved, and a quick on-screen confirmation: 27 more DIDs proposed, three earlier readings corrected.
 - Road log of the quantities readable in several places: the supervisor copies of speed, pack voltage, state of charge, odometer and battery temperature equal the source ECU, and only the pack current is better read on the BMS.
+- DC fast charge log: charge states split into current flowing, session and connector; supervisor power and current confirmed against the BMS; nine states first tied to AC charging turn out to follow the supervisor sleep state.

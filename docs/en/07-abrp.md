@@ -116,7 +116,7 @@ Deduced, not verified:
 
 ## Sources compared on the road
 
-The configuration above predates a road log that compared each quantity on the supervisor, on the ECU that produces it and in Mode 01 ([04-findings.md](04-findings.md)). It has not been revised yet. In short: speed, pack voltage, state of charge, odometer and battery temperature read the same on the supervisor as on the BMS, so the BMS is needed only for the current, the energy and the state of health; `01F0` gives the speed to 0.01 km/h where `F40D` gives whole km/h.
+The configuration above predates a road log that compared each quantity on the supervisor, on the ECU that produces it and in Mode 01 ([04-findings.md](04-findings.md)). It has not been revised yet. In short: speed, pack voltage, state of charge, odometer and battery temperature read the same on the supervisor as on the BMS, so the BMS is needed only for the current, the energy and the state of health; `01F0` gives the speed to 0.01 km/h where `F40D` gives whole km/h. A DC fast charge log then supported the candidates below for `is_charging` (`304B` is 1 exactly while the current flows), `is_dcfc` (`305A` equals 2 until unplugging) and `kwh_charged` (`9243` counts the energy entering the battery).
 
 ## Still to check
 
