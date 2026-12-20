@@ -12,13 +12,13 @@ No reading from the studied car appears here. Evidence is described in words ("m
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 305 | 34 | 89 | partly (through apps) |
 | `DC` | BMS, second entity | 93 | 56 | 14 | 23 | no |
-| `DA` | Supervisor (HEVC) | 1 040 | 95 | 142 | 803 | yes, thirteen logs |
+| `DA` | Supervisor (HEVC) | 1 040 | 97 | 139 | 804 | yes, thirteen logs |
 | `DD` | Charger and DC/DC | 133 | 30 | 53 | 50 | yes, one log (AC charge) |
 | `DF` | Inverter | 663 | 170 | 44 | 449 | no |
 | `2D` | Brake system | 204 | 10 | 154 | 40 | three DIDs used as references |
 | `98` | Second thermal ECU | 82 | 15 | 24 | 43 | no |
 | `D4` | Gateway | 118 | 15 | 14 | 89 | no |
-| Total, 29-bit bus | | 2 761 | 696 | 479 | 1 586 | |
+| Total, 29-bit bus | | 2 761 | 698 | 476 | 1 587 | |
 
 Most "identified" DIDs outside `DA`, `DB` and `DD` are identification data, DID tables or standard mirrors, not measurements. Most "probable" DIDs of `2D` come from a CanZE match with the same length and have not been seen moving.
 
@@ -131,7 +131,7 @@ What follows from it:
 - Hazard lights `02D2`; accelerator released `0295`.
 - Accelerator: pedal travel `02A8`, `02A9`, driver demand `029F`, end of travel `01FA` and bit 10 of `0393`.
 - Cruise control state `0338`: 0 off, 3 armed, 6 regulating, 4 suspended with a stored speed (two road logs); speed limiter armed `02C6`, `032C` and bit 11 of `0393`; bit 0 of `032F` for either.
-- Power state (off, ignition on without ready, ready): `01C2`, `02D3`, `01EF`, `0272`, `1086`, `30EE`, each with its own coding.
+- Power state (off, ignition on without ready, ready): `01EF`, `0272`, `1086`, each with its own coding. `01C2` and `02D3` moved to identified after agreeing with the wake and ignition states in a road log and two charge logs; `30EE` is withdrawn, as it also changes while driving.
 - Powertrain response setting `0299`, `0442`: they follow the response chosen in the custom drive mode, not the drive mode itself.
 - Driver door `034C`, driver seat belt `031E`, central locking `30A4`.
 - Air conditioning system running `0186`, `018F`, `0401`, `3072`, `E157` (weak): the five change together, with the same values for cold air and hot air. `3072` and `E157` also come on for a few minutes at the start of a DC fast charge, while the battery coolant warms up.

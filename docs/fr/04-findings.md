@@ -12,13 +12,13 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 305 | 34 | 89 | en partie (par des applications) |
 | `DC` | BMS, seconde entité | 93 | 56 | 14 | 23 | non |
-| `DA` | Superviseur (HEVC) | 1 040 | 95 | 142 | 803 | oui, treize relevés |
+| `DA` | Superviseur (HEVC) | 1 040 | 97 | 139 | 804 | oui, treize relevés |
 | `DD` | Chargeur et DC/DC | 133 | 30 | 53 | 50 | oui, un relevé (charge AC) |
 | `DF` | Onduleur | 663 | 170 | 44 | 449 | non |
 | `2D` | Système de freinage | 204 | 10 | 154 | 40 | trois DIDs utilisés comme repères |
 | `98` | Second calculateur thermique | 82 | 15 | 24 | 43 | non |
 | `D4` | Passerelle | 118 | 15 | 14 | 89 | non |
-| Total, bus 29 bits | | 2 761 | 696 | 479 | 1 586 | |
+| Total, bus 29 bits | | 2 761 | 698 | 476 | 1 587 | |
 
 La plupart des DIDs « identifiés » hors `DA`, `DB` et `DD` sont des données d'identification, des tables de DIDs ou des miroirs normalisés, pas des mesures. La plupart des DIDs « probables » de `2D` viennent d'une correspondance CanZE de même longueur et n'ont pas été vus bouger.
 
@@ -131,7 +131,7 @@ Ce qui en découle :
 - Feux de détresse `02D2` ; accélérateur relâché `0295`.
 - Accélérateur : course de la pédale `02A8`, `02A9`, demande du conducteur `029F`, fin de course `01FA` et bit 10 de `0393`.
 - État du régulateur de vitesse `0338` : 0 coupé, 3 armé, 6 en régulation, 4 suspendu avec une vitesse mémorisée (deux relevés sur route) ; limiteur de vitesse armé `02C6`, `032C` et bit 11 de `0393` ; bit 0 de `032F` pour l'un ou l'autre.
-- État d'alimentation (éteinte, contact mis sans être prête, prête) : `01C2`, `02D3`, `01EF`, `0272`, `1086`, `30EE`, chacun avec son codage.
+- État d'alimentation (éteinte, contact mis sans être prête, prête) : `01EF`, `0272`, `1086`, chacun avec son codage. `01C2` et `02D3` sont passés en identifiés après avoir concordé avec les états d'éveil et de contact sur un relevé sur route et deux relevés de charge ; `30EE` est retiré, car il change aussi en roulant.
 - Réglage de réponse du groupe motopropulseur `0299`, `0442` : ils suivent la réponse choisie dans le mode de conduite personnalisé, pas le mode de conduite lui-même.
 - Porte conducteur `034C`, ceinture du conducteur `031E`, verrouillage centralisé `30A4`.
 - Conditionnement d'air en marche `0186`, `018F`, `0401`, `3072`, `E157` (faible) : les cinq changent ensemble, avec les mêmes valeurs en air froid et en air chaud. `3072` et `E157` se mettent aussi en marche quelques minutes au début d'une charge rapide, pendant que le liquide de la batterie se réchauffe.

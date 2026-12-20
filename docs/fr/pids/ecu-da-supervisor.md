@@ -2,13 +2,13 @@
 
 Requête `18DADAF1`, réponse `18DAF1DA`, service UDS `22`. Nom réseau (`F011`) : `RBOSCHEVC3`.
 
-1040 DIDs répondent : 95 identifiés, 142 probables, 803 inconnus.
+1040 DIDs répondent : 97 identifiés, 139 probables, 804 inconnus.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
 Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 
-## Identifiés (95)
+## Identifiés (97)
 
 | DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |
 |---|---|---|---|---|---|---|
@@ -65,6 +65,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0193 | 1 | 4/5 | Prêt à rouler | 4 prêt, 0 sinon |  | bascule avec 22012C sur trois relevés |
 | 019D | 2 | 4/5 | Régime moteur (tr/min) | raw-32768 |  | proportionnel à la vitesse (environ 84 tr/min par km/h, r > 0,999), négatif en marche arrière |
 | 01BA | 1 | 4/5 | Prêt à rouler | 1 prêt, 0 sinon |  | bascule avec 22012C ; 220319 vaut aussi 1 en charge |
+| 01C2 | 1 | 4/5 | État d'alimentation | 1 prête à rouler, 2 éteinte, 0 contact mis sans être prête |  | suit 22E16A et 220193 sur des cycles répétés éteinte, contact, prête dans deux relevés ; concorde avec l'état d'éveil (22012C) et l'état du contact (22E16A) à chaque lecture d'un relevé sur route, d'un relevé de charge rapide et d'un relevé de charge alternative, y compris une phase contact mis sans prête |
 | 01E8 | 1 | 4/5 | Contact mis | 1 mis, 0 coupé |  | mise et coupure du contact retrouvées sur deux relevés |
 | 01EB | 2 | 4/5 | Pédale d'accélérateur, piste 1 (brut, mV ?) | raw |  | suit 22F449 ; non nulle au repos, environ trois fois plus à la plus grande course relevée |
 | 01EC | 2 | 4/5 | Pédale d'accélérateur, piste 2 (brut, mV ?) | raw |  | vaut la moitié de la piste 1 (r > 0,999) |
@@ -72,6 +73,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0256 | 1 | 4/5 | État combiné : prêt à rouler ou charge | 170 prêt à rouler, 85 charge alternative, 43 charge rapide, 0 sinon |  | bascule avec 22012C et dans les deux types de charge |
 | 026F | 2 | 4/5 | État de charge (%) | raw x 100 / 65535 |  | concorde avec l'état de charge du Mode 01 à un point près, comme 22F45B ; égal à l'état de charge utilisateur du BMS (DADB 229002) au centième de point près sur un relevé sur route |
 | 02C5 | 1 | 4/5 | Contact mis | 1 mis, 0 coupé |  | mise et coupure du contact retrouvées sur deux relevés |
+| 02D3 | 1 | 4/5 | État d'alimentation, autre codage | 6 prête à rouler, 3 contact mis sans prête, 2 éteinte et éveillée, 0 superviseur en veille, 5 vu autour de l'endormissement et du réveil en charge |  | suit 22E16A et 220193 sur des cycles répétés éteinte, contact, prête dans deux relevés ; concorde avec l'état d'éveil (22012C) et l'état du contact (22E16A) dans un relevé sur route et deux relevés de charge ; les valeurs 0 et 5 n'apparaissent qu'en charge |
 | 0319 | 1 | 4/5 | Prêt à rouler | 1 prêt, 0 sinon |  | bascule avec 22012C ; 220319 vaut aussi 1 en charge |
 | 033E | 1 | 4/5 | Contact coupé | 1 coupé, 0 mis ; 3 en charge contact coupé |  | inverse de 22E16A, mêmes instants |
 | 0349 | 1 | 4/5 | Prêt à rouler | 2 prêt, 0 sinon |  | bascule avec 22012C |
@@ -108,13 +110,19 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | F80F | 17 | 4/5 | InfoType OBD $0F : Numéro d'homologation |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 | F810 | 1 | 4/5 | InfoType OBD $10 : Identification du protocole |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 
-## Probables (142)
+## Probables (139)
 
 | DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |
 |---|---|---|---|---|---|---|
+| 01EF | 1 | 4/5 | Contact mis sans être prête | 3 dans cet état, 0 sinon |  | suit 22E16A et 220193 dans deux relevés ; reprend sa valeur pendant une phase contact mis sans prête après une charge rapide, comme le montrent 22E16A et 22012C |
 | 0295 | 1 | 4/5 | Accélérateur relâché | 1 pied levé, 0 sinon |  | opposé de la pédale lue sur 22F449 dans trois relevés |
+| 029F | 1 | 4/5 | Demande du conducteur à l'accélérateur (%) | brut, 0 au repos à 100 en fin de course |  | monte plus vite que la course de la pédale à mi-course, donc sans doute pris après la loi de pédale ; suit les actions annoncées dans deux relevés ; sur trois relevés sur route il monte avec la position de pédale normalisée (22F449) plus vite que proportionnellement et revient à zéro avec elle |
+| 02A8 | 1 | 4/5 | Course de la pédale d'accélérateur | brut, 0 au repos à environ 250 en fin de course |  | proportionnel à la course de la pédale ; suit les actions annoncées dans deux relevés ; sur un relevé sur route, corrélation de 0,9 avec la position de pédale normalisée (22F449), nul chaque fois que la pédale est au repos |
+| 02A9 | 1 | 4/5 | Course de la pédale d'accélérateur, seconde piste | brut, 0 au repos à 255 en fin de course |  | proportionnel à la course de la pédale ; suit les actions annoncées dans deux relevés ; sur un relevé sur route, corrélation de 0,95 avec la position de pédale normalisée (22F449), nul chaque fois que la pédale est au repos |
 | 02D2 | 1 | 4/5 | Feux de détresse allumés | 1 allumés, 0 éteints |  | suit les feux de détresse annoncés dans trois relevés |
+| 032F | 1 | 4/5 | Champ de bits : neutre, pédale de frein, régulateur ou limiteur | bit 4 = sélecteur en N, bit 2 = pédale de frein enfoncée, bit 0 = régulateur ou limiteur de vitesse armé |  | remplace la lecture antérieure « frein et sélecteur » ; suit les actions annoncées dans deux relevés ; le bit 4 concorde avec le sélecteur (22020D) à chaque lecture de trois relevés ultérieurs ; le bit 2 concorde avec la pédale de frein (2201F3) sur un relevé sur route, à la période de lecture près ; le bit 0 est levé dès que l'état du régulateur (220338) n'est pas « coupé », voiture allumée |
 | 0330 | 1 | 4/5 | Champ de bits : frein de parking et marche arrière | valeur 16 = frein de parking serré, valeur 2 = R |  | suit 220296 et 220215 |
+| 0338 | 1 | 4/5 | État du régulateur de vitesse | 0 coupé, 3 armé, 6 en régulation, 4 suspendu avec une vitesse mémorisée |  | une autre valeur apparaît brièvement quand la voiture devient prête ; armé et coupé suivent les actions annoncées dans deux relevés à l'arrêt ; 6 pendant toute la phase de régulation annoncée et 4 ensuite dans deux relevés sur route |
 | 3049 | 2 | 4/5 | Courant de charge rapide (A) | raw |  | proche du courant batterie pendant une charge rapide ; nul en charge alternative ; égal à la valeur absolue du courant du BMS (DADB 229284) pendant toute une seconde charge rapide |
 | 3050 | 1 | 4/5 | Charge en cours | 1 tant que le courant de charge circule, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, 1 du début à la fin du courant, à la période de lecture de 20 s près ; dans une seconde charge alternative, 0 câble branché en attente du départ programmé, 1 du début du courant à son arrêt : suit le courant du BMS en alternatif et en continu |
 | 3061 | 4 | 4/5 | Énergie chargée cumulée (kWh) ? | raw-0x80000000 |  | à quelques kWh du compteur du BMS (DADB 229243) ; augmente par kWh entiers pendant une charge rapide et pendant une charge alternative ; recoupe DADB 229243 |
@@ -137,23 +145,15 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 012D | 2 | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 |  | valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 |
 | 012E | 2 | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 |  | valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 ; baisse légèrement dès que la voiture n'est plus prête, dans un relevé |
 | 0138 | 2 | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 |  | valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 |
-| 01C2 | 1 | 3/5 | État d'alimentation | 1 prête à rouler, 2 éteinte, 0 contact mis sans être prête |  | suit 22E16A et 220193 sur des cycles répétés éteinte, contact, prête dans deux relevés |
-| 01EF | 1 | 3/5 | Contact mis sans être prête | 3 dans cet état, 0 sinon |  | suit 22E16A et 220193 dans deux relevés |
-| 01FA | 1 | 3/5 | Pédale d'accélérateur en fin de course | 1 en fin de course, 0 sinon |  | suit les actions annoncées dans deux relevés |
-| 0272 | 1 | 3/5 | Pas prête à rouler | 1 prête, 3 sinon |  | suit 220193 dans deux relevés |
-| 0299 | 1 | 3/5 | Réglage de réponse du groupe motopropulseur | 0 normale, 1 éco, 2 sport |  | suit la réponse moteur choisie dans le mode de conduite personnalisé, pas le mode lui-même ; suit les actions annoncées dans deux relevés |
-| 029F | 1 | 3/5 | Demande du conducteur à l'accélérateur (%) | brut, 0 au repos à 100 en fin de course |  | monte plus vite que la course de la pédale à mi-course, donc sans doute pris après la loi de pédale ; suit les actions annoncées dans deux relevés |
-| 02A8 | 1 | 3/5 | Course de la pédale d'accélérateur | brut, 0 au repos à environ 250 en fin de course |  | proportionnel à la course de la pédale ; suit les actions annoncées dans deux relevés |
-| 02A9 | 1 | 3/5 | Course de la pédale d'accélérateur, seconde piste | brut, 0 au repos à 255 en fin de course |  | proportionnel à la course de la pédale ; suit les actions annoncées dans deux relevés |
-| 02C6 | 1 | 3/5 | Limiteur de vitesse armé | 1 armé, 0 coupé |  | change en même temps que 22032C ; suit les actions annoncées dans deux relevés |
-| 02D3 | 1 | 3/5 | État d'alimentation, autre codage | 6 prête à rouler, 2 éteinte, 3 contact mis sans être prête |  | suit 22E16A et 220193 sur des cycles répétés éteinte, contact, prête dans deux relevés |
+| 01FA | 1 | 3/5 | Pédale d'accélérateur en fin de course | 1 en fin de course, 0 sinon |  | suit les actions annoncées dans deux relevés ; non sollicité dans les relevés ultérieurs sur route et en charge : inchangé |
+| 0272 | 1 | 3/5 | Pas prête à rouler | 1 prête, 3 sinon |  | suit 220193 dans deux relevés ; une troisième valeur apparaît pendant environ deux minutes au début d'une charge alternative |
+| 0299 | 1 | 3/5 | Réglage de réponse du groupe motopropulseur | 0 normale, 1 éco, 2 sport |  | suit la réponse moteur choisie dans le mode de conduite personnalisé, pas le mode lui-même ; suit les actions annoncées dans deux relevés ; reste à sa valeur normale en mode confort sur trois relevés ultérieurs ; éco et sport non relus |
+| 02C6 | 1 | 3/5 | Limiteur de vitesse armé | 1 armé, 0 coupé |  | change en même temps que 22032C ; suit les actions annoncées dans deux relevés ; non sollicité dans les relevés ultérieurs sur route et en charge : inchangé |
 | 031E | 1 | 3/5 | Ceinture du conducteur détachée | 1 détachée, 0 bouclée |  | ne réagit pas à la porte seule ; une autre valeur vue une fois porte ouverte, état de la ceinture non noté ; suit les actions annoncées dans deux relevés |
-| 032C | 1 | 3/5 | Limiteur de vitesse armé, autre codage | 2 armé, 0 coupé |  | change en même temps que 2202C6 ; suit les actions annoncées dans deux relevés |
-| 032F | 1 | 3/5 | Champ de bits : neutre, pédale de frein, régulateur ou limiteur | bit 4 = sélecteur en N, bit 2 = pédale de frein enfoncée, bit 0 = régulateur ou limiteur de vitesse armé |  | remplace la lecture antérieure « frein et sélecteur » ; suit les actions annoncées dans deux relevés |
-| 0338 | 1 | 3/5 | État du régulateur de vitesse | 0 coupé, 3 armé, 6 en régulation, 4 suspendu avec une vitesse mémorisée |  | une autre valeur apparaît brièvement quand la voiture devient prête ; armé et coupé suivent les actions annoncées dans deux relevés à l'arrêt ; 6 pendant toute la phase de régulation annoncée et 4 ensuite dans deux relevés sur route |
-| 034C | 1 | 3/5 | Porte conducteur ouverte | 1 ouverte, 0 fermée |  | suit les actions annoncées dans deux relevés |
-| 0393 | 2 | 3/5 | Champ de bits : fin de course de l'accélérateur, limiteur de vitesse | bit 10 = pédale en fin de course, bit 11 = limiteur de vitesse armé |  | les autres bits n'ont pas changé ; suit les actions annoncées dans deux relevés |
-| 0442 | 1 | 3/5 | Réglage de réponse du groupe motopropulseur, autre codage | 1 normale, 3 éco, 2 sport |  | change en même temps que 220299 ; suit les actions annoncées dans deux relevés |
+| 032C | 1 | 3/5 | Limiteur de vitesse armé, autre codage | 2 armé, 0 coupé |  | change en même temps que 2202C6 ; suit les actions annoncées dans deux relevés ; non sollicité dans les relevés ultérieurs sur route et en charge : inchangé |
+| 034C | 1 | 3/5 | Porte conducteur ouverte | 1 ouverte, 0 fermée |  | suit les actions annoncées dans deux relevés ; change plusieurs fois pendant une charge alternative à des moments compatibles avec les entrées et sorties du conducteur, non annoncées |
+| 0393 | 2 | 3/5 | Champ de bits : fin de course de l'accélérateur, limiteur de vitesse | bit 10 = pédale en fin de course, bit 11 = limiteur de vitesse armé |  | les autres bits n'ont pas changé ; suit les actions annoncées dans deux relevés ; non sollicité dans les relevés ultérieurs sur route et en charge : inchangé |
+| 0442 | 1 | 3/5 | Réglage de réponse du groupe motopropulseur, autre codage | 1 normale, 3 éco, 2 sport |  | change en même temps que 220299 ; suit les actions annoncées dans deux relevés ; reste à sa valeur normale en mode confort sur trois relevés ultérieurs ; éco et sport non relus |
 | 1086 | 1 | 3/5 | Pas prête à rouler, autre codage | 1 prête, 2 sinon, 0 brièvement pendant une transition |  | suit 220193 dans deux relevés |
 | 3011 | 1 | 3/5 | État de charge réel (%) | raw/2 |  | égal au SOC réel du BMS (DADB 229001), quelques points au-dessus du SOC affiché ; suit le SOC réel du BMS à un demi-point près sur un relevé sur route |
 | 304B | 1 | 3/5 | Charge demandée ou en cours | 1 du branchement (y compris en attente d'un départ programmé) jusqu'à la fin de la charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, 1 du début à la fin du courant, à la période de lecture de 20 s près ; dans une seconde charge alternative, déjà 1 câble branché en attente du départ programmé, sans courant, et de nouveau 1 au rebranchement en attente : la lecture « 1 tant que le courant circule » est retirée |
@@ -172,7 +172,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 30B3 | 1 | 3/5 | Température batterie, maximum (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale le maximum des températures batterie du BMS (DADB 229014) au degré entier sur un relevé sur route |
 | 30B4 | 1 | 3/5 | Température batterie, minimum (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale le minimum des températures batterie du BMS (DADB 229013) au degré entier sur un relevé sur route |
 | 30B6 | 1 | 3/5 | Température du liquide de la batterie (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale la température du liquide en entrée de batterie du BMS (DADB 2291CD) au degré entier sur un relevé sur route |
-| 30EE | 1 | 3/5 | Pas prête à rouler, autre codage | 30 prête, 35 sinon |  | suit 220193 dans deux relevés |
 | 3145 | 1 | 3/5 | Température du liquide de la batterie (°C) | raw-40 |  | égale la température du liquide en entrée de batterie du BMS (DADB 2291CD) au degré entier sur un relevé sur route |
 | 3185 | 1 | 3/5 | Charge en cours, avec le type de charge | 2 charge alternative, 1 charge continue, 0 ou 4 sinon |  | une charge de chaque type observée ; seconde charge rapide : 1 seulement tant que le courant circule ; seconde charge alternative : 0 en attente du départ programmé, 2 seulement tant que le courant circule |
 | 5003 | 40 | 3/5 | Historique (10 entrées) : temps absolu (min), évènement de charge ou de préconditionnement | 10 x 4 octets |  | valeurs proches du temps absolu courant |
@@ -255,7 +254,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | E149 | 2 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
 | E187 | 2 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
 
-## Inconnus (803)
+## Inconnus (804)
 
 | DID | Octets | Remarques |
 |---|---|---|
@@ -718,6 +717,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 30E3 | 1 | tout à zéro au scan à l'arrêt |
 | 30E4 | 1 | tout à zéro au scan à l'arrêt |
 | 30E5 | 1 | tout à zéro au scan à l'arrêt |
+| 30EE | 1 | était lu comme « pas prête à rouler » (une valeur prête, une autre sinon) ; retiré : sur deux relevés sur route il prend aussi la valeur « pas prête » pendant des minutes en roulant |
 | 30EF | 1 |  |
 | 30F0 | 1 | tout à zéro au scan à l'arrêt |
 | 30F1 | 1 |  |

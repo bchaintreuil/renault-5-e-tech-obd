@@ -2,13 +2,13 @@
 
 Request `18DADAF1`, response `18DAF1DA`, UDS service `22`. Network name (`F011`): `RBOSCHEVC3`.
 
-1040 DIDs answer: 95 identified, 142 probable, 803 unknown.
+1040 DIDs answer: 97 identified, 139 probable, 804 unknown.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
 French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 
-## Identified (95)
+## Identified (97)
 
 | DID | Bytes | Confidence | Meaning | Decoding | Example | Evidence and remarks |
 |---|---|---|---|---|---|---|
@@ -65,6 +65,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0193 | 1 | 4/5 | Ready to drive | 4 ready, 0 otherwise |  | switches together with 22012C in three logs |
 | 019D | 2 | 4/5 | Motor speed (rpm) | raw-32768 |  | proportional to speed (about 84 rpm per km/h, r > 0.999), negative in reverse |
 | 01BA | 1 | 4/5 | Ready to drive | 1 ready, 0 otherwise |  | switches together with 22012C ; 220319 is also 1 while charging |
+| 01C2 | 1 | 4/5 | Power state | 1 ready to drive, 2 off, 0 ignition on without ready |  | follows 22E16A and 220193 through repeated off, ignition and ready cycles in two logs ; agrees with the wake state (22012C) and the ignition state (22E16A) on every read of a road log, a DC fast charge log and an AC charge log, including one phase with ignition on without ready |
 | 01E8 | 1 | 4/5 | Ignition on | 1 on, 0 off |  | ignition on and off found in two logs |
 | 01EB | 2 | 4/5 | Accelerator pedal, track 1 (raw, mV?) | raw |  | follows 22F449 ; non-zero at rest, about three times higher at the largest pedal travel logged |
 | 01EC | 2 | 4/5 | Accelerator pedal, track 2 (raw, mV?) | raw |  | half of track 1 (r > 0.999) |
@@ -72,6 +73,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0256 | 1 | 4/5 | Combined state: ready to drive or charging | 170 ready to drive, 85 AC charge, 43 DC fast charge, 0 otherwise |  | switches together with 22012C and in both charge types |
 | 026F | 2 | 4/5 | State of charge (%) | raw x 100 / 65535 |  | matches the Mode 01 state of charge within one point, like 22F45B ; equal to the BMS user state of charge (DADB 229002) within a hundredth of a point over a road log |
 | 02C5 | 1 | 4/5 | Ignition on | 1 on, 0 off |  | ignition on and off found in two logs |
+| 02D3 | 1 | 4/5 | Power state, other coding | 6 ready to drive, 3 ignition on without ready, 2 off and awake, 0 supervisor asleep, 5 seen around falling asleep and waking while charging |  | follows 22E16A and 220193 through repeated off, ignition and ready cycles in two logs ; agrees with the wake state (22012C) and the ignition state (22E16A) in a road log and two charge logs ; the values 0 and 5 appear only while charging |
 | 0319 | 1 | 4/5 | Ready to drive | 1 ready, 0 otherwise |  | switches together with 22012C ; 220319 is also 1 while charging |
 | 033E | 1 | 4/5 | Ignition off | 1 off, 0 on; 3 while charging with ignition off |  | inverse of 22E16A, same instants |
 | 0349 | 1 | 4/5 | Ready to drive | 2 ready, 0 otherwise |  | switches together with 22012C |
@@ -108,13 +110,19 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F80F | 17 | 4/5 | OBD InfoType $0F: type approval number |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
 | F810 | 1 | 4/5 | OBD InfoType $10: protocol identification |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
 
-## Probable (142)
+## Probable (139)
 
 | DID | Bytes | Confidence | Meaning | Decoding | Example | Evidence and remarks |
 |---|---|---|---|---|---|---|
+| 01EF | 1 | 4/5 | Ignition on without ready | 3 in that state, 0 otherwise |  | follows 22E16A and 220193 in two logs ; takes its value again during a phase with ignition on without ready after a DC fast charge, as 22E16A and 22012C show |
 | 0295 | 1 | 4/5 | Accelerator pedal released | 1 foot off the pedal, 0 otherwise |  | opposite of the pedal read on 22F449 in three logs |
+| 029F | 1 | 4/5 | Driver demand from the accelerator (%) | raw, 0 at rest to 100 at full travel |  | rises faster than pedal travel at mid-stroke, so probably taken after the pedal map ; follows the announced actions in two logs ; on three road logs it rises with the standard pedal position (22F449) faster than proportionally and returns to zero with it |
+| 02A8 | 1 | 4/5 | Accelerator pedal travel | raw, 0 at rest to about 250 at full travel |  | proportional to pedal travel ; follows the announced actions in two logs ; on a road log, correlation of 0.9 with the standard pedal position (22F449), zero whenever the pedal is at rest |
+| 02A9 | 1 | 4/5 | Accelerator pedal travel, second track | raw, 0 at rest to 255 at full travel |  | proportional to pedal travel ; follows the announced actions in two logs ; on a road log, correlation of 0.95 with the standard pedal position (22F449), zero whenever the pedal is at rest |
 | 02D2 | 1 | 4/5 | Hazard lights on | 1 on, 0 off |  | follows the announced hazard lights in three logs |
+| 032F | 1 | 4/5 | Bit field: neutral, brake pedal, cruise control or limiter | bit 4 = selector in N, bit 2 = brake pedal pressed, bit 0 = cruise control or speed limiter armed |  | replaces the earlier reading "brake and selector" ; follows the announced actions in two logs ; bit 4 agrees with the selector (22020D) on every read of three later logs ; bit 2 agrees with the brake pedal (2201F3) on a road log, within the polling period ; bit 0 is set whenever the cruise control state (220338) is not off, car switched on |
 | 0330 | 1 | 4/5 | Bit field: parking brake and reverse | value 16 = parking brake applied, value 2 = R |  | follows 220296 and 220215 |
+| 0338 | 1 | 4/5 | Cruise control state | 0 off, 3 armed, 6 regulating, 4 suspended with a stored speed |  | another value appears briefly when the car becomes ready ; armed and off follow the announced actions in two logs at standstill ; 6 during the whole announced regulation phase and 4 after it in two road logs |
 | 3049 | 2 | 4/5 | DC fast charge current (A) | raw |  | close to the battery current during a DC fast charge ; zero during AC charging ; equal to the magnitude of the BMS current (DADB 229284) throughout a second DC fast charge |
 | 3050 | 1 | 4/5 | Charging in progress | 1 while the charge current flows, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, 1 from the start to the end of the current, within the polling period of 20 s ; in a second AC charge, 0 while plugged in and waiting for the scheduled start, 1 from the start of the current until it stops: follows the BMS current in AC and in DC |
 | 3061 | 4 | 4/5 | Cumulative energy charged (kWh)? | raw-0x80000000 |  | within a few kWh of the BMS counter (DADB 229243) ; increases by whole kWh during a DC fast charge and during an AC charge ; cross-checks DADB 229243 |
@@ -137,23 +145,15 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 012D | 2 | 3/5 | Voltage or setpoint of the 14 V converter (V) | raw/100 |  | round values, higher while charging, identical to the output read on DADD 223004 |
 | 012E | 2 | 3/5 | Voltage or setpoint of the 14 V converter (V) | raw/100 |  | round values, higher while charging, identical to the output read on DADD 223004 ; drops slightly as soon as the car is no longer ready, in one log |
 | 0138 | 2 | 3/5 | Voltage or setpoint of the 14 V converter (V) | raw/100 |  | round values, higher while charging, identical to the output read on DADD 223004 |
-| 01C2 | 1 | 3/5 | Power state | 1 ready to drive, 2 off, 0 ignition on without ready |  | follows 22E16A and 220193 through repeated off, ignition and ready cycles in two logs |
-| 01EF | 1 | 3/5 | Ignition on without ready | 3 in that state, 0 otherwise |  | follows 22E16A and 220193 in two logs |
-| 01FA | 1 | 3/5 | Accelerator pedal at end of travel | 1 at full travel, 0 otherwise |  | follows the announced actions in two logs |
-| 0272 | 1 | 3/5 | Not ready to drive | 1 ready, 3 otherwise |  | follows 220193 in two logs |
-| 0299 | 1 | 3/5 | Powertrain response setting | 0 normal, 1 eco, 2 sport |  | follows the powertrain response chosen in the custom drive mode, not the drive mode itself ; follows the announced actions in two logs |
-| 029F | 1 | 3/5 | Driver demand from the accelerator (%) | raw, 0 at rest to 100 at full travel |  | rises faster than pedal travel at mid-stroke, so probably taken after the pedal map ; follows the announced actions in two logs |
-| 02A8 | 1 | 3/5 | Accelerator pedal travel | raw, 0 at rest to about 250 at full travel |  | proportional to pedal travel ; follows the announced actions in two logs |
-| 02A9 | 1 | 3/5 | Accelerator pedal travel, second track | raw, 0 at rest to 255 at full travel |  | proportional to pedal travel ; follows the announced actions in two logs |
-| 02C6 | 1 | 3/5 | Speed limiter armed | 1 armed, 0 off |  | changes together with 22032C ; follows the announced actions in two logs |
-| 02D3 | 1 | 3/5 | Power state, other coding | 6 ready to drive, 2 off, 3 ignition on without ready |  | follows 22E16A and 220193 through repeated off, ignition and ready cycles in two logs |
+| 01FA | 1 | 3/5 | Accelerator pedal at end of travel | 1 at full travel, 0 otherwise |  | follows the announced actions in two logs ; not exercised in the later road and charge logs: unchanged |
+| 0272 | 1 | 3/5 | Not ready to drive | 1 ready, 3 otherwise |  | follows 220193 in two logs ; a third value appears for about two minutes at the start of an AC charge |
+| 0299 | 1 | 3/5 | Powertrain response setting | 0 normal, 1 eco, 2 sport |  | follows the powertrain response chosen in the custom drive mode, not the drive mode itself ; follows the announced actions in two logs ; stays at its normal value in comfort mode on three later logs ; eco and sport not read again |
+| 02C6 | 1 | 3/5 | Speed limiter armed | 1 armed, 0 off |  | changes together with 22032C ; follows the announced actions in two logs ; not exercised in the later road and charge logs: unchanged |
 | 031E | 1 | 3/5 | Driver seat belt unfastened | 1 unfastened, 0 fastened |  | does not react to the door alone ; another value seen once with the door open, belt state not recorded ; follows the announced actions in two logs |
-| 032C | 1 | 3/5 | Speed limiter armed, other coding | 2 armed, 0 off |  | changes together with 2202C6 ; follows the announced actions in two logs |
-| 032F | 1 | 3/5 | Bit field: neutral, brake pedal, cruise control or limiter | bit 4 = selector in N, bit 2 = brake pedal pressed, bit 0 = cruise control or speed limiter armed |  | replaces the earlier reading "brake and selector" ; follows the announced actions in two logs |
-| 0338 | 1 | 3/5 | Cruise control state | 0 off, 3 armed, 6 regulating, 4 suspended with a stored speed |  | another value appears briefly when the car becomes ready ; armed and off follow the announced actions in two logs at standstill ; 6 during the whole announced regulation phase and 4 after it in two road logs |
-| 034C | 1 | 3/5 | Driver door open | 1 open, 0 closed |  | follows the announced actions in two logs |
-| 0393 | 2 | 3/5 | Bit field: accelerator end of travel, speed limiter | bit 10 = pedal at end of travel, bit 11 = speed limiter armed |  | the other bits did not change ; follows the announced actions in two logs |
-| 0442 | 1 | 3/5 | Powertrain response setting, other coding | 1 normal, 3 eco, 2 sport |  | changes together with 220299 ; follows the announced actions in two logs |
+| 032C | 1 | 3/5 | Speed limiter armed, other coding | 2 armed, 0 off |  | changes together with 2202C6 ; follows the announced actions in two logs ; not exercised in the later road and charge logs: unchanged |
+| 034C | 1 | 3/5 | Driver door open | 1 open, 0 closed |  | follows the announced actions in two logs ; changes several times during an AC charge at moments compatible with the driver getting in and out, not announced |
+| 0393 | 2 | 3/5 | Bit field: accelerator end of travel, speed limiter | bit 10 = pedal at end of travel, bit 11 = speed limiter armed |  | the other bits did not change ; follows the announced actions in two logs ; not exercised in the later road and charge logs: unchanged |
+| 0442 | 1 | 3/5 | Powertrain response setting, other coding | 1 normal, 3 eco, 2 sport |  | changes together with 220299 ; follows the announced actions in two logs ; stays at its normal value in comfort mode on three later logs ; eco and sport not read again |
 | 1086 | 1 | 3/5 | Not ready to drive, other coding | 1 ready, 2 otherwise, 0 briefly during a transition |  | follows 220193 in two logs |
 | 3011 | 1 | 3/5 | Real state of charge (%) | raw/2 |  | equals the BMS real SOC (DADB 229001), a few points above the displayed SOC ; follows the BMS real SOC within half a point over a road log |
 | 304B | 1 | 3/5 | Charge requested or in progress | 1 from plugging in (also while waiting for a scheduled start) until the charge ends, 0 otherwise |  | 1 during a DC fast charge and an AC charge, 0 in every other log ; in a second DC fast charge, 1 from the start to the end of the current, within the polling period of 20 s ; in a second AC charge, already 1 while plugged in and waiting for the scheduled start, with no current, and 1 again when plugged back in waiting: the reading "1 while the current flows" is withdrawn |
@@ -172,7 +172,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 30B3 | 1 | 3/5 | Battery temperature, maximum (°C) | raw-40 [°C] | 0x3C -> 20 °C | equals the maximum battery temperature of the BMS (DADB 229014) to the whole degree over one road log |
 | 30B4 | 1 | 3/5 | Battery temperature, minimum (°C) | raw-40 [°C] | 0x3C -> 20 °C | equals the minimum battery temperature of the BMS (DADB 229013) to the whole degree over one road log |
 | 30B6 | 1 | 3/5 | Battery coolant temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | equals the battery inlet coolant temperature of the BMS (DADB 2291CD) to the whole degree over one road log |
-| 30EE | 1 | 3/5 | Not ready to drive, other coding | 30 ready, 35 otherwise |  | follows 220193 in two logs |
 | 3145 | 1 | 3/5 | Battery coolant temperature (°C) | raw-40 |  | equals the battery inlet coolant temperature of the BMS (DADB 2291CD) to the whole degree over one road log |
 | 3185 | 1 | 3/5 | Charging in progress, with charge type | 2 AC charging, 1 DC charging, 0 or 4 otherwise |  | one charge of each type observed ; second DC fast charge: 1 only while the current flows ; second AC charge: 0 while waiting for the scheduled start, 2 only while the current flows |
 | 5003 | 40 | 3/5 | History (10 entries): absolute time (min), charge or preconditioning event | 10 x 4 bytes |  | values close to the current absolute time |
@@ -255,7 +254,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | E149 | 2 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
 | E187 | 2 | 1/5 | Charge-related quantity | raw |  | non-zero during both charges, not interpreted |
 
-## Unknown (803)
+## Unknown (804)
 
 | DID | Bytes | Remarks |
 |---|---|---|
@@ -718,6 +717,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 30E3 | 1 | all zero in the standstill scan |
 | 30E4 | 1 | all zero in the standstill scan |
 | 30E5 | 1 | all zero in the standstill scan |
+| 30EE | 1 | was read as "not ready to drive" (one value ready, another otherwise) ; withdrawn: on two road logs it also takes the "not ready" value for minutes while driving |
 | 30EF | 1 |  |
 | 30F0 | 1 | all zero in the standstill scan |
 | 30F1 | 1 |  |
