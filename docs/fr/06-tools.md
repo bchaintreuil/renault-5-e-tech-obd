@@ -18,7 +18,7 @@ Tout a été fait avec un téléphone, un adaptateur OBD Bluetooth et quelques s
 - Export : un fichier `.pidinvestigation`, un zip qui contient `configuration.json`, `metadata.json` (liste des balayages), `results.ecumap` (le condensé) et `db.sqlite` (le journal brut).
 - **Compter à partir de `db.sqlite`, pas de `results.ecumap`.** Le condensé omet les DIDs dont la réponse longue a été tronquée. Dans le journal brut, la table `ZCOMMANDRESPONSE` a une ligne par échange ; trier par `ZTIMESTAMP`, pas par clé primaire.
 - Pièges de lecture : la commande journalisée porte un chiffre final qui est le nombre de trames attendu (`22F1901`), et une réponse peut commencer par `7F 22 78` (réponse en attente) avant la vraie réponse. Les réponses sur plusieurs trames sont à réassembler (ISO-TP).
-- **Vie privée : la table `ZSESSION` contient le VIN**, et plusieurs DIDs renvoient des numéros de série. Ne jamais publier un fichier d'investigation brut.
+- **Vie privée : la table `ZSESSION` contient le VIN**, et plusieurs DIDs renvoient des numéros de série ou d'autres numéros propres à une voiture. Outre le VIN (`F190`, `F802`) et le numéro de série (`F18C`), le BMS renvoie des numéros d'identification de la batterie (`DB` `901B`, `901C`, `901D`), la traçabilité de sa carte (`9282` sur `DB` et `DC`) et un identifiant du véhicule (`DB` `925E`). Ne jamais publier un fichier d'investigation brut.
 - Les sessions de scan s'exportent dans le même schéma (`sessions.scanlogs/db.sqlite`).
 - Cadence observée : les commandes placées sous un filtre de débogage pour l'année-modèle du véhicule sont lues par salves toutes les 30 s, quelle que soit la fréquence demandée.
 
@@ -90,7 +90,7 @@ Notes d'écriture :
 
 [`tools/check_privacy.py`](../../tools/check_privacy.py) lit des fichiers, des modifications indexées ou des commits et refuse ce qui ressemble à des données d'une voiture. Bibliothèque standard seulement, avec une option `--self-test` qui travaille sur des valeurs inventées.
 
-- Sans aucune donnée privée, il reconnaît les mots en forme de VIN (y compris écrits en octets hexadécimaux), les réponses aux identifiants qui renvoient le VIN ou un numéro de série, les plaques d'immatriculation françaises, les coordonnées et les adresses électroniques. Les mots en forme de code défaut et les fichiers binaires sont signalés pour relecture.
+- Sans aucune donnée privée, il reconnaît les mots en forme de VIN (y compris écrits en octets hexadécimaux), les réponses aux identifiants qui renvoient le VIN, un numéro de série ou un numéro d'identification de la batterie, les plaques d'immatriculation françaises, les coordonnées et les adresses électroniques. Les mots en forme de code défaut et les fichiers binaires sont signalés pour relecture.
 - Avec `--patterns`, il cherche aussi ce que vous listez dans un fichier privé gardé hors du dépôt : votre VIN, vos numéros de série, votre plaque, des noms, des lieux et des valeurs lues sur votre voiture. `--harvest` construit un tel fichier à partir des tables écrites par les scripts d'analyse.
 - `--staged` lit ce que vous vous apprêtez à committer, `--range main..HEAD` lit les messages de commit et les lignes ajoutées, `--rev` lit une révision entière. Le texte trouvé est masqué dans le rapport, sauf avec `--show`.
 - C'est un filet, pas une preuve. Une valeur courte, arrondie ou reformulée passe au travers, et un exemple inventé peut tomber par hasard sur une valeur réellement lue. Relisez aussi votre diff.

@@ -30,9 +30,10 @@ Usage:
     python3 tools/analysis/pelican_dids.py --self-test
 
 Privacy: the logs are private. Table `ZSESSION` holds the VIN, and several
-identifiers return the VIN or serial numbers. Their payloads are replaced
-by `(masked)` unless `--show-private` is given, and so is any payload that
-contains the VIN of the session. The output still holds values read on a
+identifiers return the VIN, serial numbers or the identification numbers of
+the battery. Their payloads are replaced by `(masked)` unless
+`--show-private` is given, and so is any payload that contains the VIN of
+the session. The output still holds values read on a
 car: the script refuses to write inside a git work tree.
 Standard library only.
 """
@@ -47,8 +48,13 @@ import subprocess
 import sys
 import tempfile
 
-# Identifiers known to return the VIN or a serial number on this platform.
-PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE0A"}
+# Identifiers known to return the VIN, a serial number or another number that
+# belongs to one car or one part on this platform. The last five are read on
+# the battery management system (identification and traceability numbers of
+# the pack and of its board, vehicle identifier). The list applies to every
+# ECU on purpose: masking too much is the safe side. Keep it in step with
+# tools/check_privacy.py.
+PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE0A", "901B", "901C", "901D", "925E", "9282"}
 PRIVATE_COMMANDS = {"0902"}
 EPOCH = datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)
 FRAME = re.compile(r"^(18DAF1[0-9A-F]{2}|18DB33F1|[0-7][0-9A-F]{2})([0-9A-F]{2,16})$")
@@ -249,6 +255,7 @@ def self_test():
             ("22F190", "18DAF1DA101462F190" + vin[:6] + "\r18DAF1DA21" + vin[6:20] + "\r18DAF1DA22" + vin[20:34] + "\r"),
             ("225555", "7630562555500FF\r"),
             ("226666", "NO DATA\r"),
+            ("22901D", "18DAF1DB0662901D0A0B0C\r"),
         ]
         for i, (command, response) in enumerate(exchanges):
             con.execute("insert into ZCOMMANDRESPONSE (ZTIMESTAMP, ZSOURCE, ZCOMMAND, ZRESPONSE) values (?, 3, ?, ?)",
@@ -257,14 +264,17 @@ def self_test():
         con.close()
         infos, rows = run([("test", db)], tmp / "out", with_readings=True)
         series = (tmp / "out" / "pelican_readings.csv").read_text().splitlines()
-        assert len(series) == 8 and vin[:16] not in "".join(series), series
+        assert len(series) == 9 and vin[:16] not in "".join(series), series
+        assert "0A0B0C" not in "".join(series), series
         by = {(r["ecu"], r["id"]): r for r in rows}
-        assert set(by) == {("DA", "1111"), ("DB", "3333"), ("DB", "4444"), ("DA", "F190"), ("763", "5555")}, set(by)
+        assert set(by) == {("DA", "1111"), ("DB", "3333"), ("DB", "4444"), ("DA", "F190"), ("763", "5555"),
+                           ("DB", "901D")}, set(by)
         assert by[("DA", "1111")]["distinct_payloads"] == 2 and by[("DA", "1111")]["received_bytes"] == 2
         assert by[("DB", "3333")]["payload"] == "01020304050607" and not by[("DB", "3333")]["truncated"]
         assert by[("DB", "3333")]["readings"] == 2 and by[("DB", "3333")]["distinct_payloads"] == 1
         assert by[("DB", "4444")]["truncated"] == "yes" and by[("DB", "4444")]["declared_bytes"] == 17
         assert by[("DA", "F190")]["payload"] == "(masked)"
+        assert by[("DB", "901D")]["payload"] == "(masked)" and by[("DB", "901D")]["received_bytes"] == 3
         assert by[("763", "5555")]["payload"] == "00FF"
         assert vin[:16] not in (tmp / "out" / "pelican_dids.csv").read_text()
     print("self-test passed")

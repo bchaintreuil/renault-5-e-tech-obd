@@ -18,7 +18,7 @@ Everything was done with a phone, a Bluetooth OBD adapter and a few scripts. No 
 - Export: a `.pidinvestigation` file, a zip that contains `configuration.json`, `metadata.json` (list of sweeps), `results.ecumap` (the digest) and `db.sqlite` (the raw log).
 - **Count from `db.sqlite`, not from `results.ecumap`.** The digest omits DIDs whose long response was truncated. In the raw log, table `ZCOMMANDRESPONSE` has one line per exchange; sort by `ZTIMESTAMP`, not by primary key.
 - Parsing traps: the logged command carries a trailing digit that is the expected frame count (`22F1901`), and a response may start with `7F 22 78` (response pending) before the real answer. Multi-frame responses must be reassembled (ISO-TP).
-- **Privacy: table `ZSESSION` contains the VIN**, and several DIDs return serial numbers. Never publish a raw investigation file.
+- **Privacy: table `ZSESSION` contains the VIN**, and several DIDs return serial numbers or other numbers that belong to one car. Besides the VIN (`F190`, `F802`) and the serial number (`F18C`), the BMS returns identification numbers of the battery (`DB` `901B`, `901C`, `901D`), the traceability of its board (`9282` on `DB` and `DC`) and a vehicle identifier (`DB` `925E`). Never publish a raw investigation file.
 - Scan sessions export in the same schema (`sessions.scanlogs/db.sqlite`).
 - Observed polling: commands under a debug filter for the vehicle's model year are read in bursts every 30 s whatever their requested frequency.
 
@@ -90,7 +90,7 @@ Notes from writing them:
 
 [`tools/check_privacy.py`](../../tools/check_privacy.py) reads files, staged changes or commits and refuses what looks like data from a car. Standard library only, with a `--self-test` that runs on made-up values.
 
-- Without any private data, it recognises VIN-shaped words (also when they are written as bytes in hex), answers to the identifiers that return the VIN or a serial number, French registration plates, coordinates and e-mail addresses. Fault-code-shaped words and binary files are reported for review.
+- Without any private data, it recognises VIN-shaped words (also when they are written as bytes in hex), answers to the identifiers that return the VIN, a serial number or an identification number of the battery, French registration plates, coordinates and e-mail addresses. Fault-code-shaped words and binary files are reported for review.
 - With `--patterns`, it also looks for what you list in a private file kept outside the repository: your VIN, serial numbers, plate, names, places, and values read on your car. `--harvest` builds such a file from the tables written by the analysis scripts.
 - `--staged` reads what you are about to commit, `--range main..HEAD` reads commit messages and added lines, `--rev` reads a whole revision. The text that matched is masked in the report unless `--show` is given.
 - It is a net, not a proof. A short, rounded or reworded value passes through, and a made-up example can equal a real reading by chance. Read your diff as well.

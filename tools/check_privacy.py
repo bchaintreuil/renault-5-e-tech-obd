@@ -7,9 +7,9 @@ like private data. It has two layers:
 
 1. Built-in detectors, which need no private data: VIN-shaped words (plain,
    or as ASCII bytes written in hex), answers to the identifiers that
-   return the VIN or a serial number, French registration plates,
-   coordinates and e-mail addresses. Fault-code-shaped words and binary
-   files are reported for review.
+   return the VIN, a serial number or an identification number of the
+   battery, French registration plates, coordinates and e-mail addresses.
+   Fault-code-shaped words and binary files are reported for review.
 2. Private patterns, read from files kept OUTSIDE the repository
    (`--patterns`, or the environment variable R5_PRIVACY_PATTERNS): the
    VIN, serial numbers, the plate, names, places, and values read on the
@@ -62,8 +62,13 @@ import tempfile
 
 # Addresses that are published on purpose.
 PUBLIC_EMAILS = ("obdb@clutch.engineering", "noreply@anthropic.com", "@users.noreply.github.com")
-# Identifiers known to return the VIN or a serial number on this platform.
-PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE0A"}
+# Identifiers known to return the VIN, a serial number or another number that
+# belongs to one car or one part on this platform. The last five are read on
+# the battery management system (identification and traceability numbers of
+# the pack and of its board, vehicle identifier). The list applies to every
+# ECU on purpose: masking too much is the safe side. Keep it in step with
+# tools/analysis/pelican_dids.py.
+PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE0A", "901B", "901C", "901D", "925E", "9282"}
 
 VIN_WORD = re.compile(r"(?<![A-Za-z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Za-z0-9])")
 VIN_ANY = re.compile(r"[A-HJ-NPR-Z0-9]{17}")
@@ -75,7 +80,9 @@ COORD_PAIR = re.compile(r"(?<![\w.,])[-+]?[1-9]\d?\.\d{4,}\s*[,;/ ]\s*[-+]?\d{1,
 FAULT_CODE = re.compile(r"(?<![A-Za-z0-9])[PCBU][0-3][0-9A-F]{3}(?:-[0-9A-F]{2})?(?![A-Za-z0-9])")
 HEX_TOKEN = r"(?<![0-9A-Za-z])(?:0[xX])?[0-9A-Fa-f]{2,}(?![0-9A-Za-z])"
 HEX_RUN = re.compile(HEX_TOKEN + r"(?:[ \t]+" + HEX_TOKEN + r")*")
-PRIVATE_ANSWER = re.compile(r"(?:62F190|62F802|62F18C|490201)[0-9A-F]{8}")
+# Answers to these identifiers, recognised without knowing their value.
+PRIVATE_ANSWER = re.compile(r"(?:62F190|62F802|62F18C|490201|62901B|62901C|62901D|629282)[0-9A-F]{8}"
+                            r"|62925E[0-9A-F]{6}")
 NUMBER = re.compile(r"(?<![\w.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:([.,])(\d+))?")
 FIELD = re.compile(r"[-+]?(\d+)(?:\.(\d+))?")
 HUNK = re.compile(r"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
@@ -267,7 +274,7 @@ def builtin(line, runs):
         yield "fault-code-shaped word", "dtc", match.group(0), True
     for run in runs:
         for match in PRIVATE_ANSWER.finditer(run):
-            yield "answer to a VIN or serial identifier", "answer", match.group(0), False
+            yield "answer to a VIN, serial or battery identifier", "answer", match.group(0), False
         for offset in (0, 1):
             pairs = run[offset:len(run) - (len(run) - offset) % 2]
             decoded = bytes.fromhex(pairs).decode("latin-1")
@@ -402,14 +409,19 @@ def harvest_payloads(path, private_ids, add):
             private = ident in private_ids or (service == "09" and ident == "02")
             if private:
                 for word in re.findall(r"[A-Za-z0-9]{6,}", data.decode("latin-1")):
-                    add("id", label, word)
+                    pieces = [("", word)]
                     if len(word) >= 12:  # a fragment identifies too: both ends, eight characters
-                        add("id", label + "-part", word[:8])
-                        add("id", label + "-part", word[-8:])
-                        add("id", label + "-part", word[-6:])
+                        pieces += [("-part", word[:8]), ("-part", word[-8:]), ("-part", word[-6:])]
+                    for suffix, piece in pieces:
+                        if len(set(piece)) >= 3:  # filler characters at the end of a number identify nothing
+                            add("id", label + suffix, piece)
             size, distinct = (4, 3) if private else (8, 4)
             if len(data) >= 4 and len(set(data)) >= 3:
                 add("hex", label, payload)
+            elif private and len(data) == 3 and len(set(data)) == 3 and data[1] - data[0] != data[2] - data[1]:
+                # too short for a hex pattern: the same three bytes, as one word or spaced
+                pairs = [payload[i:i + 2] for i in (0, 2, 4)]
+                add("regex", label, r"(?i)(?<![0-9a-f])(?:0x)?" + r"\s?".join(pairs) + r"(?![0-9a-f])")
             for start in range(len(data) - size + 1):
                 window = data[start:start + size]
                 steps = {b - a for a, b in zip(window, window[1:])}
@@ -497,6 +509,7 @@ def self_test():
         patterns.add(*entry)
     planted = {
         f"VIN {vin} read": "vin", f"bytes 62 F1 90 {vin.encode().hex()}": "answer",
+        "battery 62 90 1B " + "00 11 22 33": "answer", "62925E" + "0A1B3D": "answer",
         f"plate {plate}": "plate", f"write to {mail}": "email",
         f"lat {north}, lon {east}": "position", f"at {north}, {east} today": "position",
         "code " + "P0" + "A1F stored": "dtc", "owner: M. DUPONT": "name", "serial s12345678": "serial",
@@ -533,7 +546,9 @@ def self_test():
         tmp = pathlib.Path(tmp)
         (tmp / "dids.csv").write_text(
             "ecu,service,id,payload\nDA,22,F190," + vin.encode().hex() + "\nDB,22,9021,0F9A0F9B0F990F9C0F9A\n"
-            "DB,22,9005,0E74\nDA,22,F4A6,0001E240\nDA,22,0001,00000001\nDB,22,F010,AA0102030405\n")
+            "DB,22,9005,0E74\nDA,22,F4A6,0001E240\nDA,22,0001,00000001\nDB,22,F010,AA0102030405\n"
+            "DB,22,925E,0A1B3D\nDC,22,925E,0A1B\nDB,22,901D,010203\n"
+            "DB,22,901B," + ("PACK12345" + "F" * 7).encode().hex() + "\n")
         (tmp / "notes.md").write_text("Odometer 12 345,6 km on the 3.2.1 build, 61,37 % then 80 %, DID 9005.\n")
         (tmp / "table.csv").write_text("sensor,readings,min,max\nspeed,12,0,45.67\ntrip,3,98765,98765.4\n")
         (tmp / "trip.csv").write_text(f'"SECONDS";"LATITUDE";"LONGTITUDE"\n"1";"{north}";"{east}"\n'.replace(".", ","))
@@ -549,10 +564,17 @@ def self_test():
         assert expected <= set(written), sorted(expected - set(written))
         assert "hex DB/22F010 AA010203" in written and "hex DB/22F010 01020304" not in written, written
         assert not any(line.endswith((" 0E74", " 00000001", " 9005", " 80", " 3.2.1")) for line in written), written
+        assert "id DB/22901B PACK12345" + "F" * 7 in written and "id DB/22901B-part PACK1234" in written, written
+        assert not any(line.endswith("F" * 6) and "-part " in line for line in written), written  # filler: no fragment
+        short = [line for line in written if line.startswith("regex ")]
+        assert len(short) == 1 and short[0].startswith("regex DB/22925E "), short  # not two bytes, not 01 02 03
         harvested = Patterns().load(tmp / "p" / "auto.txt")
-        for line in (f"vin {vin[:6]} {vin[6:]}", "tail " + vin[-6:], "9a 0f 9b 0f 99 0f 9c 0f", "12345,60 km", "98.7654"):
+        for line in (f"vin {vin[:6]} {vin[6:]}", "tail " + vin[-6:], "9a 0f 9b 0f 99 0f 9c 0f", "12345,60 km", "98.7654",
+                     "id 0a 1b 3d", "0x0A1B3D"):
             assert list(scan_lines("x", [(1, line)], harvested)), line
-        assert not list(scan_lines("x", [(1, "0x0E74 -> 370 V, 80 %, `9005`, 2.3 A")], harvested))
+        assert not list(scan_lines("x", [(1, "0x0E74 -> 370 V, 80 %, `9005`, 2.3 A, 0A1B3D4E, 0A1B")], harvested))
+        assert not list(scan_lines("x", [(1, "mask 0x" + "F" * 8 + ", empty slot " + "F" * 6)], harvested))
+        assert list(scan_lines("x", [(1, "pack1234 fitted")], harvested))
     print("self-test passed")
 
 

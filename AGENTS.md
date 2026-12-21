@@ -8,7 +8,7 @@ This repository documents what the OBD socket of the Renault 5 E-Tech electric l
    - Describe evidence in words ("matches the Mode 01 pack voltage", "follows the announced selector changes in two logs").
    - Examples use made-up values and only illustrate a formula. The `example` column of the CSV is fictitious by design.
    - Allowed, because they describe the model: part numbers, software and hardware references, supplier codes, ECU network names (`F011`), diagnostic versions, state encodings (`2` = R), and characteristics of the model (92 cells in series).
-   - Known traps: `F190` and `F802` return the VIN, `F18C` a serial number, `DD` `F010` part of a serial number. Pelican logs hold the VIN in table `ZSESSION`. Car Scanner recordings may hold latitude and longitude.
+   - Known traps: `F190` and `F802` return the VIN, `F18C` a serial number, `DD` `F010` part of a serial number. On the BMS, `DB` `901B`, `901C` and `901D` return identification numbers of the battery, `9282` on `DB` and `DC` the traceability of its board, and `DB` `925E` a vehicle identifier. Pelican logs hold the VIN in table `ZSESSION`. Car Scanner recordings may hold latitude and longitude.
 2. **Read only.** Tools, scripts and procedures may send only UDS `22`, `3E 00` and OBD-II modes `01` and `09`. Do not add anything that writes, clears faults, runs routines or actuators, opens a diagnostic session or attempts security access, and do not explain how to.
 3. **Do not overstate.** Results come from one car and one software level. Keep the status and confidence of each claim, and say what was not tested.
 
