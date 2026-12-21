@@ -86,6 +86,15 @@ Notes from writing them:
 
 [`tools/build_sheets.py`](../../tools/build_sheets.py) reads `data/pids-29bit.csv` and writes the sixteen per-ECU pages (English and French). Standard library only. Edit the CSV, never the generated pages.
 
+## Privacy check
+
+[`tools/check_privacy.py`](../../tools/check_privacy.py) reads files, staged changes or commits and refuses what looks like data from a car. Standard library only, with a `--self-test` that runs on made-up values.
+
+- Without any private data, it recognises VIN-shaped words (also when they are written as bytes in hex), answers to the identifiers that return the VIN or a serial number, French registration plates, coordinates and e-mail addresses. Fault-code-shaped words and binary files are reported for review.
+- With `--patterns`, it also looks for what you list in a private file kept outside the repository: your VIN, serial numbers, plate, names, places, and values read on your car. `--harvest` builds such a file from the tables written by the analysis scripts.
+- `--staged` reads what you are about to commit, `--range main..HEAD` reads commit messages and added lines, `--rev` reads a whole revision. The text that matched is masked in the report unless `--show` is given.
+- It is a net, not a proof. A short, rounded or reworded value passes through, and a made-up example can equal a real reading by chance. Read your diff as well.
+
 ## Open references used
 
 - OBDb signalsets: https://github.com/OBDb (Renault R 5 E-Tech, Zoe, Megane E-Tech, Captur, Scenic, Nissan Ariya, Qashqai, Leaf)

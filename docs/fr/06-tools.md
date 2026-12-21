@@ -86,6 +86,15 @@ Notes d'écriture :
 
 [`tools/build_sheets.py`](../../tools/build_sheets.py) lit `data/pids-29bit.csv` et écrit les seize pages par calculateur (anglais et français). Bibliothèque standard seulement. Modifier le CSV, jamais les pages générées.
 
+## Contrôle de confidentialité
+
+[`tools/check_privacy.py`](../../tools/check_privacy.py) lit des fichiers, des modifications indexées ou des commits et refuse ce qui ressemble à des données d'une voiture. Bibliothèque standard seulement, avec une option `--self-test` qui travaille sur des valeurs inventées.
+
+- Sans aucune donnée privée, il reconnaît les mots en forme de VIN (y compris écrits en octets hexadécimaux), les réponses aux identifiants qui renvoient le VIN ou un numéro de série, les plaques d'immatriculation françaises, les coordonnées et les adresses électroniques. Les mots en forme de code défaut et les fichiers binaires sont signalés pour relecture.
+- Avec `--patterns`, il cherche aussi ce que vous listez dans un fichier privé gardé hors du dépôt : votre VIN, vos numéros de série, votre plaque, des noms, des lieux et des valeurs lues sur votre voiture. `--harvest` construit un tel fichier à partir des tables écrites par les scripts d'analyse.
+- `--staged` lit ce que vous vous apprêtez à committer, `--range main..HEAD` lit les messages de commit et les lignes ajoutées, `--rev` lit une révision entière. Le texte trouvé est masqué dans le rapport, sauf avec `--show`.
+- C'est un filet, pas une preuve. Une valeur courte, arrondie ou reformulée passe au travers, et un exemple inventé peut tomber par hasard sur une valeur réellement lue. Relisez aussi votre diff.
+
 ## Références ouvertes utilisées
 
 - Signalsets OBDb : https://github.com/OBDb (Renault R 5 E-Tech, Zoe, Megane E-Tech, Captur, Scenic, Nissan Ariya, Qashqai, Leaf)

@@ -44,6 +44,8 @@ L'anglais fait référence. Chaque document de `docs/en/` a un miroir français 
 
 Les scripts doivent rester en lecture seule, masquer par défaut le VIN et les numéros de série, et dépendre du moins de choses possible.
 
+Avant de committer, lancez `python3 tools/check_privacy.py --staged` : il refuse ce qui ressemble à un VIN, un numéro de série, une plaque ou une position, et il peut aussi chercher vos propres valeurs (voir [docs/fr/06-tools.md](docs/fr/06-tools.md)). Il ne remplace pas la relecture de votre diff.
+
 ## Licence
 
 En contribuant, vous acceptez que votre contribution soit publiée sous les licences de ce dépôt : CC BY-SA 4.0 pour la documentation et les données, MIT pour les scripts. Voir [LICENSE](LICENSE).

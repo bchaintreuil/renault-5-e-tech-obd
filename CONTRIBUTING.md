@@ -44,6 +44,8 @@ English is the reference. Each document in `docs/en/` has a French mirror in `do
 
 Scripts must stay read only, mask the VIN and serial numbers by default, and depend on as little as possible.
 
+Before you commit, run `python3 tools/check_privacy.py --staged`: it refuses what looks like a VIN, a serial number, a plate or a position, and it can also look for your own values (see [docs/en/06-tools.md](docs/en/06-tools.md)). It does not replace reading your diff.
+
 ## Licence
 
 By contributing you agree that your contribution is published under the licences of this repository: CC BY-SA 4.0 for documentation and data, MIT for scripts. See [LICENSE](LICENSE).

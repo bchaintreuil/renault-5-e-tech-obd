@@ -42,6 +42,7 @@ English is the reference. Every document in `docs/en/` has a mirror in `docs/fr/
 - Regenerate the sheets if the CSV changed.
 - Check that relative links resolve and that the English and French versions still have the same structure.
 - Search your diff for anything covered by rule 1.
+- Run `python3 tools/check_privacy.py --staged` before each commit and `python3 tools/check_privacy.py --range main..HEAD` before pushing: it must refuse nothing. Give it your private patterns file with `--patterns`; that file never enters the repository. The script is a net, not a proof: read your diff too.
 - Scripts stay standard-library where possible, mask the VIN and serial numbers by default, and keep a simulation mode that runs without a car.
 
 ## Upstream
