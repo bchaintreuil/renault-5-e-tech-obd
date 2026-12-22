@@ -176,41 +176,62 @@ def together(anchor, others, window):
             yield moment, value, row
 
 
-def flows(voltage, current, start, end, reach=5):
-    """Energy out of and into the battery from `start` to `end`, in kWh, and the share of that time
-    spent in gaps of more than 10 s between two current readings. The voltage is the reading
-    closest to each current reading, at most `reach` seconds away.
-
-    Power is voltage x current, positive out of the battery. It is taken as a straight line between
-    two readings and split where it changes sign, so that energy going out is not cancelled by
-    energy coming in during the same interval.
-    """
+def power_points(voltage, current, start, end, reach=5):
+    """[(moment, watts out of the battery)] at each current reading from `start` to `end`."""
     points = []
     for moment, amps in current:
         if start <= moment <= end:
             volts = voltage.near(moment, reach)
             if volts is not None:
                 points.append((moment, volts * amps))
+    return points
+
+
+def flows(voltage, current, start, end, reach=5):
+    """Energy out of and into the battery from `start` to `end`, in kWh, and the share of that time
+    spent in gaps of more than 10 s between two current readings. The voltage is the reading
+    closest to each current reading, at most `reach` seconds away.
+
+    Power is voltage x current, positive out of the battery. Each direction is integrated on its
+    own: the power going out (zero while energy comes in) is taken as a straight line between two
+    readings, and so is the power coming in. Readings taken at instants unrelated to what the car
+    does then give each flow without bias, whatever the power did between them. Cutting one straight
+    line where it changes sign would assume a power that moves slowly against the time between two
+    readings; on a road it changes sign faster than it is read, and that rule undercounts both
+    flows. Their difference is the same either way.
+    """
+    points = power_points(voltage, current, start, end, reach)
     out = into = gaps = 0.0
     for (t0, p0), (t1, p1) in zip(points, points[1:]):
         step = t1 - t0
         if step > 10:
             gaps += step
-        if p0 * p1 >= 0:
-            area = (p0 + p1) / 2 * step
-            if area >= 0:
-                out += area
-            else:
-                into -= area
-        else:
-            first = step * abs(p0) / (abs(p0) + abs(p1))
-            before, after = abs(p0) * first / 2, abs(p1) * (step - first) / 2
-            if p0 > 0:
-                out, into = out + before, into + after
-            else:
-                out, into = out + after, into + before
+        out += (max(p0, 0.0) + max(p1, 0.0)) / 2 * step
+        into += (max(-p0, 0.0) + max(-p1, 0.0)) / 2 * step
     span = points[-1][0] - points[0][0] if len(points) > 1 else 0.0
     return out / 3.6e6, into / 3.6e6, (gaps / span if span else 1.0)
+
+
+def slice_errors(voltage, current, net_counter, start, end, width=120.0):
+    """Net energy of the counters minus net energy integrated, in kWh, for each slice of `width` seconds.
+
+    `net_counter(moment)` is the net energy out of the battery according to the counters, in kWh.
+    The spread of these differences says how far readings a few seconds apart can be from the energy
+    that really went through; a mean far from zero against that spread would say that the counters
+    and the integral do not measure the same thing."""
+    points = power_points(voltage, current, start, end)
+    if len(points) < 2:
+        return []
+    running = [0.0]                       # net energy integrated up to each reading, in kWh
+    for (t0, p0), (t1, p1) in zip(points, points[1:]):
+        running.append(running[-1] + (p0 + p1) / 2 * (t1 - t0) / 3.6e6)
+    integrated = Series([(point[0], total) for point, total in zip(points, running)])
+    errors = []
+    moment = points[0][0]
+    while moment + width <= points[-1][0]:
+        errors.append(net_counter(moment + width) - net_counter(moment) - (integrated.at(moment + width) - integrated.at(moment)))
+        moment += width
+    return errors
 
 
 def rank_line(check, data, did, rows, pick, size, what):
@@ -536,24 +557,39 @@ def live_checks(name, rec):
                         "inconclusive" if out_kwh < 0.5 else within(ratio, 0.8, 1.3),
                         f"9245 rises by {rounded(gain['9245'])} kWh; voltage x current out integrates to {rounded(out_kwh)} kWh; "
                         f"ratio {rounded(ratio)}; {coverage}"))
-        if "9243" in counters and "9247" in counters:
-            total = gain["9243"] + gain["9247"]
+        if "9247" in counters:
+            # A recording of a drive may leave out 9243, which only rises during a charge at the plug.
+            plug = gain.get("9243", 0.0)
+            plug_text = (f"9243 rises by {rounded(plug)} kWh" if "9243" in counters
+                         else "9243 is not read and taken as unchanged (true of a recording without a charge at the plug)")
+            involved = [did for did in ("9245", "9243", "9247") if did in counters] + ["9284", "9005"]
+            total = plug + gain["9247"]
             ratio = total / in_kwh if in_kwh > 0 else None
-            out.append(line("energy_in_live", "balance", name, ["9243", "9247", "9284", "9005"], (len(current), "", "", ""),
+            out.append(line("energy_in_live", "balance", name, involved[1:], (len(current), "", "", ""),
                             "inconclusive" if in_kwh < 0.5 else within(ratio, 0.8, 1.3),
-                            f"9243 rises by {rounded(gain['9243'])} kWh and 9247 by {rounded(gain['9247'])} kWh; "
+                            f"{plug_text} and 9247 by {rounded(gain['9247'])} kWh; "
                             f"voltage x current in integrates to {rounded(in_kwh)} kWh; ratio {rounded(ratio)}; {coverage}"))
             net_counters, net_integral = gain["9245"] - total, out_kwh - in_kwh
             ratio = net_counters / net_integral if net_integral else None
-            out.append(line("energy_net_live", "balance", name, ["9245", "9243", "9247", "9284", "9005"], (len(current), "", "", ""),
+
+            def net_counter(moment):
+                return counters["9245"].at(moment) - counters["9247"].at(moment) - (counters["9243"].at(moment) if "9243" in counters else 0.0)
+            errors = slice_errors(voltage, current, net_counter, start, end)
+            sampling = ""
+            if len(errors) >= 5:
+                deviation = statistics.pstdev(errors)
+                sampling = (f"; by slices of 120 s the counters minus the integral give {rounded(statistics.fmean(errors) * 1000)} Wh on average, "
+                            f"standard deviation {rounded(deviation * 1000)} Wh over {len(errors)} slices: about "
+                            f"{rounded(deviation * math.sqrt(len(errors)))} kWh of sampling error on the whole recording if the slices err independently")
+            out.append(line("energy_net_live", "balance", name, involved, (len(current), "", "", ""),
                             "inconclusive" if abs(net_integral) < 0.5 else within(ratio, 0.85, 1.15),
-                            f"9245 - 9243 - 9247 changes by {rounded(net_counters)} kWh; voltage x current integrates to "
-                            f"{rounded(net_integral)} kWh net out; ratio {rounded(ratio)}; {coverage}"))
+                            f"9245 - 9243 - 9247 changes by {rounded(net_counters)} kWh ({plug_text}); voltage x current integrates to "
+                            f"{rounded(net_integral)} kWh net out; ratio {rounded(ratio)}; {coverage}{sampling}"))
             if user:
                 points = user.at(end) - user.at(start)
                 per = -net_counters / points if points else None
                 verdict = "inconclusive" if abs(points) < 2 else within(per, *KWH_PER_POINT)
-                out.append(line("soc_vs_energy_live", "balance", name, ["9002", "9245", "9243", "9247"], (len(user), "", "", ""), verdict,
+                out.append(line("soc_vs_energy_live", "balance", name, ["9002"] + involved[:-2], (len(user), "", "", ""), verdict,
                                 f"9002 changes by {rounded(points)} points for {rounded(-net_counters)} kWh net into the battery: "
                                 f"{rounded(per)} kWh per point; `pass` = between {KWH_PER_POINT[0]} and {KWH_PER_POINT[1]} "
                                 "over at least 2 points (nominal 52 kWh: 0.52)"))
@@ -763,9 +799,11 @@ def self_test():
     assert spread([1, -3, 2])[:2] == (3, 2) and fit([0, 1, 2], [1, 3, 5])[:3] == (2.0, 1.0, 1.0)
     assert signed(0xFFFFFFFF, 32) == -1 and signed(0xFFFA, 16) == -6 and signed(5, 16) == 5
     steady = Series([(0, 100.0), (10, 100.0)])
-    turning = Series([(0, 100.0), (10, -100.0)])           # crosses zero in the middle: half out, half in
+    turning = Series([(0, 100.0), (10, -100.0)])           # one reading out, one in: each flow gets half of its own reading
     assert [round(x, 6) for x in flows(Series([(0, 360.0), (10, 360.0)]), steady, 0, 10)[:2]] == [0.1, 0.0]
-    assert [round(x, 6) for x in flows(Series([(0, 360.0), (10, 360.0)]), turning, 0, 10)[:2]] == [0.025, 0.025]
+    assert [round(x, 6) for x in flows(Series([(0, 360.0), (10, 360.0)]), turning, 0, 10)[:2]] == [0.05, 0.05]
+    drained = slice_errors(Series([(0, 360.0), (400, 360.0)]), Series([(0, 100.0), (400, 100.0)]), lambda moment: 0.011 * moment, 0, 400)
+    assert len(drained) == 3 and all(abs(error - 0.12) < 1e-9 for error in drained), drained
     assert steady_pairs(Series([(5, 7.0)]), steady) == [(100.0, 7.0)] and steady_pairs(Series([(5, 7.0)]), turning) == []
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)

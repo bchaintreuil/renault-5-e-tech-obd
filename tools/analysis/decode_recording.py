@@ -35,7 +35,9 @@ Usage:
 Other scripts import `load()` to get the decoded series of one recording.
 
 Privacy: recordings are private (values read on a car, positions). The tables hold values too, so the
-script refuses to write inside a git work tree. Positions are never read. Standard library only.
+script refuses to write inside a git work tree. Positions are never read: of the sensors the application
+derives from its GPS, `load()` keeps the speed alone, as a reading to compare with the speeds of the car.
+Standard library only.
 """
 import argparse
 import collections
@@ -304,7 +306,8 @@ def load(path, lists, formulas=None):
         previous = last.get(name)
         last[name] = (time, text)
         if definition is None:
-            if inventory_recordings.GPS_MARK not in name and value is not None:
+            kept = inventory_recordings.GPS_MARK not in name or name == inventory_recordings.GPS_SPEED
+            if kept and value is not None:
                 recording.other[name].append((time, value))
             continue
         key = (definition["target"], definition["service"], definition["id"])
@@ -510,6 +513,7 @@ def self_test():
             lines.append(f'"{now}.9";"T bit [3333]";"1";"";"1.5";"2.5";')
             lines.append(f'"{now}.9";"Vehicle speed";"0";"km/h";"1.5";"2.5";')
         lines.append('"9000.0";"Altitude (GPS)";"1";"m";"1.5";"2.5";')
+        lines.append('"9000.0";"Speed (GPS)";"3";"km/h";"1.5";"2.5";')
         (tmp / "rec" / "sample.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
         formula_rows, request_rows = run(tmp / "rec", [tmp / "lists"], tmp / "out", dump=True)
         by_formula = {row["formula"]: row for row in formula_rows}
@@ -528,6 +532,7 @@ def self_test():
         assert (recording.start, recording.end) == (1000.5, 1010.9), (recording.start, recording.end)
         assert recording.requests[("DA", "22", "1111")].integer(0, 2)[:2] == [(1000.5, 768), (1002.5, 769)]
         assert len(recording.other["Vehicle speed"]) == 6
+        assert recording.other["Speed (GPS)"] == [(9000.0, 3.0)] and "Altitude (GPS)" not in recording.other
         dumped = (tmp / "out" / "decoded" / "sample.csv").read_text(encoding="utf-8")
         assert "1000.500,DA,22,1111,A,030008" in dumped and "2.5" not in dumped.replace("2.500", ""), "position leaked"
     print("self-test passed")

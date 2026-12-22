@@ -39,6 +39,7 @@ import sys
 import tempfile
 
 GPS_MARK = "(GPS)"
+GPS_SPEED = "Speed (GPS)"     # of what the application derives from its GPS, the one sensor that is no position
 RAW_FORMULAS = {
     "A": 1,
     "A*256+B": 2,
