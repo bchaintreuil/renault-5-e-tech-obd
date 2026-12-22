@@ -49,12 +49,18 @@ import sys
 import tempfile
 
 # Identifiers known to return the VIN, a serial number or another number that
-# belongs to one car or one part on this platform. The last five are read on
-# the battery management system (identification and traceability numbers of
-# the pack and of its board, vehicle identifier). The list applies to every
-# ECU on purpose: masking too much is the safe side. Keep it in step with
-# tools/check_privacy.py.
-PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE0A", "901B", "901C", "901D", "925E", "9282"}
+# belongs to one car or one part on this platform. `901B` to `9282` are read
+# on the battery management system (identification and traceability numbers
+# of the pack and of its board, vehicle identifier). `FE08` is a record of the
+# thermal ECU that embeds the VIN, and `FE0A` sits next to it. `4B3A`, on the
+# brake ECU, is the traceability record of a sensor according to the
+# definitions published for the Zoe. On most of the ECUs swept, some of
+# `FD00` to `FD04` return 256 bytes that look random (keys, signatures or
+# certificates?): private until someone shows they are the same on every
+# car. The list applies to every ECU on purpose: masking too much is the
+# safe side. Keep it in step with tools/check_privacy.py.
+PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE08", "FE0A", "901B", "901C", "901D", "925E", "9282",
+               "4B3A", "FD00", "FD01", "FD02", "FD03", "FD04"}
 PRIVATE_COMMANDS = {"0902"}
 EPOCH = datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)
 FRAME = re.compile(r"^(18DAF1[0-9A-F]{2}|18DB33F1|[0-7][0-9A-F]{2})([0-9A-F]{2,16})$")

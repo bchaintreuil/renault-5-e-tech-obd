@@ -63,12 +63,18 @@ import tempfile
 # Addresses that are published on purpose.
 PUBLIC_EMAILS = ("obdb@clutch.engineering", "noreply@anthropic.com", "@users.noreply.github.com")
 # Identifiers known to return the VIN, a serial number or another number that
-# belongs to one car or one part on this platform. The last five are read on
-# the battery management system (identification and traceability numbers of
-# the pack and of its board, vehicle identifier). The list applies to every
-# ECU on purpose: masking too much is the safe side. Keep it in step with
-# tools/analysis/pelican_dids.py.
-PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE0A", "901B", "901C", "901D", "925E", "9282"}
+# belongs to one car or one part on this platform. `901B` to `9282` are read
+# on the battery management system (identification and traceability numbers
+# of the pack and of its board, vehicle identifier). `FE08` is a record of the
+# thermal ECU that embeds the VIN, and `FE0A` sits next to it. `4B3A`, on the
+# brake ECU, is the traceability record of a sensor according to the
+# definitions published for the Zoe. On most of the ECUs swept, some of
+# `FD00` to `FD04` return 256 bytes that look random (keys, signatures or
+# certificates?): private until someone shows they are the same on every
+# car. The list applies to every ECU on purpose: masking too much is the
+# safe side. Keep it in step with tools/analysis/pelican_dids.py.
+PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE08", "FE0A", "901B", "901C", "901D", "925E", "9282",
+               "4B3A", "FD00", "FD01", "FD02", "FD03", "FD04"}
 
 VIN_WORD = re.compile(r"(?<![A-Za-z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Za-z0-9])")
 VIN_ANY = re.compile(r"[A-HJ-NPR-Z0-9]{17}")
@@ -81,7 +87,7 @@ FAULT_CODE = re.compile(r"(?<![A-Za-z0-9])[PCBU][0-3][0-9A-F]{3}(?:-[0-9A-F]{2})
 HEX_TOKEN = r"(?<![0-9A-Za-z])(?:0[xX])?[0-9A-Fa-f]{2,}(?![0-9A-Za-z])"
 HEX_RUN = re.compile(HEX_TOKEN + r"(?:[ \t]+" + HEX_TOKEN + r")*")
 # Answers to these identifiers, recognised without knowing their value.
-PRIVATE_ANSWER = re.compile(r"(?:62F190|62F802|62F18C|490201|62901B|62901C|62901D|629282)[0-9A-F]{8}"
+PRIVATE_ANSWER = re.compile(r"(?:62F190|62F802|62F18C|490201|62901B|62901C|62901D|629282|62FE08|62FE0A|624B3A|62FD0[0-4])[0-9A-F]{8}"
                             r"|62925E[0-9A-F]{6}")
 NUMBER = re.compile(r"(?<![\w.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:([.,])(\d+))?")
 FIELD = re.compile(r"[-+]?(\d+)(?:\.(\d+))?")
@@ -510,6 +516,7 @@ def self_test():
     planted = {
         f"VIN {vin} read": "vin", f"bytes 62 F1 90 {vin.encode().hex()}": "answer",
         "battery 62 90 1B " + "00 11 22 33": "answer", "62925E" + "0A1B3D": "answer",
+        "thermal 62 FE 08 " + "00 11 22 33": "answer", "62FD02" + "A0B1C2D3": "answer",
         f"plate {plate}": "plate", f"write to {mail}": "email",
         f"lat {north}, lon {east}": "position", f"at {north}, {east} today": "position",
         "code " + "P0" + "A1F stored": "dtc", "owner: M. DUPONT": "name", "serial s12345678": "serial",

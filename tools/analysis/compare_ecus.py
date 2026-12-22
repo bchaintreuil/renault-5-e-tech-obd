@@ -33,12 +33,21 @@ The pairs table is written by hand, from what open sources say of both ECUs:
 
 `right_did` names the counterpart when its number differs, `same` is yes or
 no, `left_offset` is subtracted from the left number before comparing, and
-`rate_per_minute` turns the comparison into a counter check.
+`rate_per_minute` turns the comparison into a counter check. An identifier
+of the identification ranges is compared as a text, unless the pairs table
+makes a statement about it: some of them hold numbers (a mileage, a counter).
 
 A sweep reads the two ECUs minutes apart: `minutes_apart` says how far, and
 a quantity that moves in the meantime can only be `close`. One or two
 readings never make a measurement: the class says whether two DIDs carry the
 same information, not what that information is.
+
+A second table, `<left>-vs-<right>-by-did.csv`, turns the statements of the
+pairs table into checks that grade_dids.py reads with `--checks`: for a
+pair said to be the same quantity, the check passed when the class is
+`duplicate` on payloads that are not trivial, failed when the readings
+differ, and is only noted or not conclusive otherwise. These checks rest on
+static readings: grade_dids.py never grades above C on them alone.
 
 The output holds lengths, gaps and classes; payloads are written only with
 --show-payloads. It sits next to tables read on a car: the script refuses
@@ -112,7 +121,8 @@ def compare(did, mine, theirs, pair, tolerance):
         return "masked", result
     if any(len(payload) != len(other) for payload, other in result["pairs"]):
         return "other-length", result
-    numeric = len(mine[0][1]) <= 8 and not is_identification(did)     # an identification text is not a number
+    # An identification text is not a number, unless the pairs table says what the identifier holds.
+    numeric = len(mine[0][1]) <= 8 and (bool((pair.get("same") or "").strip()) or not is_identification(did))
     if numeric:
         offset = int(pair.get("left_offset") or 0)
         gaps = [int(payload, 16) - offset - int(other, 16) for payload, other in result["pairs"]]
@@ -153,10 +163,10 @@ def classify(did, verdict, pairs, statement):
         if statement == "yes":
             return "duplicate", "same quantity for the pairs table, values within the tolerance"
         return "undetermined", "close values, nothing says they are the same quantity"
-    if is_identification(did):
-        return "own", "different identification text: the left ECU has its own"
     if statement == "yes":
         return "undetermined", "said to be the same quantity, the readings do not show it"
+    if is_identification(did):
+        return "own", "different identification text: the left ECU has its own"
     return "undetermined", "different values, nothing says what either holds"
 
 
@@ -174,7 +184,7 @@ def run(readings, left, right, out_dir, pairs=None, status=None, logs=(), tolera
     meanings = {}
     if status:
         meanings = {(row["ecu"].upper(), row["did"].upper()): row.get("repo_meaning", "") for row in read(status)}
-    lines = []
+    lines, checks = [], []
     for did in dids:
         pair = by_hand.get(did, {})
         statement = (pair.get("same") or "").strip().lower()
@@ -195,11 +205,28 @@ def run(readings, left, right, out_dir, pairs=None, status=None, logs=(), tolera
             line["left_payloads"] = " ".join(sorted({payload for _, payload in mine}))
             line["right_payloads"] = " ".join(sorted({payload for _, payload in theirs}))
         lines.append(line)
+        if statement == "yes":
+            name = f"same-as-{right}-{other}"
+            where = "+".join(logs) if logs else "all-logs"
+            check = {"did": did, "passed": "", "failed": "", "inconclusive": "", "noted": ""}
+            if group == "duplicate" and not all(trivial(payload) for payload, _ in result["pairs"]):
+                check["passed"] = f"{name}[static]@{where}"
+            elif group == "duplicate":
+                check["noted"] = f"{name}-trivial@{where}"
+            elif verdict == "different":
+                check["failed"] = f"{name}[static]@{where}"
+            else:
+                check["inconclusive"] = f"{name}[static]@{where}"
+            checks.append(check)
     fields = FIELDS + (["left_payloads", "right_payloads"] if show_payloads else [])
     with open(out_dir / f"{left.lower()}-vs-{right.lower()}.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(lines)
+    with open(out_dir / f"{left.lower()}-vs-{right.lower()}-by-did.csv", "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["did", "passed", "failed", "inconclusive", "noted"])
+        writer.writeheader()
+        writer.writerows(checks)
     return lines
 
 
@@ -234,6 +261,8 @@ def self_test():
             "100A": ("0000", "0000"),              # trivial, but said to be the same quantity: duplicate
             "100B": ("0000", "0000"),              # said to differ: own
             "F187": ("4142", "4143"),              # its own identification text: own
+            "F0D3": ("00012C", "000122"),          # identification range, but said to be a counter: compared as a number
+            "F0D0": ("900000", "001000"),          # identification range, said to be the same quantity, and it is not
             "F18C": (MASKED, MASKED),              # masked: undetermined
         }
         for did, (mine, theirs) in cases.items():
@@ -249,7 +278,8 @@ def self_test():
             writer.writerow(["did", "right_did", "same", "left_offset", "rate_per_minute", "note"])
             writer.writerows([["1003", "", "yes", "", "", "made-up voltage"], ["1008", "", "yes", "", "1", "made-up minutes"],
                               ["1009", "2009", "yes", str(0x80000000), "", "made-up distance"], ["100A", "", "yes", "", "", ""],
-                              ["100B", "", "no", "", "", ""]])
+                              ["100B", "", "no", "", "", ""], ["F0D3", "", "yes", "", "1", "made-up minutes"],
+                              ["F0D0", "", "yes", "", "", "made-up distance"]])
         with open(tmp / "status.csv", "w", newline="", encoding="utf-8") as handle:
             writer = csv.writer(handle)
             writer.writerow(["ecu", "did", "repo_meaning"])
@@ -260,13 +290,19 @@ def self_test():
                        "1004": ("close", "undetermined"), "1005": ("different", "undetermined"), "1006": ("absent", "own"),
                        "1007": ("other-length", "own"), "1008": ("counter", "duplicate"), "1009": ("close", "duplicate"),
                        "100A": ("equal", "duplicate"), "100B": ("equal", "own"), "F187": ("different", "own"),
-                       "F18C": ("masked", "undetermined")}, got
+                       "F0D3": ("counter", "duplicate"), "F0D0": ("different", "undetermined"), "F18C": ("masked", "undetermined")}, got
         by = {line["did"]: line for line in lines}
         assert by["1008"]["numeric_gap"] == 10 and by["1008"]["minutes_apart"] == 10.0 and by["1009"]["right_did"] == "2009"
         assert by["1009"]["numeric_gap"] == -1 and by["1001"]["left_meaning"] == "Made-up left" and by["1001"]["right_meaning"] == "Made-up right"
         assert by["1007"]["left_length"] == 2 and by["1007"]["right_length"] == 3 and by["F18C"]["left_length"] == ""
+        assert by["F0D0"]["reason"].startswith("said to be the same quantity") and by["F187"]["reason"].startswith("different identification")
         text = (tmp / "out" / "aa-vs-bb.csv").read_text()
         assert "0F10" not in text and "left_payloads" not in text
+        checks = {row["did"]: row for row in read(tmp / "out" / "aa-vs-bb-by-did.csv")}
+        assert sorted(checks) == ["1003", "1008", "1009", "100A", "F0D0", "F0D3"], sorted(checks)
+        assert checks["1008"]["passed"] == "same-as-BB-1008[static]@sweep" and checks["1009"]["passed"] == "same-as-BB-2009[static]@sweep"
+        assert checks["100A"]["noted"] == "same-as-BB-100A-trivial@sweep" and checks["100A"]["passed"] == ""
+        assert checks["F0D0"]["failed"] == "same-as-BB-F0D0[static]@sweep" and checks["F0D3"]["passed"].startswith("same-as-BB-F0D3")
         lines = run(tmp / "readings.csv", "AA", "BB", tmp / "out", tmp / "pairs.csv", show_payloads=True)
         # Without --log the nearest reading of 1005 is the one of the other log, which is equal.
         assert {line["did"]: line["verdict"] for line in lines}["1005"] == "equal" and "0F10" in (tmp / "out" / "aa-vs-bb.csv").read_text()
