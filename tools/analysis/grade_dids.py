@@ -50,7 +50,9 @@ give to the same number on other ECUs: always in the ISO 14229 range
 that name with the length this ECU answers.
 A failed check caps the grade at B and is reported: it must be written up as
 a contradiction. A grade given by hand in the claims table wins and carries
-its reason in the `rule` column.
+its reason in the `rule` column. Given as `none`, it withdraws the claim
+that the readings contradicted: the DID keeps only a nature, and the claim
+stays written, marked `withdrawn`, next to the reason.
 
 Natures: `identification` (part numbers, versions, names), `table` (a list
 of items or a support mask), `truncated`, `never-live`, `constant` (read live,
@@ -248,9 +250,16 @@ def run(ecu, status, profile, sources, checks, out_dir, coverage=None, claims=No
         if hand.get("grade"):
             if not hand.get("reason"):
                 raise SystemExit(f"{did}: a grade given by hand needs a reason")
-            if grade != hand["grade"]:
-                rule = f"set by hand to {hand['grade']} (the rules gave {grade or 'no grade'}): {hand['reason']}"
-            grade = hand["grade"]
+            if hand["grade"] not in ("A", "B", "C", "D", "none"):
+                raise SystemExit(f"{did}: a grade given by hand is A, B, C, D or none, not {hand['grade']}")
+            if hand["grade"] == "none":
+                rule = f"claim withdrawn by hand (the rules gave {grade or 'no grade'}): {hand['reason']}"
+                row["claim"] = "withdrawn: " + row["claim"] if row["claim"] else ""
+                grade = ""
+            else:
+                if grade != hand["grade"]:
+                    rule = f"set by hand to {hand['grade']} (the rules gave {grade or 'no grade'}): {hand['reason']}"
+                grade = hand["grade"]
         if row["read_live"] != "yes" and grade in ("A", "B"):
             raise SystemExit(f"{did}: never read live, cannot be graded {grade}")
         row["grade"], row["rule"] = grade, rule
@@ -340,6 +349,7 @@ def self_test():
             "100D": ("probable", "", 0, 0, "mask[static]@sweep", ""),               # C: static check on a sweep, never live
             "100F": ("probable", "", 40, 1, "mask[static]@sweep", ""),              # C: static check, read live but constant
             "100E": ("unknown", "", 0, 0, "", ""),                                  # no claim, never live
+            "1010": ("probable", "", 40, 9, "", ""),                                # claim withdrawn by hand
         }
         header = ["ecu", "did", "length_bytes", "repo_status", "repo_confidence", "repo_meaning", "repo_decoding", "nature", "static_truncated"]
         status = table("status.csv", header, [["DB", did, 2, case[0], "", "" if case[0] == "unknown" else "Made-up quantity", "raw", "", ""]
@@ -351,19 +361,23 @@ def self_test():
         checks = table("checks.csv", ["did", "passed", "failed", "inconclusive", "noted"],
                        [[did, case[4], case[5], "", ""] for did, case in cases.items() if case[4] or case[5]])
         claims = table("claims.csv", ["did", "claim", "comment", "grade", "nature", "reason"],
-                       [["100C", "Made-up claim", "a note", "C", "", "the check does not bear on this claim"]])
+                       [["100C", "Made-up claim", "a note", "C", "", "the check does not bear on this claim"],
+                        ["1010", "", "a note", "none", "", "another reading contradicts it"]])
         lines = run("db", status, profile, sources, [checks], tmp / "out", claims=claims, lot="x", date="2000-01-01")
         got = {row["did"]: (row["grade"], row["nature"]) for row in lines}
         assert got == {"1001": ("A", ""), "1002": ("A", ""), "1003": ("B", ""), "1004": ("C", "never-live"), "1005": ("C", "constant"),
                        "1006": ("C", ""), "1007": ("D", "never-live"), "1008": ("D", "never-live"), "1009": ("", "never-live"),
                        "100A": ("", "varies-unexplained"), "100B": ("B", ""), "F188": ("C", "identification"), "100C": ("C", ""),
-                       "100D": ("C", "never-live"), "100E": ("", "never-live"), "100F": ("C", "constant")}, got
+                       "100D": ("C", "never-live"), "100E": ("", "never-live"), "100F": ("C", "constant"),
+                       "1010": ("", "varies-unexplained")}, got
         rules = {row["did"]: row["rule"] for row in lines}
         assert "contradiction" in rules["100B"] and rules["100C"].startswith("set by hand to C (the rules gave A)"), rules
         assert rules["100D"].startswith("static check passed") and rules["100F"] == rules["100D"], rules
+        assert rules["1010"] == "claim withdrawn by hand (the rules gave D): another reading contradicts it", rules
         assert updates_of(tmp / "out")["100D"]["cross_check"] == "mask[static]@sweep"
         updates = {row["did"]: row for row in read(tmp / "out" / "grades-db.csv")}
         assert updates["1009"]["grade"] == "(clear)" and updates["1001"]["nature"] == "(clear)" and updates["100C"]["claim"] == "Made-up claim"
+        assert updates["1010"]["grade"] == "(clear)" and updates["1010"]["claim"] == "withdrawn: Made-up quantity ; raw", updates["1010"]
         assert updates["1001"]["cross_check"] == "sum[balance]@polls" and "timed polls: 40 readings, 9 distinct" in updates["1001"]["measure_evidence"]
         assert len(lines) == len(cases)
 
