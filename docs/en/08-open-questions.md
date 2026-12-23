@@ -20,37 +20,39 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 9. Does any ECU accept several DIDs in one `22` request? It would multiply the logging throughput.
 10. The instrument cluster `743` was asked for fifteen DIDs only. A sweep could look for the displayed percentage or the announced range. Do not sweep `745`, `799` and `7CA` (see [03-11-bit-bus.md](03-11-bit-bus.md)).
 11. Why does Pelican not load a forked signalset (see [06-tools.md](06-tools.md))?
+12. **Answers longer than four bytes:** our Car Scanner lists keep only the first bytes, four in nearly every case. For 193 supervisor DIDs and 48 charger DIDs, the bytes after them are known from the static scan alone, and nobody has seen whether they move. Formulas that name the last bytes, or a probe that keeps whole answers, would tell.
 
 ## Driving
 
-12. **Regeneration level, auto hold, One Pedal:** not found on the supervisor, at standstill with one action at a time or on the road. The other ECUs were hardly read during these tests: look on the brake ECU `2D` and on the 11-bit side.
-13. **Inverter `DF`** (663 DIDs, only the speed followed live): phase currents, temperatures, torque, motor speed. The best candidates for a first log are in [04-findings.md](04-findings.md). Check the float hypothesis on the `E1xx` range.
-14. **Brake ECU `2D`:** split between regenerative and friction braking, yaw-rate scale, zero of the longitudinal acceleration `4B07`, scale of the brake pressure `4B0E`.
-15. **Pack current on the supervisor:** `DA` `03DB` was checked at standstill and while charging. Its lag and its scale in a strong discharge are not known. If both are good, a list for one ECU could give the power while driving.
-16. **Values that change level with speed** (`DA` `10D4`, `E111`, `E14D`, `E150`): what are they for? Compare them with the fans, the compressor and the pedestrian sound during a slow acceleration from 0 to 40 km/h.
-17. Eight supervisor DIDs change without a reason found: `015E`, `0174`, `01C8`, `0293`, `03DD`, `1243`, `30B0`, `E107`. Five do on the charger: `0147`, `3031`, `5007`, `5026`, `5037`.
+13. **Regeneration level, auto hold, One Pedal:** not found on the supervisor, at standstill with one action at a time or on the road. The other ECUs were hardly read during these tests: look on the brake ECU `2D` and on the 11-bit side.
+14. **Inverter `DF`** (663 DIDs, only the speed followed live): phase currents, temperatures, torque, motor speed. The best candidates for a first log are in [04-findings.md](04-findings.md). Check the float hypothesis on the `E1xx` range.
+15. **Brake ECU `2D`:** split between regenerative and friction braking, yaw-rate scale, zero of the longitudinal acceleration `4B07`, scale of the brake pressure `4B0E`.
+16. **Pack current on the supervisor:** `DA` `03DB` was checked at standstill and while charging. Its lag and its scale in a strong discharge are not known. If both are good, a list for one ECU could give the power while driving.
+17. **Values that change level with speed** (`DA` `10D4`, `E111`, `E14D`, `E150`): what are they for? Compare them with the fans, the compressor and the pedestrian sound during a slow acceleration from 0 to 40 km/h.
+18. Eight supervisor DIDs change without a reason found: `015E`, `0174`, `01C8`, `0293`, `03DD`, `1243`, `30B0`, `E107`. Five do on the charger: `0147`, `3031`, `5007`, `5026`, `5037`.
 
 ## Charging
 
-18. **Role of `DA` `3048`:** planned power, permitted power, or something else? Read it with `F4B3`, `DB` `9018` and the pack current at the start and at the end of an AC charge.
-19. **AC charging at 7 or 11 kW, and at another wallbox rating:** the logs cover single-phase low-power charging only. Do the pilot signal (`DA` `E187`, `3055`, `DD` `5032`) and the charger measurements keep the same decoding, and where are the three phases?
-20. **Discharge limit of V2L:** `DA` `3186` and `314A` both equal the setting of the studied car. Change the setting and see which one follows.
-21. **Battery preconditioning:** seen once, on the way to a DC station set in the navigation of the car. `DA` `3073` may be the heating of the coolant. What starts it, and at which distance and temperature?
-22. **End of a charge:** the codes of `DA` `308D` rest on a few known cases.
-23. **Temperatures of the power electronics** (`DD` `3022`, `3036`, copied to `DA` `0259`): the scale is established, not the place of the probe.
-24. Heating: the scale of the compressor power `DA` `31B3` was checked at moderate power only, and the energy of the cabin heating `31D5` is a guess.
+19. **Role of `DA` `3048`:** planned power, permitted power, or something else? Read it with `F4B3`, `DB` `9018` and the pack current at the start and at the end of an AC charge.
+20. **AC charging at 7 or 11 kW, and at another wallbox rating:** the logs cover single-phase low-power charging only. Do the pilot signal (`DA` `E187`, `3055`, `DD` `5032`) and the charger measurements keep the same decoding, and where are the three phases?
+21. **Discharge limit of V2L:** `DA` `3186` and `314A` both equal the setting of the studied car. Change the setting and see which one follows.
+22. **Battery preconditioning:** seen once, on the way to a DC station set in the navigation of the car. `DA` `3073` may be the heating of the coolant. What starts it, and at which distance and temperature?
+23. **Charge states seldom or never logged:** the end of a DC fast charge with the plug still in (`DA` `305B` = 1, `501A` = 9, `E187` and `3055` at 100 %) was logged on two charges. Around the moment of plugging in, `30A2` briefly read 6 (one DC and one AC plug) and `501A` read 2 (one DC plug): a detection phase? An AC charge that reaches its limit (`30A2` = 2 while `3050` stays at 1) is known from the static scan alone. A scheduled charge that starts by itself was never logged. The codes of `308D`, the cause of the end, rest on a few known cases.
+24. **`DA` `5003`, last ten events of the AC inlet:** plug-ins and scheduled starts are among them. What else adds an entry: opening the flap, the end of a charge, unplugging, preconditioning from the app? Read it before and after each action.
+25. **Temperatures of the power electronics** (`DD` `3022`, `3036`, copied to `DA` `0259`): the scale is established, not the place of the probe.
+26. Heating: the scale of the compressor power `DA` `31B3` was checked at moderate power only, and the energy of the cabin heating `31D5` is a guess. Log both with the heating at maximum, at standstill, next to the voltage and current of the battery.
 
 ## Battery
 
-25. The law of the displayed percentage below about 10 % (see [04-findings.md](04-findings.md)).
-26. The end of a full charge: pack voltage, and what the battery does after the dashboard shows 100 % (filling, balancing of the cells, or both).
-27. What does `DB` `9215` count? The source calls it a counter of partial charges, but it moves more often than the charge counter of the supervisor. Read it before and after each plug-in.
-28. What makes the battery rewrite the mileage kept in `DB` `91CF`?
-29. The 12 V voltage of the BMS, `DB` `9011`: the divisor 1 024 comes from the source. A multimeter would settle it.
-30. The state of health `DB` `9003` never moved. Its scale needs a car whose battery has aged.
-31. `DC` was never followed live: insulation impedance, and DIDs that merely duplicate `DB`.
+27. The law of the displayed percentage below about 10 % (see [04-findings.md](04-findings.md)).
+28. The end of a full charge: pack voltage, and what the battery does after the dashboard shows 100 % (filling, balancing of the cells, or both).
+29. What does `DB` `9215` count? The source calls it a counter of partial charges, but it moves more often than the charge counter of the supervisor. Read it before and after each plug-in.
+30. What makes the battery rewrite the mileage kept in `DB` `91CF`?
+31. The 12 V voltage of the BMS, `DB` `9011`: the divisor 1 024 comes from the source. A multimeter would settle it.
+32. The state of health `DB` `9003` never moved. Its scale needs a car whose battery has aged.
+33. `DC` was never followed live: insulation impedance, and DIDs that merely duplicate `DB`.
 
 ## Publication
 
-32. Propose the confirmed signals to the OBDb repository for this model (model-year filters for commands that do not answer in 2026, corrected formulas for `9005` and `9006`, missing cell number in `9256`).
-33. The list of [07-abrp.md](07-abrp.md) has been proposed to ABRP's PID repository. Try the finer speed line and the displayed percentage in the app, then add them to that proposal.
+34. Propose the confirmed signals to the OBDb repository for this model (model-year filters for commands that do not answer in 2026, corrected formulas for `9005` and `9006`, missing cell number in `9256`).
+35. An earlier version of the list of [07-abrp.md](07-abrp.md) has been proposed to ABRP's PID repository. Once the new lines have been seen in the app during a charge and on the road, add them to that proposal.

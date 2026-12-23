@@ -52,3 +52,4 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - Lectures publiées reconnues fausses : `DA` `3048` n'est pas la puissance reçue, `0259` et `30BA` sont des températures et non une tension 12 V, `30A4` n'est pas l'état des serrures, `DD` `3005` compte par pas de 0,05 A. La liste complète est dans [04-findings.md](04-findings.md).
 - Relecture indépendante : un échantillon des conclusions est rejugé sans les connaître, et quelques autres sont corrigées.
 - Inventaire réécrit à partir du résultat : 800 DIDs identifiés, 526 probables, 1 435 inconnus, avec la nature de la preuve dans les remarques.
+- Configuration ABRP révisée d'après le résultat (pourcentage affiché calculé, vitesse plus fine, indicateurs de charge en cours et énergie chargée) et essayée dans l'application à l'arrêt : toutes les clés répondent.

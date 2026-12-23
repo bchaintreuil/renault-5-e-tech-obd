@@ -52,3 +52,4 @@ A short log of what was done and in which order. It shows how the understanding 
 - Published readings found wrong: `DA` `3048` is not the power received, `0259` and `30BA` are temperatures and not a 12 V voltage, `30A4` is not the state of the locks, `DD` `3005` counts in steps of 0.05 A. The full list is in [04-findings.md](04-findings.md).
 - Independent review: a sample of the conclusions is judged again without sight of them, and a few more are corrected.
 - Inventory rewritten from the result: 800 DIDs identified, 526 probable, 1 435 unknown, with the nature of the evidence in the notes.
+- ABRP configuration revised from the result (displayed percentage computed, finer speed, charging flags and energy charged) and tried in the app at standstill: every key answers.
