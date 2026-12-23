@@ -1,6 +1,6 @@
 # Identification des calculateurs 11 bits depuis l'iPhone (Pythonista)
 
-`identifier_ecus_11bits_pythonista.py` fait la même chose que la version Mac, en appelant Core Bluetooth par `objc_util`, fourni avec Pythonista : rien à installer. (Le module `cb` de Pythonista 3.4 plante à chaque écriture avec « PY_SSIZE_T_CLEAN macro must be defined », il n'est gardé qu'en secours.) Il ne fait que des lectures, Tester Present (`3E 00`) et ReadDataByIdentifier (`22`). Aucune écriture, aucune session, aucune routine, aucun effacement de défauts.
+`identifier_ecus_11bits_pythonista.py` fait la même chose que la version Mac, en appelant Core Bluetooth par `objc_util`, fourni avec Pythonista : rien à installer. (Le module `cb` de Pythonista 3.4 plante à chaque écriture avec « PY_SSIZE_T_CLEAN macro must be defined », il n'est gardé qu'en secours.) Il ne fait que des lectures : Tester Present (`3E 00`), ReadDataByIdentifier (`22`) et les données courantes de l'OBD-II (Mode `01`). Aucune écriture, aucune session, aucune routine, aucun effacement de défauts.
 
 ## Copier le script dans Pythonista
 
@@ -17,7 +17,7 @@ Au choix :
 3. Ouvrir le script dans Pythonista et appuyer sur ▶. À la première fois, accepter la demande d'accès au Bluetooth (sinon : Réglages, Pythonista, Bluetooth).
 4. Laisser Pythonista au premier plan, écran allumé, jusqu'à « Terminé ». Le script empêche la mise en veille, mais iOS coupe le Bluetooth d'une app passée en arrière-plan.
 
-Le script ne pose aucune question. Durée attendue : trois à quatre minutes. Chaque adresse reçoit deux requêtes, `3E00` puis `22F1A0`, car un calculateur peut ignorer la première (l'airbag le fait). La progression s'affiche dans la console.
+Le script ne pose aucune question. Durée attendue : quatre à cinq minutes. Chaque adresse reçoit deux requêtes, `3E00` puis `22F1A0`, car un calculateur peut ignorer la première (l'airbag le fait). La progression s'affiche dans la console.
 
 ## Récupérer les résultats
 
@@ -28,9 +28,10 @@ Si la feuille de partage ne s'ouvre pas, les fichiers sont dans le dossier `resu
 - `…-resume.txt` : résumé lisible (aussi affiché dans la console) ;
 - `….csv` : une ligne par calculateur et par DID ;
 - `…-sondage.csv` : les paires requête/réponse trouvées ;
+- `…-mode01.csv` : les PIDs normalisés (OBD-II, Mode 01), avec le calculateur qui répond et les octets bruts ;
 - `…-journal-elm.log` : tous les échanges bruts avec l'adaptateur, utile si quelque chose se passe mal.
 
-Le VIN (F190) et le numéro de série (F18C) sont masqués dans tous ces fichiers, journal compris. Ils peuvent donc être envoyés tels quels.
+Le VIN (F190) et le numéro de série (F18C) sont masqués dans tous ces fichiers, journal compris. Le fichier Mode 01 et le journal contiennent en revanche des valeurs lues sur la voiture (vitesse, kilométrage…) : ne pas les publier.
 
 ## Réglages
 
@@ -42,6 +43,7 @@ Ils sont en haut du script, à modifier directement :
 | `DUREE_SCAN` | 15 | secondes de recherche Bluetooth |
 | `DEBUT`, `FIN` | `0x700`, `0x7FF` | plage sondée |
 | `PASSES` | 1 | 2 pour sonder deux fois et garder l'union |
+| `MODE01` | `True` | étape finale : masques de support du Mode 01 (`01 00`, `01 20`…) en adresse diffusée, en 11 bits (`7DF`) puis en 29 bits (`18DB33F1`), puis lecture de chaque PID annoncé. Environ 30 s |
 | `MONTRER_PRIVES` | `False` | `True` écrit le VIN et les numéros de série en clair : ne pas publier ces fichiers |
 | `FORCER` | `False` | `True` continue même si une autre app semble utiliser l'adaptateur |
 | `SIMULATION` | `False` | `True` pour un essai sans voiture (calculateurs fictifs) |

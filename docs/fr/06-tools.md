@@ -77,7 +77,7 @@ Deux listes sont fournies dans [`data/carscanner/`](../../data/carscanner/) : `r
 - une version pour ordinateur (Python 3 avec `bleak`, testée sur macOS) ;
 - une version iPhone pour Pythonista.
 
-Toutes deux trouvent l'adaptateur en Bluetooth LE, sondent `700`-`7FF`, lisent les DIDs d'identification et écrivent un résumé, deux fichiers CSV et le journal ELM brut. Le VIN et les numéros de série sont masqués par défaut. Les messages et les noms d'options sont en français.
+Toutes deux trouvent l'adaptateur en Bluetooth LE, sondent `700`-`7FF`, lisent les DIDs d'identification, puis lisent les PIDs normalisés du Mode 01 en adresse diffusée (`7DF` en 11 bits, puis `18DB33F1` en 29 bits) en notant quel calculateur répond à chacun. Elles écrivent un résumé, trois fichiers CSV et le journal ELM brut. La passe Mode 01 a été ajoutée après le passage sur la voiture et n'a été testée qu'en simulation. Le VIN et les numéros de série sont masqués par défaut. Les messages et les noms d'options sont en français.
 
 Notes d'écriture :
 
