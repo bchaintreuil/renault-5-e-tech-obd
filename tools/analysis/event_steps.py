@@ -29,6 +29,8 @@ is a step: of as many units as the field moved for a line `+1`, of one unit othe
 within the bracket of two readings of its state. A unit and an event can go together when the line
 describes that change of the field and the two brackets, the first widened by the slack, overlap. Units
 and events are then matched one to one, as many as possible, the events of the lines marked `each` first.
+An event whose bracket sticks out of the readings of the field (the field was last read before the state
+was) can explain a step, but it is neither counted among the events nor missed.
 
     explained     units matched with an event
     unexplained   units left without an event: the field moved elsewhere, or in a way no line describes
@@ -207,18 +209,20 @@ def judge_recording(lines, series, events):
         units += [(index, described)] * max(most, 1)
     first, last = (series[0][0], series[-1][0]) if series else (0.0, 0.0)
     seen = [(event, [place for place, line in enumerate(lines) if line.takes(event)]) for event in events]
-    seen = [(event, places) for event, places in seen if places and first <= event["before"] and event["after"] <= last]
-    seen.sort(key=lambda item: (not any(lines[place].each for place in item[1]), item[0]["before"]))   # those that must show first
+    seen = [(event, places, first <= event["before"] and event["after"] <= last) for event, places in seen
+            if places and event["after"] > first and event["before"] < last]
+    seen.sort(key=lambda item: (not item[2], not any(lines[place].each for place in item[1]), item[0]["before"]))   # those that must show first
 
     def can(unit, event):
         index, described = units[unit]
         before, after = steps[index][0], steps[index][1]
-        happening, places = seen[event]
+        happening, places, _ = seen[event]
         return any(place in described and before - lines[place].slack < happening["after"]
                    and happening["before"] < after + lines[place].slack for place in places)
     pairs = match(units, seen, can)
     matched = set(pairs.values())
-    missed = sum(1 for index, (_, places) in enumerate(seen) if index not in matched and any(lines[place].each for place in places))
+    missed = sum(1 for index, (_, places, whole) in enumerate(seen)
+                 if whole and index not in matched and any(lines[place].each for place in places))
     dumped = []
     for unit, (index, _) in enumerate(units):
         before, after, old, new = steps[index]
@@ -228,7 +232,7 @@ def judge_recording(lines, series, events):
                        "event_before": event["before"] if event else "", "event_after": event["after"] if event else "",
                        "event_old": event["old"] if event else "", "event_new": event["new"] if event else ""})
     return {"readings": len(series), "units": len(units), "explained": len(pairs), "unexplained": len(units) - len(pairs),
-            "events": len(seen), "missed": missed}, dumped
+            "events": sum(1 for _, _, whole in seen if whole), "missed": missed}, dumped
 
 
 def verdict_of(kind, counts, wanted):
@@ -315,6 +319,9 @@ def self_test():
         "1003": [(time, 900 + sum(time > start for start in starts[:3])) for time in ticks],             # misses one start
         "1004": [(time, 6 if any(start < time <= stop + 40 for start, stop in zip(starts, stops)) else 0) for time in ticks],
         "1005": [(time, 700 + sum(time > start for start in starts)) for time in ticks[::24]],          # read rarely
+        # last read inside the bracket of the fourth start: the step shows in 1006, not yet in 1007
+        "1006": [(time, 600 + sum(time > start for start in starts)) for time in ticks[:46] + [452.0]],
+        "1007": [(time, 600 + sum(time > start for start in starts[:3])) for time in ticks[:46] + [452.0]],
     }
     second = {"1001": [(time, 520 + (time > 95.0)) for time in ticks[:20]]}
     events = {"one.csv": [event("twin", start + 1.0, "2", "3") for start in starts]              # the same starts, seen by another state
@@ -330,6 +337,8 @@ def self_test():
              "latch;;E1:22:1004:0:2;6>0;sleep;1>0;;;;\n"
              "half-latch;;E1:22:1004:0:2;0>6;ready;0>4;;;;\n"
              "sparse;;E1:22:1005:0:2;;ready;*>4;yes;;;\n"
+             "edge;;E1:22:1006:0:2;;ready;*>4;yes;;;\n"
+             "edge-still;;E1:22:1007:0:2;;ready;*>4;yes;;;\n"
              "both;;E1:22:1001:0:2;;twin;*>3;;;;\n"
              "both;;E1:22:1001:0:2;;ready;*>4;yes;;;\n"
              "described;note;E1:22:1002:0:2;;ready;*>4;yes;;;\n")
@@ -358,6 +367,10 @@ def self_test():
         assert found[("half-latch", "one.csv")]["verdict"] == "fail" and found[("half-latch", "one.csv")]["unexplained"] == 4
         sparse = found[("sparse", "one.csv")]                          # two steps of two units, four starts in their brackets
         assert sparse["verdict"] == "pass" and sparse["units"] == 4 and sparse["readings"] == 3, sparse
+        edge = found[("edge", "one.csv")]                              # the event that sticks out explains the step, uncounted
+        assert edge["verdict"] == "pass" and edge["explained"] == 4 and edge["events"] == 3 and edge["missed"] == 0, edge
+        edge = found[("edge-still", "one.csv")]                        # and it is not missed when the field did not move
+        assert edge["verdict"] == "pass" and edge["explained"] == 3 and edge["events"] == 3 and edge["missed"] == 0, edge
         both = found[("both", "one.csv")]                              # the events that must show are matched first
         assert both["verdict"] == "pass" and both["explained"] == 4 and both["events"] == 8 and both["missed"] == 0, both
         assert found[("described", "one.csv")]["verdict"] == "noted" and found[("described", "one.csv")]["detail"].startswith("fail")

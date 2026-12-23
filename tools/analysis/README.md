@@ -64,6 +64,11 @@ Things these scripts taught us, worth knowing before writing your own:
 - The speed the phone derives from its GPS is an independent reading of the speed of the car, and using it needs no position. In our recordings it came a fraction of a second late, and the car read about 1 % under it, a difference we could not attribute: it checks a scale to that precision and no better.
 - A resemblance is not an identification: two quantities that both follow the speed of the car resemble each other. A correlation counts when it comes back in several recordings with the same slope, and a counter is judged on its rate, not on its level.
 - Blocks announced by the driver test a field only when a label comes back: one value per block proves little if no value ever returns, since time alone explains it. And counting the same events shows that two things happen together, not which of them a field counts.
+- An event often falls between two readings of the state that shows it. A counter that integrates the quantity (the energy counter, for the current of a charge) dates it better than the middle of the interval.
+- Two ECUs that show the same number confirm the relation between them, not the offset nor the unit: one may copy the other. When the car has been parked all night, unplugged and asleep, its temperature sensors read about the same temperature: a cold reading fixes the offset that a copy leaves open.
+- A value shown to the driver may be worked out from a readable value instead of being readable itself. Fit the rule on the values read out loud, then try it on facts that did not serve to fit it, and say how many of them chance alone would match.
+- A table of past events (the last ten charges, for example) calls for two checks: when it is written, with the rival reading (start instead of end) run next to it, and what it holds, against another source for each value. Such a table tells how the car was used: publish its structure, never its content.
+- Each time new fields are decoded, try the open questions again on the recordings already made, before planning another session. Two of ours were waiting for a session that the recordings made unnecessary.
 - Keep the output of every exploration next to the command that produced it. Replaying ours before writing them up found several figures quoted from memory that were wrong.
 
 Licence: MIT.
