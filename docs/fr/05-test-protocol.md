@@ -78,6 +78,9 @@ La méthode réellement utilisée.
 - Les capteurs sont nommés `ECU` + adresse + DID (`ECUDA F449`) pour pouvoir filtrer l'affichage sur un calculateur. Désactiver le profil de base de l'application, sinon ses quelque 150 capteurs sont lus à chaque cycle.
 - Cadence : la priorité 1/N de l'éditeur est le champ `SkipCycles` = N - 1. Repères à chaque cycle, valeurs de 2 et 4 octets 1/4, octets seuls 1/10, tables 1/50, identification 1/100.
 - Un premier tour complet d'environ 1 000 DIDs prend un peu plus d'une minute ; les repères reviennent ensuite toutes les 2 à 3 s.
+- Mesuré plus tard : environ 45 ms par lecture sur un même calculateur, et 50 à 85 ms de plus quand la lecture suivante va à un autre calculateur. Les capteurs sont lus dans l'ordre du fichier d'import, et tous les capteurs filtrés sont lus, quelle que soit la partie de la liste affichée.
+- Tous les capteurs d'une même priorité sont lus dans le même cycle, et les capteurs lus à chaque cycle attendent pendant ce temps. Répartir un groupe lent sur plusieurs priorités (1/10, 1/15, 1/25) pour raccourcir ces salves.
+- Une commande n'est envoyée qu'une fois par cycle même quand plusieurs capteurs l'utilisent : répéter un capteur repère dans la liste ne le fait pas lire plus souvent. Les formules peuvent utiliser des octets au-delà du quatrième.
 - L'enregistrement s'exporte en CSV, une ligne par lecture (`SECONDS`, `PID`, `VALUE`, `UNITS`), l'heure en secondes depuis minuit, heure locale. Arrêter l'enregistrement avant de quitter l'application.
 - L'export peut contenir des positions GPS quand des capteurs standard sont affichés. Les retirer avant de partager un fichier.
 
@@ -101,6 +104,7 @@ Le courant multiplié par la tension donne la puissance électrique, repère pri
 
 Les relevés OBD ne valent que par ce à quoi on les compare.
 
+- Pour chaque relevé : les références logicielles des calculateurs lus (`F188`, `F194`, `F195`, `F1A0`). Une mise à jour logicielle peut changer ce que renvoie un DID, donc un décodage est lié au niveau de logiciel sur lequel il a été observé. Garder les références à côté du relevé ; elles décrivent le niveau de logiciel, pas la voiture.
 - À l'arrêt, pour chaque état : heure à la seconde (horloge du téléphone qui enregistre), état de charge et autonomie affichés, kilométrage, température extérieure, état précis (branchée ou non, prête ou non, sélecteur, mode de conduite, niveau de régénération, consommateurs allumés), et en charge la puissance affichée par la borne ou la voiture.
 - Sur route, ne rien écrire. Annoncer chaque manœuvre à voix haute (« palier 90 », « lever de pied niveau 2 ») dans un dictaphone ou une vidéo du tableau de bord ; la bande son sert de carnet.
 - Synchronisation : à l'arrêt, avant de partir, donner trois appuis francs sur la pédale de frein à une seconde d'intervalle. Ils se retrouvent dans les DIDs de frein et dans l'enregistrement, et donnent le décalage entre les annonces et l'horloge des données.
@@ -209,10 +213,27 @@ Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 5. **Trajet de validation** avec les capteurs nommés, les PIDs normalisés du Mode 01 lus en parallèle.
 6. **Charge AC** vue du superviseur, comparée à la charge rapide DC.
 7. **Charge AC vue du chargeur**, avec un arrêt, un débranchement et une reprise.
+8. **Essai d'états à l'arrêt sur les DIDs qui n'avaient jamais bougé.** Environ 800 DIDs du superviseur lus à chaque tour de liste, et une trentaine d'actions faites une à la fois (sélecteur, pédales, direction, modes de conduite, niveaux de régénération, frein de parking, climatisation, feux, régulateur et limiteur, ceinture, porte, états d'alimentation), chacune tenue une minute.
+9. **Confirmation rapide.** Les DIDs qui ont réagi, renommés avec leur hypothèse et lus toutes les 3 s, pendant que le propriétaire refaisait les actions et vérifiait les valeurs à l'écran.
+10. **Relevé sur route des grandeurs en double.** Environ 400 capteurs sur un roulage libre d'une vingtaine de kilomètres : les grandeurs lues à plusieurs endroits à chaque cycle, les autres doublons un cycle sur quatre, les DIDs variables du superviseur plus rarement. Niveaux de régénération, modes de conduite et régulateur annoncés à la voix.
+11. **Relevé de charge rapide.** Le superviseur en entier, les DIDs d'énergie du BMS et le chargeur, depuis un court trajet d'approche avec navigation vers la borne jusqu'après le débranchement. Relevés de charge pris en photos de l'écran de la borne. La voiture a été éteinte avant le branchement ; la prise a continué de répondre alors que le superviseur se déclarait en veille.
+12. **Relevé de charge alternative à départ programmé.** Même liste sur un boîtier de charge mobile monophasé : trappe ouverte, câble branché pendant que le programmateur retenait la charge, charge forcée, limite de charge baissée puis remontée, câble débranché en charge, rebranché en attente, débranché. Relevés du boîtier pris en captures de son application.
 
 Enseignements :
 
 - Le passage d'élimination vaut la peine d'être fait en premier, mais il écarte des DIDs qui ne changent qu'avec un réglage non touché ce jour-là. Le niveau de régénération et l'auto hold ont été recherchés dans la liste complète, et ne sont pas sur le superviseur.
 - Des DIDs d'état lus seulement toutes les 30 s ne servent à rien pour des actions annoncées : les lire à chaque cycle.
 - Les annonces vocales précédaient l'horloge de l'enregistrement de 15 à 40 s, différemment sur chaque relevé. Recaler chaque relevé sur un évènement mesuré.
+- Sur environ 800 DIDs constants sur un trajet, environ 760 n'ont réagi à aucune des trente actions. L'essai élimine bien plus qu'il ne trouve, et c'est son intérêt.
+- Un tour de liste d'une demi-minute date une action à une demi-minute près, et un appui de 5 s sur le frein utilisé comme marqueur est manqué la plupart du temps. Tenir le marqueur plus longtemps qu'un tour de liste, ou garder une liste assez courte pour tourner en quelques secondes.
+- Des actions faites à moins d'un tour de liste d'écart ne se distinguent plus après coup.
+- Nommer chaque capteur avec son DID et son hypothèse, valeurs attendues comprises, permet à la personne dans la voiture de le confirmer ou de le rejeter à l'écran en quelques secondes.
+- Le sélecteur de cette voiture n'a pas de position P : l'état de repos est N avec le frein de parking serré.
+- Mettre les lectures à comparer dans le groupe lu à chaque cycle, l'une à côté de l'autre : deux lectures prises à 50 ms d'écart se comparent en transitoire, deux lectures prises à plusieurs secondes d'écart seulement sur les tronçons stables.
+- Avec 14 capteurs lus à chaque cycle et environ 390 plus lents, la période du groupe rapide était de 2 s en médiane et de plusieurs secondes dès qu'un groupe lent passait. Cela suffit pour classer des sources et mesurer un retard au quart de seconde, pas pour intégrer une énergie avec précision.
+- Vérifier que le profil intégré de l'application est désactivé : sa douzaine de requêtes Mode 01 était encore lue à chaque cycle et coûtait près d'une seconde à chaque fois.
+- Vérifier l'horloge du relevé avant de dater quoi que ce soit : la colonne de temps du relevé de l'application avançait d'environ une minute sur l'horloge des annonces et des photos. Un évènement visible des deux côtés (ici l'énergie affichée par la borne face au compteur du BMS) donne le décalage. Le décalage n'est pas constant : un relevé ultérieur du même jour était à l'heure à dix secondes près.
+- Un état d'attente départage les états de charge : câble branché avec le programmateur qui retient la charge, certains états « en charge » sont déjà levés et d'autres non.
+- La pédale de frein ne peut pas servir de marqueur quand le superviseur est en veille : son DID lit alors « enfoncée » sans appui.
+- Des photos de l'écran de la borne sont un meilleur relevé de charge que des chiffres dictés : puissance, tension, courant, énergie et temps écoulé à un instant connu.
 - Une seule lecture statique produit des suppositions convaincantes mais fausses (une valeur qui tombe dans la plage du 12 V, un octet qui vaut par hasard le nombre de cellules). Voir [04-findings.md](04-findings.md).

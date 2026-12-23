@@ -133,7 +133,7 @@ Version anglaise : [ecu-db-bms.md](../../en/pids/ecu-db-bms.md)
 | 913A | 2 | 5/5 | Module temperature number 10 (CanZE : Temperature sensor n°10 value[Wtx_temp[9]] ; Cell 10 Temperature) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | OBDb Renault-R-5-E-Tech, OBDb Nissan-Ariya, Renault-Scenic, CanZE Zoe Ph2 ; varie entre deux lectures |
 | 913B | 2 | 5/5 | Module temperature number 11 (CanZE : Temperature sensor n°11 value[Wtx_temp[10]] ; Cell 11 Temperature) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | OBDb Renault-R-5-E-Tech, OBDb Nissan-Ariya, Renault-Scenic, CanZE Zoe Ph2 ; varie entre deux lectures |
 | 913C | 2 | 5/5 | Module temperature number 12 (CanZE : Temperature sensor n°12 value[Wtx_temp[11]] ; Cell 12 Temperature) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | OBDb Renault-R-5-E-Tech, OBDb Nissan-Ariya, Renault-Scenic, CanZE Zoe Ph2 ; varie entre deux lectures |
-| 91C8 | 3 | 5/5 | DC battery capacity (CanZE : Available Energy(Wxx_avl_e)) | raw x 0.001 [kW] | 0x00C350 -> 50 kW | OBDb Renault-R-5-E-Tech, OBDb Renault-Captur, Renault-Scenic, CanZE Zoe Ph2 ; varie entre deux lectures |
+| 91C8 | 3 | 5/5 | DC battery capacity (CanZE : Available Energy(Wxx_avl_e)) | raw x 0.001 [kW] | 0x00C350 -> 50 kW | OBDb Renault-R-5-E-Tech, OBDb Renault-Captur, Renault-Scenic, CanZE Zoe Ph2 ; varie entre deux lectures ; à 0,1 kWh près du niveau d'énergie de la batterie que la voiture communique à une application Android Automotive, en charge rapide et en charge alternative |
 | 91CD | 2 | 5/5 | Traction battery input water temperature (CanZE : Cooling temperature(Wxx_raw_temp_1)) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | OBDb Renault-R-5-E-Tech, CanZE Zoe Ph2 ; varie entre deux lectures |
 | 91F6 | 1 | 5/5 | Traction battery service plug interlock (CanZE : Interlock1 raw state(Wsx_raw_intlck1)) | raw [bits 5-7] |  | OBDb Renault-R-5-E-Tech, CanZE Zoe Ph2 |
 | 91F7 | 1 | 5/5 | Traction battery interlock (CanZE : Interlock2 raw state(Wsx_raw_intlck2)) | raw [bits 5-7] |  | OBDb Renault-R-5-E-Tech, CanZE Zoe Ph2 |
@@ -167,7 +167,7 @@ Version anglaise : [ecu-db-bms.md](../../en/pids/ecu-db-bms.md)
 | 900D | 4 | 4/5 | Instant Current of Battery (CAN value)(Wxx_bat_i_10ms_out) | (raw - 48000) x 0.025 [A] | 0x0000BD10 -> 10 A | CanZE Zoe Ph2 ; varie entre deux lectures |
 | 900E | 2 | 4/5 | Maximum Generated Power (After Restriction)(Wxx_rgn_pw_lngtrm) | raw x 0.01 [kW] | 0x1388 -> 50 kW | CanZE Zoe Ph2 |
 | 900F | 2 | 4/5 | Maximum Available Power (After Restriction)(Wxx_dchg_pw_lngtrm) | raw x 0.01 [kW] | 0x1388 -> 50 kW | CanZE Zoe Ph2 |
-| 9018 | 2 | 4/5 | Maximum Charge Power (after restriction)(Wxx_chg_pw) ; Maximum battery input power ; Maximum charge power | raw x 0.01 [kW] | 0x1388 -> 50 kW | OBDb Renault-Captur, CanZE Zoe Ph2 |
+| 9018 | 2 | 4/5 | Maximum Charge Power (after restriction)(Wxx_chg_pw) ; Maximum battery input power ; Maximum charge power | raw x 0.01 [kW] | 0x1388 -> 50 kW | OBDb Renault-Captur, CanZE Zoe Ph2 ; égale à la puissance de charge réelle pendant toute une charge rapide sur batterie fraîche, et plus haute juste avant le branchement : cette charge était limitée par le BMS |
 | 9019 | 1 | 4/5 | End Of Charge flag(Wbx_chg_end) | raw [bits 7-7] |  | CanZE Zoe Ph2 |
 | 901B | 25 | 4/5 | Battery Identification Number (BIN).25 ; Battery Identification Number (BIN).24 ; Battery Identification Number (BIN).23 (+22 signaux) |  |  | CanZE Zoe Ph2 |
 | 901C | 20 | 4/5 | Traceability Identification Number (TIN).19 ; Traceability Identification Number (TIN).18 ; Traceability Identification Number (TIN).17 (+16 signaux) |  |  | CanZE Zoe Ph2 ; réponse plus longue que la référence |
@@ -253,7 +253,7 @@ Version anglaise : [ecu-db-bms.md](../../en/pids/ecu-db-bms.md)
 | 922C | 2 | 4/5 | Raw busbar voltage 11(Wtx_raw_busbar_v[11]) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 |
 | 9240 | 4 | 4/5 | Masque des DIDs supportés (hérité, n'annonce pas exactement les DIDs qui répondent) |  |  | CanZE Zoe Ph2 |
 | 9241 | 1 | 4/5 | Index of thermistor with maximal temperature value(Wxx_temp_max_nr) | raw |  | CanZE Zoe Ph2 |
-| 9243 | 4 | 4/5 | Cumulated energy in charge (Zxx_kwh_chg) ; Cumulated energy in charge ; Energy charged, total | raw x 0.001 |  | OBDb Renault-Captur, CanZE Zoe Ph2 ; périmètre du comptage encore ouvert : le total dépasse celui de l'application du constructeur |
+| 9243 | 4 | 4/5 | Cumulated energy in charge (Zxx_kwh_chg) ; Cumulated energy in charge ; Energy charged, total | raw x 0.001 |  | OBDb Renault-Captur, CanZE Zoe Ph2 ; périmètre du comptage encore ouvert : le total dépasse celui de l'application du constructeur ; son augmentation sur une charge rapide vaut environ 98 % de l'énergie comptée par la borne : il compte l'énergie qui entre dans la batterie ; environ 90 % de l'énergie comptée par un boîtier de charge mobile en charge alternative monophasée |
 | 9244 | 4 | 4/5 | Cumulated energy in discharge : CS mode(Zxx_kwh_dch_cs) | raw x 0.001 |  | CanZE Zoe Ph2 |
 | 9246 | 4 | 4/5 | Cumulated energy in regen :CS mode(Zxx_kwh_rgn_cs) | raw x 0.001 |  | CanZE Zoe Ph2 |
 | 9247 | 4 | 4/5 | Cumulated energy in regen : CD mode(Zxx_kwh_rgn_cd) ; Energy regenerated, total | raw x 0.001 |  | OBDb Renault-Captur, CanZE Zoe Ph2 |

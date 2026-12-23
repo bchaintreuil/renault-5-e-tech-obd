@@ -42,7 +42,8 @@ In the live-logging sessions, three levels of proof were used before changing a 
 ## Rules for formulas and sources
 
 - A formula reflects the nature of the value: signed only for signed quantities (current, motor speed), unsigned for an odometer, a voltage or a counter, even when the result would be the same.
-- Battery quantities are read on the BMS (`DB`); general vehicle quantities (odometer, speed, outside temperature) are read on the supervisor (`DA`).
+- When a quantity can be read in several places (a standard Mode 01 PID, the supervisor `DA`, the ECU that produces it), no source has priority by principle. Compare the readings on precision (resolution, agreement with each other and with the dashboard), reliability (available in every useful state, no gaps, no lag, decoding confirmed) and speed (request time and its effect on the whole polling loop, ECU changes included), and keep the best overall choice.
+- Record each choice with the measurements behind it. Each change of ECU costs several adapter commands, which counts on the speed side.
 - A tool constraint justifies a deviation from the standard definition only when it has been observed, and is then presented as a workaround.
 
 ## Pitfalls found

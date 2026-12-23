@@ -42,7 +42,8 @@ Dans les séances de relevés en direct, trois niveaux de preuve ont été utili
 ## Règles pour les formules et les sources
 
 - Une formule reflète la nature de la valeur : signé seulement pour les grandeurs signées (courant, régime moteur), non signé pour un odomètre, une tension ou un compteur, même quand le résultat serait identique.
-- Les grandeurs de la batterie se lisent sur le BMS (`DB`) ; les grandeurs générales du véhicule (kilométrage, vitesse, température extérieure) se lisent sur le superviseur (`DA`).
+- Quand une grandeur se lit à plusieurs endroits (PID normalisé du Mode 01, superviseur `DA`, calculateur qui la produit), aucune source n'est prioritaire par principe. Comparer les lectures sur la précision (résolution, accord entre elles et avec le tableau de bord), la fiabilité (disponible dans tous les états utiles, sans trou, sans retard, décodage confirmé) et la rapidité (durée de la requête et effet sur toute la boucle de relevé, changements de calculateur compris), et retenir le meilleur choix d'ensemble.
+- Consigner chaque choix avec les mesures qui le fondent. Chaque changement de calculateur coûte plusieurs commandes à l'adaptateur, ce qui compte du côté de la rapidité.
 - Une contrainte d'outil ne justifie un écart à la définition normalisée que si elle a été constatée, et se présente alors comme un contournement.
 
 ## Pièges rencontrés

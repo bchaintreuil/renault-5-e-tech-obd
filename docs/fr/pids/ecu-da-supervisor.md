@@ -2,21 +2,21 @@
 
 Requête `18DADAF1`, réponse `18DAF1DA`, service UDS `22`. Nom réseau (`F011`) : `RBOSCHEVC3`.
 
-1040 DIDs répondent : 95 identifiés, 115 probables, 830 inconnus.
+1040 DIDs répondent : 97 identifiés, 139 probables, 804 inconnus.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
 Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 
-## Identifiés (95)
+## Identifiés (97)
 
 | DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |
 |---|---|---|---|---|---|---|
 | 015A | 4 | 5/5 | Temps absolu depuis la 1re mise sous tension (min) | raw-0xFF800000 [min] |  | même DID sur l'onduleur, décalé du temps écoulé entre les deux scans ; cohérent avec DADB 229261 ; +1 par minute en suivi direct |
 | 015B | 4 | 5/5 | Temps absolu depuis la 1re mise sous tension (s) | raw-0x80000000 [s] |  | +1 par seconde entre deux lectures ; même DID sur l'onduleur avec l'écart de temps attendu ; varie entre deux lectures ; +1 par seconde sur 30 min de relevé |
-| 01B9 | 1 | 5/5 | État de charge affiché (%, entier) | raw |  | égal à l'état de charge du tableau de bord pendant une charge rapide et sur un trajet ; pas une température |
-| 01F0 | 2 | 5/5 | Vitesse véhicule (km/h) | raw/100 |  | concorde avec la vitesse du calculateur de frein (pente à moins de 1 % de l'unité) |
-| 01F3 | 1 | 5/5 | Pédale de frein enfoncée | 0 relâchée, 1 enfoncée |  | tous les appuis annoncés retrouvés sur quatre relevés |
+| 01B9 | 1 | 5/5 | État de charge utilisateur (% entier) | raw |  | égal à l'état de charge du tableau de bord pendant une charge rapide et sur un trajet ; pas une température ; c'est l'état de charge utilisateur du BMS (DADB 229002) arrondi à l'unité ; sur huit relevés du tableau de bord la valeur affichée s'en écarte jusqu'à un point, en dessous à faible charge et au-dessus à forte charge : le nom « état de charge affiché » est retiré |
+| 01F0 | 2 | 5/5 | Vitesse véhicule (km/h) | raw/100 |  | concorde avec la vitesse du calculateur de frein (pente à moins de 1 % de l'unité) ; égale à la vitesse du calculateur de frein (DA2D 224B04) à sa résolution près sur les tronçons stables d'un relevé sur route, sans retard mesurable |
+| 01F3 | 1 | 5/5 | Pédale de frein enfoncée | 0 relâchée, 1 enfoncée |  | tous les appuis annoncés retrouvés sur quatre relevés ; lit 1 sans appui quand le superviseur est en veille (état d'éveil 22012C à 0), vu pendant une charge alternative |
 | 020D | 1 | 5/5 | Position du sélecteur | 2 = R, 3 = N, 4 = D |  | toutes les manœuvres annoncées retrouvées sur quatre relevés |
 | 020F | 1 | 5/5 | Position du sélecteur | 1 = R, 2 = N, 3 = D |  | mêmes instants que 22020D |
 | 0215 | 1 | 5/5 | Marche arrière sélectionnée | 1 en R, 3 sinon |  | en R seulement, sur deux relevés |
@@ -25,7 +25,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0296 | 1 | 5/5 | Frein de parking serré | 1 serré, 0 desserré |  | serrages et desserrages annoncés retrouvés sur quatre relevés |
 | 02BE | 2 | 5/5 | Tension cellule mini (V) | raw/100 [V] | 0x0186 -> 3.9 V | varie entre deux lectures ; égales à la tension du pack divisée par 92, à quelques mV près |
 | 02BF | 2 | 5/5 | Tension cellule maxi (V) | raw/100 [V] | 0x0186 -> 3.9 V | égales à la tension du pack divisée par 92, à quelques mV près |
-| 02C1 | 2 | 5/5 | Tension HT batterie (V) | raw/10 [V] | 0x0E10 -> 360 V | dans la plage de la tension du pack lue sur le BMS pendant le scan ; concorde avec la tension du Mode 01 à une fraction de volt près, en roulage et en charge |
+| 02C1 | 2 | 5/5 | Tension HT batterie (V) | raw/10 [V] | 0x0E10 -> 360 V | dans la plage de la tension du pack lue sur le BMS pendant le scan ; concorde avec la tension du Mode 01 à une fraction de volt près, en roulage et en charge ; égale à la tension du pack lue sur le BMS (DADB 229005) à 0,1 V près sur les tronçons stables d'un relevé sur route, sans retard mesurable |
 | 0390 | 2 | 5/5 | Pédale de frein enfoncée | 0 relâchée, 36864 enfoncée (32768 et 45056 transitoires) |  | mêmes instants que 2201F3 ; autre valeur en charge contact coupé |
 | 03F5 | 1 | 5/5 | Pédale de frein enfoncée | 1 relâchée, 4 enfoncée |  | mêmes instants que 2201F3 (accord supérieur à 96 %) |
 | 03F7 | 1 | 5/5 | Pédale de frein enfoncée | 1 relâchée, 2 enfoncée |  | mêmes instants que 2201F3 |
@@ -55,7 +55,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | F449 | 1 | 5/5 | PID OBD $49 : Position pédale d'accélérateur D (%, raw/2.55) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; suit le PID normalisé de position de pédale en roulage |
 | F44A | 1 | 5/5 | PID OBD $4A : Position pédale d'accélérateur E (%, raw/2.55) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; suit le PID normalisé de position de pédale en roulage |
 | F45B | 1 | 5/5 | PID OBD $5B : Charge restante batterie hybride/VE (%, raw/2.55) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; concorde avec l'état de charge du Mode 01 à un point près en roulage |
-| F49A | 6 | 5/5 | PID OBD $9A : Données système hybride/VE (tension HT = octets 3-4 / 64) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
+| F49A | 6 | 5/5 | PID OBD $9A : Données système hybride/VE (tension HT = octets 3-4 / 64) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; les octets 5-6, signés, / 10 donnent le courant du pack en A, positif en décharge : concorde avec le courant du BMS (DADB 229284) sur les tronçons stables d'un relevé sur route ; tension et courant retardent tous deux d'environ une demi-seconde sur les lectures du BMS |
 | F4A6 | 4 | 5/5 | PID OBD $A6 : Odomètre (km, raw/10) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; confirmé sur trois trajets |
 | 0106 | 1 | 4/5 | Contact coupé | 7 coupé, 0 mis |  | inverse de 22E16A, mêmes instants |
 | 0129 | 2 | 4/5 | Tension réseau 12 V (V) | raw/100 [V] | 0x0546 -> 13.5 V | identique au miroir du PID OBD F442 ; même DID sur l'onduleur ; suit 22F442 et la tension mesurée par l'adaptateur au repos, en charge rapide et en charge alternative |
@@ -65,18 +65,20 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0193 | 1 | 4/5 | Prêt à rouler | 4 prêt, 0 sinon |  | bascule avec 22012C sur trois relevés |
 | 019D | 2 | 4/5 | Régime moteur (tr/min) | raw-32768 |  | proportionnel à la vitesse (environ 84 tr/min par km/h, r > 0,999), négatif en marche arrière |
 | 01BA | 1 | 4/5 | Prêt à rouler | 1 prêt, 0 sinon |  | bascule avec 22012C ; 220319 vaut aussi 1 en charge |
+| 01C2 | 1 | 4/5 | État d'alimentation | 1 prête à rouler, 2 éteinte, 0 contact mis sans être prête |  | suit 22E16A et 220193 sur des cycles répétés éteinte, contact, prête dans deux relevés ; concorde avec l'état d'éveil (22012C) et l'état du contact (22E16A) à chaque lecture d'un relevé sur route, d'un relevé de charge rapide et d'un relevé de charge alternative, y compris une phase contact mis sans prête |
 | 01E8 | 1 | 4/5 | Contact mis | 1 mis, 0 coupé |  | mise et coupure du contact retrouvées sur deux relevés |
 | 01EB | 2 | 4/5 | Pédale d'accélérateur, piste 1 (brut, mV ?) | raw |  | suit 22F449 ; non nulle au repos, environ trois fois plus à la plus grande course relevée |
 | 01EC | 2 | 4/5 | Pédale d'accélérateur, piste 2 (brut, mV ?) | raw |  | vaut la moitié de la piste 1 (r > 0,999) |
 | 0219 | 1 | 4/5 | Prêt à rouler | 1 prêt, 0 sinon |  | bascule avec 22012C ; 220319 vaut aussi 1 en charge |
 | 0256 | 1 | 4/5 | État combiné : prêt à rouler ou charge | 170 prêt à rouler, 85 charge alternative, 43 charge rapide, 0 sinon |  | bascule avec 22012C et dans les deux types de charge |
-| 026F | 2 | 4/5 | État de charge (%) | raw x 100 / 65535 |  | concorde avec l'état de charge du Mode 01 à un point près, comme 22F45B |
+| 026F | 2 | 4/5 | État de charge (%) | raw x 100 / 65535 |  | concorde avec l'état de charge du Mode 01 à un point près, comme 22F45B ; égal à l'état de charge utilisateur du BMS (DADB 229002) au centième de point près sur un relevé sur route |
 | 02C5 | 1 | 4/5 | Contact mis | 1 mis, 0 coupé |  | mise et coupure du contact retrouvées sur deux relevés |
+| 02D3 | 1 | 4/5 | État d'alimentation, autre codage | 6 prête à rouler, 3 contact mis sans prête, 2 éteinte et éveillée, 0 superviseur en veille, 5 vu autour de l'endormissement et du réveil en charge |  | suit 22E16A et 220193 sur des cycles répétés éteinte, contact, prête dans deux relevés ; concorde avec l'état d'éveil (22012C) et l'état du contact (22E16A) dans un relevé sur route et deux relevés de charge ; les valeurs 0 et 5 n'apparaissent qu'en charge |
 | 0319 | 1 | 4/5 | Prêt à rouler | 1 prêt, 0 sinon |  | bascule avec 22012C ; 220319 vaut aussi 1 en charge |
 | 033E | 1 | 4/5 | Contact coupé | 1 coupé, 0 mis ; 3 en charge contact coupé |  | inverse de 22E16A, mêmes instants |
 | 0349 | 1 | 4/5 | Prêt à rouler | 2 prêt, 0 sinon |  | bascule avec 22012C |
 | 0430 | 4 | 4/5 | Compteur de temps (s) | raw, grand décalage |  | +1 par seconde en suivi direct |
-| 3048 | 2 | 4/5 | Puissance de charge (kW entiers) | raw |  | correspond à la puissance de charge en charge rapide et en charge alternative (kW entiers), nul hors charge |
+| 3048 | 2 | 4/5 | Puissance de charge (kW entiers) | raw |  | correspond à la puissance de charge en charge rapide et en charge alternative (kW entiers), nul hors charge ; égale tension fois courant du BMS au kW près pendant toute une seconde charge rapide ; la borne affiche quelques kW de plus ; tronqué, non arrondi, au kW entier en charge alternative |
 | 30C7 | 2 | 4/5 | Régime de roue (tr/min) | raw |  | proportionnel à la vitesse, avec un rapport qui correspond à la circonférence du pneu |
 | 30C8 | 2 | 4/5 | Régime de roue (tr/min) | raw |  | proportionnel à la vitesse, avec un rapport qui correspond à la circonférence du pneu |
 | 30DC | 2 | 4/5 | Régime moteur (tr/min), signé | signé 16 bits |  | se superpose à 22019D |
@@ -108,16 +110,27 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | F80F | 17 | 4/5 | InfoType OBD $0F : Numéro d'homologation |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 | F810 | 1 | 4/5 | InfoType OBD $10 : Identification du protocole |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 
-## Probables (115)
+## Probables (139)
 
 | DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |
 |---|---|---|---|---|---|---|
+| 01EF | 1 | 4/5 | Contact mis sans être prête | 3 dans cet état, 0 sinon |  | suit 22E16A et 220193 dans deux relevés ; reprend sa valeur pendant une phase contact mis sans prête après une charge rapide, comme le montrent 22E16A et 22012C |
+| 0295 | 1 | 4/5 | Accélérateur relâché | 1 pied levé, 0 sinon |  | opposé de la pédale lue sur 22F449 dans trois relevés |
+| 029F | 1 | 4/5 | Demande du conducteur à l'accélérateur (%) | brut, 0 au repos à 100 en fin de course |  | monte plus vite que la course de la pédale à mi-course, donc sans doute pris après la loi de pédale ; suit les actions annoncées dans deux relevés ; sur trois relevés sur route il monte avec la position de pédale normalisée (22F449) plus vite que proportionnellement et revient à zéro avec elle |
+| 02A8 | 1 | 4/5 | Course de la pédale d'accélérateur | brut, 0 au repos à environ 250 en fin de course |  | proportionnel à la course de la pédale ; suit les actions annoncées dans deux relevés ; sur un relevé sur route, corrélation de 0,9 avec la position de pédale normalisée (22F449), nul chaque fois que la pédale est au repos |
+| 02A9 | 1 | 4/5 | Course de la pédale d'accélérateur, seconde piste | brut, 0 au repos à 255 en fin de course |  | proportionnel à la course de la pédale ; suit les actions annoncées dans deux relevés ; sur un relevé sur route, corrélation de 0,95 avec la position de pédale normalisée (22F449), nul chaque fois que la pédale est au repos |
+| 02D2 | 1 | 4/5 | Feux de détresse allumés | 1 allumés, 0 éteints |  | suit les feux de détresse annoncés dans trois relevés |
+| 032F | 1 | 4/5 | Champ de bits : neutre, pédale de frein, régulateur ou limiteur | bit 4 = sélecteur en N, bit 2 = pédale de frein enfoncée, bit 0 = régulateur ou limiteur de vitesse armé |  | remplace la lecture antérieure « frein et sélecteur » ; suit les actions annoncées dans deux relevés ; le bit 4 concorde avec le sélecteur (22020D) à chaque lecture de trois relevés ultérieurs ; le bit 2 concorde avec la pédale de frein (2201F3) sur un relevé sur route, à la période de lecture près ; le bit 0 est levé dès que l'état du régulateur (220338) n'est pas « coupé », voiture allumée |
 | 0330 | 1 | 4/5 | Champ de bits : frein de parking et marche arrière | valeur 16 = frein de parking serré, valeur 2 = R |  | suit 220296 et 220215 |
+| 0338 | 1 | 4/5 | État du régulateur de vitesse | 0 coupé, 3 armé, 6 en régulation, 4 suspendu avec une vitesse mémorisée |  | une autre valeur apparaît brièvement quand la voiture devient prête ; armé et coupé suivent les actions annoncées dans deux relevés à l'arrêt ; 6 pendant toute la phase de régulation annoncée et 4 ensuite dans deux relevés sur route |
+| 3049 | 2 | 4/5 | Courant de charge rapide (A) | raw |  | proche du courant batterie pendant une charge rapide ; nul en charge alternative ; égal à la valeur absolue du courant du BMS (DADB 229284) pendant toute une seconde charge rapide |
+| 3050 | 1 | 4/5 | Charge en cours | 1 tant que le courant de charge circule, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, 1 du début à la fin du courant, à la période de lecture de 20 s près ; dans une seconde charge alternative, 0 câble branché en attente du départ programmé, 1 du début du courant à son arrêt : suit le courant du BMS en alternatif et en continu |
 | 3061 | 4 | 4/5 | Énergie chargée cumulée (kWh) ? | raw-0x80000000 |  | à quelques kWh du compteur du BMS (DADB 229243) ; augmente par kWh entiers pendant une charge rapide et pendant une charge alternative ; recoupe DADB 229243 |
 | 3063 | 40 | 4/5 | Historique des 10 dernières charges : heure de début (min, temps absolu) | 10 x 4 octets |  | suite de temps absolus décroissants ; fin - début = durée lue en 3064 |
 | 3064 | 20 | 4/5 | Historique des 10 dernières charges : durée (min) | 10 x 2 octets |  | égal à 3070 - 3063 pour chaque entrée vérifiée |
 | 306E | 40 | 4/5 | Historique des 10 dernières charges : kilométrage (km) | 10 x 4 octets, raw-0x80000000 |  | première entrée égale à l'odomètre actuel |
 | 3070 | 40 | 4/5 | Historique des 10 dernières charges : heure de fin (min, temps absolu) | 10 x 4 octets |  | fin - début = durée lue en 3064 |
+| 5023 | 2 | 4/5 | Courant de charge rapide (A) | (raw-20000)/10 |  | suit 223049 pendant une charge rapide ; nul en charge alternative ; égal à la valeur absolue du courant du BMS (DADB 229284) pendant toute une seconde charge rapide |
 | 502E | 1 | 4/5 | Consigne de SOC de fin de charge (%) | raw [%] | 0x32 -> 50 % | égal à la limite de charge réglée par le propriétaire et au SOC de fin des dernières charges ; inchangé sur tous les relevés en direct, le tableau de bord annonçant la même limite |
 | F010 | 16 | 4/5 | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F011 | 10 | 4/5 | IndexSrvData (nom de la base diag du calculateur) | RBOSCHEVC3 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
@@ -127,31 +140,45 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | F1A1 | 10 | 4/5 | Référence pièce (variante Nissan) | 237D40976R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A2 | 10 | 4/5 | Référence du fichier de configuration | 237D32101R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F817 | 16 | 4/5 | InfoType $17 : distances récente et cumulée (0,1 km) | deux mots de 16 bits, 0,1 km chacun : distance récente, distance cumulée |  | mot de cumul à environ 1 km de l'odomètre ; le premier mot (0,1 km) avance comme l'odomètre sur deux trajets |
-| 0116 | 2 | 3/5 | État de la chaîne de traction | 0 à 28 selon la phase de démarrage et de roulage, 256 ou 257 en charge |  | séquence 1, 0, 4, 8, 12, 26 au démarrage ; 257 dans les deux types de charge |
+| 0116 | 2 | 3/5 | État de la chaîne de traction | 0 à 28 selon la phase de démarrage et de roulage, 256 ou 257 en charge |  | séquence 1, 0, 4, 8, 12, 26 au démarrage ; 257 dans les deux types de charge ; le bit 2 suit la pédale de frein et le bit 3 un rapport engagé dans un relevé, c'est donc un champ de bits |
 | 012B | 2 | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 |  | valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 |
 | 012D | 2 | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 |  | valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 |
-| 012E | 2 | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 |  | valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 |
+| 012E | 2 | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 |  | valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 ; baisse légèrement dès que la voiture n'est plus prête, dans un relevé |
 | 0138 | 2 | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 |  | valeurs rondes, plus élevées en charge, identiques à la sortie lue sur DADD 223004 |
-| 0295 | 1 | 3/5 | Accélérateur relâché | 1 pied levé, 0 sinon |  | accord de 95 % avec la pédale au repos |
-| 02D2 | 1 | 3/5 | Feux de détresse allumés | 1 allumés, 0 éteints |  | deux occurrences, confirmées par le propriétaire |
-| 3011 | 1 | 3/5 | État de charge réel (%) | raw/2 |  | égal au SOC réel du BMS (DADB 229001), quelques points au-dessus du SOC affiché |
-| 3049 | 2 | 3/5 | Courant de charge rapide (A) | raw |  | proche du courant batterie pendant une charge rapide ; nul en charge alternative |
-| 304B | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
+| 01FA | 1 | 3/5 | Pédale d'accélérateur en fin de course | 1 en fin de course, 0 sinon |  | suit les actions annoncées dans deux relevés ; non sollicité dans les relevés ultérieurs sur route et en charge : inchangé |
+| 0272 | 1 | 3/5 | Pas prête à rouler | 1 prête, 3 sinon |  | suit 220193 dans deux relevés ; une troisième valeur apparaît pendant environ deux minutes au début d'une charge alternative |
+| 0299 | 1 | 3/5 | Réglage de réponse du groupe motopropulseur | 0 normale, 1 éco, 2 sport |  | suit la réponse moteur choisie dans le mode de conduite personnalisé, pas le mode lui-même ; suit les actions annoncées dans deux relevés ; reste à sa valeur normale en mode confort sur trois relevés ultérieurs ; éco et sport non relus |
+| 02C6 | 1 | 3/5 | Limiteur de vitesse armé | 1 armé, 0 coupé |  | change en même temps que 22032C ; suit les actions annoncées dans deux relevés ; non sollicité dans les relevés ultérieurs sur route et en charge : inchangé |
+| 031E | 1 | 3/5 | Ceinture du conducteur détachée | 1 détachée, 0 bouclée |  | ne réagit pas à la porte seule ; une autre valeur vue une fois porte ouverte, état de la ceinture non noté ; suit les actions annoncées dans deux relevés |
+| 032C | 1 | 3/5 | Limiteur de vitesse armé, autre codage | 2 armé, 0 coupé |  | change en même temps que 2202C6 ; suit les actions annoncées dans deux relevés ; non sollicité dans les relevés ultérieurs sur route et en charge : inchangé |
+| 034C | 1 | 3/5 | Porte conducteur ouverte | 1 ouverte, 0 fermée |  | suit les actions annoncées dans deux relevés ; change plusieurs fois pendant une charge alternative à des moments compatibles avec les entrées et sorties du conducteur, non annoncées |
+| 0393 | 2 | 3/5 | Champ de bits : fin de course de l'accélérateur, limiteur de vitesse | bit 10 = pédale en fin de course, bit 11 = limiteur de vitesse armé |  | les autres bits n'ont pas changé ; suit les actions annoncées dans deux relevés ; non sollicité dans les relevés ultérieurs sur route et en charge : inchangé |
+| 0442 | 1 | 3/5 | Réglage de réponse du groupe motopropulseur, autre codage | 1 normale, 3 éco, 2 sport |  | change en même temps que 220299 ; suit les actions annoncées dans deux relevés ; reste à sa valeur normale en mode confort sur trois relevés ultérieurs ; éco et sport non relus |
+| 1086 | 1 | 3/5 | Pas prête à rouler, autre codage | 1 prête, 2 sinon, 0 brièvement pendant une transition |  | suit 220193 dans deux relevés |
+| 3011 | 1 | 3/5 | État de charge réel (%) | raw/2 |  | égal au SOC réel du BMS (DADB 229001), quelques points au-dessus du SOC affiché ; suit le SOC réel du BMS à un demi-point près sur un relevé sur route |
+| 304B | 1 | 3/5 | Charge demandée ou en cours | 1 du branchement (y compris en attente d'un départ programmé) jusqu'à la fin de la charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, 1 du début à la fin du courant, à la période de lecture de 20 s près ; dans une seconde charge alternative, déjà 1 câble branché en attente du départ programmé, sans courant, et de nouveau 1 au rebranchement en attente : la lecture « 1 tant que le courant circule » est retirée |
 | 304E | 2 | 3/5 | Tension du secteur (V) | raw |  | valeur de l'ordre du secteur en charge alternative, nulle en charge rapide et hors charge ; le chargeur lit la même tension du secteur (DADD 225000) |
-| 3050 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
-| 3058 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
-| 305A | 1 | 3/5 | Type de charge | 0 hors charge, 1 alternatif, 2 continu |  | une charge de chaque type observée |
+| 3058 | 1 | 3/5 | Trappe de charge ouverte ou système de charge éveillé | 1 de l'ouverture de la trappe de charge jusque peu après le débranchement, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, passe à 1 avant les autres états de charge et revient à 0 en dernier, après le débranchement ; dans une seconde charge alternative, monte après l'ouverture annoncée de la trappe de charge et avant le branchement du câble ; reste à 1 entre un débranchement et un rebranchement |
+| 305A | 1 | 3/5 | Type de charge | 0 non branché, 1 alternatif, 2 continu |  | une charge de chaque type observée ; seconde charge rapide : 2 du début de la charge jusqu'au débranchement ; seconde charge alternative : 1 dès le câble branché, en attente du départ programmé et avant tout courant |
 | 3065 | 10 | 3/5 | Historique des 10 dernières charges : SOC au début (%) | 10 x 1 octet |  | valeurs inférieures à celles de 306D pour la même charge |
 | 306B | 20 | 3/5 | Historique des 10 dernières charges : puissance maximale (kW) | 10 x 2 octets |  | les charges alternatives donnent des valeurs faibles, les charges rapides atteignent à peu près le maximum annoncé de la voiture (100 kW) |
 | 306C | 20 | 3/5 | Historique des 10 dernières charges : puissance moyenne (kW) | 10 x 2 octets |  | égale à 306B en charge alternative, inférieure sur les charges rapides |
 | 306D | 10 | 3/5 | Historique des 10 dernières charges : SOC à la fin (%) | 10 x 1 octet |  | valeurs plausibles pour un SOC de fin de charge ; les dernières charges s'arrêtent à la limite de charge |
-| 3076 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
-| 3083 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
-| 3089 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
+| 3076 | 1 | 3/5 | Charge demandée ou en cours | 1 du branchement (y compris en attente d'un départ programmé) jusqu'à la fin de la charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, 1 du début à la fin du courant, à la période de lecture de 20 s près ; dans une seconde charge alternative, déjà 1 câble branché en attente du départ programmé, sans courant, et de nouveau 1 au rebranchement en attente : la lecture « 1 tant que le courant circule » est retirée |
+| 3083 | 1 | 3/5 | Session de charge ouverte | 1 du branchement au débranchement, y compris en attente d'un départ programmé, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, reste à 1 après l'arrêt du courant, jusqu'au retrait du connecteur ; seconde charge alternative : 1 câble branché en attente, sans courant |
+| 3089 | 1 | 3/5 | Session de charge ouverte | 1 du branchement au débranchement, y compris en attente d'un départ programmé, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, reste à 1 après l'arrêt du courant, jusqu'au retrait du connecteur ; seconde charge alternative : 1 câble branché en attente, sans courant |
+| 3093 | 1 | 3/5 | Température batterie, moyenne (°C) | raw-40 |  | égale la moyenne des températures batterie du BMS (DADB 229012) au degré entier sur un relevé sur route |
+| 30A4 | 1 | 3/5 | Verrouillage centralisé | 1 verrouillé, 0 déverrouillé |  | suit le verrouillage annoncé dans deux relevés ; vaut aussi 1 un instant à l'ouverture de la porte conducteur |
+| 30B3 | 1 | 3/5 | Température batterie, maximum (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale le maximum des températures batterie du BMS (DADB 229014) au degré entier sur un relevé sur route |
+| 30B4 | 1 | 3/5 | Température batterie, minimum (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale le minimum des températures batterie du BMS (DADB 229013) au degré entier sur un relevé sur route |
+| 30B6 | 1 | 3/5 | Température du liquide de la batterie (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale la température du liquide en entrée de batterie du BMS (DADB 2291CD) au degré entier sur un relevé sur route |
+| 3145 | 1 | 3/5 | Température du liquide de la batterie (°C) | raw-40 |  | égale la température du liquide en entrée de batterie du BMS (DADB 2291CD) au degré entier sur un relevé sur route |
+| 3185 | 1 | 3/5 | Charge en cours, avec le type de charge | 2 charge alternative, 1 charge continue, 0 ou 4 sinon |  | une charge de chaque type observée ; seconde charge rapide : 1 seulement tant que le courant circule ; seconde charge alternative : 0 en attente du départ programmé, 2 seulement tant que le courant circule |
 | 5003 | 40 | 3/5 | Historique (10 entrées) : temps absolu (min), évènement de charge ou de préconditionnement | 10 x 4 octets |  | valeurs proches du temps absolu courant |
 | 5004 | 40 | 3/5 | Historique (10 entrées) : temps absolu (min) | 10 x 4 octets |  | première entrée identique à 5003 |
-| 5023 | 2 | 3/5 | Courant de charge rapide (A) | (raw-20000)/10 |  | suit 223049 pendant une charge rapide ; nul en charge alternative |
-| E177 | 1 | 3/5 | Charge en cours | 1 en charge, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés |
+| E10F | 2 | 3/5 | État lié au contact | une valeur au repos, une autre contact mis |  | change environ 30 s après la coupure du contact et revient à la remise du contact, dans trois relevés |
+| E138 | 1 | 3/5 | État lié au contact | une valeur au repos, une autre contact mis |  | change environ 30 s après la coupure du contact et revient à la remise du contact, dans trois relevés |
+| E177 | 1 | 3/5 | Trappe de charge ouverte ou système de charge éveillé | 1 de l'ouverture de la trappe de charge jusque peu après le débranchement, 0 sinon |  | 1 pendant une charge rapide et une charge alternative, 0 sur tous les autres relevés ; dans une seconde charge rapide, passe à 1 avant les autres états de charge et revient à 0 en dernier, après le débranchement ; dans une seconde charge alternative, monte après l'ouverture annoncée de la trappe de charge et avant le branchement du câble ; reste à 1 entre un débranchement et un rebranchement |
 | F013 | 10 | 3/5 | Secondary Operational Reference |  |  | même DID nommé dans CanZE (ABS-VDC) |
 | F0A5 | 1 | 3/5 | FOTA cancel counter |  |  | même DID nommé dans CanZE (LBC2) |
 | F4B2 | 1 | 3/5 | PID OBD $B2 (SAE J1979DA, contenu non décodé) |  |  | plage F4xx = miroir des PIDs OBD ; PID absent de la table de référence utilisée |
@@ -167,36 +194,41 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | F8A5 | 1 | 3/5 | InfoType OBD $A5 (compteurs d'usage SAE J1979-2, non décodé) |  |  | plage F8xx = miroir des InfoTypes OBD |
 | F8A6 | 2 | 3/5 | InfoType OBD $A6 (compteurs d'usage SAE J1979-2, non décodé) |  |  | plage F8xx = miroir des InfoTypes OBD |
 | F8A7 | 2 | 3/5 | InfoType OBD $A7 (compteurs d'usage SAE J1979-2, non décodé) |  |  | plage F8xx = miroir des InfoTypes OBD |
-| 0186 | 1 | 2/5 | Climatisation demandée ? | 6 active, 1 coupée |  | suit la coupure et la remise annoncées sur un relevé |
-| 018F | 1 | 2/5 | Climatisation demandée ? | 6 active, 1 coupée |  | suit la coupure et la remise annoncées sur un relevé |
+| 012F | 1 | 2/5 | État propre à la charge alternative | raw |  | ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé » ; n'a pas changé pendant une charge rapide avec le superviseur en veille ; dans une seconde charge alternative, change pendant deux des périodes de veille du superviseur et revient ensuite |
+| 013C | 1 | 2/5 | Charge du réseau 12 V | brut |  | monte avec la pédale de frein, la direction, la ventilation et le dégivrage arrière, baisse voiture éteinte, dans un relevé ; unité inconnue |
+| 0186 | 1 | 2/5 | Conditionnement d'air en marche (froid ou chaud) ? | 6 active, 1 coupée |  | mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi ; prend aussi la valeur de marche voiture éteinte dans un relevé, inexpliqué |
+| 018F | 1 | 2/5 | Conditionnement d'air en marche (froid ou chaud) ? | 6 active, 1 coupée |  | mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi ; prend aussi la valeur de marche voiture éteinte dans un relevé, inexpliqué |
 | 019F | 2 | 2/5 | Accélération longitudinale ? | raw, centré vers 10240 |  | corrélation de 0,86 avec l'accélération du calculateur de frein |
 | 01D3 | 40 | 2/5 | Table de kilométrages (km) | 10 x 4 octets, raw-0xFF800000 |  | égal à l'odomètre à 1 km près |
-| 032F | 1 | 2/5 | Champ de bits : frein et sélecteur | raw |  | valeurs 1, 5, 16, 17, 20, 21 selon le frein et le sélecteur |
-| 0401 | 1 | 2/5 | Climatisation en fonctionnement ? | 40 active, 10 coupée |  | suit la coupure et la remise annoncées, et le contact |
+| 0265 | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
+| 02AA | 1 | 2/5 | Pédale d'accélérateur, autre échelle | brut, 0 au repos à 255 en fin de course |  | suit la pédale mais pas proportionnellement à 2202A8 ; suit les actions annoncées dans deux relevés |
+| 032D | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
+| 032E | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
+| 03E2 | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
+| 03E3 | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
+| 03E4 | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
+| 03E7 | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
+| 03FA | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
+| 0401 | 1 | 2/5 | Conditionnement d'air en marche (froid ou chaud) ? | 40 active, 10 coupée |  | mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi |
+| 0408 | 1 | 2/5 | État qui suit la veille du superviseur | raw |  | change quand l'état d'éveil (22012C) passe à 0 et revient quand il quitte 0, pendant une charge rapide voiture éteinte ; vu d'abord en charge alternative, d'où la lecture antérieure « propre à la charge alternative », retirée ; constant sur des cycles répétés éteinte, contact, prête, pendant lesquels le superviseur ne se met pas en veille ; dans une charge alternative pendant laquelle le superviseur s'est endormi et réveillé plusieurs fois, actif seulement dans les périodes de veille, à la période de lecture près |
 | 3068 | 10 | 2/5 | Historique des 10 dernières charges : température (°C), début ou batterie | 10 x 1 octet, raw-40 |  | plage de température plausible après retrait de 40 |
 | 3069 | 10 | 2/5 | Historique des 10 dernières charges : température (°C), fin ou prise | 10 x 1 octet, raw-40 |  | plage de température plausible ; 0x28 (0 °C) sur les entrées vides |
-| 3072 | 1 | 2/5 | Climatisation en fonctionnement ? | 245 active, 25 coupée |  | suit 220401 |
-| 3185 | 1 | 2/5 | Type de charge, autre codage | 2 alternatif, 1 continu, 0 ou 4 hors charge |  | une charge de chaque type observée |
-| 5029 | 2 | 2/5 | Consigne ou limite de courant de charge rapide (A) | raw/10 |  | part haut puis descend par paliers pendant une charge rapide ; nul en charge alternative |
+| 3072 | 1 | 2/5 | Conditionnement d'air en marche (froid ou chaud) ? | 245 active, 25 coupée |  | mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi ; prend une valeur proche de celle de marche pendant quelques minutes au début d'une charge rapide, voiture éteinte, alors que la température du liquide de la batterie monte et que 220401 reste coupé : reflète peut-être une demande thermique pour la batterie autant que le conditionnement d'air de l'habitacle |
+| 3087 | 1 | 2/5 | État propre à la charge alternative | raw |  | ne change qu'en charge alternative ; constant sur des cycles répétés éteinte, contact, prête dans deux relevés, ce qui écarte la lecture « contact coupé » ; n'a pas changé pendant une charge rapide avec le superviseur en veille ; dans une seconde charge alternative, 1 de peu après le début du courant à peu après le débranchement, 0 en attente du départ programmé |
+| 3088 | 1 | 2/5 | Charge en cours (charge rapide) ? | 1 en charge, 0 sinon |  | 1 du début à la fin du courant dans une charge rapide ; nul sur tous les autres relevés lus à ce jour ; nul pendant toute une charge alternative |
+| 31D2 | 1 | 2/5 | État lié à la ceinture du conducteur | 2 au repos, 1 autour des actions sur la ceinture |  | a changé une fois sans que 22031E change |
+| 5029 | 2 | 2/5 | Consigne ou limite de courant de charge rapide (A) | raw/10 |  | part haut puis descend par paliers pendant une charge rapide ; nul en charge alternative ; dans une seconde charge rapide le courant réel reste au-dessus pendant l'essentiel de la charge : ce n'est pas la consigne suivie |
 | 502D | 2 | 2/5 | Grandeur de courant de charge | raw/10 ? |  | suit le niveau de courant dans les deux types de charge, échelle non comprise |
-| E10F | 2 | 2/5 | État lié au contact | une valeur au repos, une autre contact mis |  | reviennent au repos environ 30 s après la coupure du contact |
-| E138 | 1 | 2/5 | État lié au contact | une valeur au repos, une autre contact mis |  | reviennent au repos environ 30 s après la coupure du contact |
-| E157 | 2 | 2/5 | Climatisation en fonctionnement ? | 9599 active, 999 coupée |  | suit 220401 |
+| E157 | 2 | 2/5 | Conditionnement d'air en marche (froid ou chaud) ? | 9599 active, 999 coupée |  | mêmes valeurs en air froid et en air chaud ; change en même temps que 220186, 22018F, 220401, 223072 et 22E157 dans trois relevés ; l'organe concerné n'est pas établi ; prend une valeur proche de celle de marche pendant quelques minutes au début d'une charge rapide, voiture éteinte, alors que la température du liquide de la batterie monte et que 220401 reste coupé : reflète peut-être une demande thermique pour la batterie autant que le conditionnement d'air de l'habitacle |
 | F4B7 | 7 | 2/5 | PID OBD $B7 : températures (°C) ? | raw-40 par octet |  | octets dans une plage de température plausible après retrait de 40 |
-| 012F | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
 | 01A1 | 2 | 1/5 | Suit la tension du pack | raw |  | corrélation de 0,975 avec 2202C1, échelle non comprise |
-| 0265 | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 0259 | 1 | 1/5 | Tension du réseau 12 V ? | brut / 4 ? |  | baisse d'un pas sous forte charge 12 V, dans un relevé |
 | 0324 | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 032D | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
-| 032E | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
-| 03E2 | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
-| 03E3 | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
-| 03E4 | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
-| 03E7 | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
-| 03FA | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
-| 0408 | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 0386 | 1 | 1/5 | Évènement fugitif de la commande des aides à la conduite | 0, non nul pendant un cycle de lecture |  | non nul pendant un cycle quand le régulateur ou le limiteur est manœuvré, dans deux relevés |
+| 03F2 | 1 | 1/5 | Évènement fugitif de la commande des aides à la conduite | 0, non nul pendant un cycle de lecture |  | non nul pendant un cycle quand le régulateur ou le limiteur est manœuvré, dans deux relevés |
 | 10D4 | 2 | 1/5 | Seuil ou consigne lié au roulage | raw |  | un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge |
 | 1153 | 2 | 1/5 | Suit la tension du pack | raw |  | corrélation de 0,975 avec 2202C1, échelle non comprise |
+| 123F | 1 | 1/5 | Demande de chauffage ? | brut |  | non nul chauffage au maximum dans un relevé, et une fois sans action annoncée |
 | 304C | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 3052 | 1 | 1/5 | Grandeur du côté alternatif de la charge | raw |  | non nul en charge alternative seulement ; 223052 ne vaut pas la limite de courant alternatif lue sur le chargeur |
 | 3053 | 1 | 1/5 | Grandeur du côté alternatif de la charge | raw |  | non nul en charge alternative seulement ; 223052 ne vaut pas la limite de courant alternatif lue sur le chargeur |
@@ -204,17 +236,11 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 3056 | 1 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
 | 306A | 10 | 1/5 | Historique des 10 dernières charges : température (°C), autre capteur | 10 x 1 octet, raw-40 |  | tout à 0x28, valeur de repos des tables voisines |
 | 3075 | 2 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
-| 3087 | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
-| 308B | 1 | 1/5 | État propre à la charge alternative ou au contact coupé | raw |  | change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
 | 308C | 1 | 1/5 | Seuil ou consigne lié au roulage | raw |  | un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge |
-| 3093 | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 30A2 | 1 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
 | 30A3 | 1 | 1/5 | Grandeur du côté alternatif de la charge | raw |  | non nul en charge alternative seulement ; 223052 ne vaut pas la limite de courant alternatif lue sur le chargeur |
-| 30B3 | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 30B3 à 30B6, dans une plage de température plausible |
-| 30B4 | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 30B3 à 30B6, dans une plage de température plausible |
-| 30B6 | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 30B3 à 30B6, dans une plage de température plausible |
+| 30BA | 1 | 1/5 | Tension du réseau 12 V ? | brut / 4 ? |  | même comportement que 220259 |
 | 30BC | 1 | 1/5 | Seuil ou consigne lié au roulage | raw |  | un niveau à l'arrêt, un plus haut en roulage, un intermédiaire en charge |
-| 3145 | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 31D6 | 4 | 1/5 | Compteur lié à la charge ? | raw |  | avance pendant une charge rapide seulement |
 | 501E | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 501F | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
@@ -228,7 +254,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | E149 | 2 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
 | E187 | 2 | 1/5 | Grandeur liée à la charge | raw |  | valeur non nulle pendant les deux charges, non interprétée |
 
-## Inconnus (830)
+## Inconnus (804)
 
 | DID | Octets | Remarques |
 |---|---|---|
@@ -248,7 +274,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0133 | 1 |  |
 | 0134 | 1 |  |
 | 0137 | 1 |  |
-| 013C | 1 |  |
 | 013E | 2 |  |
 | 013F | 1 |  |
 | 0153 | 1 | tout à zéro au scan à l'arrêt |
@@ -294,7 +319,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 019C | 2 |  |
 | 019E | 2 | tout à zéro au scan à l'arrêt |
 | 01A2 | 4 |  |
-| 01A3 | 1 |  |
+| 01A3 | 1 | lent, plage étroite ; pas une température avec un décalage de 40 |
 | 01A4 | 1 |  |
 | 01A5 | 1 |  |
 | 01A6 | 1 | tout à zéro au scan à l'arrêt |
@@ -318,7 +343,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 01B8 | 2 | tout à zéro au scan à l'arrêt |
 | 01BE | 2 |  |
 | 01BF | 2 |  |
-| 01C2 | 1 | tout à zéro au scan à l'arrêt |
 | 01C3 | 1 |  |
 | 01C4 | 4 |  |
 | 01C5 | 20 | table ou structure |
@@ -355,9 +379,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 01EA | 2 |  |
 | 01ED | 2 |  |
 | 01EE | 1 | tout à zéro au scan à l'arrêt |
-| 01EF | 1 |  |
 | 01F5 | 2 | tout à zéro au scan à l'arrêt |
-| 01FA | 1 | tout à zéro au scan à l'arrêt |
 | 01FB | 1 | tout à zéro au scan à l'arrêt |
 | 0204 | 1 |  |
 | 0205 | 1 | tout à zéro au scan à l'arrêt |
@@ -383,7 +405,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 024A | 2 | tout à zéro au scan à l'arrêt |
 | 0257 | 4 | tout à zéro au scan à l'arrêt |
 | 0258 | 2 |  |
-| 0259 | 1 |  |
 | 025D | 4 |  |
 | 025E | 2 | tout à zéro au scan à l'arrêt |
 | 025F | 1 |  |
@@ -394,11 +415,10 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0267 | 2 | tout à zéro au scan à l'arrêt |
 | 0269 | 4 |  |
 | 026C | 2 |  |
-| 026D | 1 |  |
+| 026D | 1 | bascule pendant les actions sur la climatisation sans lien net, dans trois relevés |
 | 026E | 2 | tout à zéro au scan à l'arrêt |
 | 0270 | 2 | tout à zéro au scan à l'arrêt |
 | 0271 | 1 |  |
-| 0272 | 1 |  |
 | 0273 | 1 | tout à zéro au scan à l'arrêt |
 | 0274 | 1 | tout à zéro au scan à l'arrêt |
 | 0275 | 1 | tout à zéro au scan à l'arrêt |
@@ -421,24 +441,18 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0291 | 1 | tout à zéro au scan à l'arrêt |
 | 0292 | 1 |  |
 | 0293 | 1 |  |
-| 0299 | 1 | tout à zéro au scan à l'arrêt |
 | 029D | 2 |  |
 | 029E | 2 |  |
-| 029F | 1 | tout à zéro au scan à l'arrêt |
 | 02A1 | 2 |  |
 | 02A2 | 2 | tout à zéro au scan à l'arrêt |
 | 02A3 | 2 | tout à zéro au scan à l'arrêt |
 | 02A6 | 1 |  |
 | 02A7 | 1 | tout à zéro au scan à l'arrêt |
-| 02A8 | 1 | tout à zéro au scan à l'arrêt |
-| 02A9 | 1 | tout à zéro au scan à l'arrêt |
-| 02AA | 1 | tout à zéro au scan à l'arrêt |
 | 02B8 | 2 | tout à zéro au scan à l'arrêt |
 | 02BD | 2 |  |
 | 02C2 | 1 | tout à zéro au scan à l'arrêt |
 | 02C3 | 1 |  |
 | 02C4 | 1 |  |
-| 02C6 | 1 | tout à zéro au scan à l'arrêt |
 | 02C7 | 1 |  |
 | 02C8 | 1 |  |
 | 02CA | 1 | tout à zéro au scan à l'arrêt |
@@ -446,13 +460,11 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 02CD | 1 | tout à zéro au scan à l'arrêt |
 | 02CE | 1 |  |
 | 02CF | 1 | tout à zéro au scan à l'arrêt |
-| 02D3 | 1 |  |
 | 02D4 | 1 |  |
 | 02D5 | 1 | tout à zéro au scan à l'arrêt |
 | 0317 | 1 |  |
 | 0318 | 1 |  |
 | 031A | 1 |  |
-| 031E | 1 | tout à zéro au scan à l'arrêt |
 | 0323 | 2 |  |
 | 0325 | 1 | tout à zéro au scan à l'arrêt |
 | 0326 | 2 |  |
@@ -461,7 +473,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0329 | 1 |  |
 | 032A | 2 | tout à zéro au scan à l'arrêt |
 | 032B | 2 | tout à zéro au scan à l'arrêt |
-| 032C | 1 | tout à zéro au scan à l'arrêt |
 | 0331 | 2 | tout à zéro au scan à l'arrêt |
 | 0332 | 1 | tout à zéro au scan à l'arrêt |
 | 0333 | 2 | tout à zéro au scan à l'arrêt |
@@ -469,7 +480,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0335 | 2 | tout à zéro au scan à l'arrêt |
 | 0336 | 1 | tout à zéro au scan à l'arrêt |
 | 0337 | 1 | tout à zéro au scan à l'arrêt |
-| 0338 | 1 |  |
 | 0339 | 2 |  |
 | 033A | 2 | tout à zéro au scan à l'arrêt |
 | 033B | 1 | tout à zéro au scan à l'arrêt |
@@ -484,7 +494,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0346 | 1 | tout à zéro au scan à l'arrêt |
 | 0347 | 1 | tout à zéro au scan à l'arrêt |
 | 0348 | 2 | tout à zéro au scan à l'arrêt |
-| 034C | 1 | tout à zéro au scan à l'arrêt |
 | 034D | 1 | tout à zéro au scan à l'arrêt |
 | 034F | 1 | tout à zéro au scan à l'arrêt |
 | 0355 | 1 | tout à zéro au scan à l'arrêt |
@@ -527,7 +536,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 0383 | 2 | tout à zéro au scan à l'arrêt |
 | 0384 | 1 |  |
 | 0385 | 2 | tout à zéro au scan à l'arrêt |
-| 0386 | 1 | tout à zéro au scan à l'arrêt |
 | 0387 | 1 |  |
 | 0388 | 1 | tout à zéro au scan à l'arrêt |
 | 0389 | 1 | tout à zéro au scan à l'arrêt |
@@ -538,7 +546,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 038F | 2 |  |
 | 0391 | 2 |  |
 | 0392 | 1 | tout à zéro au scan à l'arrêt |
-| 0393 | 2 |  |
 | 0394 | 2 |  |
 | 0395 | 2 | tout à zéro au scan à l'arrêt |
 | 0396 | 2 | tout à 0xFF |
@@ -570,7 +577,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 03EF | 1 | tout à zéro au scan à l'arrêt |
 | 03F0 | 1 | tout à zéro au scan à l'arrêt |
 | 03F1 | 1 | tout à zéro au scan à l'arrêt |
-| 03F2 | 1 | tout à zéro au scan à l'arrêt |
 | 03F3 | 1 | tout à zéro au scan à l'arrêt |
 | 03F4 | 2 | tout à zéro au scan à l'arrêt |
 | 03F6 | 1 | tout à zéro au scan à l'arrêt |
@@ -613,15 +619,12 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 043E | 4 | tout à zéro au scan à l'arrêt |
 | 043F | 4 |  |
 | 0441 | 2 | tout à zéro au scan à l'arrêt |
-| 0442 | 1 |  |
 | 0445 | 1 | tout à zéro au scan à l'arrêt |
 | 0447 | 1 | tout à zéro au scan à l'arrêt |
 | 045F | 2 |  |
-| 1086 | 1 | tout à zéro au scan à l'arrêt |
 | 1087 | 2 | tout à 0xFF |
 | 11CD | 1 | tout à zéro au scan à l'arrêt |
 | 11F4 | 1 | tout à zéro au scan à l'arrêt |
-| 123F | 1 | tout à zéro au scan à l'arrêt |
 | 1243 | 4 |  |
 | 1244 | 4 |  |
 | 1245 | 4 |  |
@@ -632,7 +635,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 303B | 1 |  |
 | 303C | 1 | tout à zéro au scan à l'arrêt |
 | 3041 | 1 | tout à zéro au scan à l'arrêt |
-| 3042 | 2 |  |
+| 3042 | 2 | constant sur un relevé sur route |
 | 3043 | 1 |  |
 | 3044 | 1 | tout à zéro au scan à l'arrêt |
 | 3045 | 1 | tout à zéro au scan à l'arrêt |
@@ -669,8 +672,8 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 3084 | 1 | tout à zéro au scan à l'arrêt |
 | 3085 | 1 | tout à zéro au scan à l'arrêt |
 | 3086 | 1 | tout à zéro au scan à l'arrêt |
-| 3088 | 1 | tout à zéro au scan à l'arrêt |
 | 308A | 1 | tout à zéro au scan à l'arrêt |
+| 308B | 1 | était lu comme « propre à la charge alternative » ; retiré : il change aussi autour de l'extinction et au début d'une charge rapide |
 | 308D | 10 | table ou structure |
 | 308E | 1 | tout à zéro au scan à l'arrêt |
 | 308F | 2 | tout à zéro au scan à l'arrêt |
@@ -686,18 +689,16 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 309D | 1 |  |
 | 309E | 1 | tout à zéro au scan à l'arrêt |
 | 309F | 1 |  |
-| 30A4 | 1 |  |
 | 30A5 | 2 |  |
 | 30AE | 1 | tout à zéro au scan à l'arrêt |
 | 30AF | 4 |  |
 | 30B0 | 4 |  |
 | 30B1 | 4 |  |
-| 30B2 | 1 |  |
+| 30B2 | 1 | lent, plage étroite ; pas une température avec un décalage de 40 |
 | 30B5 | 1 |  |
 | 30B7 | 2 | tout à zéro au scan à l'arrêt |
 | 30B8 | 1 |  |
 | 30B9 | 1 |  |
-| 30BA | 1 |  |
 | 30BB | 2 | tout à zéro au scan à l'arrêt |
 | 30BD | 16 | table ou structure |
 | 30BE | 1 |  |
@@ -716,7 +717,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 30E3 | 1 | tout à zéro au scan à l'arrêt |
 | 30E4 | 1 | tout à zéro au scan à l'arrêt |
 | 30E5 | 1 | tout à zéro au scan à l'arrêt |
-| 30EE | 1 |  |
+| 30EE | 1 | était lu comme « pas prête à rouler » (une valeur prête, une autre sinon) ; retiré : sur deux relevés sur route il prend aussi la valeur « pas prête » pendant des minutes en roulant |
 | 30EF | 1 |  |
 | 30F0 | 1 | tout à zéro au scan à l'arrêt |
 | 30F1 | 1 |  |
@@ -884,7 +885,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 31CB | 1 |  |
 | 31CE | 2 |  |
 | 31D0 | 1 | tout à zéro au scan à l'arrêt |
-| 31D2 | 1 |  |
 | 31D3 | 4 |  |
 | 31D4 | 4 |  |
 | 31D5 | 4 |  |

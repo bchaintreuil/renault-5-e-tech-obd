@@ -107,12 +107,16 @@ Déduit, non vérifié :
 
 | Clé | Candidat | Avis |
 |---|---|---|
-| `is_charging` | `DA` `304B` (ou `3050`, `3058`, `3076`, `3083`, `3089`, `E177`), équation `A` | Probable : 1 pendant une charge DC et une charge AC, 0 sur tous les autres relevés. Utile mais pas nécessaire, l'application détecte déjà la charge |
+| `is_charging` | `DA` `3050`, équation `A` | Probable : 1 tant que le courant de charge circule sur deux charges DC et deux charges AC, 0 câble branché en attente d'un départ programmé. Pas `304B`, déjà à 1 en attente. Utile mais pas nécessaire, l'application détecte déjà la charge |
 | `is_dcfc` | `DA` `305A`, bit 1 | Hypothèse : une seule charge rapide observée |
 | `is_parked` | `DA` `0296` (frein de parking) | La voiture n'a pas de position P : le frein de parking n'est qu'une approximation de « garé ». À n'utiliser que comme contournement explicite |
 | `kwh_charged` | `DB` `9243` | Énergie chargée cumulée, recoupée avec le compteur du superviseur `DA` `3061`. Ce qui est compté exactement (énergie prise voiture branchée hors session ?) reste ouvert |
 | `power`, `speed`, `capacity` | aucun | Calculées ou fournies par ABRP |
 | `soc_bms`, `soc_factor` | aucun | Présentes dans l'éditeur, dans aucune liste officielle ; rôle inconnu |
+
+## Sources comparées sur route
+
+La configuration ci-dessus est antérieure à un relevé sur route qui a comparé chaque grandeur sur le superviseur, sur le calculateur qui la produit et en Mode 01 ([04-findings.md](04-findings.md)). Elle n'a pas encore été révisée. En bref : vitesse, tension du pack, état de charge, kilométrage et température batterie se lisent de la même façon sur le superviseur que sur le BMS, donc le BMS n'est nécessaire que pour le courant, l'énergie et l'état de santé ; `01F0` donne la vitesse à 0,01 km/h là où `F40D` donne des km/h entiers. Un relevé de charge rapide et un relevé de charge alternative ont ensuite tranché les candidats ci-dessous pour `is_charging` (`3050` vaut 1 tant que le courant circule et 0 en attente d'un départ programmé), `is_dcfc` (`305A` vaut 2 du branchement au débranchement) et `kwh_charged` (`9243` compte l'énergie qui entre dans la batterie).
 
 ## Reste à vérifier
 

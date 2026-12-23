@@ -78,6 +78,9 @@ The method actually used.
 - Sensors are named `ECU` + address + DID (`ECUDA F449`) so that the display can be filtered on one ECU. Disable the app's base profile, otherwise its 150 or so sensors are read at every cycle.
 - Pace: the priority 1/N of the editor is the field `SkipCycles` = N - 1. References at every cycle, 2- and 4-byte values 1/4, single bytes 1/10, tables 1/50, identification 1/100.
 - A first full turn of about 1 000 DIDs takes a little over a minute; references then come back every 2 to 3 s.
+- Measured later: about 45 ms per read on the same ECU, and 50 to 85 ms more when the next read goes to another ECU. Sensors are read in the order of the import file, and every filtered sensor is read, whatever part of the list is on screen.
+- All sensors of one priority are read in the same cycle, and the every-cycle sensors wait meanwhile. Spread a slow group over several priorities (1/10, 1/15, 1/25) to keep these bursts short.
+- A command is sent once per cycle even when several sensors use it: repeating a reference sensor in the list does not make it read more often. Formulas can use bytes beyond the fourth.
 - The recording exports as CSV, one line per read (`SECONDS`, `PID`, `VALUE`, `UNITS`), time in seconds since local midnight. Stop the recording before leaving the app.
 - The export can contain GPS positions when standard sensors are displayed. Remove them before sharing a file.
 
@@ -101,6 +104,7 @@ Current times voltage gives the electrical power, the main reference for finding
 
 OBD recordings are only worth what they are compared with.
 
+- For every recording: the software references of the ECUs it reads (`F188`, `F194`, `F195`, `F1A0`). A software update can change what a DID returns, so a decoding is tied to the software level it was observed on. Keep the references next to the recording; they describe the software level, not the car.
 - At standstill, for each state: time to the second (clock of the phone that records), displayed state of charge and range, odometer, outside temperature, exact state (plugged or not, ready or not, selector, drive mode, regeneration level, consumers on), and while charging the power shown by the station or the car.
 - On the road, write nothing. Announce each manoeuvre aloud ("plateau 90", "lift-off level 2") into a voice recorder or a dashboard video; the sound track is the notebook.
 - Synchronisation: at standstill, before leaving, give three firm presses on the brake pedal one second apart. They are found in the brake DIDs and in the recording, and give the offset between the announcements and the data clock.
@@ -209,10 +213,27 @@ With method M3, on the supervisor `DA` then on the charger `DD`:
 5. **Validation drive** with the named sensors, standard Mode 01 PIDs read in parallel.
 6. **AC charge** seen from the supervisor, compared with the DC fast charge.
 7. **AC charge seen from the charger**, with a stop, an unplug and a restart.
+8. **State test at standstill on the DIDs that had never moved.** About 800 supervisor DIDs read on every list turn, and about thirty actions done one at a time (selector, pedals, steering, drive modes, regeneration levels, parking brake, climate, lights, cruise control and limiter, seat belt, door, power states), each held for a minute.
+9. **Quick confirmation.** The DIDs that reacted, renamed with their hypothesis and read every 3 s, while the owner repeated the actions and checked the values on screen.
+10. **Road log of duplicated quantities.** About 400 sensors on a free drive of some 20 km: the quantities read in several places every cycle, the other duplicates every fourth cycle, the varying supervisor DIDs more rarely. Regeneration levels, drive modes and cruise control announced by voice.
+11. **DC fast charge log.** The whole supervisor, the BMS energy DIDs and the charger, from a short approach drive with navigation to the station until after unplugging. Charge readings taken as photos of the station screen. The car was switched off before plugging in; the socket kept answering while the supervisor reported itself asleep.
+12. **AC charge log with a scheduled start.** Same list on a single-phase portable charging unit: flap opened, cable plugged in while the scheduler held the charge, charge forced, charge limit lowered and raised, cable unplugged while charging, plugged back in waiting, unplugged. Readings of the charging unit taken as screenshots of its app.
 
 Lessons:
 
 - The elimination pass is worth doing first, but it discards DIDs that only change with a setting not touched that day. Regeneration level and auto hold were searched again in the full list, and are not on the supervisor.
 - State DIDs read only every 30 s are useless for announced actions: read them at every cycle.
 - Voice announcements ran 15 to 40 s ahead of the recording clock, differently in each log. Re-align each log on a measured event.
+- Of about 800 DIDs that are constant on a trip, about 760 reacted to none of the thirty actions. The test eliminates far more than it finds, and that is its value.
+- A list turn of half a minute dates an action to half a minute, and a 5 s brake press used as a marker is missed most of the time. Hold the marker longer than a list turn, or keep the list short enough to turn in a few seconds.
+- Actions done less than a list turn apart cannot be told apart afterwards.
+- Naming each sensor with its DID and its hypothesis, expected values included, lets the person in the car confirm or reject it on screen in seconds.
+- The selector of this car has no P position: the rest state is N with the parking brake applied.
+- Put the readings to compare in the every-cycle group, next to each other: two readings taken 50 ms apart can be compared in transients, two readings taken seconds apart only on steady stretches.
+- With 14 every-cycle sensors and about 390 slower ones, the every-cycle period was 2 s in the median and several seconds whenever a slow group came up. This is enough to rank sources and to measure a lag to a quarter of a second, not to integrate energy precisely.
+- Check that the app's built-in profile is switched off: its dozen Mode 01 requests were still read every cycle and cost almost a second each time.
+- Check the clock of the log before dating anything: the time column of the app's log ran about a minute ahead of the clock used for the announcements and the photos. An event visible on both sides (here the energy shown by the charging station against the BMS counter) gives the offset. The offset is not constant: a later log of the same day was on time to within ten seconds.
+- A waiting state tells charge states apart: plugged in with the scheduler holding the charge, some "charging" states are already set and others are not.
+- The brake pedal cannot serve as a marker while the supervisor is asleep: its DID then reads "pressed" with no press.
+- Photos of the charging station screen are a better charge record than dictated figures: power, voltage, current, energy and elapsed time at a known instant.
 - A single static read produces convincing but wrong guesses (a value that falls in the 12 V range, a byte that happens to equal the cell count). See [04-findings.md](04-findings.md).
