@@ -7,7 +7,7 @@ Scripts that index private recordings, confront them with open sources and grade
 | File | Reads | Writes |
 |---|---|---|
 | `inventory_recordings.py` | Car Scanner recordings (`.csv`) and the sensor lists (`.csp`) that produced them | One line per recording, per sensor series and per request, and a coverage table: which DID was read in which recording |
-| `pelican_dids.py` | Pelican logs (`db.sqlite` of a `.pidinvestigation` sweep or of a session export) | One line per ECU and identifier, with ISO-TP reassembly; with `--readings`, every positive answer with its time |
+| `pelican_dids.py` | Pelican logs (`db.sqlite` of a `.pidinvestigation` sweep or of a session export) | One line per ECU and identifier, with ISO-TP reassembly; with `--readings`, every positive answer with its time; with `--tails`, the start and the end of the long answers that were cut, joined around a gap of known length |
 | `init_status.py` | `data/pids-29bit.csv` and the tables written by the two scripts above | The starting status table of a cross analysis: one line per DID, the published status, how the DID was observed, and empty columns for the analysis |
 | `open_sources.py` | Public definition files of other projects for the same ECU family (OBDb signal sets, CanZE, WiCAN, ABRP, OVMS) and the OBDb signal set of the SAE J1979 PIDs, copied outside the repository, and the status table | One line per DID and per source: names, layout, length against the length the car answers, formula against the published one; the DIDs these sources define that the car does not answer; and how far each source is the same ECU family (share of its DIDs answered with the same length). With `--alias`, what a source defines for another address; with `--shared`, the names every source gives to the identifiers common to all ECUs; with `--obd-mirror`, the standard PIDs read as the DIDs `F4xx` |
 | `ddt_projects.py` | The addressing plan of one vehicle project in ddt4all's `projects.json`, copied outside the repository, and `data/ecus.csv` | One line per diagnostic address of the plan, with the ECU of the inventory that answers there, and the projects that share the same plan. It names functions, never DIDs: ddt4all does not publish DID definitions |
@@ -33,7 +33,7 @@ Scripts that index private recordings, confront them with open sources and grade
 Rules they follow:
 
 1. **Nothing private in the repository.** Recordings and logs hold values read on a car, positions, the VIN and serial numbers. The output tables hold values too, so each script refuses to write inside a git work tree. Give `--out` a path outside the repository.
-2. **Masked by default.** `pelican_dids.py` replaces by `(masked)` the payloads that carry the VIN, a serial number, an identification number of the battery or another identifier of its private list, opaque 256-byte blocks included. `inventory_recordings.py` never copies positions: it only counts the lines that have one. `decode_recording.py` and the scripts built on it never read them: of what the application derives from its GPS they keep the speed, which is no position.
+2. **Masked by default.** `pelican_dids.py` replaces by `(masked)` the payloads that carry the VIN, a serial number, an identification number of the battery or another identifier of its private list, opaque 256-byte blocks included; `--private` adds a list of your own. `inventory_recordings.py` never copies positions: it only counts the lines that have one. `decode_recording.py` and the scripts built on it never read them: of what the application derives from its GPS they keep the speed, which is no position.
 3. **Runs without data.** Each script has a `--self-test` option that works on made-up values.
 4. **Standard library only**, Python 3.
 5. **Judgement stays in tables written by hand.** What a script cannot decide (what exactly a DID is claimed to be, which two DIDs hold the same quantity) is read from a small CSV written by hand. The rules are then the same for every DID, and the judgement can be reviewed line by line.
@@ -42,7 +42,8 @@ Things these scripts taught us, worth knowing before writing your own:
 
 - A Car Scanner recording stores the result of each sensor formula, not the response bytes: only the bytes named in the formula are known.
 - Car Scanner may write GPS lines long after the last OBD reading. The time span of a recording is the span of its OBD sensors; never cut a recording with a fixed time of day.
-- A Pelican sweep asks for each identifier twice, the second time telling the adapter to stop after one frame. A long answer therefore comes back whole once and cut once: count identifiers, not commands, and compare whole answers with whole answers only.
+- A Pelican sweep asks for an identifier with a request that tells the adapter to stop after one frame, then, when the answer is long, asks again without that limit. A long answer therefore comes back cut once and whole once: count identifiers, not commands, and compare whole answers with whole answers only.
+- The ECU sends the rest of the cut answer all the same. When the answer is very long, its last frames arrive under the second request, which then has no first frame of its own: the end is in the log, and only the middle is lost.
 - `metadata.json` of a `.pidinvestigation` archive holds the VIN, like table `ZSESSION` of the log.
 - Open sources for one ECU family often copy a single origin. Their agreement counts as one source, not as a cross-check.
 - A DID number does not carry over from one ECU to another, even between two processors of the same unit: compare lengths and contents first.
@@ -70,5 +71,7 @@ Things these scripts taught us, worth knowing before writing your own:
 - A table of past events (the last ten charges, for example) calls for two checks: when it is written, with the rival reading (start instead of end) run next to it, and what it holds, against another source for each value. Such a table tells how the car was used: publish its structure, never its content.
 - Each time new fields are decoded, try the open questions again on the recordings already made, before planning another session. Two of ours were waiting for a session that the recordings made unnecessary.
 - Keep the output of every exploration next to the command that produced it. Replaying ours before writing them up found several figures quoted from memory that were wrong.
+- Usage counters often come in pairs, a recent value and a total. The gap between the two only changes when the recent one starts again from zero: follow that gap across all the recordings before saying what resets it. Ours did not all restart at the same time.
+- A counter that grows faster when the car works harder is not thereby a counter of energy: a counter of the seconds spent working does the same. Test the rival reading with a bound that only one of the two can meet, here one step per second at most.
 
 Licence: MIT.
