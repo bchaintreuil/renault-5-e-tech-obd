@@ -2,7 +2,7 @@
 
 Requête `18DAD4F1`, réponse `18DAF1D4`, service UDS `22`. Nom réseau (`F011`) : `RBOSCSGW02`.
 
-118 DIDs répondent : 15 identifiés, 13 probables, 90 inconnus.
+118 DIDs répondent : 15 identifiés, 13 probables, 90 inconnus. Preuve des deux premiers : 0 mesurés, 22 connus par une source ou une norme seule, 6 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
@@ -10,41 +10,41 @@ Version anglaise : [ecu-d4-gateway.md](../../en/pids/ecu-d4-gateway.md)
 
 ## Identifiés (15)
 
-| DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |
-|---|---|---|---|---|---|---|
-| DF01 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0x01xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DF06 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0x06xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DF07 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0x07xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DF08 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0x08xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DF09 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0x09xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| F182 | 9 | 5/5 | applicationDataIdentification |  |  | DID normalisé ISO 14229 |
-| F187 | 10 | 5/5 | vehicleManufacturerSparePartNumber (référence pièce) | 284Z10857R |  | DID normalisé ISO 14229 |
-| F188 | 10 | 5/5 | vehicleManufacturerECUSoftwareNumber | 284Z10857R |  | DID normalisé ISO 14229 |
-| F18A | 4 | 5/5 | systemSupplierIdentifier (fournisseur) | B408 |  | DID normalisé ISO 14229 |
-| F18C | 20 | 5/5 | ECUSerialNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; numéro de série : ne pas le publier |
-| F18E | 10 | 5/5 | vehicleManufacturerKitAssemblyPartNumber |  |  | DID normalisé ISO 14229 |
-| F190 | 17 | 5/5 | VIN |  |  | DID normalisé ISO 14229 |
-| F191 | 10 | 5/5 | vehicleManufacturerECUHardwareNumber | 285J94784R |  | DID normalisé ISO 14229 |
-| F194 | 32 | 5/5 | systemSupplierECUSoftwareNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; la part lue ne contient que des espaces |
-| F195 | 32 | 5/5 | systemSupplierECUSoftwareVersionNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; texte complété par des espaces |
+| DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
+|---|---|---|---|---|---|---|---|
+| DF01 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0x01xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DF06 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0x06xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DF07 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0x07xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DF08 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0x08xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DF09 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0x09xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| F182 | 9 | 5/5 | source | applicationDataIdentification |  |  | DID normalisé ISO 14229 |
+| F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (référence pièce) | 284Z10857R |  | DID normalisé ISO 14229 |
+| F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber | 284Z10857R |  | DID normalisé ISO 14229 |
+| F18A | 4 | 5/5 | source | systemSupplierIdentifier (fournisseur) | B408 |  | DID normalisé ISO 14229 |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; numéro de série : ne pas le publier |
+| F18E | 10 | 5/5 | source | vehicleManufacturerKitAssemblyPartNumber |  |  | DID normalisé ISO 14229 |
+| F190 | 17 | 5/5 | source | VIN |  |  | DID normalisé ISO 14229 |
+| F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J94784R |  | DID normalisé ISO 14229 |
+| F194 | 32 | 5/5 | source | systemSupplierECUSoftwareNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; la part lue ne contient que des espaces |
+| F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; texte complété par des espaces |
 
 ## Probables (13)
 
-| DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |
-|---|---|---|---|---|---|---|
-| F010 | 16 | 4/5 | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F011 | 10 | 4/5 | IndexSrvData (nom de la base diag du calculateur) | RBOSCSGW02 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F012 | 10 | 4/5 | Numéro de logiciel constructeur (Ref C) | 284Z38733R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F1A0 | 1 | 4/5 | diagnosticVersion (version de diagnostic) | 0C |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F1A1 | 10 | 4/5 | Référence pièce (variante Nissan) | 284Z10857R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F1A2 | 10 | 4/5 | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| C001 | 3 | 3/5 | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre dans le balayage complet (DADA 22F0D0) ; jamais suivi en direct |
-| 0112 | 48 | 2/5 | Table de 16 kilométrages aux redémarrages de la passerelle ? (km) | 16 x 3 octets, raw [km] ? |  | CanZE Zoe Ph2 (S-GW), longueur identique ; début de trame égal à l'odomètre ; tronquée au balayage : début et fin lus, milieu manquant ; kilométrages de la voiture : ne pas publier son contenu |
-| DF02 | 32 | 2/5 | Bitmap des DIDs du bloc 0x02xx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce un DID de plus que le balayage n'en a trouvé, 0x02FF |
-| EE02 | 32 | 2/5 | Bitmap de DIDs du bloc 0x02xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| DF03 | 32 | 1/5 | Bitmap des DIDs du bloc 0x03xx |  |  | même structure que les bitmaps DFxx vérifiées ; mais aucun des DIDs qu'elle annonce ne répond : ce n'est pas une liste de DIDs lisibles |
-| DF04 | 32 | 1/5 | Bitmap des DIDs du bloc 0x04xx |  |  | même structure que les bitmaps DFxx vérifiées ; mais tous ses bits sont à 1 et rien ne répond dans le bloc : ce n'est pas une liste de DIDs lisibles |
-| DF05 | 32 | 1/5 | Bitmap des DIDs du bloc 0x05xx |  |  | même structure que les bitmaps DFxx vérifiées ; mais tous ses bits sont à 1 et rien ne répond dans le bloc : ce n'est pas une liste de DIDs lisibles |
+| DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
+|---|---|---|---|---|---|---|---|
+| F010 | 16 | 4/5 | source | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F011 | 10 | 4/5 | source | IndexSrvData (nom de la base diag du calculateur) | RBOSCSGW02 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F012 | 10 | 4/5 | source | Numéro de logiciel constructeur (Ref C) | 284Z38733R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F1A0 | 1 | 4/5 | source | diagnosticVersion (version de diagnostic) | 0C |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F1A1 | 10 | 4/5 | source | Référence pièce (variante Nissan) | 284Z10857R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F1A2 | 10 | 4/5 | source | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| C001 | 3 | 3/5 | source | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre dans le balayage complet (DADA 22F0D0) ; jamais suivi en direct |
+| 0112 | 48 | 2/5 | hypothèse | Table de 16 kilométrages aux redémarrages de la passerelle ? (km) | 16 x 3 octets, raw [km] ? |  | CanZE Zoe Ph2 (S-GW), longueur identique ; début de trame égal à l'odomètre ; tronquée au balayage : début et fin lus, milieu manquant ; kilométrages de la voiture : ne pas publier son contenu |
+| DF02 | 32 | 2/5 | hypothèse | Bitmap des DIDs du bloc 0x02xx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce un DID de plus que le balayage n'en a trouvé, 0x02FF |
+| EE02 | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0x02xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| DF03 | 32 | 1/5 | hypothèse | Bitmap des DIDs du bloc 0x03xx |  |  | même structure que les bitmaps DFxx vérifiées ; mais aucun des DIDs qu'elle annonce ne répond : ce n'est pas une liste de DIDs lisibles |
+| DF04 | 32 | 1/5 | hypothèse | Bitmap des DIDs du bloc 0x04xx |  |  | même structure que les bitmaps DFxx vérifiées ; mais tous ses bits sont à 1 et rien ne répond dans le bloc : ce n'est pas une liste de DIDs lisibles |
+| DF05 | 32 | 1/5 | hypothèse | Bitmap des DIDs du bloc 0x05xx |  |  | même structure que les bitmaps DFxx vérifiées ; mais tous ses bits sont à 1 et rien ne répond dans le bloc : ce n'est pas une liste de DIDs lisibles |
 
 ## Inconnus (90)
 

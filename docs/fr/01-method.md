@@ -33,7 +33,7 @@ Chaque DID des calculateurs 29 bits a exactement un statut, tenu dans [`data/pid
 | 3 | La valeur décodée égale une mesure connue au même moment, ou suit des actions annoncées sur un ou deux relevés. |
 | 2 ou 1 | La valeur tombe dans la plage plausible d'une grandeur, sans autre preuve. Une piste, pas un résultat. |
 
-Un statut dit à quel point le sens est sûr, pas si une valeur a été mesurée. Quand le sens vient seulement d'une source ouverte ou d'une norme et qu'aucun relevé en direct n'a contrôlé la valeur, la remarque se termine par « source seule, non mesuré » ou « norme seule, non mesuré ». Les données d'identification et les listes de DIDs n'ont pas cette mention : elles ne contiennent aucune grandeur à mesurer.
+Un statut dit à quel point le sens est sûr, pas si une valeur a été mesurée. Quand le sens vient seulement d'une source ouverte ou d'une norme et qu'aucun relevé en direct n'a contrôlé la valeur, la remarque se termine par « source seule, non mesuré » ou « norme seule, non mesuré ». Les données d'identification et les listes de DIDs n'ont pas cette mention : elles ne contiennent aucune grandeur à mesurer. La colonne `evidence` du CSV le résume en un mot : `measured` (suivi en direct ou dans un sondage répété, et se comporte comme son sens le dit), `source` (le sens vient d'une source ouverte, d'une norme ou de la structure de la réponse) ou `hypothesis` (une piste, expliquée dans la remarque).
 
 Dans les séances de relevés en direct, trois niveaux de preuve ont été utilisés avant de changer un statut :
 

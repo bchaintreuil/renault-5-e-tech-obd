@@ -29,22 +29,26 @@ TEXT = {
     "en": {
         "title": "ECU 0x{a}: {t}",
         "intro": "Request `18DA{a}F1`, response `18DAF1{a}`, UDS service `22`. Network name (`F011`): `{n}`.",
-        "count": "{n} DIDs answer: {i} identified, {p} probable, {u} unknown.",
+        "count": "{n} DIDs answer: {i} identified, {p} probable, {u} unknown. Evidence for the first two: "
+                 "{m} measured, {s} from a source or a standard alone, {h} hypotheses.",
+        "evidence": {"measured": "measured", "source": "source", "hypothesis": "hypothesis"},
         "gen": "Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. "
                "No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.",
         "sections": [("identified", "Identified"), ("probable", "Probable"), ("unknown", "Unknown")],
-        "head_known": "| DID | Bytes | Confidence | Meaning | Decoding | Example | Evidence and remarks |",
+        "head_known": "| DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |",
         "head_unknown": "| DID | Bytes | Remarks |",
         "other": "French version: [{f}](../../fr/pids/{f})",
     },
     "fr": {
         "title": "ECU 0x{a} : {t}",
         "intro": "Requête `18DA{a}F1`, réponse `18DAF1{a}`, service UDS `22`. Nom réseau (`F011`) : `{n}`.",
-        "count": "{n} DIDs répondent : {i} identifiés, {p} probables, {u} inconnus.",
+        "count": "{n} DIDs répondent : {i} identifiés, {p} probables, {u} inconnus. Preuve des deux premiers : "
+                 "{m} mesurés, {s} connus par une source ou une norme seule, {h} hypothèses.",
+        "evidence": {"measured": "mesuré", "source": "source", "hypothesis": "hypothèse"},
         "gen": "Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. "
                "Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.",
         "sections": [("identified", "Identifiés"), ("probable", "Probables"), ("unknown", "Inconnus")],
-        "head_known": "| DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |",
+        "head_known": "| DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |",
         "head_unknown": "| DID | Octets | Remarques |",
         "other": "Version anglaise : [{f}](../../en/pids/{f})",
     },
@@ -67,7 +71,8 @@ def build(lang, rows):
             "",
             t["intro"].format(a=addr, n=netname),
             "",
-            t["count"].format(n=len(mine), i=len(by["identified"]), p=len(by["probable"]), u=len(by["unknown"])),
+            t["count"].format(n=len(mine), i=len(by["identified"]), p=len(by["probable"]), u=len(by["unknown"]),
+                              **{e[0]: sum(r["evidence"] == e for r in mine) for e in t["evidence"]}),
             "",
             t["gen"],
             "",
@@ -83,11 +88,11 @@ def build(lang, rows):
                 for r in sorted(group, key=lambda r: r["did"]):
                     lines.append("| %s | %s | %s |" % (r["did"], r["length_bytes"], cell(r["notes_" + lang])))
             else:
-                lines += [t["head_known"], "|---|---|---|---|---|---|---|"]
+                lines += [t["head_known"], "|---|---|---|---|---|---|---|---|"]
                 key = lambda r: (-int(r["confidence"] or 0), r["did"])
                 for r in sorted(group, key=key):
-                    lines.append("| %s | %s | %s/5 | %s | %s | %s | %s |" % (
-                        r["did"], r["length_bytes"], r["confidence"], cell(r["meaning_" + lang]),
+                    lines.append("| %s | %s | %s/5 | %s | %s | %s | %s | %s |" % (
+                        r["did"], r["length_bytes"], r["confidence"], t["evidence"][r["evidence"]], cell(r["meaning_" + lang]),
                         cell(r["decoding_" + lang]), cell(r["example"]), cell(r["notes_" + lang])))
         (out_dir / (stem + ".md")).write_text("\n".join(lines) + "\n", encoding="utf-8")
 

@@ -2,7 +2,7 @@
 
 Request `18DAD4F1`, response `18DAF1D4`, UDS service `22`. Network name (`F011`): `RBOSCSGW02`.
 
-118 DIDs answer: 15 identified, 13 probable, 90 unknown.
+118 DIDs answer: 15 identified, 13 probable, 90 unknown. Evidence for the first two: 0 measured, 22 from a source or a standard alone, 6 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
@@ -10,41 +10,41 @@ French version: [ecu-d4-gateway.md](../../fr/pids/ecu-d4-gateway.md)
 
 ## Identified (15)
 
-| DID | Bytes | Confidence | Meaning | Decoding | Example | Evidence and remarks |
-|---|---|---|---|---|---|---|
-| DF01 | 32 | 5/5 | Bitmap of the readable DIDs of block 0x01xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DF06 | 32 | 5/5 | Bitmap of the readable DIDs of block 0x06xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DF07 | 32 | 5/5 | Bitmap of the readable DIDs of block 0x07xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DF08 | 32 | 5/5 | Bitmap of the readable DIDs of block 0x08xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DF09 | 32 | 5/5 | Bitmap of the readable DIDs of block 0x09xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| F182 | 9 | 5/5 | applicationDataIdentification |  |  | ISO 14229 standard DID |
-| F187 | 10 | 5/5 | vehicleManufacturerSparePartNumber (part number) | 284Z10857R |  | ISO 14229 standard DID |
-| F188 | 10 | 5/5 | vehicleManufacturerECUSoftwareNumber | 284Z10857R |  | ISO 14229 standard DID |
-| F18A | 4 | 5/5 | systemSupplierIdentifier (supplier) | B408 |  | ISO 14229 standard DID |
-| F18C | 20 | 5/5 | ECUSerialNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; serial number: do not publish it |
-| F18E | 10 | 5/5 | vehicleManufacturerKitAssemblyPartNumber |  |  | ISO 14229 standard DID |
-| F190 | 17 | 5/5 | VIN |  |  | ISO 14229 standard DID |
-| F191 | 10 | 5/5 | vehicleManufacturerECUHardwareNumber | 285J94784R |  | ISO 14229 standard DID |
-| F194 | 32 | 5/5 | systemSupplierECUSoftwareNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; the part read holds spaces only |
-| F195 | 32 | 5/5 | systemSupplierECUSoftwareVersionNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; text padded with spaces |
+| DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
+|---|---|---|---|---|---|---|---|
+| DF01 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x01xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DF06 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x06xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DF07 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x07xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DF08 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x08xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DF09 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x09xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| F182 | 9 | 5/5 | source | applicationDataIdentification |  |  | ISO 14229 standard DID |
+| F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (part number) | 284Z10857R |  | ISO 14229 standard DID |
+| F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber | 284Z10857R |  | ISO 14229 standard DID |
+| F18A | 4 | 5/5 | source | systemSupplierIdentifier (supplier) | B408 |  | ISO 14229 standard DID |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; serial number: do not publish it |
+| F18E | 10 | 5/5 | source | vehicleManufacturerKitAssemblyPartNumber |  |  | ISO 14229 standard DID |
+| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID |
+| F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J94784R |  | ISO 14229 standard DID |
+| F194 | 32 | 5/5 | source | systemSupplierECUSoftwareNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; the part read holds spaces only |
+| F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; text padded with spaces |
 
 ## Probable (13)
 
-| DID | Bytes | Confidence | Meaning | Decoding | Example | Evidence and remarks |
-|---|---|---|---|---|---|---|
-| F010 | 16 | 4/5 | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F011 | 10 | 4/5 | IndexSrvData (name of the ECU diagnostic database) | RBOSCSGW02 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F012 | 10 | 4/5 | Manufacturer software number (Ref C) | 284Z38733R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F1A0 | 1 | 4/5 | diagnosticVersion | 0C |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F1A1 | 10 | 4/5 | Part number (Nissan variant) | 284Z10857R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F1A2 | 10 | 4/5 | Configuration file reference |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| C001 | 3 | 3/5 | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer in the full scan (DADA 22F0D0) ; never followed live |
-| 0112 | 48 | 2/5 | Table of 16 odometer readings at the gateway resets? (km) | 16 x 3 bytes, raw [km]? |  | CanZE Zoe Ph2 (S-GW), same length ; the start of the response equals the odometer ; truncated in the scan: start and end read, middle missing ; mileages of the car: do not publish its content |
-| DF02 | 32 | 2/5 | DID bitmap of block 0x02xx |  |  | same structure as the verified DFxx bitmaps ; announces one DID more than the scan found, 0x02FF |
-| EE02 | 32 | 2/5 | DID bitmap of block 0x02xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| DF03 | 32 | 1/5 | DID bitmap of block 0x03xx |  |  | same structure as the verified DFxx bitmaps ; but none of the DIDs it announces answers: not a list of readable DIDs |
-| DF04 | 32 | 1/5 | DID bitmap of block 0x04xx |  |  | same structure as the verified DFxx bitmaps ; but all its bits are at 1 and nothing answers in the block: not a list of readable DIDs |
-| DF05 | 32 | 1/5 | DID bitmap of block 0x05xx |  |  | same structure as the verified DFxx bitmaps ; but all its bits are at 1 and nothing answers in the block: not a list of readable DIDs |
+| DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
+|---|---|---|---|---|---|---|---|
+| F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F011 | 10 | 4/5 | source | IndexSrvData (name of the ECU diagnostic database) | RBOSCSGW02 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F012 | 10 | 4/5 | source | Manufacturer software number (Ref C) | 284Z38733R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F1A0 | 1 | 4/5 | source | diagnosticVersion | 0C |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F1A1 | 10 | 4/5 | source | Part number (Nissan variant) | 284Z10857R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F1A2 | 10 | 4/5 | source | Configuration file reference |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| C001 | 3 | 3/5 | source | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer in the full scan (DADA 22F0D0) ; never followed live |
+| 0112 | 48 | 2/5 | hypothesis | Table of 16 odometer readings at the gateway resets? (km) | 16 x 3 bytes, raw [km]? |  | CanZE Zoe Ph2 (S-GW), same length ; the start of the response equals the odometer ; truncated in the scan: start and end read, middle missing ; mileages of the car: do not publish its content |
+| DF02 | 32 | 2/5 | hypothesis | DID bitmap of block 0x02xx |  |  | same structure as the verified DFxx bitmaps ; announces one DID more than the scan found, 0x02FF |
+| EE02 | 32 | 2/5 | hypothesis | DID bitmap of block 0x02xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| DF03 | 32 | 1/5 | hypothesis | DID bitmap of block 0x03xx |  |  | same structure as the verified DFxx bitmaps ; but none of the DIDs it announces answers: not a list of readable DIDs |
+| DF04 | 32 | 1/5 | hypothesis | DID bitmap of block 0x04xx |  |  | same structure as the verified DFxx bitmaps ; but all its bits are at 1 and nothing answers in the block: not a list of readable DIDs |
+| DF05 | 32 | 1/5 | hypothesis | DID bitmap of block 0x05xx |  |  | same structure as the verified DFxx bitmaps ; but all its bits are at 1 and nothing answers in the block: not a list of readable DIDs |
 
 ## Unknown (90)
 

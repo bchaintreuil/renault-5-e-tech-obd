@@ -57,7 +57,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 
 ### Colonnes de `data/pids-29bit.csv`
 
-`ecu` (adresse cible), `request_id` (identifiant CAN de la requête), `did`, `length_bytes` (longueur des données de la réponse ; pour les 90 réponses tronquées, la longueur annoncée par le calculateur), `status` (`identified`, `probable`, `unknown`), `confidence` (1 à 5), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`. La notation des décodages est expliquée dans la [méthode](docs/fr/01-method.md).
+`ecu` (adresse cible), `request_id` (identifiant CAN de la requête), `did`, `length_bytes` (longueur des données de la réponse ; pour les 90 réponses tronquées, la longueur annoncée par le calculateur), `status` (`identified`, `probable`, `unknown`), `confidence` (1 à 5), `evidence` (`measured`, mesuré, `source` ou `hypothesis`, hypothèse, vide quand le sens est inconnu), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`. La notation des décodages est expliquée dans la [méthode](docs/fr/01-method.md).
 
 Après une modification du CSV, régénérer les fiches avec `python3 tools/build_sheets.py`.
 

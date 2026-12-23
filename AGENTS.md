@@ -28,6 +28,7 @@ Use the definitions of [docs/en/01-method.md](docs/en/01-method.md) and nothing 
 - When the meaning rests on a source or a standard alone and no live log has checked the value, the notes end with "source only, not measured" or "standard only, not measured" (identification data and maps of DIDs excepted). Keep these words exact, so that the rows can be found by a search.
 - `probable` with a confidence index from 1 to 5: 5 or 4 for a concordant source or a cross-check, 3 when the value equals a known measurement or follows announced actions in one or two logs, 2 or 1 when it is only plausible.
 - `unknown`: everything else.
+- Every identified or probable DID has a value in the `evidence` column: `measured` only when live logs or a repeated survey followed it and it behaved as its meaning says, otherwise `source` or `hypothesis`. Leave it empty for an unknown DID.
 - A single static read is never enough to promote a DID. When a guess is contradicted, withdraw it and keep the reason in the notes.
 - Names from the Zoe Ph2 (CanZE) carry over to the BMS (`DB`, `DC`) and, one by one and with caution, to the brake ECU (`2D`), where several scales, signs and zeros had to be corrected. Do not reuse them for the supervisor (`DA`), the inverter (`DF`) or the charger (`DD`), which reuse the DID numbers with other contents.
 

@@ -2,7 +2,7 @@
 
 Requête `18DA98F1`, réponse `18DAF198`, service UDS `22`. Nom réseau (`F011`) : `RDENSHVAC2`.
 
-82 DIDs répondent : 15 identifiés, 23 probables, 44 inconnus.
+82 DIDs répondent : 15 identifiés, 23 probables, 44 inconnus. Preuve des deux premiers : 0 mesurés, 24 connus par une source ou une norme seule, 14 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
@@ -10,51 +10,51 @@ Version anglaise : [ecu-98-hvac2.md](../../en/pids/ecu-98-hvac2.md)
 
 ## Identifiés (15)
 
-| DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |
-|---|---|---|---|---|---|---|
-| DF06 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0x06xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DF30 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0x30xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DFDF | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0xDFxx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DFEE | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0xEExx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DFF0 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0xF0xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DFF1 | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0xF1xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| DFFD | 32 | 5/5 | Bitmap des DIDs lisibles du bloc 0xFDxx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
-| F187 | 10 | 5/5 | vehicleManufacturerSparePartNumber (référence pièce) | 285259091R |  | DID normalisé ISO 14229 |
-| F188 | 10 | 5/5 | vehicleManufacturerECUSoftwareNumber |  |  | DID normalisé ISO 14229 |
-| F18A | 10 | 5/5 | systemSupplierIdentifier (fournisseur) | A427 |  | DID normalisé ISO 14229 |
-| F18C | 20 | 5/5 | ECUSerialNumber |  |  | DID normalisé ISO 14229 |
-| F190 | 17 | 5/5 | VIN |  |  | DID normalisé ISO 14229 |
-| F191 | 10 | 5/5 | vehicleManufacturerECUHardwareNumber | 285J94992R |  | DID normalisé ISO 14229 |
-| F194 | 32 | 5/5 | systemSupplierECUSoftwareNumber | 275315893R |  | DID normalisé ISO 14229 |
-| F195 | 32 | 5/5 | systemSupplierECUSoftwareVersionNumber | 81 |  | DID normalisé ISO 14229 |
+| DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
+|---|---|---|---|---|---|---|---|
+| DF06 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0x06xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DF30 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0x30xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DFDF | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0xDFxx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DFEE | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0xEExx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DFF0 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0xF0xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DFF1 | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0xF1xx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| DFFD | 32 | 5/5 | source | Bitmap des DIDs lisibles du bloc 0xFDxx |  |  | vérifié : la bitmap annonce exactement les DIDs qui ont répondu au scan |
+| F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (référence pièce) | 285259091R |  | DID normalisé ISO 14229 |
+| F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber |  |  | DID normalisé ISO 14229 |
+| F18A | 10 | 5/5 | source | systemSupplierIdentifier (fournisseur) | A427 |  | DID normalisé ISO 14229 |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | DID normalisé ISO 14229 |
+| F190 | 17 | 5/5 | source | VIN |  |  | DID normalisé ISO 14229 |
+| F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J94992R |  | DID normalisé ISO 14229 |
+| F194 | 32 | 5/5 | source | systemSupplierECUSoftwareNumber | 275315893R |  | DID normalisé ISO 14229 |
+| F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | 81 |  | DID normalisé ISO 14229 |
 
 ## Probables (23)
 
-| DID | Octets | Indice | Signification | Décodage | Exemple | Preuves et remarques |
-|---|---|---|---|---|---|---|
-| F011 | 10 | 4/5 | IndexSrvData (nom de la base diag du calculateur) | RDENSHVAC2 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F012 | 10 | 4/5 | Numéro de logiciel constructeur (Ref C) | 285259091R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F0D1 | 1 | 4/5 | Nombre de cycles (compteur lié aux défauts) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F1A0 | 1 | 4/5 | diagnosticVersion (version de diagnostic) | 04 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F1A1 | 10 | 4/5 | Référence pièce (variante Nissan) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F1A2 | 10 | 4/5 | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| DFEC | 32 | 2/5 | Bitmap des DIDs du bloc 0xECxx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce moins de DIDs que le balayage n'en a trouvé |
-| DFED | 32 | 2/5 | Bitmap des DIDs du bloc 0xEDxx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce moins de DIDs que le balayage n'en a trouvé |
-| ECDF | 32 | 2/5 | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| ECF0 | 32 | 2/5 | Bitmap de DIDs du bloc 0xF0xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| ECF1 | 32 | 2/5 | Bitmap de DIDs du bloc 0xF1xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| ED06 | 32 | 2/5 | Bitmap de DIDs du bloc 0x06xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| ED30 | 32 | 2/5 | Bitmap de DIDs du bloc 0x30xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| EDDF | 32 | 2/5 | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| EEDF | 32 | 2/5 | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| FE08 | 129 | 2/5 | Enregistrement de 129 octets contenant le VIN |  |  | VIN lisible dans la trame : ne jamais publier son contenu |
-| FE09 | 129 | 2/5 | Enregistrement de 129 octets contenant le kilométrage (octets 7 à 10, /100) |  |  | même valeur que le BMS (DADB 22925F) et le calculateur de frein (DA2D 224B06) dans le balayage complet ; contient aussi trois températures en double : octets 65 à 67 = T + 40, puis mots 68 à 73 = T x 100, ce qui appuie le codage raw-40 du bloc 30xx ; jamais suivi en direct |
-| 3006 | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 3008 | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
-| 3009 | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
-| 300A | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
-| 301B | 1 | 1/5 | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
-| 3026 | 1 | 1/5 | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
+|---|---|---|---|---|---|---|---|
+| F011 | 10 | 4/5 | source | IndexSrvData (nom de la base diag du calculateur) | RDENSHVAC2 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F012 | 10 | 4/5 | source | Numéro de logiciel constructeur (Ref C) | 285259091R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F0D1 | 1 | 4/5 | source | Nombre de cycles (compteur lié aux défauts) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F1A0 | 1 | 4/5 | source | diagnosticVersion (version de diagnostic) | 04 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F1A1 | 10 | 4/5 | source | Référence pièce (variante Nissan) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F1A2 | 10 | 4/5 | source | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| DFEC | 32 | 2/5 | hypothèse | Bitmap des DIDs du bloc 0xECxx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce moins de DIDs que le balayage n'en a trouvé |
+| DFED | 32 | 2/5 | hypothèse | Bitmap des DIDs du bloc 0xEDxx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce moins de DIDs que le balayage n'en a trouvé |
+| ECDF | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| ECF0 | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xF0xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| ECF1 | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xF1xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| ED06 | 32 | 2/5 | source | Bitmap de DIDs du bloc 0x06xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| ED30 | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0x30xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| EDDF | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| EEDF | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| FE08 | 129 | 2/5 | source | Enregistrement de 129 octets contenant le VIN |  |  | VIN lisible dans la trame : ne jamais publier son contenu |
+| FE09 | 129 | 2/5 | source | Enregistrement de 129 octets contenant le kilométrage (octets 7 à 10, /100) |  |  | même valeur que le BMS (DADB 22925F) et le calculateur de frein (DA2D 224B06) dans le balayage complet ; contient aussi trois températures en double : octets 65 à 67 = T + 40, puis mots 68 à 73 = T x 100, ce qui appuie le codage raw-40 du bloc 30xx ; jamais suivi en direct |
+| 3006 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 3008 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
+| 3009 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
+| 300A | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
+| 301B | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
+| 3026 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 
 ## Inconnus (44)
 

@@ -33,7 +33,7 @@ Each DID of the 29-bit ECUs has exactly one status, held in [`data/pids-29bit.cs
 | 3 | The decoded value equals a known measurement at the same moment, or follows announced actions in one or two logs. |
 | 2 or 1 | The value falls in the plausible range of a quantity, with no other evidence. A lead, not a result. |
 
-A status says how sure the meaning is, not whether a value was measured. When the meaning comes from an open source or a standard alone and no live log has checked the value, the remark ends with "source only, not measured" or "standard only, not measured". Identification data and maps of DIDs carry no such mention: they hold no quantity to measure.
+A status says how sure the meaning is, not whether a value was measured. When the meaning comes from an open source or a standard alone and no live log has checked the value, the remark ends with "source only, not measured" or "standard only, not measured". Identification data and maps of DIDs carry no such mention: they hold no quantity to measure. The `evidence` column of the CSV sums it up in one word: `measured` (followed in live logs or in a repeated survey, and behaves as its meaning says), `source` (the meaning comes from an open source, a standard or the structure of the answer) or `hypothesis` (a lead, explained in the remark).
 
 In the live-logging sessions, three levels of proof were used before changing a status:
 

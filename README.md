@@ -57,7 +57,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 
 ### Columns of `data/pids-29bit.csv`
 
-`ecu` (target address), `request_id` (CAN identifier of the request), `did`, `length_bytes` (data length of the response; for the 90 truncated responses, the length the ECU announced), `status` (`identified`, `probable`, `unknown`), `confidence` (1 to 5), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`. The notation of the decodings is explained in the [method](docs/en/01-method.md).
+`ecu` (target address), `request_id` (CAN identifier of the request), `did`, `length_bytes` (data length of the response; for the 90 truncated responses, the length the ECU announced), `status` (`identified`, `probable`, `unknown`), `confidence` (1 to 5), `evidence` (`measured`, `source` or `hypothesis`, empty when the meaning is unknown), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`. The notation of the decodings is explained in the [method](docs/en/01-method.md).
 
 After editing the CSV, regenerate the sheets with `python3 tools/build_sheets.py`.
 

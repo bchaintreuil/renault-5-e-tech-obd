@@ -2,7 +2,7 @@
 
 Request `18DA98F1`, response `18DAF198`, UDS service `22`. Network name (`F011`): `RDENSHVAC2`.
 
-82 DIDs answer: 15 identified, 23 probable, 44 unknown.
+82 DIDs answer: 15 identified, 23 probable, 44 unknown. Evidence for the first two: 0 measured, 24 from a source or a standard alone, 14 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
@@ -10,51 +10,51 @@ French version: [ecu-98-hvac2.md](../../fr/pids/ecu-98-hvac2.md)
 
 ## Identified (15)
 
-| DID | Bytes | Confidence | Meaning | Decoding | Example | Evidence and remarks |
-|---|---|---|---|---|---|---|
-| DF06 | 32 | 5/5 | Bitmap of the readable DIDs of block 0x06xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DF30 | 32 | 5/5 | Bitmap of the readable DIDs of block 0x30xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DFDF | 32 | 5/5 | Bitmap of the readable DIDs of block 0xDFxx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DFEE | 32 | 5/5 | Bitmap of the readable DIDs of block 0xEExx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DFF0 | 32 | 5/5 | Bitmap of the readable DIDs of block 0xF0xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DFF1 | 32 | 5/5 | Bitmap of the readable DIDs of block 0xF1xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| DFFD | 32 | 5/5 | Bitmap of the readable DIDs of block 0xFDxx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
-| F187 | 10 | 5/5 | vehicleManufacturerSparePartNumber (part number) | 285259091R |  | ISO 14229 standard DID |
-| F188 | 10 | 5/5 | vehicleManufacturerECUSoftwareNumber |  |  | ISO 14229 standard DID |
-| F18A | 10 | 5/5 | systemSupplierIdentifier (supplier) | A427 |  | ISO 14229 standard DID |
-| F18C | 20 | 5/5 | ECUSerialNumber |  |  | ISO 14229 standard DID |
-| F190 | 17 | 5/5 | VIN |  |  | ISO 14229 standard DID |
-| F191 | 10 | 5/5 | vehicleManufacturerECUHardwareNumber | 285J94992R |  | ISO 14229 standard DID |
-| F194 | 32 | 5/5 | systemSupplierECUSoftwareNumber | 275315893R |  | ISO 14229 standard DID |
-| F195 | 32 | 5/5 | systemSupplierECUSoftwareVersionNumber | 81 |  | ISO 14229 standard DID |
+| DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
+|---|---|---|---|---|---|---|---|
+| DF06 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x06xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DF30 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x30xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DFDF | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0xDFxx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DFEE | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0xEExx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DFF0 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0xF0xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DFF1 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0xF1xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| DFFD | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0xFDxx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
+| F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (part number) | 285259091R |  | ISO 14229 standard DID |
+| F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber |  |  | ISO 14229 standard DID |
+| F18A | 10 | 5/5 | source | systemSupplierIdentifier (supplier) | A427 |  | ISO 14229 standard DID |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID |
+| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID |
+| F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J94992R |  | ISO 14229 standard DID |
+| F194 | 32 | 5/5 | source | systemSupplierECUSoftwareNumber | 275315893R |  | ISO 14229 standard DID |
+| F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | 81 |  | ISO 14229 standard DID |
 
 ## Probable (23)
 
-| DID | Bytes | Confidence | Meaning | Decoding | Example | Evidence and remarks |
-|---|---|---|---|---|---|---|
-| F011 | 10 | 4/5 | IndexSrvData (name of the ECU diagnostic database) | RDENSHVAC2 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F012 | 10 | 4/5 | Manufacturer software number (Ref C) | 285259091R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F0D1 | 1 | 4/5 | Cycle count (fault-related counter) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F1A0 | 1 | 4/5 | diagnosticVersion | 04 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F1A1 | 10 | 4/5 | Part number (Nissan variant) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F1A2 | 10 | 4/5 | Configuration file reference |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| DFEC | 32 | 2/5 | DID bitmap of block 0xECxx |  |  | same structure as the verified DFxx bitmaps ; announces fewer DIDs than the scan found |
-| DFED | 32 | 2/5 | DID bitmap of block 0xEDxx |  |  | same structure as the verified DFxx bitmaps ; announces fewer DIDs than the scan found |
-| ECDF | 32 | 2/5 | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| ECF0 | 32 | 2/5 | DID bitmap of block 0xF0xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| ECF1 | 32 | 2/5 | DID bitmap of block 0xF1xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| ED06 | 32 | 2/5 | DID bitmap of block 0x06xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| ED30 | 32 | 2/5 | DID bitmap of block 0x30xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| EDDF | 32 | 2/5 | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| EEDF | 32 | 2/5 | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| FE08 | 129 | 2/5 | 129-byte record containing the VIN |  |  | VIN readable in the response: never publish its content |
-| FE09 | 129 | 2/5 | 129-byte record containing the odometer (bytes 7 to 10, /100) |  |  | same value as the BMS (DADB 22925F) and the brake ECU (DA2D 224B06) in the full scan ; also holds three temperatures twice: bytes 65 to 67 = T + 40, then words 68 to 73 = T x 100, which supports the raw-40 coding of the 30xx block ; never followed live |
-| 3006 | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
-| 3008 | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
-| 3009 | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
-| 300A | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
-| 301B | 1 | 1/5 | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
-| 3026 | 1 | 1/5 | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
+| DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
+|---|---|---|---|---|---|---|---|
+| F011 | 10 | 4/5 | source | IndexSrvData (name of the ECU diagnostic database) | RDENSHVAC2 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F012 | 10 | 4/5 | source | Manufacturer software number (Ref C) | 285259091R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F0D1 | 1 | 4/5 | source | Cycle count (fault-related counter) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F1A0 | 1 | 4/5 | source | diagnosticVersion | 04 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F1A1 | 10 | 4/5 | source | Part number (Nissan variant) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F1A2 | 10 | 4/5 | source | Configuration file reference |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| DFEC | 32 | 2/5 | hypothesis | DID bitmap of block 0xECxx |  |  | same structure as the verified DFxx bitmaps ; announces fewer DIDs than the scan found |
+| DFED | 32 | 2/5 | hypothesis | DID bitmap of block 0xEDxx |  |  | same structure as the verified DFxx bitmaps ; announces fewer DIDs than the scan found |
+| ECDF | 32 | 2/5 | hypothesis | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| ECF0 | 32 | 2/5 | hypothesis | DID bitmap of block 0xF0xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| ECF1 | 32 | 2/5 | hypothesis | DID bitmap of block 0xF1xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| ED06 | 32 | 2/5 | source | DID bitmap of block 0x06xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| ED30 | 32 | 2/5 | hypothesis | DID bitmap of block 0x30xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| EDDF | 32 | 2/5 | hypothesis | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| EEDF | 32 | 2/5 | hypothesis | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| FE08 | 129 | 2/5 | source | 129-byte record containing the VIN |  |  | VIN readable in the response: never publish its content |
+| FE09 | 129 | 2/5 | source | 129-byte record containing the odometer (bytes 7 to 10, /100) |  |  | same value as the BMS (DADB 22925F) and the brake ECU (DA2D 224B06) in the full scan ; also holds three temperatures twice: bytes 65 to 67 = T + 40, then words 68 to 73 = T x 100, which supports the raw-40 coding of the 30xx block ; never followed live |
+| 3006 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
+| 3008 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
+| 3009 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
+| 300A | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
+| 301B | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
+| 3026 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 
 ## Unknown (44)
 
