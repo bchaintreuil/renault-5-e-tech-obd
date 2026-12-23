@@ -2,207 +2,388 @@
 
 French version: [../fr/04-findings.md](../fr/04-findings.md)
 
-This page summarises what is understood so far, ECU by ECU. The DID inventory covers the eight ECUs of the 29-bit bus only; on the 11-bit bus, only identification was read. For the 29-bit ECUs, the reference is [`data/pids-29bit.csv`](../../data/pids-29bit.csv) and the generated sheets in [pids/](pids/): if this page and the CSV disagree, the CSV wins.
+This page summarises what is understood so far, ECU by ECU. The DID inventory covers the eight ECUs of the 29-bit bus only; the 11-bit bus is described in [03-11-bit-bus.md](03-11-bit-bus.md). For the 29-bit ECUs, the reference is [`data/pids-29bit.csv`](../../data/pids-29bit.csv) and the generated sheets in [pids/](pids/): if this page and the CSV disagree, the CSV wins.
 
-No reading from the studied car appears here. Evidence is described in words ("matches the Mode 01 pack voltage"), and encodings of states (`2` = R) are kept because they are part of the decoding.
+No reading from the studied car appears here. Evidence is described in words ("matches the Mode 01 pack voltage"), and encodings of states (`2` = R) are kept because they are part of the decoding. In the decodings, "raw" is the number as read, before any conversion, and the bytes of an answer are numbered from 1 after the DID.
 
 ## Overview
 
-| ECU | Function | DIDs | Identified | Probable | Unknown | Live-logged |
+| ECU | Function | DIDs | Identified | Probable | Unknown | Followed in live logs |
 |---|---|---|---|---|---|---|
-| `DB` | BMS | 428 | 305 | 34 | 89 | partly (through apps) |
-| `DC` | BMS, second entity | 93 | 56 | 14 | 23 | no |
-| `DA` | Supervisor (HEVC) | 1 040 | 97 | 139 | 804 | yes, thirteen logs |
-| `DD` | Charger and DC/DC | 133 | 30 | 53 | 50 | yes, one log (AC charge) |
-| `DF` | Inverter | 663 | 170 | 44 | 449 | no |
-| `2D` | Brake system | 204 | 10 | 154 | 40 | three DIDs used as references |
-| `98` | Second thermal ECU | 82 | 15 | 24 | 43 | no |
-| `D4` | Gateway | 118 | 15 | 14 | 89 | no |
-| Total, 29-bit bus | | 2 761 | 698 | 476 | 1 587 | |
+| `DB` | BMS | 428 | 307 | 32 | 89 | yes, six logs, and a repeated survey of 146 DIDs at standstill |
+| `DC` | BMS, second entity | 93 | 53 | 15 | 25 | no |
+| `DA` | Supervisor (HEVC) | 1 040 | 179 | 204 | 657 | yes, seventeen logs, every DID that is safe to read |
+| `DD` | Charger and DC/DC | 133 | 39 | 52 | 42 | yes, six logs |
+| `DF` | Inverter | 663 | 173 | 42 | 448 | the speed only |
+| `2D` | Brake system | 204 | 19 | 145 | 40 | eleven DIDs |
+| `98` | Second thermal ECU | 82 | 15 | 23 | 44 | no |
+| `D4` | Gateway | 118 | 15 | 13 | 90 | no |
+| Total, 29-bit bus | | 2 761 | 800 | 526 | 1 435 | |
 
-Most "identified" DIDs outside `DA`, `DB` and `DD` are identification data, DID tables or standard mirrors, not measurements. Most "probable" DIDs of `2D` come from a CanZE match with the same length and have not been seen moving.
+"Identified" does not mean "measured". At the end of the cross-analysis of December 2026, 491 DIDs had been followed in the live logs with a behaviour that fits the meaning given: 305 on the supervisor, 138 on the BMS, 36 on the charger, eleven on the brake ECU and one on the inverter. The other identified DIDs are identification data, maps of the DIDs served, standard mirrors, or quantities named by an open source for the same ECU family. The notes of these last ones say "source only, not measured" or "standard only, not measured".
 
 ## General rules that held
 
-- **`F4xx` mirrors Mode 01.** On the supervisor, DID `F4nn` returns the SAE J1979 PID `nn` with the standard encoding. Verified while driving for speed (`F40D`), odometer (`F4A6`), pedal position (`F449`, `F44A`), state of charge (`F45B`) and module voltage (`F442`). Two mirrors exist but are not fed: demanded torque (`F461`) and actual gear (`F4A4`) stay constant in every situation.
-- **`F8xx` mirrors Mode 09** (InfoTypes). `F802` is the VIN: do not publish it.
-- **Zoe Ph2 names carry over to the BMS only.** `DB` and `DC` use the same `9xxx` DID family as the Zoe Ph2 LBC and LBC2, with the same lengths. `DA` and `DF` reuse Zoe DID numbers with other contents.
-- **Offsets.** Several 32-bit counters carry an offset of `0x80000000` (or `0xFF800000` for minutes).
+- **`F4xx` uses the encoding of Mode 01, but is not a copy of it.** On the supervisor, DID `F4nn` carries the quantity of the SAE J1979 PID `nn` with the standard encoding. Checked live for speed (`F40D`), odometer (`F4A6`), pedal (`F449`, `F44A`), state of charge (`F45B`), 12 V voltage (`F442`), outside temperature (`F446`), pack voltage and current (`F49A`) and battery temperatures (`F4B7`). The value may still differ from the one Mode 01 returns: `F45B` is rounded where the PID `5B`, answered by the BMS, is truncated. Two mirrors exist but are not fed: demanded torque (`F461`) and actual gear (`F4A4`) stay constant in every situation. Most of the value mirrors of the supervisor are not announced by its own support masks (`F400`, `F420`...), so the masks do not list what can be read.
+- **Three ECUs answer Mode 01**, each for its own PIDs: the charger `DD` (speed `0D`, pedal `49`, the counters `21`, `30`, `31` and a few others), the BMS `DB` (`5B`, `9A`, `B2`, `BE`) and the supervisor `DA` (`51`, `9A`). The inverter `DF` holds `F4xx` mirrors but does not answer Mode 01. Outside temperature, odometer and 12 V voltage are not available in Mode 01, although the charger announces PID `42`: read them on the supervisor through service `22`.
+- **`F8xx` mirrors Mode 09** (InfoTypes). `F802` is the VIN: do not publish it. The InfoTypes above `0B` have no name in the sources we could read: those of the supervisor are described from their behaviour.
+- **Zoe Ph2 names carry over to the BMS, and with caution to the brake ECU.** Of the DID numbers that `DB`, `DC` and `2D` share with the Zoe Ph2, more than nine out of ten have the same length. On `2D`, one formula had to be dropped and several scales, signs or zeros corrected. `DA`, `DF` and `DD` reuse Zoe DID numbers with other contents: every name of a quantity or state published for the Zoe or the Captur was tried on the supervisor, and none was confirmed.
+- **DID maps.** Several ECUs hold bitmaps that list the DIDs they serve, one bit per DID. On the inverter, 138 masks announce exactly the DIDs that answered the sweep.
+- **Offsets.** Several 32-bit counters carry an offset of `0x80000000` (or `0xFF800000` for minutes). Many signed quantities are sent unsigned with an offset (`32768`, `20000`, `30000`).
 - **The pack has 92 cells in series.** The BMS exposes 96 cell-voltage slots; the last four read zero.
+- **A sleeping supervisor still answers.** With `012C` at 0, some states are stale or wrong: the brake pedal reads "pressed" with no press. Read `012C` first.
+
+## State of charge: real, user, displayed
+
+| State of charge | Where to read it | Decoding |
+|---|---|---|
+| Real, over the whole battery | `DB` `9001` ; `DA` `3011` | (raw - 300) / 100, % ; raw / 2, % |
+| User, over the part the car lets you use | `DB` `9002` ; `DA` `026F`, `01B9`, `F45B` ; Mode 01 `5B` | raw / 100, % ; raw x 100 / 65 535, whole %, raw / 2.55 ; raw / 2.55, truncated to the percent |
+| Displayed on the dashboard | in no DID found | computed, see below |
+
+The percentage of the dashboard was found in no DID of the 29-bit bus, but it can be computed from the user state of charge:
+
+> displayed = (user - 2.9) / 0.95, rounded to the unit and capped at 100
+
+The law gives the exact displayed figure in some thirty-five comparisons, from about a quarter full to nearly full, and holds to within one point down to about 10 % displayed. Below that it is an extrapolation. The two scales cross near 58 %.
+
+In other words, the car keeps a safety margin on both sides that the dashboard does not show: 0 % displayed falls near 3 % of user state of charge, and 100 % displayed near 98 %. No source describes the exact role of this margin.
 
 ## BMS `DB`
 
-Already covered by the OBDb signalset; the work here was to check it against a 2026 car.
+The best source for the battery: the finest values, with no lag. Already covered by the OBDb signalset; the work here was to check it against a 2026 car.
 
 | DID | Quantity | Decoding | Status | Evidence |
 |---|---|---|---|---|
-| `9002` | User state of charge | u16 / 100, % | identified | Tracks the displayed state of charge; the real SOC (`9001`) reads a few points higher |
-| `9001` | Real state of charge | (u16 - 300) / 100, % | identified | Same DID as the Zoe Ph2 |
-| `91C8` | Available energy | u24, Wh | identified | Consistent with user SOC times usable capacity |
-| `9003` | State of health | u16 / 100, % | identified by source | No independent reference |
-| `9005` | Pack voltage | u16 / 10, V | identified | Equals the sum of cell voltages. The original signalset used / 100, which is wrong for this pack |
-| `9006` | Sum of cell voltages | u32 / 1024, V | identified | Equals the sum of the 92 cell DIDs. The original signalset called it an average with another divisor |
-| `9284` | Pack current | s32 / 1000, A, positive while charging in the raw value | identified | After inversion: positive in traction, negative when lifting off, confirmed on a trip; sign in charge confirmed indirectly through the Mode 01 current |
-| `9012` | Average pack temperature | u16 / 16 - 40, °C | identified | Equals the truncated mean of the 12 probes (`9131` to `913C`) |
-| `9013`, `9014` | Minimum and maximum temperature | u16 / 16 - 40, °C | identified by source | They bracket the mean; not demonstrated, the probes being too close to each other |
-| `925F` | Odometer seen by the BMS | u32 / 100, km | identified | Equals the supervisor odometer |
-| `91CF` | Pack mileage | (u32 - 0x80000000) / 32, km | probable 4 | Lags the odometer by a constant offset on several paired points. Do not use it as an odometer |
-| `9243` | Cumulative energy charged | u32 / 1000, kWh | identified, scope open | Higher than the total shown by the manufacturer's app; the supervisor keeps a close counter (`DA` `3061`) |
-| `9210`, `9215` | Complete and partial charge counters | counters | identified by source | Their sum is well above the number of sessions in the manufacturer's app: top-ups while plugged in are probably counted one by one |
-| `9245`, `9247` | Energy discharged, energy regenerated | u32 / 1000, kWh | identified | Consistent with each other and with the average consumption over the mileage |
+| `9002` | User state of charge | u16 / 100, % | identified 5 | Copied by the supervisor and by Mode 01; not the displayed percentage, see above |
+| `9001` | Real state of charge | (u16 - 300) / 100, % | identified 5 | The supervisor publishes the same value (`DA` `3011`) |
+| `91C8` | Available energy | u24, Wh | identified 5 | Follows the user state of charge and the energy exchanged; grows with the battery temperature. Not a capacity |
+| `9003` | State of health | u16 / 100, % | identified 4, source only | Constant in the logs, as expected over a few days |
+| `9005` | Pack voltage | u16 / 10, V | identified 5 | Equals the sum of the cell voltages. The original signalset used / 100, which is wrong for this pack |
+| `9006` | Sum of cell voltages | u32 / 1024, V | identified 5 | Equals the sum of the 92 cells. The original signalset called it an average with another divisor |
+| `9007`, `9009` | Highest and lowest cell voltage | u16 / 1024, V | identified 5 | Equal to the extremes of the 92 cells read in the same cycle |
+| `9284` | Pack current | s32 / 1000, A, positive when charging in the raw value | identified 5 | Sign and scale settled by the energy counters, while driving and in both charge types |
+| `9012` | Average pack temperature | u16 / 16 - 40, °C | identified 5 | Equals the mean of the 12 probes (`9131` to `913C`) |
+| `9013`, `9014` | Coldest and warmest probe | u16 / 16 - 40, °C | identified 5 | Equal to the minimum and the maximum of the 12 probes |
+| `91CD` | Battery coolant | u16 / 16 - 40, °C | identified 5 | Its gap to the pack sets how fast the pack warms up; the place of the probe comes from the source |
+| `9018` | Charging power the battery accepts | u16 / 100, kW | identified 5 | The power of a DC fast charge settles on it; exceeded at times by a few kW in the first minutes |
+| `91C6`, `91C7` | Internal resistance, charge and discharge | u16 / 4, mOhm | identified 5 | Falls as the battery warms up. The measurement holds the scale within about 30 %; the direction comes from the source |
+| `925F` | Odometer copied by the BMS | u32 / 100, km | identified 5 | Equals the supervisor odometer, ten times finer |
+| `91CF` | Mileage stored by the battery | (u32 - 0x80000000) / 32, km | probable 4 | Rewritten by steps and behind the odometer. Do not use it as an odometer |
+| `9243` | Energy charged at the socket, total | u32, Wh | identified 5 | Counts the energy entering the battery, AC or DC; follows voltage times current integrated over a charge |
+| `9245`, `9247` | Energy discharged, energy recovered while driving | u32, Wh | identified 5 | Follow voltage times current integrated over a drive |
+| `9210`, `9215` | Counters of complete and partial charges, according to the source | counters | identified 4 | `9215` gains one at the end of a charge stopped before 100 %, but moves more often than the charge counter of the supervisor: what it counts is not established |
+| `9011` | 12 V voltage | u16 / 1024, V | identified 5 | The scale comes from the source: the measurement alone does not quite rule out / 1000 |
+
+The 92 cell voltages and the 12 probes are measured too. Balancing is counted by `9250`, which equals `9252` (car asleep) plus `9263` (car awake); the unit comes from the source.
 
 Commands of the original signalset that do not answer on the 2026 car (`7F 22 31`): `912E`, `91C9`, `91EF`, `91F0`, `925A`. Four others answer with a shorter response than the signalset expects: `9129`, `91CC`, `9256`, `927A`.
 
 ## BMS second entity `DC`
 
-Same physical unit as `DB` under a second address, with its own software reference. It corresponds to the Zoe Ph2 LBC2: high-voltage insulation measurement and a subset of the `9xxx` family. Which DIDs merely duplicate `DB` has not been sorted out.
+Same physical unit as `DB` under a second address, with its own software reference. It corresponds to the Zoe Ph2 LBC2: high-voltage insulation measurement and a subset of the `9xxx` family. Sixty-seven of its 93 DIDs have a name in CanZE. None was followed live, so every name rests on the source.
 
 ## Supervisor `DA`
 
-The most useful ECU and the largest: 1 040 DIDs, about 850 of which stay constant on a trip.
+The most useful ECU and the largest: 1 040 DIDs. It coordinates traction and charging, and copies many measurements of the other ECUs, often with fewer digits. The tables below keep the useful DIDs; the sheet [ecu-da-supervisor.md](pids/ecu-da-supervisor.md) holds all of them.
 
-### Confirmed in live logs
-
-| Group | DIDs | Decoding |
-|---|---|---|
-| Speed | `F40D` (km/h), `01F0`, `30CE` (/ 100), `11C8` (/ 10) | Match the brake ECU speed |
-| Odometer | `F4A6` (/ 10 km), `F0D0` (whole km) | Follow the distance on three trips |
-| Distance | `017D` | Counter in 10 m steps; `F817` holds distances in 0.1 km |
-| Motor speed | `019D` (raw - 32 768), `30DC` (signed) | Proportional to speed, about 84 rpm per km/h, negative in reverse |
-| Wheel speed | `30C7`, `30C8` | rpm |
-| Accelerator | `F449`, `F44A` (% x 2.55), tracks `01EB`, `01EC` | Follow the Mode 01 pedal PID |
-| Brake pedal | `01F3`, `026B`, `E10B`, `026A`, `03F5`, `03F7`, `0390` | Pressed / released |
-| Selector | `020D` (2 R, 3 N, 4 D), `020F` (1 R, 2 N, 3 D) | |
-| Reverse | `0215`, `E175` | |
-| Gear engaged | `309B`, `309C`, `5001` | Engaged in R or D, not in N |
-| Parking brake | `0296`, bit value 16 of `0330` | |
-| Ignition | `E16A`, `01E8`, `31A7`, `02C5` (and `0106`, `033E` inverted) | |
-| Wake state | `012C` | 0 asleep, 1 awake, 3 ready to drive |
-| Ready to drive | `0193`, `01BA`, `0219`, `0256`, `0319`, `0349` | |
-| State of charge | `F45B` (% x 2.55), `026F` (raw x 100 / 65 535), `01B9` (whole %) | |
-| Pack voltage | `02C1` (/ 10 V) | Matches Mode 01 |
-| Cell voltage min, max | `02BE`, `02BF` (/ 100 V) | Equal to pack voltage / 92 |
-| 12 V network | `F442`, `0129`, `0159` | Follow the voltage measured by the adapter |
-| Charge power | `3048` | Whole kW, AC and DC |
-| Time | `015B` (s), `015A` (min), `F0D3`, `0430`, `30DF`, `30E2`, `318A`, `318B` | Counters |
-
-### Same quantity on the supervisor, on the source ECU and in Mode 01
-
-One road log read the same quantities on several ECUs in the same polling cycle. The reference is the ECU that produces the value; the other reading is compared with the reference interpolated at the same instant, on stretches where the reference is steady. The lag is the time shift that gives the best agreement, to a quarter of a second.
-
-| Quantity | Reference | Other reading | Agreement on steady stretches | Lag |
-|---|---|---|---|---|
-| Speed | `2D` `4B04` | `DA` `01F0` | within the resolution of 0.01 km/h | none |
-| | | `DA` `F40D`, Mode 01 `0D` | whole km/h, truncated: reads low by a third of a km/h on average | none |
-| | | `DA` `30CE`, `11C8`, `DF` `F40D`, wheel speeds `2D` `4B00` to `4B03` | within half a km/h | not measurable at their polling rate |
-| Pack voltage | `DB` `9005` | `DA` `02C1` | within 0.1 V | none |
-| | | `DA` `F49A`, Mode 01 `9A` | within 0.1 V | 0.5 to 0.75 s |
-| Pack current | `DB` `9284` | `DA` `F49A` (bytes 5-6, signed, / 10), Mode 01 `9A` | within about 1 A, resolution 0.1 A against 0.005 A | 0.5 to 0.75 s |
-| User state of charge | `DB` `9002` | `DA` `026F` | within 0.01 point | |
-| | | `DA` `F45B` | within 0.2 point, steps of 1/255 | |
-| | | Mode 01 `5B` (answered by the BMS), `DB` `F45B` | truncated to 1/255: reads low by half a point on average | |
-| Real state of charge | `DB` `9001` | `DA` `3011` | within half a point | |
-| Odometer | `DB` `925F` | `DA` `F4A6` | within 0.05 km | |
-| Battery temperature | `DB` `9012`, `9013`, `9014` | `DA` `3093`, `30B4`, `30B3` | whole degree against 1/16 degree | |
-| Battery coolant | `DB` `91CD` | `DA` `30B6`, `3145` | whole degree | |
-| Accelerator | `DA` `F449` | Mode 01 `49` | identical | none |
-| Parking brake | `DA` `0296` | `2D` `4D11`, `4D12` | change within one read of each other | |
-
-What follows from it:
-
-- Speed, pack voltage, user state of charge, odometer and battery temperature can be read on the supervisor with no loss against the ECU that produces them.
-- Pack current is the exception: the only reading without lag is the BMS one. No other supervisor DID was found to carry the pack current.
-- The Mode 01 state of charge is not a rounding of the BMS value but a truncation, hence the constant low reading.
-- Energy over the trip, integrated from voltage times current, agrees within 3 % between the BMS, the supervisor mirror and Mode 01, and with the trip computer. The polling period of 2 s does not allow a finer ranking. The BMS energy counters (`9245` minus `9247`) count about 7 % more; the cause is not established.
-- In a DC fast charge the same holds: the supervisor voltage equals the BMS one, the supervisor charge power `3048` equals BMS voltage times current to the kW, and the supervisor charge currents `3049` and `5023` equal the magnitude of the BMS current. The charging station displays a few kW and about 2 V more.
-- Energy in a DC fast charge: the BMS counter `9243` rises by about 98 % of the energy metered by the station, so it counts what enters the battery; in a single-phase AC charge it rises by about 90 % of the energy metered by the charging unit. The available energy `91C8` rises more than that while the battery warms up, and it stays within 0.1 kWh of the energy level the car reports to Android Automotive apps.
-- State of health: only the BMS `9003` carries a value; the supervisor mirror `F4B2` is not fed.
-
-### Probable
-
-- Charge current flowing: `3050` (1), `3185` (2 in AC, 1 in DC), and `3088` in DC fast charge only (weak). They stay at 0 while the car is plugged in and waits for a scheduled start.
-- Charge requested or in progress: `304B`, `3076`, already 1 while waiting for a scheduled start, back to 0 when the charge ends. Charge session, 1 from plugging in until unplugging, waiting included: `3083`, `3089`. Charge flap open or charging system awake, first to rise (before the cable is plugged in) and last to fall: `3058`, `E177`. These distinctions rest on one DC fast charge and one AC charge with a scheduled start, read every 20 s.
-- Charge type: `305A` (0 none, 1 AC, 2 DC), known as soon as the cable is plugged in and kept until unplugging. Two AC charges and two DC fast charges observed.
-- DC fast charge only: current `3049`, `5023`. `5029` steps down during the charge but the actual current stays above it: not the setpoint being followed.
-- AC side: mains voltage `304E` (agrees with the charger's own reading).
-- End-of-charge target `502E`; cumulative energy charged `3061`; real SOC `3011` (/ 2).
-- Charge history: `3063` to `3070` hold the last ten charges (start time, duration, odometer in `306E`, and fields not decoded).
-- Converter voltage or setpoint: `012B`, `012D`, `012E`, `0138`.
-- Hazard lights `02D2`; accelerator released `0295`.
-- Accelerator: pedal travel `02A8`, `02A9`, driver demand `029F`, end of travel `01FA` and bit 10 of `0393`.
-- Cruise control state `0338`: 0 off, 3 armed, 6 regulating, 4 suspended with a stored speed (two road logs); speed limiter armed `02C6`, `032C` and bit 11 of `0393`; bit 0 of `032F` for either.
-- Power state (off, ignition on without ready, ready): `01EF`, `0272`, `1086`, each with its own coding. `01C2` and `02D3` moved to identified after agreeing with the wake and ignition states in a road log and two charge logs; `30EE` is withdrawn, as it also changes while driving.
-- Powertrain response setting `0299`, `0442`: they follow the response chosen in the custom drive mode, not the drive mode itself.
-- Driver door `034C`, driver seat belt `031E`, central locking `30A4`.
-- Air conditioning system running `0186`, `018F`, `0401`, `3072`, `E157` (weak): the five change together, with the same values for cold air and hot air. `3072` and `E157` also come on for a few minutes at the start of a DC fast charge, while the battery coolant warms up.
-- 12 V network load `013C` (weak).
-- Battery temperatures read as raw - 40: mean `3093`, maximum `30B3`, minimum `30B4`, coolant `30B6` and `3145`; each equals the BMS value to the whole degree over one road log.
-- Other temperatures read as raw - 40 (`304C`, `501E`, `5025` to `5027`, `0324`): plausible, neither confirmed nor contradicted.
-
-### Earlier guesses that live logs contradicted
-
-Kept here because the same traps will catch others:
-
-- `01B9` looked like a temperature in a single static read, then was named "displayed state of charge"; it is the BMS user state of charge rounded to the unit. The dashboard value differs from it by up to a point, below at low charge and above at high charge, and no DID read so far carries it.
-- `304B` was read as "1 while the charge current flows" after a DC fast charge; an AC charge with a scheduled start showed it at 1 while the car waits with no current.
-- `F0D3`, named "Display_Temperature" in another database, is a minute counter.
-- `30D3` happened to read 92 and was taken for the cell count; it drifts from day to day.
-- `E179`, `E17C`, `E17E`, `0196`, `015D` fell in the 12 V range in one read; none follows the 12 V network.
-- `E14D`, `E150` looked like "vehicle stationary" but agree with it only 85 % of the time.
-- `032F` was read as "brake and selector"; its bits are neutral, brake pedal, and cruise control or limiter armed.
-- `0116` was read as a simple state; it is a bit field in which the brake pedal and an engaged gear each have a bit.
-- Twelve states (`012F`, `0265`, `032D`, `032E`, `03E2` to `03E4`, `03E7`, `03FA`, `0408`, `3087`, `308B`) were described as "AC charging or ignition off", then as "specific to AC charging" because they stay constant through off, ignition and ready cycles. A DC fast charge with the car switched off showed nine of them following the supervisor sleep state (`012C` at 0), whatever the charge type. An AC charge during which the supervisor fell asleep and woke several times confirmed it. `012F` and `3087` did not move in the DC charge; `308B` moves in other situations and is withdrawn.
-
-### Not found on `DA`
-
-Regeneration level (including One Pedal), auto hold, steering angle, low beams, automatic wipers: no DID follows the announced actions, on the road (regeneration levels and drive modes changed at stops) or at standstill with one action at a time. The drive mode itself was not found either, only the powertrain response setting.
-
-## Charger and DC/DC `DD`
-
-One live log during an AC charge, with a stop, an unplug and a restart.
+### The battery seen from the supervisor
 
 | DIDs | Quantity | Decoding | Status |
 |---|---|---|---|
-| `5000`, `5002` | Mains voltage | / 10, V; zero as soon as charging stops | identified |
-| `5024` | Mains frequency | / 10, Hz; zero when not charging | identified |
-| `3002`, `3032`, `5008`, `5036` | High voltage | / 10, V; matches Mode 01 | identified |
-| `3004` | 14 V converter output voltage | / 1000, V | identified |
-| `3010`, `3023` | 12 V voltage | / 1000, V; follow `3004`, slightly lower | probable 4 |
-| `5032` | Maximum allowed AC current | / 10, A; equals the socket rating while charging | probable 4 |
-| `3005` | Converter output current | / 10, A; not cross-checked | probable 3 |
-| `5011` | Charge power | raw - 30 000, W | probable 3 |
-| `5009` | Charger high-voltage output current | / 100, A | probable 3 |
-| `5001` | Charger state | 131 charging, 133 stopped or unplugged, 134 plugged and waiting | probable 3 |
-| `5015`, `5020` | Charging in progress | 1 / 0 | probable 3 |
+| `026F` ; `01B9` ; `F45B` | User state of charge | raw x 100 / 65 535, % ; whole % ; raw / 2.55, % | identified 5 |
+| `3011` | Real state of charge | raw / 2, % | identified 5 |
+| `02C1` | Pack voltage | raw / 10, V | identified 5 |
+| `1153` ; `01A1` | High-voltage network, after the contactors: close to zero when they are open | raw x 5000 / 65 535, V ; about raw / 13, V | identified 5 |
+| `03DB` | Pack current, positive when charging | (raw - 32 768) / 16.384, A | identified 5, strong discharges not checked |
+| `F49A` | Pack voltage and current in one answer, current positive when discharging | bytes 3-4, u16 / 64, V ; bytes 5-6, s16 / 10, A | identified 5 |
+| `02BE`, `02BF` | Lowest and highest cell voltage | raw / 100, V | identified 5 |
+| `30B4`, `3093`, `30B3` | Coldest probe, mean, warmest probe | raw - 40, °C | identified 5 |
+| `F4B7` | The same three temperatures in one answer | bytes 2, 4 and 3, raw - 40, °C | identified 5 |
+| `30B6`, `3145` | Coolant at the battery inlet | raw - 40, °C | identified 5 |
+| `0324` | Usable energy at 100 % user state of charge; grows with the battery temperature | whole kWh | identified 5 |
+| `30A5` | Charging power the battery allows | whole kW | identified 5 |
+| `0323` | Regeneration power allowed, copy of the BMS value | raw / 100, kW | probable 4 |
 
-Contradicted: `3006` is not the converter output power, `3011` is not a 12 V measurement, `3020` is a charge-related state and not a temperature, `5017` and `5025` are nominal values (frequency and voltage), not measurements. No charger DID reacts to the charge flap.
+### Driving
 
-The supervisor and the charger agree on the 14 V network, the pack voltage, the charge power (the supervisor rounds and measures on the battery side) and the mains voltage. They do not agree on a mains-side current, so `DA` `3052` remains a hypothesis.
+| DIDs | Quantity | Decoding | Status |
+|---|---|---|---|
+| `01F0`, `30CE` ; `11C8` ; `F40D` | Vehicle speed | raw / 100 ; raw / 10 ; whole km/h, truncated | identified 5 |
+| `0394` | Speed shown on the dashboard, about 1.02 x the actual speed + 2 km/h, with a floor at 20 km/h | raw / 100, km/h | identified 5 |
+| `F4A6` ; `F0D0` | Odometer; `F0D0` moves to the next kilometre a little early | raw / 10, km ; whole km | identified 5 |
+| `017D` | Distance counter | 10 m steps | identified 5 |
+| `019D` ; `30DC` | Motor speed, about 84 rpm per km/h, negative in reverse | raw - 32 768 ; signed, rpm | identified 5 ; 4 |
+| `30C7`, `30C8` | Wheel speed | raw, rpm | identified 5 |
+| `02A3` ; `02B8` | Motor torque, negative in regeneration | signed / 10, Nm ; signed, Nm | identified 5 |
+| `3066` | Torque requested by the driver | signed / 10, Nm | identified 5 |
+| `01BE` ; `01DE` | Motor torque limit: the published torque at low speed, then what the published power allows | raw - 1 024, Nm ; (raw - 32 768) / 32, Nm | identified 5 |
+| `30AF` | Traction power limit | raw, W | identified 5 |
+| `30B1` | Mechanical power of the motor | signed, W | probable 4 |
+| `0291` | Deceleration, computed from the speed: it does not see the slope | signed / 10, m/s² | identified 5 |
+| `F449`, `F44A` ; `01EB`, `01EC` | Accelerator pedal, not zero with the foot off | raw / 2.55, % ; raw tracks | identified 5 ; 4 |
+| `01F5` ; `02A8` ; `02A9` ; `029F` | Accelerator pedal, zero with the foot off | raw / 10, % ; 0 to 250 ; 0 to 255 ; 0 to 100 | probable 4 ; identified 4 ; identified 4 ; probable 4 |
+
+### States of the car
+
+| DIDs | State | Values | Status |
+|---|---|---|---|
+| `012C` | Wake state | 0 supervisor asleep, 1 awake, 3 ready to drive | identified 4 |
+| `0193` ; `01BA`, `0219` ; `0349` | Ready to drive | 4 ; 1 ; 2, otherwise 0 | identified 4 |
+| `0319` | Ready to drive, or charge active | 1, otherwise 0 | identified 4 |
+| `01C2` ; `02D3` | Power state: ready, ignition on, off | 1, 0, 2 ; 6, 3, 2 | identified 4 |
+| `01E8`, `E16A`, `31A7` | Ignition on | 1, otherwise 0 | identified 4 |
+| `020D` ; `020F` | Selector R, N, D | 2, 3, 4 ; 1, 2, 3 | identified 4 |
+| `309B` ; `5001` ; `309C` | Gear engaged (R or D); `309C` is the opposite | 1 ; 1000 ; 0 | identified 4 |
+| `0296`, bit 4 of `0330` | Parking brake applied | 1, otherwise 0 | identified 5 ; 4 |
+| `01F3`, `026B`, `E10B` ; `026A` ; `03F7` | Brake pedal pressed | 1 ; 4 ; 2 | identified 4 |
+| `0338` | Cruise control | 0 off, 3 selected, 6 regulating, 4 suspended | identified 4 |
+| `02C6` ; `032C` | Speed limiter selected | 1 ; 2, otherwise 0 | identified 4 |
+| `0299` ; `0442` | Powertrain response: normal, eco, sport | 0, 1, 2 ; 1, 3, 2 | identified 4 |
+| `034C` ; `031E` | Driver door open ; driver seat belt unfastened | 1, otherwise 0 | identified 4 |
+| `02D2` | Hazard lights on | 1, otherwise 0 | identified 4 |
+| `30A4` | Doors locked recently: back to 0 about two minutes later, with the doors still locked | 1, otherwise 0 | probable 4 |
+
+### Charging in progress
+
+| DIDs | Quantity or state | Decoding | Status |
+|---|---|---|---|
+| `3058`, `E147` | Charge flap open | 1 ; 10000, otherwise 0 | probable 4 |
+| `305A` | Plug inserted, and its type | 0 none, 1 AC, 2 DC | identified 5 |
+| `304B`, `3076` | Charge requested, waiting for the timer included | 1, otherwise 0 | probable 4 |
+| `3050` | Charge active, AC or DC; stays at 1 when the battery has reached its limit and the plug is still in | 1, otherwise 0 | identified 5 |
+| `3088` | DC fast charge active | 1, otherwise 0 | identified 5 |
+| `3087` | AC charge active | 1, otherwise 0 | probable 4 |
+| `E187` ; `3055` | Duty cycle of the pilot signal. In AC, the current offered by the wallbox is the duty cycle x 0.6 A (IEC 61851-1); about 5 % in DC | raw / 100, % ; whole % | identified 5, one wallbox rating seen |
+| `502C` | Power supplied by the station or by the mains | raw / 20, kW | identified 5 |
+| `5023` ; `3049` | Current supplied by the DC station | (raw - 20 000) / 10, A ; whole A | identified 5 |
+| `304E`, `3052` | Mains voltage and current | whole V, whole A | identified 5 |
+| `3048` | Charging power planned or permitted, **not the power received** | whole kW | identified 5 |
+| `F4B3` | Charging power entering the battery | bytes 2-3, u16 / 20, kW | identified 4, other fields not checked |
+| `502D` | Power available for the charge | raw / 20, kW | probable 4 |
+| `502E` | Charge limit set by the driver, in displayed percent | whole % | identified 4 |
+| `305F` ; `3061` | Energy charged, recent and total | whole kWh ; raw - 0x80000000, kWh | identified 5 |
+| `304C`, `501E`, `501F` ; `5025` to `5027` | Temperature of the AC inlet ; of the DC inlet | raw - 40, °C | probable 4 |
+
+`3048` was first published here as the charging power received, which is wrong. In a DC fast charge it is the whole part of the power the battery allows (`DB` `9018`), also when the battery receives less. In an AC charge it is set before the current starts, far below that limit. To know what the battery receives, multiply its voltage by its current.
+
+No DID read so far gives the time left: `5009` only keeps the duration estimated at the start.
+
+### History of the last ten charges
+
+The supervisor keeps ten charges, the most recent first. Each DID returns a list of ten values, one per charge.
+
+- **When:** start `3063`, end `3070` (minutes from an origin specific to each car), duration `3064`, odometer `306E`.
+- **How much:** user state of charge at the start `3065` and at the end `306D`, plug type `30C4` (1 AC, 2 DC, 0 when the car powers a device, V2L).
+- **At what power:** available at most `306B` and on average `306C`; supplied `5005` and allowed by the battery `5006`, on average.
+- **In what conditions:** warmest battery probe at the start `3068`, hottest point of the inlet `3069`, duration estimated at the start `5009`.
+- **Since the previous charge:** energy spent on traction `01D0`, energy recovered `01CE`.
+- **Why it ended:** `308D`, a hypothesis drawn from few cases.
+
+These lists are a record of the owner's habits: never publish their content.
+
+### Usage counters
+
+Several counters go in pairs: a recent value, which may restart from zero, and a total. The definition of city driving and the list of times correspond in part to the usage data of the Californian regulation 13 CCR 1962.5; nothing says that the regulation applies to this car.
+
+| DIDs (recent, total) | Counter | Decoding | Status |
+|---|---|---|---|
+| `011C`, `011D` | Time ready to drive | raw x 2, s, two top bits masked | probable 4 |
+| `011A`, `011B` | Time ready at standstill | raw x 2, s, two top bits masked | probable 4 |
+| `0118`, `0119` | Time in town, between about 1.6 and 60 km/h | raw x 2, s, two top bits masked | probable 4 |
+| `01E5`, `01E6` | Distance | (raw - 0x80000000) / 1652, km | identified 5 |
+| `305F`, `3061` | Energy charged | whole kWh ; raw - 0x80000000, kWh | identified 5 |
+
+Outside the pairs: `30CF` counts the DC fast charges started, `30D3` the charges longer than five minutes, `31D8` the ready-to-drive starts, `016F` the wake-ups after a complete sleep, `0432` the seconds spent in traction, and `30BD` sorts the kilometres by speed band.
+
+### Thermal circuit and 12 V network
+
+| DIDs | Quantity | Decoding | Status |
+|---|---|---|---|
+| `F446` ; `02BD` | Outside temperature | raw - 40, °C ; raw x 265 / 65 535 - 60, °C | identified 5 ; probable 4 |
+| `31B3` | Power of the climate compressor | raw x 10, W | identified 5, checked at moderate power |
+| `30B7` | Power of the thermal circuit, compressor and battery heating | raw x 0.24, W | probable 4 |
+| `31D3` ; `31D6` ; `31D4` | Energy of the compressor ; of the battery heating ; of the 14 V converter | raw, J | probable 4 ; probable 4 ; identified 5 |
+| `31D5` | Energy of the cabin heating? | raw, J | probable 1 |
+| `F442` ; `0129`, `0159` | 12 V voltage | raw / 1000, V ; raw / 100, V | identified 5 ; 5 and 4 |
+| `012B`, `012D`, `0138` | Voltage setpoint of the 14 V converter | raw / 100, V | identified 5 |
+| `013C` ; `0326` | Current of the 14 V network ; of the converter on the high-voltage side | whole A ; raw / 100, A | identified 5 |
+| `0259`, `30BA` | Temperature of the power electronics | raw - 40, °C | identified 5, which stage is not established |
+| `0401`, `3072`, `E157` | Climate system running, cooling or heating | 40 ; 245 ; 9599, otherwise another value | probable 4 |
+
+With the car ready, at standstill and not charging, the energy counters of the supervisor account for what the battery delivers to about 1 %.
+
+### Values that change level with speed
+
+A few DIDs switch between fixed levels when the car speeds up or slows down. Their behaviour is measured; their role is not established.
+
+- `10D4` and its copies (`308C`, `30BC`, `E10D`): one level at low speed, another above about 31 km/h, back below about 28 km/h. Other levels belong to charging.
+- `E111`, `30EE` (the same divided by 100) and `025D`: change at about the same speeds.
+- `E14D`, `E150`: 1 at standstill and low speed, 0 above about 20 to 26 km/h, back to 1 near 10 km/h; also 0 while a DC fast charge current flows.
+- `308B` follows `10D4`: 15 on the two driving levels, 0 on the levels that belong to charging.
+
+`10D4` and `E111` are probably limits of the thermal circuit, for example the speed of a compressor or fan lowered at low speed for noise. The pedestrian warning sound was examined as another explanation and does not fit: none of these values has a level of its own in the speed range where that sound is required, and that sounder has its own ECU (`73F`).
+
+### Same quantity in Mode 01, on the supervisor and on the source ECU
+
+The same quantity can often be read in three places. Several logs read them in the same polling cycle. The reference is the ECU that produces the value; the other reading is compared with it when both are read less than a second apart and the reference is steady. The lag is the time shift that gives the best agreement, to a quarter of a second.
+
+| Quantity | Reference | Other reading | Agreement on steady stretches | Lag |
+|---|---|---|---|---|
+| User state of charge | `DB` `9002` | `DA` `026F` | within 0.05 point | up to 0.5 s |
+| | | `DA` `01B9` ; `F45B` | rounded to the percent ; to 1/255 | |
+| | | Mode 01 `5B`, `DB` `F45B` | truncated to the percent, then to 1/255: up to 1.3 points too low | up to 1.25 s |
+| Real state of charge | `DB` `9001` | `DA` `3011` | rounded to half a point | |
+| Pack voltage | `DB` `9005` | `DB` `9006` | the same voltage, finer | none |
+| | | `DA` `02C1` | within 0.3 V | none measurable |
+| | | `DA` `F49A` ; Mode 01 `9A` | within 0.3 V | 0.4 to 1 s ; 0.6 to 1 s |
+| Pack current | `DB` `9284` | `DA` `F49A` ; Mode 01 `9A` | within about 1.5 A, resolution 0.1 A | 0.4 to 1 s ; 0.6 to 1 s |
+| | | `DA` `03DB` | the same value at standstill and while charging, resolution 0.06 A | not measured on the road |
+| Vehicle speed | `2D` `4B04` | `DA` `01F0` | the same value, no bias, resolution 0.01 km/h | none |
+| | | `DA` `F40D` ; Mode 01 `0D` | whole km/h, truncated: half a km/h too low on average | none |
+| Odometer | `DB` `925F` | `DA` `F4A6` | the same value, to 0.1 km | |
+| Battery temperatures | `DB` `9012`, `9013`, `9014` | `DA` `3093`, `30B4`, `30B3`, `F4B7` | whole degree against 1/16 of a degree | |
+| Battery coolant | `DB` `91CD` | `DA` `30B6`, `3145` | whole degree | |
+| Charging power the battery accepts | `DB` `9018` | `DA` `30A5` | whole kW, rounded | |
+| Energy charged, total | `DB` `9243` | `DA` `3061` | whole kWh against 1 Wh | |
+| State of health | `DB` `9003` | `DA` `F4B2`, Mode 01 `B2` | steps of 0.4 % against 0.01 % | |
+| Accelerator pedal | `DA` `F449` | Mode 01 `49` | the same value | none |
+| Parking brake | `DA` `0296` | `2D` `4D11`, `4D12` | the same state; the brake ECU answers poorly during charges | |
+
+What follows from it:
+
+- The closer to the source, the finer and fresher the value. Mode 01 is never better than the other two, and often worse.
+- Pack current: read it on the BMS, right next to the voltage. `F49A` and the PID `9A` show the same sample, renewed about once per second. On the road, the power computed from `F49A` strays by several kW one time out of ten, and the energy of a drive was right in one log and a quarter too low in another: a fallback, not an equivalent.
+- `03DB` is the only other pack current found on the supervisor. Its scale is checked at standstill and while charging, not on the road.
+- Speed, voltage, state of charge, odometer and battery temperatures can be read on the supervisor alone if whole degrees are enough. The available energy, a fine state of health and a current without lag exist only on the BMS.
+- The cost of a read does not separate the BMS, the supervisor and the charger: about 45 ms each, and about as much again when the next read goes to another ECU. The brake ECU takes about 60 ms. A Mode 01 request takes about 65 ms among others of its kind, and 150 to 300 ms between two service `22` requests.
+- Energy in a DC fast charge: the BMS counter `9243` rises by about 98 % of the energy metered by the station; a little more than half of the difference went into heating the battery in the first minutes. In a single-phase AC charge it rises by about 90 % of the energy metered by the charging unit. One charge of each type was measured.
+- Traction: the battery power follows torque times motor speed within a few percent, plus the auxiliaries.
+
+### Earlier readings corrected
+
+Meanings published here before the cross-analysis of December 2026, or taken from another model, that the logs contradict. They are kept because the same traps will catch others.
+
+| DIDs | Earlier reading | What the logs show |
+|---|---|---|
+| `DA` `3048` | charging power received | power planned or permitted: follows the limit of the battery in a DC fast charge |
+| `DA` `01B9` | displayed state of charge, and before that a temperature | user state of charge, rounded to the percent |
+| `DA` `02C5` | ignition on | ignition on with the cruise control or the limiter selected |
+| `DA` `0319` | ready to drive | ready to drive, or charge active |
+| `DA` `3058` | charging system awake or charge in progress | charge flap open |
+| `DA` `3083`, `3089` | charge session | plug inserted, whatever its type |
+| `DA` `30A4` | doors locked | doors locked recently |
+| `DA` `0259`, `30BA` | 12 V voltage | temperature of the power electronics |
+| `DA` `1153`, `01A1` ; `DD` `3002`, `5008` | battery voltage | voltage after the contactors, close to zero when they open |
+| `DA` `0324` | temperature | usable energy at 100 % |
+| `DA` `306B`, `306C` | power received during a charge | power available |
+| `DA` `5029`, `502D` | currents of the DC fast charge | powers, in steps of 50 W; `5029`, a limit, remains a hypothesis |
+| `DA` `10D4`, `308C`, `30BC`, `E10D` | driving threshold | levels of the thermal circuit |
+| `DA` `3042` | pack current, in lists for other Renault models | something else |
+| `DA` `E179`, `E17C`, `E17E`, `0196`, `015D` | 12 V voltage | none follows the 12 V network |
+| `DA` `E14D`, `E150` | vehicle stationary | standstill and low speed, with hysteresis |
+| `DA` `032F` | brake and selector | bit field: neutral, brake pedal, cruise control or limiter selected |
+| `DA` `0116` | simple state of the powertrain | charge active in the first byte, bit field in the second |
+| `DA` `30D3` | number of cells | charges longer than five minutes |
+| `DA` and `DF` `F0D3` | "Display_Temperature" in another database | minute counter |
+| `DA` `012F`, `0265`, `032D`, `032E`, `03E2` to `03E4`, `03E7`, `03FA`, `0408` | specific to AC charging | nine of them say that the supervisor is asleep; `012F` did not move in the DC charge |
+| `DB` `9215` | number of partial charges | counter tied to the charges, rule not established |
+| `DD` `3005` | 0.1 A per unit | 0.05 A per unit |
+| `DD` `3022` | temperature with an offset of 40 | offset of 52 |
+| `DD` `3006`, `3011`, `3024` | converter power, 12 V voltage, converter temperature | none of the three; `3006` is a voltage |
+| `DD` `5015`, `5020`, `5001` | charge in progress | mains present: blind to DC fast charges |
+| `2D` `4D1E` | whole km/h | 0.01 km/h per unit |
+| `2D` `4B0E` | unsigned pressure | signed |
+| `DF` `FD80` | mask of supported DIDs | something else |
+
+A value that falls in the 12 V range, a byte that happens to equal the number of cells, a state that agrees with "vehicle stationary" five times out of six: a single static read, or a single log, produces convincing but wrong names.
+
+### Not found on `DA`
+
+Regeneration level, One Pedal, auto hold, steering angle, low beams, automatic wipers, drive mode: no DID follows the announced actions, on the road or at standstill with one action at a time. Only the powertrain response of the drive mode is there (`0299`, `0442`). The regeneration level can be guessed from the torque requested with the foot off the pedal (`3066`). The other ECUs were hardly read during these tests, so the result holds for the supervisor only.
+
+Also not found: the percentage of the dashboard (it can be computed), the time left to the end of a charge, the range announced to the driver, and a park position (the car has none; the parking brake is the closest state).
+
+Most of the DIDs that stay unknown never changed in any log. They may be settings, or functions that this car does not have: nothing proves it. A few change without explanation, for example `0174`, `01C8`, `0293`, `1243` and `E107`.
+
+## Charger and DC/DC `DD`
+
+Its family is not the one of the Zoe charger: most of the published names are contradicted and none is confirmed. The decoding below comes from the logs of two AC charges, one DC fast charge, one drive and tests at standstill.
+
+| DIDs | Quantity | Decoding | Status |
+|---|---|---|---|
+| `5000`, `5002` | Mains voltage, zero without the mains | raw / 10, V | identified 5 |
+| `5005` ; `5006` | Current drawn from the mains, two measurements | (raw - 32 768) / 50, A | identified 5 ; probable 4 |
+| `5011` ; `5010` | Power drawn from the mains, two readings | raw - 30 000, W ; raw / 2, W | identified 5 ; probable 4 |
+| `5024` | Mains frequency, zero without the mains | raw / 10, Hz | identified 4 |
+| `5032` | Maximum current announced by the pilot signal | raw / 10, A | probable 4 |
+| `5009` | High-voltage output current, valid in AC charge only | raw / 100, A | identified 5 |
+| `3002`, `5008` | High-voltage network, after the contactors | raw / 10, V | identified 5 |
+| `3032`, `5036` | High voltage, battery side of the contactors | raw / 10, V | identified 5 |
+| `3004` ; `3005` ; `3013` | 14 V converter: output voltage, current, power | raw / 1000, V ; raw / 20, A ; raw, W | identified 5 |
+| `3010`, `3023` | 12 V voltage, two other measurements | raw / 1000, V | identified 5 |
+| `3022`, `3036` | Temperature of a power electronics stage | raw / 10 - 52, °C | identified 5, which stage is not established |
+| `3020` ; `3021` | Charge active, AC or DC | 132 ; 133 | probable 4 |
+| `5001` | State of the charger | 130 or 131 with the mains present, 133 or 134 otherwise | probable 4 |
+| `5015`, `5020`, `5030` ; `500B` | Mains present: blind to DC fast charges | 1, otherwise 0 (4 for `5030`) ; 5, otherwise 3 | probable 4 |
+
+In the one AC charge measured with the BMS alongside, about 94 % of the power drawn from the mains comes out of the charger on the high-voltage side; the 14 V converter takes its share before the battery. The supervisor and the charger agree on the mains voltage and current, the 14 V network, the pack voltage and the charging power.
+
+`5017` and `5025` are nominal values, not measurements: they do not change when the cable is unplugged. No charger DID reacts to the charge flap.
 
 ## Inverter `DF`
 
-Not live-logged yet. From the static scan:
+Only the vehicle speed (`F40D`) was followed live. Everything else comes from the static scan:
 
-- DIDs cluster in `70xx` (measurements), `E0xx`/`E1xx` and `FDxx`.
-- **Lead:** the 4-byte DIDs in `E1xx` read as IEEE 754 big-endian floats. `E136` and `E137` decoded that way equal the high voltage read elsewhere at the same moment, and other DIDs of the range give plausible temperatures. If confirmed, the range is already in physical units.
-- `015A`, `015B` hold the same absolute time as on the supervisor.
-- The best candidates for a first driving log are the DIDs that already moved between two reads at standstill: 4-byte signed integers oscillating around zero in `7038` to `703E` (phase currents, torque or speed).
+- 138 DIDs are masks that list the DIDs served.
+- Of the 135 DID numbers it shares with the Zoe Ph2, more than half have another length: the Zoe names do not carry over.
+- The 4-byte answers of the `E1xx` block often read as IEEE 754 big-endian floats. `E136` and `E137` decoded that way, like `7091` and `7092` in tenths of a volt, equal the high voltage read elsewhere at the same moment. If confirmed, the block is already in physical units.
+- `015A`, `015B` and `F0D3` hold the same absolute time as on the supervisor.
+- The best candidates for a first driving log are the DIDs that already moved between two reads at standstill: 4-byte signed integers oscillating around zero in `7038` to `703E` (phase currents, torque or speed). For trip planning, the supervisor already gives torque, motor speed and mechanical power.
 
 ## Brake system `2D`
 
-Follows the CanZE ABS-VDC definitions of the Zoe Ph2 and the OBDb Nissan signalsets with matching lengths, hence 154 "probable" DIDs. Three were used as references in driving logs and behaved as expected: vehicle speed `4B04` (/ 100 km/h), longitudinal acceleration `4B07`, brake pressure `4B0E`. The Zoe formula for the yaw rate `4B0C` gives an impossible value at standstill: the scale differs. Regeneration split, auto hold and the electric parking brake states (`4D11`, `4D12`, `4D1F`) are the next targets.
+Same family as the brake ECU of the Zoe Ph2: 93 % of the DIDs they share have the same length. Its names carry over with caution. Eleven DIDs were followed live.
+
+- **Confirmed:** the four wheel speeds `4B00` to `4B03` and the vehicle speed `4B04` (raw / 100, km/h); the parking brake `4D11`, `4D12` (2 applied, 3 released) and its lamp `4D1F`; the reference speed of the parking brake `4D1E` (raw / 100, km/h, not whole km/h).
+- **Probable:** the longitudinal acceleration `4B07`, an accelerometer that also sees the slope, with a scale checked against the speed and a zero that does not fall at the 127 of the source; the brake pressure `4B0E`, a signed value whose scale in bar comes from the source alone.
+- **Dropped:** the Zoe formula of the yaw rate `4B0C`, which gives an impossible value at standstill.
+- **Not measured:** the 140 or so other names, which rest on the source alone. The split between regenerative and friction braking and the auto hold have not been looked for.
+
+This ECU answers only part of the requests during charges, down to one in five in a DC fast charge: do not build a charging display on it.
 
 ## Second thermal ECU `98` and gateway `D4`
 
-- `98`: 82 DIDs, role not established (heat pump, battery thermal circuit). Nothing decoded beyond identification.
-- `D4`: 118 DIDs, of which 66 long responses were truncated in the scan and must be read again with flow control. No measurement expected.
+- `98`: 82 DIDs, role not established (heat pump, battery thermal circuit). No open source describes this ECU. A few answers read as plausible temperatures; nothing was followed live.
+- `D4`: 118 DIDs. It is related to the secure gateway of the Zoe, which shares 32 DID numbers with it, but the lengths often differ and no name was checked. Sixty-six of its long answers were truncated in the sweep. No measurement expected.
+
+## Truncated answers
+
+Ninety long answers were cut by the adapter during the sweep: 66 on `D4`, 20 on `DA`, 2 on `DF`, 2 on `98`. For almost all of them, the start and the end could be put back together from the raw logs; the middle is still missing. The CSV gives the announced length. What could be read holds nothing useful for trip planning: most are almost empty, and the 256-byte blocks that look random were left unread.
 
 ## 11-bit ECUs
 
-Only identification data has been read. See [02-ecus.md](02-ecus.md) and [03-11-bit-bus.md](03-11-bit-bus.md).
+Identification was read on every ECU. Two were swept, one in full and one in part, and nothing was followed live. See [02-ecus.md](02-ecus.md) and [03-11-bit-bus.md](03-11-bit-bus.md).
+
+## What the open sources are worth on this car
+
+Almost everything published on these ECUs goes back to one source, the definitions of the Zoe Ph2, which CanZE publishes and which OBDb, OVMS, WiCAN and the ABRP lists rewrite in part. An agreement between these projects counts as one witness. The pack current `9284`, absent from CanZE, is the notable exception.
+
+| ECU | DID numbers shared with the Zoe Ph2 | Same length | Verdict |
+|---|---|---|---|
+| `DB` | 322 | 97 % | same family |
+| `2D` | 160 | 93 % | same family |
+| `DC` | 67 | 91 % | same family |
+| `D4` | 32 | 56 % | related, names not checked |
+| `DA` | 163 | 52 % | another family |
+| `DF` | 135 | 43 % | another family |
+| `DD` | 49 | 39 % | another family |
+| `98` | 0 | | no source |
 
 ## Limits of these results
 
-- One car, one software level, a few days of mild winter weather, mid-range states of charge. Scales were not checked at the extremes (cold, full or empty battery, high power).
-- AC charging was observed with ignition off and DC fast charging with the car awake: some differences between the two may come from the ignition state rather than the charge type.
-- The charger was logged once, in AC only. The inverter, the brake system, `98`, `DC` and `D4` were not logged at all.
+- One car, one software level, three days of recordings in a mild winter. The logs cover mid-range states of charge; only the law of the displayed charge was checked lower, down to about 10 %. Nothing was read in hard frost, or at 7 or 11 kW in AC.
+- Four charges were followed, two AC and two DC, only two of them with the BMS read alongside. One wallbox rating was seen.
+- The state of health never moved: its scale comes from a source, not from a measurement.
+- The inverter, `DC`, `98` and `D4` were not followed live, and the brake ECU on eleven DIDs only.
+- Each DID was checked against the recordings that contain it, and a sample of the conclusions was judged again without access to them. An error contained in the recordings themselves would escape both.

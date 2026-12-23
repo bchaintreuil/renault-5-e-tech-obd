@@ -22,9 +22,9 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 
 | | |
 |---|---|
-| **24 ECUs** | 8 on the 29-bit bus, 16 on the 11-bit bus, with function, supplier, part and software references |
-| **2 761 readable identifiers, 29-bit bus only** | Every DID that answers UDS service `22` on the eight 29-bit ECUs. The 16 ECUs of the 11-bit bus are identified, but their DIDs have not been swept: no PID inventory exists for them yet |
-| **698 identified, 476 probable** | Each with its decoding, a confidence index and the evidence. 1 587 are still unknown |
+| **24 ECUs** | 8 on the 29-bit bus, 16 on the 11-bit bus, with function, supplier, part and software references. A seventeenth 11-bit address answers without naming itself |
+| **2 761 readable identifiers, 29-bit bus only** | Every DID that answers UDS service `22` on the eight 29-bit ECUs. The 16 ECUs of the 11-bit bus are identified, but no PID inventory is published for them: one was swept in full and one in part, at standstill only |
+| **800 identified, 526 probable** | Each with its decoding, a confidence index and the evidence. 1 435 are still unknown. "Identified" does not mean "measured": 491 DIDs were followed in live logs and behave as their meaning says, and the notes tell when a meaning rests on a source or a standard alone |
 | **A method** | How to find ECUs, sweep identifiers, and confirm their meaning by logging while driving and charging |
 | **Ready-to-use files** | Car Scanner sensor lists, an A Better Routeplanner configuration, a probe script for the 11-bit bus |
 
@@ -40,7 +40,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 |---|---|
 | [docs/en/01-method.md](docs/en/01-method.md) | Scope, rules, statuses and confidence index, pitfalls |
 | [docs/en/02-ecus.md](docs/en/02-ecus.md) | ECU inventory of both buses |
-| [docs/en/03-11-bit-bus.md](docs/en/03-11-bit-bus.md) | How the 11-bit ECUs were found, addresses tried |
+| [docs/en/03-11-bit-bus.md](docs/en/03-11-bit-bus.md) | How the 11-bit ECUs were found, addresses tried, ECUs not to sweep |
 | [docs/en/04-findings.md](docs/en/04-findings.md) | What is understood, ECU by ECU |
 | [docs/en/05-test-protocol.md](docs/en/05-test-protocol.md) | Standstill, charging and road tests |
 | [docs/en/06-tools.md](docs/en/06-tools.md) | Pelican, Car Scanner, scripts: formats and traps |
@@ -57,7 +57,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 
 ### Columns of `data/pids-29bit.csv`
 
-`ecu` (target address), `request_id` (CAN identifier of the request), `did`, `length_bytes` (data length of the response), `status` (`identified`, `probable`, `unknown`), `confidence` (1 to 5), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`.
+`ecu` (target address), `request_id` (CAN identifier of the request), `did`, `length_bytes` (data length of the response; for the 90 truncated responses, the length the ECU announced), `status` (`identified`, `probable`, `unknown`), `confidence` (1 to 5), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`. The notation of the decodings is explained in the [method](docs/en/01-method.md).
 
 After editing the CSV, regenerate the sheets with `python3 tools/build_sheets.py`.
 
@@ -83,6 +83,7 @@ This work stands on open projects:
 - [CanZE](https://github.com/fesch/CanZE), for the Zoe Ph2 definitions.
 - [ddt4all](https://github.com/cedricp/ddt4all), for the Renault addressing table.
 - [ABRP PID lists](https://github.com/iternio/ev-obd-pids).
+- [OVMS](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) and [WiCAN](https://github.com/meatpiHQ/wican-fw), whose Renault definitions were compared with the answers of this car.
 - Car Scanner, for its custom sensors and CSV recordings.
 
 ## Licence

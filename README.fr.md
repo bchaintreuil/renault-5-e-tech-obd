@@ -22,9 +22,9 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 
 | | |
 |---|---|
-| **24 calculateurs** | 8 sur le bus 29 bits, 16 sur le bus 11 bits, avec fonction, fournisseur, références de pièce et de logiciel |
-| **2 761 identifiants lisibles, bus 29 bits seulement** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits. Les 16 calculateurs du bus 11 bits sont identifiés, mais leurs DIDs n'ont pas été balayés : il n'existe pas encore d'inventaire de PIDs pour eux |
-| **698 identifiés, 476 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 587 sont encore inconnus |
+| **24 calculateurs** | 8 sur le bus 29 bits, 16 sur le bus 11 bits, avec fonction, fournisseur, références de pièce et de logiciel. Une dix-septième adresse 11 bits répond sans se nommer |
+| **2 761 identifiants lisibles, bus 29 bits seulement** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits. Les 16 calculateurs du bus 11 bits sont identifiés, mais aucun inventaire de PIDs n'est publié pour eux : un a été balayé en entier et un autre en partie, à l'arrêt seulement |
+| **800 identifiés, 526 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 435 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 491 DIDs ont été suivis en direct et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
 | **Une méthode** | Comment trouver les calculateurs, balayer les identifiants, et confirmer leur signification par des relevés en roulant et en charge |
 | **Des fichiers prêts à l'emploi** | Listes de capteurs Car Scanner, une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
 
@@ -40,7 +40,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 |---|---|
 | [docs/fr/01-method.md](docs/fr/01-method.md) | Périmètre, règles, statuts et indice de certitude, pièges |
 | [docs/fr/02-ecus.md](docs/fr/02-ecus.md) | Inventaire des calculateurs des deux bus |
-| [docs/fr/03-11-bit-bus.md](docs/fr/03-11-bit-bus.md) | Comment les calculateurs 11 bits ont été trouvés, adresses essayées |
+| [docs/fr/03-11-bit-bus.md](docs/fr/03-11-bit-bus.md) | Comment les calculateurs 11 bits ont été trouvés, adresses essayées, calculateurs à ne pas balayer |
 | [docs/fr/04-findings.md](docs/fr/04-findings.md) | Ce qui est compris, calculateur par calculateur |
 | [docs/fr/05-test-protocol.md](docs/fr/05-test-protocol.md) | Essais à l'arrêt, en charge et sur route |
 | [docs/fr/06-tools.md](docs/fr/06-tools.md) | Pelican, Car Scanner, scripts : formats et pièges |
@@ -57,7 +57,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 
 ### Colonnes de `data/pids-29bit.csv`
 
-`ecu` (adresse cible), `request_id` (identifiant CAN de la requête), `did`, `length_bytes` (longueur des données de la réponse), `status` (`identified`, `probable`, `unknown`), `confidence` (1 à 5), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`.
+`ecu` (adresse cible), `request_id` (identifiant CAN de la requête), `did`, `length_bytes` (longueur des données de la réponse ; pour les 90 réponses tronquées, la longueur annoncée par le calculateur), `status` (`identified`, `probable`, `unknown`), `confidence` (1 à 5), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`. La notation des décodages est expliquée dans la [méthode](docs/fr/01-method.md).
 
 Après une modification du CSV, régénérer les fiches avec `python3 tools/build_sheets.py`.
 
@@ -83,6 +83,7 @@ Ce travail s'appuie sur des projets ouverts :
 - [CanZE](https://github.com/fesch/CanZE), pour les définitions de la Zoe Ph2.
 - [ddt4all](https://github.com/cedricp/ddt4all), pour la table d'adressage Renault.
 - Les [listes de PIDs d'ABRP](https://github.com/iternio/ev-obd-pids).
+- [OVMS](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) et [WiCAN](https://github.com/meatpiHQ/wican-fw), dont les définitions Renault ont été comparées aux réponses de cette voiture.
 - Car Scanner, pour ses capteurs personnalisés et ses enregistrements CSV.
 
 ## Licence
