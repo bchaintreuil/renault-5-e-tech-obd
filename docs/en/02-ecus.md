@@ -13,7 +13,8 @@ Serial numbers and the VIN are left out on purpose: they identify the car.
 | CS | Car Scanner ECU scan (iOS) and its ELM log | Internal list of 105 addresses tried (37 in 29-bit, 68 in 11-bit), identification DIDs |
 | P29 | Pelican PID Detector, full 29-bit scan | `3E 00` on the 256 addresses `18DAxxF1`, then `21 00-FF` and `22 0000-FFFF` on every ECU that answers |
 | P11 | Pelican PID Detector, 11-bit test scan | `22 F180-F1A0` on the 13 ECUs known at the time |
-| S11 | 11-bit probe by script (ELM327), ignition on | `3E 00` on the 256 request addresses `700`-`7FF`, listening to every `7xx` response, then identification DIDs on each pair found |
+| S11 | 11-bit probe by script (ELM327), ignition on, run twice | `3E 00` (and, on the second run, `22 F1A0`) on the 256 request addresses `700`-`7FF`, listening to every `7xx` response, then identification DIDs on each pair found |
+| OPEN | CanZE ECU and field tables (Zoe Ph2), supplier press releases, public teardown summaries | Independent confirmation of a role or of a supplier |
 | DDT | Renault addressing table of ddt4all and pyren | Renault functional address, CAN identifiers, Renault acronym |
 
 ## Confidence in the function
@@ -27,16 +28,16 @@ Serial numbers and the VIN are left out on purpose: they identify the car.
 
 ## What the scans establish
 
-- The 29-bit bus carries exactly 8 diagnostic ECUs. P29 tried the 256 target addresses with source `F1`: only `2D`, `98`, `D4`, `DA`, `DB`, `DC`, `DD`, `DF` answer. CS finds the same 8.
+- The 29-bit bus carries exactly 8 diagnostic ECUs. P29 tried the 256 target addresses with source `F1`: only `2D`, `98`, `D4`, `DA`, `DB`, `DC`, `DD`, `DF` answer. CS finds the same 8. A script probe (`3E 00` then `22 F1A0`, ignition on) finds the same 8 with source `F1` and nothing at all with tester sources `F2` and `F3`.
 - The 29-bit target address is the Renault functional address of the DDT table.
-- Three ECUs answer legislated OBD-II (functional request `18DB33F1`): `DA`, `DB`, `DD`.
-- The 11-bit bus carries at least 15 ECUs: the 13 found by CS, plus `714` and `7D8` found by S11. S11 itself saw 14 of them, because the airbag ECU `752` did not answer `3E 00`. An ECU that ignores `3E 00` escapes that probe, so the list is not closed.
+- Three ECUs answer legislated OBD-II (functional request `18DB33F1`): `DA`, `DB`, `DD`. Nothing answers the 11-bit functional request `7DF`.
+- The 11-bit bus carries 16 identified ECUs: the 13 found by CS, plus `714`, `7D8` and `7AA` found by S11. A seventeenth pair, `7F1`/`7F9`, answers but is not identified. The second S11 run probed every address with `3E 00` and `22 F1A0`, so an ECU that ignores `3E 00` no longer escapes; one that answers neither, or only in another vehicle state, still would.
 - No ECU accepts service `21` (`7F 21 11` everywhere). Everything goes through UDS `22`.
 - The 13 ECUs known to CS refuse the KWP session `10 C0` and service `17`. These were not sent to the 29-bit ECUs.
 - `F1A0` is the Renault diagnostic version (VDIAG).
-- `F011` gives a network name of the form `R` + supplier + function + generation (`RBOSCHEVC3`, `RVITESPEB2`). It is the best clue to the function. `70C` follows another form.
-- `F197` exists on no 11-bit ECU.
-- The first scans (CS, P11, P29) were made with the car plugged in (AC), charge finished, at standstill; S11 with ignition on, at standstill. An ECU may be silent in one state and answer in another.
+- `F011` gives a network name of the form `R` + supplier + function + generation (`RBOSCHEVC3`, `RVITESPEB2`). It is the best clue to the function. `70C` follows another form, and `7F1` has no `F011`.
+- `F197` exists on no 11-bit ECU (`7CA` answers "conditions not correct" instead of "out of range").
+- The first scans (CS, P11, P29) were made with the car plugged in (AC), charge finished, at standstill; S11 with ignition on, at standstill. The two S11 runs did not see the same ECUs (`752` and `7AA` only on the second), which shows it: an ECU may be silent in one state and answer in another.
 
 ## 29-bit bus (request `18DAxxF1`, response `18DAF1xx`)
 
@@ -46,9 +47,9 @@ Serial numbers and the VIN are left out on purpose: they identify the car.
 | `98` | HVAC 2 | Second thermal ECU (HVAC2): heat pump or battery thermal management | `A427` (probably Denso) | `RDENSHVAC2` | 82 | 3 |
 | `D4` | S-GW4 | Secure gateway | Bosch (`B408`) | `RBOSCSGW02` | 118 | 5 |
 | `DA` | EVC-HCM-VCM | EV supervisor (HEVC), powertrain control module | Bosch | `RBOSCHEVC3` | 1 040 | 5 |
-| `DB` | LBC (HEV) | Traction battery BMS, energy control module | `e2cad` | `RE2CADBMS3` | 428 | 5 |
-| `DC` | LBC2 | Secondary BMS entity (LBC2): insulation measurement, same unit as `DB` | `E2CAD` | `RE2CADBMS3` | 93 | 4 |
-| `DD` | Supervisor-DCDC | On-board charger and DC/DC converter | `EVTECH` | `RZJEVDCDC2` | 133 | 4 |
+| `DB` | LBC (HEV) | Traction battery BMS, energy control module | E2-CAD (`e2cad`) | `RE2CADBMS3` | 428 | 5 |
+| `DC` | LBC2 | Secondary BMS entity (LBC2): insulation measurement, same unit as `DB` | E2-CAD (`E2CAD`) | `RE2CADBMS3` | 93 | 4 |
+| `DD` | Supervisor-DCDC | On-board charger and DC/DC converter | Zhejiang EV-Tech (`EVTECH`) | `RZJEVDCDC2` | 133 | 5 |
 | `DF` | INV-ME | Traction motor inverter (PEB) | Vitesco | `RVITESPEB2` | 663 | 5 |
 
 Identification read on each ECU:
@@ -70,16 +71,16 @@ Notes:
 - `98`: the car already has a cabin climate ECU on the 11-bit bus (`744`, BHTC), so this is a second thermal ECU. Hypothesis: heat pump and battery cooling circuit. Its exact role is open.
 - `D4`: the gateway separates the OBD socket from the internal networks. Reading with `22` passes without authentication. 66 of its 118 responses were truncated and must be read again.
 - `DA`: the equivalent of the Zoe's EVC, the conductor of traction, charging and energy management. First target for trip planners. The OBDb signalset had three commands for this ECU (`2003`, `20FE`, `21CC`); none answers on the 2026 car.
-- `DB`: the ECU already covered by the OBDb signalset (about 150 commands in `22 9xxx`), same family as the Zoe Ph2 LBC. The 52 kWh pack has 92 cells in series; the BMS exposes 96 voltage slots, the last four read zero. The supplier `e2cad` is not identified.
+- `DB`: the ECU already covered by the OBDb signalset (about 150 commands in `22 9xxx`), same family as the Zoe Ph2 LBC. The 52 kWh pack has 92 cells in series; the BMS exposes 96 voltage slots, the last four read zero. The supplier code `e2cad` reads E2-CAD, a French electronics engineering firm in which Ampere (Renault group) took a 40 % stake in 2024 and which has worked with Renault since the Zoe. The link with the BMS rests on the ECU's own supplier field; the press does not state it.
 - `DC`: same unit as `DB` seen under a second address, with distinct software. Close to the Zoe Ph2 LBC2, with the high-voltage insulation impedance.
-- `DD`: the OBD name says charger, the network name says DC/DC: the unit most likely combines the on-board AC charger and the high-voltage to 12 V converter.
+- `DD`: the OBD name says charger, the network name says DC/DC: the unit combines the on-board AC charger and the high-voltage to 12 V converter. A public teardown summary of the Renault 5 describes a bidirectional "OBC + DC/DC" unit made by EVTECH (Zhejiang EV-Tech), which matches the supplier field and the `ZJEV` of the network name.
 - `DF`: PEB stands for Power Electronics Box. DIDs in `70xx`, `E1xx`, `FDxx`. Not yet logged while driving.
 
 ## 11-bit bus
 
 | Request | Response | Renault addr. | Car Scanner name | Function | DDT acronym | Supplier | Network name `F011` | Confidence |
 |---|---|---|---|---|---|---|---|---|
-| `70C` | `700` | `25` | Chassis | Chassis dynamics module | IDM-CDM | `A701` | `N1PANA0540` | 2 |
+| `70C` | `700` | `25` | Chassis | Integrated dynamics module (chassis), probably of Nissan origin | IDM-CDM | `A701` | `N1PANA0540` | 3 |
 | `714` | `734` | not read | not in its list | Multimedia unit (OpenR Link) | MIU | Visteon | `RVISTEMIU2` | 5 |
 | `723` | `735` | `2B` | Intelligent brake assist | Front radar (adaptive cruise control, emergency braking) | FRRAD | Bosch | `RBOSCHFRD3` | 4 |
 | `73F` | `761` | `81` | Vehicle stability control | Pedestrian warning sounder (AVAS) | VSP | `U2F` | `RAPTIVSP02` | 5 |
@@ -89,18 +90,20 @@ Notes:
 | `745` | `765` | `26` | BCM | Body control module | UCH/BCM | Continental | `RCONTIBCM3` | 5 |
 | `74D` | `76D` | `27` | IPDM | 12 V power distribution and switching unit | USM/UPC | `D807` | `RLEARUSM01` | 5 |
 | `74E` | `76E` | `0E` | Sonar | Ultrasonic parking aid | UPA | Valeo | `RVALESONA1` | 5 |
-| `752` | `772` | `2C` | SRS/Airbags | Airbags and pretensioners | Airbag-SRS | `255414` | not read | 5 |
+| `752` | `772` | `2C` | SRS/Airbags | Airbags and pretensioners | Airbag-SRS | Veoneer (`255414`) | `RVEONAIRB2` | 5 |
 | `799` | `7B9` | `C0` | Hands free | Hands-free access and start | HFM | Continental | `RCONTIHFM4` | 5 |
+| `7AA` | `7AD` | not read | not in its list | Wireless phone charger | WCGS | Forvia (`FCE_China`) | `RFORVWCBS2` | 5 |
 | `7CA` | `7DA` | `77` | Inter-vehicle communication module | Telematics unit (IVC, eCall, connected services) | TCU/IVC | Valeo | `RVALEOIVC2` | 5 |
 | `7D8` | `7C8` | not read | not in its list | Charging PLC modem (communication with the charging station) | PLC-PLGW | LG Innotek | `RLGINCPLC2` | 5 |
 | `7DC` | `7DD` | `62` | Side magic bumper | Front driver-assistance camera | FCAM | ZF | `RZFFRCAMA2` | 5 |
+| `7F1` | `7F9` | not read | not in its list | Unidentified: answers only the VIN read | none | not read | refused | none |
 
 The Car Scanner name is wrong or misleading for `73F`, `7DC`, `723`, `742` and `7CA`.
 
 | ECU | Part `F187` | Software `F188` | Hardware `F191` | Supplier `F18A` | Software `F194` | Version `F195` | VDIAG |
 |---|---|---|---|---|---|---|---|
 | `70C` | `285T35415R` | `285T35415R` | `285J95694R` | `A701` | `CDB1411071` | `5000` | `44` |
-| `714` | `681035259R` | `253F81984R` | `285J94793R` | `VISTEON` | not read | not read | `22` |
+| `714` | `681035259R` | `253F81984R` | `285J94793R` | `VISTEON` | `SW08.05` | `SW08.05_D04_C08` | `22` |
 | `723` | `284470820R` | `285479683R` | `285J96712R` | `BOSCH` | `SW3.4` | `SW410_SW3.4_SERIES` | `60` |
 | `73F` | `285N70366R` | `285R72665R` | `285J90296R` | `U2F` | `RE60VS_ST400_P03_02` | not kept | `08` |
 | `742` | `488107381R` | `285042242R` | `285007121R` | `NSKCEPS231` | `RN_SWEET400_D_040` | `REA3A00MR024Y08A` | `21` |
@@ -111,23 +114,26 @@ The Car Scanner name is wrong or misleading for `73F`, `7DC`, `723`, `742` and `
 | `74E` | `284L04153R` | `284S99645R` | `285J94509R` | `VALEO` | `SW_04.06.01` | `UPA_SNP_SWEET400_REG_LL_021` | `09` |
 | `752` | `285557552R` | `285A41416R` | `285J94908R` | `255414` | `S3021PHP68` | `P68` | `04` |
 | `799` | `285E21393R` | `285J76316R` | `285E21161R` | `CONTINENTA` | `142A327B30` | `7B30` | `0B` |
+| `7AA` | `283429135R` | `283H55289R` | `285J96492R` | `FCE_China` | `SW8.7` | `SW8.7.0` | `09` |
 | `7CA` | `2591A3544R` | `282774091R` | `282A77851R` | `VALEO` | `SW22.04.45` | `22445.1009.02` | `34` |
-| `7D8` | `283G04733R` | `283G88389R` | `285J99194R` | `LG_Innotek` | not read | not read | `05` |
+| `7D8` | `283G04733R` | `283G88389R` | `285J99194R` | `LG_Innotek` | `283G88389R` | `SW65` | `05` |
 | `7DC` | `284625188R` | `284A69314R` | `285J90186R` | `ZF` | `MB06.02.01` | `OF000.0.0.22.06.17.7.4` | `06` |
 
 Notes:
 
-- `70C`: the DDT acronym points to the chassis, but nothing says what it drives. Its `F011` has a different form (no leading `R`, no function acronym). "PANA" might mean Panasonic: a guess.
+- `70C`: the DDT acronym points to the chassis. CanZE lists the same pair on the Zoe Ph2 as "Integrated Dynamics Control Module", with fields about brake hold, the parking brake request and a "company" setting whose default is Nissan: a chassis coordination module of Alliance origin. Whether the R5 unit answers the same DIDs has not been checked, so the CanZE names do not carry over yet. Its `F011` has a different form (no leading `R`, no function acronym). "PANA" might mean Panasonic: a guess. The supplier code `A701` is not decoded.
 - `714`: found by S11, missing from the Car Scanner list (which looked for multimedia on `747`/`767`).
-- `752`: the only known ECU that stayed silent during S11. It returned nothing to `3E 00` while it does answer `22` reads. Cause not established: service `3E` ignored, or vehicle state. To be retried with a `22 F1A0` read.
+- `752`: silent during the first S11 run, it answered both `3E 00` and `22 F1A0` during the second. It therefore does support `3E`; the first silence came from the vehicle state or from a missed frame, not established. Its `F011` reads Veoneer, airbag. The same supplier code appears on the airbag ECU of another Renault model in a public scan.
+- `7AA`: found by the second S11 run only, silent during the first. The network name reads Forvia, and "WCBS" is Renault's wording for the wireless charger base station; Forvia states that it supplies the wireless charger of the Renault 5. `FCE` most likely stands for Faurecia Clarion Electronics: an inference.
+- `7F1`: found by the second S11 run. It refuses `3E 00` (sub-function not supported) and every identification DID (out of range), and serves only `F190`. Its pair follows the request + `8` convention of legislated OBD rather than the Renault one, and no table we know lists it. What it is remains open: a minimal node hosted by another ECU, or something else. Not tested in other vehicle states.
 - `723`: "Intelligent brake assist" is the Nissan name for radar emergency braking.
 - `73F`: Car Scanner announces stability control, but ESC lives in the brake unit `2D`. The DDT table gives VSP (pedestrian sounder) for this pair.
 - `742`: `NSKCEPS` reads NSK, column EPS: a conventional power steering, not active steering.
 - `745`: the full `F18A` string mentions a 433 MHz receiver, so the BCM hosts the radio receiver (key, probably tyre pressure).
-- `7D8`: found by S11. Power-line communication modem for the charging station (CCS). It answers `7F 3E 21` (busy) to `3E 00` but serves `22` reads normally.
-- `7CA`: answers `7F 22 78` (response pending) first, hence the 125 ms timeout it needs in Pelican.
+- `7D8`: found by S11. Power-line communication modem for the charging station (CCS). It answered `7F 3E 21` (busy) to `3E 00` during the first run and positively during the second; it serves `22` reads normally.
+- `7CA`: answers `78` (response pending) first, to `22` as to `3E`, hence the 125 ms timeout it needs in Pelican.
 - `743`: the only 11-bit ECU in the OBDb signalset, with signals inherited from combustion models. The commands in service `21` are refused on the 2026 car.
 
 ## Expected and not found
 
-No ECU has been identified yet for: reversing camera, driver monitoring camera, rear corner radars, steering-wheel gear selector and stalks, electric parking brake (probably in `2D`), tyre pressure monitoring (probably in `745`). They are either integrated in a listed ECU, on an address that ignores `3E 00`, or out of reach behind the gateway.
+No ECU has been identified yet for: reversing camera, driver monitoring camera, rear corner radars, steering-wheel gear selector and stalks, electric parking brake (probably in `2D`), tyre pressure monitoring (probably in `745`). They are either integrated in a listed ECU, on an address that ignores `3E 00`, or out of reach behind the gateway. One lead was tested and closed: the DDT table addresses several body and driver-assistance ECUs (stalks, steering column, driver monitoring camera, rear-view camera, side radars) on the 29-bit bus with tester source `F2` or `F3`, whereas P29 only used source `F1`. Probing the 256 target addresses with each of these two sources returned no frame, while the same probe with `F1` returned the 8 known ECUs. Either the gateway does not relay these sources from the OBD socket, or these ECUs are not fitted: the test cannot tell which. One vehicle state only.

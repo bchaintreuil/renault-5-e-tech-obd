@@ -2,7 +2,7 @@
 
 French version: [../fr/03-11-bit-bus.md](../fr/03-11-bit-bus.md)
 
-The 29-bit bus is easy to enumerate: 256 target addresses, one response address each. The 11-bit bus is not, because the response identifier of an ECU cannot be derived from its request identifier. This page explains how the 15 known 11-bit ECUs were found, which addresses were tried, and what remains. The resulting inventory is in [02-ecus.md](02-ecus.md).
+The 29-bit bus is easy to enumerate: 256 target addresses, one response address each. The 11-bit bus is not, because the response identifier of an ECU cannot be derived from its request identifier. This page explains how the 16 identified 11-bit ECUs, and one unidentified responder, were found, which addresses were tried, and what remains. The resulting inventory is in [02-ecus.md](02-ecus.md).
 
 ## Starting point
 
@@ -30,7 +30,7 @@ Built by taking the reference tables, removing the 68 pairs Car Scanner had trie
 | `786` | `7A6` | DMS | Drive mode selector | silent |
 | `7D8` | `7C8` | PLC-PLGW | Charging PLC modem | **found** |
 | `746` | `726` | SCCM | Steering column module (stalks). Car Scanner tried `746` while listening on `783` | silent |
-| `7AA` | `7AD` | WCGS | Wireless phone charger | silent |
+| `7AA` | `7AD` | WCGS | Wireless phone charger | **found** (second run only) |
 | `714` | `734` | MIU | Multimedia unit | **found** |
 | `708` | `728` | DIU-MID | Driver display | silent |
 | `756` | `776` | Supervisor-DCDC | 11-bit alias of the charger/DCDC seen as `DD` | silent |
@@ -74,17 +74,27 @@ ATSH 701
 
 Any positive response or any refusal reveals an ECU, and the identifier of the received frame is its response address. 256 requests cover `700`-`7FF` in two to three minutes. The script in [`tools/identify_ecus_11bit/`](../../tools/identify_ecus_11bit/) does this, then reads the identification DIDs of each pair found (`F011`, `F18A`, `F187`, `F188`, `F191`, `F194`, `F195`, `F197`, `F1A0`), masking the VIN and serial numbers by default.
 
-### Result (ignition on, at standstill, not charging, one pass)
+### Result of the first run (ignition on, at standstill, not charging, one pass, `3E 00` only)
 
 - 14 pairs answered: 12 of the 13 known ones, plus `714`/`734` (multimedia unit, Visteon) and `7D8`/`7C8` (charging PLC modem, LG Innotek).
 - Every other request address from `700` to `7FF` stayed silent, which covers lots 1 to 4 in that vehicle state.
-- The airbag ECU `752`/`772` did not answer `3E 00`, although it serves `22` reads. A probe based on `3E 00` alone therefore misses some ECUs. The script now sends `3E 00` then `22 F1A0` to each address; that second pass has not been run yet.
+- The airbag ECU `752`/`772` did not answer `3E 00`, although it serves `22` reads. A probe based on `3E 00` alone therefore misses some ECUs. The script now sends `3E 00` then `22 F1A0` to each address.
 - `7D8` answers `7F 3E 21` (busy) to `3E 00`: a refusal is as good as an answer for discovery.
 - `F197` (system name) is refused by all 11-bit ECUs; `F011` is readable on all those that answered.
 
+### Result of the second run (ignition on, at standstill, one pass, `3E 00` then `22 F1A0`)
+
+- 17 pairs answered: the 14 of the first run with identical identification, plus `752`/`772`, `7AA`/`7AD` and `7F1`/`7F9`.
+- `752`/`772` (airbag) answered `3E 00` this time. Its earlier silence was therefore not a refusal of the service.
+- `7AA`/`7AD` (wireless phone charger, Forvia) had stayed silent during the first run: an ECU can be absent from one pass and present in the next. A single pass does not close the list.
+- `7F1`/`7F9` is in none of the reference tables. It refuses `3E 00` (`7F 3E 12`) and `22 F1A0` (`7F 22 31`), which is enough to reveal it, and serves only the VIN read. Not identified.
+- No address was revealed by `22 F1A0` alone: every pair found also reacted to `3E 00`, positively or with a refusal.
+- `7D8` answered `3E 00` positively this time; `7CA` answered `7F 3E 78` (response pending).
+- The 11-bit functional request `7DF` gets no answer to OBD-II mode `01`. Mode `01` is served on the 29-bit bus only.
+
 ## Limits
 
-- One vehicle state only. ECUs linked to charging (`719`, `756`, `792`) or to driving may wake up in other states: plugged in and charging, ready to drive.
+- Two runs, both with ignition on at standstill, and they did not return the same list. ECUs linked to charging (`719`, `756`, `792`) or to driving may wake up in other states: plugged in and charging, ready to drive.
 - The full `22 0000-FFFF` sweep has not been exploited on the 11-bit ECUs. A sweep exists for `70C` (complete) and `723` (partial) but has not been analysed. No 11-bit DID inventory is published here yet.
 - In Pelican's `results.ecumap`, multi-frame responses on the 11-bit bus still contain the headers of the consecutive frames mixed with the data. Reassemble from the raw log before decoding long DIDs.
 
@@ -104,5 +114,9 @@ That scan was made with the car plugged in, charge finished.
 ## Sources
 
 - ddt4all, `src/ddt4all/resources/projects.json`: https://github.com/cedricp/ddt4all
-- CanZE, `app/src/main/assets/*/_Ecus.csv`: https://github.com/fesch/CanZE
+- CanZE, `app/src/main/assets/*/_Ecus.csv` and `ZOE_Ph2/IDM_Fields.csv`: https://github.com/fesch/CanZE
 - OBDb repositories for Renault, Dacia and Nissan: https://github.com/OBDb
+- Forvia press release on the Renault 5 (wireless charger): https://forvia.com/en/press/forvias-innovative-and-eco-responsible-technologies-equip-future-renault-5-e-tech
+- MarkLines teardown summary of the Renault 5 charger and DC/DC unit (EVTECH): https://www.marklines.com/statics/teardown/ltec_pdf_231.pdf
+- L'Embarqué on Ampere and E2-CAD: https://lembarque.com/article/electronique-de-puissance-dans-lautomobile-ampere-groupe-renault-acquiert-40-de2-cad-pour-se-renforcer-dans-les-systemes-embarques
+- Public scan of another Renault model showing the same airbag supplier code: https://github.com/cedricp/ddt4all/issues/124

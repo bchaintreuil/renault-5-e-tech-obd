@@ -22,8 +22,8 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 
 | | |
 |---|---|
-| **23 ECUs** | 8 on the 29-bit bus, 15 on the 11-bit bus, with function, supplier, part and software references |
-| **2 761 readable identifiers, 29-bit bus only** | Every DID that answers UDS service `22` on the eight 29-bit ECUs. The 15 ECUs of the 11-bit bus are identified, but their DIDs have not been swept: no PID inventory exists for them yet |
+| **24 ECUs** | 8 on the 29-bit bus, 16 on the 11-bit bus, with function, supplier, part and software references |
+| **2 761 readable identifiers, 29-bit bus only** | Every DID that answers UDS service `22` on the eight 29-bit ECUs. The 16 ECUs of the 11-bit bus are identified, but their DIDs have not been swept: no PID inventory exists for them yet |
 | **698 identified, 476 probable** | Each with its decoding, a confidence index and the evidence. 1 587 are still unknown |
 | **A method** | How to find ECUs, sweep identifiers, and confirm their meaning by logging while driving and charging |
 | **Ready-to-use files** | Car Scanner sensor lists, an A Better Routeplanner configuration, a probe script for the 11-bit bus |

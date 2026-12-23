@@ -2,7 +2,7 @@
 
 English version: [../en/03-11-bit-bus.md](../en/03-11-bit-bus.md)
 
-Le bus 29 bits s'énumère facilement : 256 adresses cibles, une adresse de réponse pour chacune. Le bus 11 bits non, parce que l'identifiant de réponse d'un calculateur ne se déduit pas de son identifiant de requête. Cette page explique comment les 15 calculateurs 11 bits connus ont été trouvés, quelles adresses ont été essayées, et ce qui reste. L'inventaire qui en résulte est dans [02-ecus.md](02-ecus.md).
+Le bus 29 bits s'énumère facilement : 256 adresses cibles, une adresse de réponse pour chacune. Le bus 11 bits non, parce que l'identifiant de réponse d'un calculateur ne se déduit pas de son identifiant de requête. Cette page explique comment les 16 calculateurs 11 bits identifiés, et un répondeur non identifié, ont été trouvés, quelles adresses ont été essayées, et ce qui reste. L'inventaire qui en résulte est dans [02-ecus.md](02-ecus.md).
 
 ## Point de départ
 
@@ -30,7 +30,7 @@ Construites en prenant les tables de référence, en retirant les 68 paires que 
 | `786` | `7A6` | DMS | Sélecteur de modes de conduite | muette |
 | `7D8` | `7C8` | PLC-PLGW | Modem CPL de charge | **trouvée** |
 | `746` | `726` | SCCM | Module de colonne de direction (commodos). Car Scanner a essayé `746` en écoutant `783` | muette |
-| `7AA` | `7AD` | WCGS | Chargeur de téléphone à induction | muette |
+| `7AA` | `7AD` | WCGS | Chargeur de téléphone à induction | **trouvée** (second passage seulement) |
 | `714` | `734` | MIU | Unité multimédia | **trouvée** |
 | `708` | `728` | DIU-MID | Afficheur du conducteur | muette |
 | `756` | `776` | Supervisor-DCDC | Alias 11 bits du chargeur/DCDC vu en `DD` | muette |
@@ -74,17 +74,27 @@ ATSH 701
 
 Toute réponse positive ou tout refus révèle un calculateur, et l'identifiant de la trame reçue est son adresse de réponse. 256 requêtes couvrent `700`-`7FF` en deux à trois minutes. Le script de [`tools/identify_ecus_11bit/`](../../tools/identify_ecus_11bit/) fait cela, puis lit les DIDs d'identification de chaque paire trouvée (`F011`, `F18A`, `F187`, `F188`, `F191`, `F194`, `F195`, `F197`, `F1A0`), en masquant par défaut le VIN et les numéros de série.
 
-### Résultat (contact mis, à l'arrêt, hors charge, une passe)
+### Résultat du premier passage (contact mis, à l'arrêt, hors charge, une passe, `3E 00` seul)
 
 - 14 paires ont répondu : 12 des 13 connues, plus `714`/`734` (unité multimédia, Visteon) et `7D8`/`7C8` (modem CPL de charge, LG Innotek).
 - Toutes les autres adresses de requête de `700` à `7FF` sont restées muettes, ce qui couvre les lots 1 à 4 dans cet état du véhicule.
-- Le calculateur d'airbag `752`/`772` n'a pas répondu à `3E 00`, alors qu'il sert les lectures `22`. Un sondage fondé sur `3E 00` seul manque donc certains calculateurs. Le script envoie désormais `3E 00` puis `22 F1A0` à chaque adresse ; ce second passage n'a pas encore été fait.
+- Le calculateur d'airbag `752`/`772` n'a pas répondu à `3E 00`, alors qu'il sert les lectures `22`. Un sondage fondé sur `3E 00` seul manque donc certains calculateurs. Le script envoie désormais `3E 00` puis `22 F1A0` à chaque adresse.
 - `7D8` répond `7F 3E 21` (occupé) à `3E 00` : pour la découverte, un refus vaut une réponse.
 - `F197` (nom du système) est refusé par tous les calculateurs 11 bits ; `F011` est lisible sur tous ceux qui ont répondu.
 
+### Résultat du second passage (contact mis, à l'arrêt, une passe, `3E 00` puis `22 F1A0`)
+
+- 17 paires ont répondu : les 14 du premier passage avec une identification identique, plus `752`/`772`, `7AA`/`7AD` et `7F1`/`7F9`.
+- `752`/`772` (airbag) a répondu à `3E 00` cette fois. Son silence précédent n'était donc pas un refus du service.
+- `7AA`/`7AD` (chargeur de téléphone à induction, Forvia) était resté muet au premier passage : un calculateur peut manquer à une passe et répondre à la suivante. Une seule passe ne clôt pas la liste.
+- `7F1`/`7F9` ne figure dans aucune des tables de référence. Il refuse `3E 00` (`7F 3E 12`) et `22 F1A0` (`7F 22 31`), ce qui suffit à le révéler, et ne sert que la lecture du VIN. Non identifié.
+- Aucune adresse n'a été révélée par `22 F1A0` seul : chaque paire trouvée a aussi réagi à `3E 00`, positivement ou par un refus.
+- `7D8` a répondu positivement à `3E 00` cette fois ; `7CA` a répondu `7F 3E 78` (réponse en attente).
+- La requête fonctionnelle 11 bits `7DF` n'obtient aucune réponse au mode `01` de l'OBD-II. Le mode `01` n'est servi que sur le bus 29 bits.
+
 ## Limites
 
-- Un seul état du véhicule. Les calculateurs liés à la charge (`719`, `756`, `792`) ou à la conduite peuvent se réveiller dans d'autres états : branchée et en charge, prête à rouler.
+- Deux passages, tous deux contact mis à l'arrêt, et ils n'ont pas rendu la même liste. Les calculateurs liés à la charge (`719`, `756`, `792`) ou à la conduite peuvent se réveiller dans d'autres états : branchée et en charge, prête à rouler.
 - Le balayage complet `22 0000-FFFF` n'a pas été exploité sur les calculateurs 11 bits. Un balayage existe pour `70C` (complet) et `723` (partiel) mais n'a pas été analysé. Aucun inventaire de DIDs 11 bits n'est encore publié ici.
 - Dans le `results.ecumap` de Pelican, les réponses sur plusieurs trames du bus 11 bits contiennent encore les en-têtes des trames suivantes mêlés aux données. Réassembler à partir du journal brut avant de décoder des DIDs longs.
 
@@ -104,5 +114,9 @@ Ce scan a été fait voiture branchée, charge terminée.
 ## Sources
 
 - ddt4all, `src/ddt4all/resources/projects.json` : https://github.com/cedricp/ddt4all
-- CanZE, `app/src/main/assets/*/_Ecus.csv` : https://github.com/fesch/CanZE
+- CanZE, `app/src/main/assets/*/_Ecus.csv` et `ZOE_Ph2/IDM_Fields.csv` : https://github.com/fesch/CanZE
 - Dépôts OBDb pour Renault, Dacia et Nissan : https://github.com/OBDb
+- Communiqué de Forvia sur la Renault 5 (chargeur à induction) : https://forvia.com/en/press/forvias-innovative-and-eco-responsible-technologies-equip-future-renault-5-e-tech
+- Résumé de démontage MarkLines du chargeur et convertisseur DC/DC de la Renault 5 (EVTECH) : https://www.marklines.com/statics/teardown/ltec_pdf_231.pdf
+- L'Embarqué sur Ampere et E2-CAD : https://lembarque.com/article/electronique-de-puissance-dans-lautomobile-ampere-groupe-renault-acquiert-40-de2-cad-pour-se-renforcer-dans-les-systemes-embarques
+- Scan public d'un autre modèle Renault montrant le même code fournisseur d'airbag : https://github.com/cedricp/ddt4all/issues/124
