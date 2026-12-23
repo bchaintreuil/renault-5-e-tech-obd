@@ -13,7 +13,7 @@ Thank you for helping. This repository documents what the OBD socket of the Rena
 ## Three rules
 
 1. **Read only.** Contributions must come from read requests only (UDS `22`, `3E 00`, OBD-II modes `01` and `09`). Nothing that writes to an ECU, clears faults, drives an actuator, opens a session or bypasses security access will be accepted, neither as a result nor as a tool.
-2. **No data that identifies a car.** Never post a VIN, a serial number, a position, a registration number, an odometer reading, a charge history or a fault list, in a pull request, an issue or an attachment. Raw scan files and app recordings contain such data: do not attach them. Describe the evidence in words ("matches the Mode 01 pack voltage") and use made-up values in examples. Part numbers, software references, supplier codes and ECU network names are welcome.
+2. **No data that identifies a car.** Never post a VIN, a serial number, a position, a registration number, an odometer reading, a charge history or a fault list, in a pull request, an issue or an attachment. Raw scan files and app recordings contain such data: do not attach them. Describe the evidence in words ("matches the Mode 01 pack voltage") and use made-up values in examples. Part numbers, software references, supplier codes and ECU network names are welcome. Do not sweep the ECUs `745`, `799` and `7CA`: they may serve personal data (see [the 11-bit bus](docs/en/03-11-bit-bus.md)).
 3. **Say how you know.** A decoding without evidence is a guess, and it will be recorded as one.
 
 ## Reporting a result
@@ -30,8 +30,8 @@ Open an issue or a pull request with:
 
 ## Editing the inventory
 
-- [`data/pids-29bit.csv`](data/pids-29bit.csv) is the single source of truth for the statuses of the 29-bit DIDs (the DIDs of the 11-bit ECUs have not been swept yet and have no file). Edit the CSV, then run `python3 tools/build_sheets.py` and commit the regenerated sheets with it. Never edit the files in `docs/en/pids/` and `docs/fr/pids/` by hand.
-- Statuses and the confidence index are defined in the [method](docs/en/01-method.md). Use `identified` only when the value was checked against an independent reading or comes from a matching open source with the same response length. When in doubt, use `probable` with a low index.
+- [`data/pids-29bit.csv`](data/pids-29bit.csv) is the single source of truth for the statuses of the 29-bit DIDs (no inventory is published for the 11-bit ECUs). Edit the CSV, then run `python3 tools/build_sheets.py` and commit the regenerated sheets with it. Never edit the files in `docs/en/pids/` and `docs/fr/pids/` by hand.
+- Statuses and the confidence index are defined in the [method](docs/en/01-method.md). Use `identified` only when the value was checked against an independent reading or comes from a matching open source with the same response length. When in doubt, use `probable` with a low index. When the meaning rests on a source or a standard alone, end the notes with "source only, not measured" or "standard only, not measured".
 - A formula reflects the nature of the value: signed only for signed quantities.
 - Keep the `example` column fictitious.
 - If a result contradicts an existing entry, say so and keep the trace in the notes: wrong guesses are useful to others.

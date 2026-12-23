@@ -10,7 +10,7 @@ Car Scanner essaie une liste interne de 68 paires requête/réponse à 500 kbit/
 
 ## Tables de référence
 
-1. La table d'adressage Renault de ddt4all (`projects.json`) : 145 entrées 11 bits, les mêmes pour tous les projets, dont X1316 « Renault R5 (EV) ». Elle donne, pour chaque adresse fonctionnelle Renault, les identifiants de requête et de réponse et un sigle.
+1. La table d'adressage Renault de ddt4all (`projects.json`) : environ 140 entrées 11 bits pour le projet X1316 « Renault R5 (EV) », presque toutes communes à tous les projets Renault. Elle donne, pour chaque adresse fonctionnelle Renault, les identifiants de requête et de réponse et un sigle.
 2. Les fichiers `_Ecus.csv` de CanZE (Zoe, Zoe Ph2, Twingo 3 Ph2).
 3. Les en-têtes utilisés dans les dépôts OBDb voisins (Zoe, Mégane E-Tech, Dacia Spring, Clio, Twingo, Leaf).
 
@@ -92,16 +92,40 @@ Toute réponse positive ou tout refus révèle un calculateur, et l'identifiant 
 - `7D8` a répondu positivement à `3E 00` cette fois ; `7CA` a répondu `7F 3E 78` (réponse en attente).
 - La requête fonctionnelle 11 bits `7DF` n'obtient aucune réponse au mode `01` de l'OBD-II. Le mode `01` n'est servi que sur le bus 29 bits.
 
+## Ce qui a été lu jusqu'ici
+
+| Calculateur | Ce qui a été demandé | DIDs trouvés |
+|---|---|---|
+| `70C` | toute la plage, de `0000` à `FFFF` | 264 |
+| `723` | de `0000` à `ACB1`, environ les deux tiers de la plage | 37 |
+| `743` | quinze DIDs connus par d'autres modèles | 13 |
+| les autres calculateurs identifiés | les DIDs d'identification seulement | |
+
+- Tout a été lu à l'arrêt et rien n'a été suivi en direct : aucun nom de grandeur n'est donc contrôlé. Aucun inventaire de DIDs 11 bits n'est publié ici.
+- `70C` se décrit lui-même : dix-sept DIDs en `DFxx` contiennent un bit par DID servi, et ils annoncent à eux tous exactement les 264 DIDs que le balayage a trouvés. Beaucoup de ses réponses ressemblent à une valeur suivie d'un masque de même taille. Les noms que CanZE donne à la même paire sur la Zoe ne se transposent pas.
+- `743` : `020C` et `020D` vont avec les noms de CanZE, un intervalle d'entretien en km et en jours ; les noms des signalsets OBDb ne vont pas. `0207`, souvent appelé l'odomètre, se lit à zéro : utiliser plutôt `DA` `F4A6`. Le pourcentage du tableau de bord n'est dans aucun de ces treize DIDs.
+- Rien de ce qui a été trouvé sur ces calculateurs n'aide à la planification de trajet : aucun autre balayage n'est donc prévu.
+
+## Données privées : trois calculateurs à ne pas balayer
+
+D'après les listes publiques écrites pour la Zoe, certains calculateurs 11 bits servent des données personnelles :
+
+- le calculateur habitacle `745` et le module mains libres `799` : numéro du véhicule, identifiants des cartes d'accès et des capteurs de pneus, codes de sécurité ;
+- le boîtier télématique `7CA` : identifiants du boîtier et de sa carte SIM, numéro de téléphone, codes, position ;
+- le chargeur à induction `7AA`, dans un DID (`0106`) : identifiant du téléphone posé dessus.
+
+Rien de cela n'a été lu sur la R5, et nous déconseillons de le vérifier. Ne pas balayer `745`, `799` et `7CA`, et ne jamais partager un journal qui contient leurs réponses. Le radar `723` rend aussi des valeurs d'alignement propres à une voiture.
+
 ## Limites
 
 - Deux passages, tous deux contact mis à l'arrêt, et ils n'ont pas rendu la même liste. Les calculateurs liés à la charge (`719`, `756`, `792`) ou à la conduite peuvent se réveiller dans d'autres états : branchée et en charge, prête à rouler.
-- Le balayage complet `22 0000-FFFF` n'a pas été exploité sur les calculateurs 11 bits. Un balayage existe pour `70C` (complet) et `723` (partiel) mais n'a pas été analysé. Aucun inventaire de DIDs 11 bits n'est encore publié ici.
+- Les noms des DIDs 11 bits reposent sur des sources ouvertes et sur une seule lecture statique. Un balayage, sur une voiture, dit quels DIDs existent, pas ce qu'ils veulent dire.
 - Dans le `results.ecumap` de Pelican, les réponses sur plusieurs trames du bus 11 bits contiennent encore les en-têtes des trames suivantes mêlés aux données. Réassembler à partir du journal brut avant de décoder des DIDs longs.
 
 ## Réglages Pelican pour un balayage 11 bits
 
 - 500 kbit/s, service `22` seul (le service `21` est refusé partout).
-- Pour la découverte, une plage courte suffit : `F180` à `F1A0`. Ne lancer le balayage complet que sur les adresses qui répondent.
+- Pour la découverte, une plage courte suffit : `F180` à `F1A0`. Ne lancer un balayage complet que sur les adresses qui répondent, et jamais sur `745`, `799` ni `7CA` (voir plus haut).
 - Délai par défaut, sauf `7CA`, qui répond d'abord `7F 22 78` (réponse en attente) et a eu besoin de 125 ms.
 - `configuration.json` stocke les adresses en décimal, dans une section `generic11bit` : `selectedECUs` liste les adresses de requête, et `addressing` alterne chaque adresse de requête avec `{"receiveAddress": <réponse>, "flowControl": {}}`.
 

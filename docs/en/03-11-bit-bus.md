@@ -10,7 +10,7 @@ Car Scanner tries an internal list of 68 request/response pairs at 500 kbit/s. T
 
 ## Reference tables
 
-1. The Renault addressing table of ddt4all (`projects.json`): 145 11-bit entries, the same for every project, including X1316 "Renault R5 (EV)". It gives, for each Renault functional address, the request and response identifiers and an acronym.
+1. The Renault addressing table of ddt4all (`projects.json`): about 140 11-bit entries for project X1316 "Renault R5 (EV)", nearly all of them common to every Renault project. It gives, for each Renault functional address, the request and response identifiers and an acronym.
 2. The `_Ecus.csv` files of CanZE (Zoe, Zoe Ph2, Twingo 3 Ph2).
 3. The headers used in neighbouring OBDb repositories (Zoe, Megane E-Tech, Dacia Spring, Clio, Twingo, Leaf).
 
@@ -92,16 +92,40 @@ Any positive response or any refusal reveals an ECU, and the identifier of the r
 - `7D8` answered `3E 00` positively this time; `7CA` answered `7F 3E 78` (response pending).
 - The 11-bit functional request `7DF` gets no answer to OBD-II mode `01`. Mode `01` is served on the 29-bit bus only.
 
+## What was read so far
+
+| ECU | What was asked | DIDs found |
+|---|---|---|
+| `70C` | the full range, `0000` to `FFFF` | 264 |
+| `723` | `0000` to `ACB1`, about two thirds of the range | 37 |
+| `743` | fifteen DIDs known from other models | 13 |
+| the other identified ECUs | identification DIDs only | |
+
+- Everything was read at standstill and nothing was followed in live logs, so no name of a quantity is checked. No 11-bit DID inventory is published here.
+- `70C` describes itself: seventeen DIDs in `DFxx` hold one bit per DID served, and together they announce exactly the 264 DIDs that the sweep found. Many of its answers look like a value followed by a mask of the same size. The names that CanZE gives to the same pair on the Zoe do not carry over.
+- `743`: `020C` and `020D` fit the names of CanZE, a service interval in km and in days; the names of the OBDb signalsets do not fit. `0207`, often called the odometer, reads zero: use `DA` `F4A6` instead. The percentage of the dashboard is in none of these thirteen DIDs.
+- Nothing found on these ECUs helps trip planning, so no further sweep is planned.
+
+## Private data: three ECUs not to sweep
+
+According to the public lists written for the Zoe, some 11-bit ECUs serve personal data:
+
+- the body control module `745` and the hands-free module `799`: vehicle number, identifiers of the key cards and of the tyre sensors, security codes;
+- the telematics unit `7CA`: identifiers of the unit and of its SIM card, phone number, codes, position;
+- the wireless charger `7AA`, in one DID (`0106`): identifier of the phone placed on it.
+
+None of this was read on the R5, and we advise against checking it. Do not sweep `745`, `799` and `7CA`, and never share a log that contains their answers. The radar `723` also returns alignment values that belong to one car.
+
 ## Limits
 
 - Two runs, both with ignition on at standstill, and they did not return the same list. ECUs linked to charging (`719`, `756`, `792`) or to driving may wake up in other states: plugged in and charging, ready to drive.
-- The full `22 0000-FFFF` sweep has not been exploited on the 11-bit ECUs. A sweep exists for `70C` (complete) and `723` (partial) but has not been analysed. No 11-bit DID inventory is published here yet.
+- The names of the 11-bit DIDs rest on open sources and on one static read. A single sweep, on one car, says which DIDs exist, not what they mean.
 - In Pelican's `results.ecumap`, multi-frame responses on the 11-bit bus still contain the headers of the consecutive frames mixed with the data. Reassemble from the raw log before decoding long DIDs.
 
 ## Pelican settings for an 11-bit sweep
 
 - 500 kbit/s, service `22` only (service `21` is refused everywhere).
-- For discovery, a short range is enough: `F180` to `F1A0`. Run the full sweep only on addresses that answer.
+- For discovery, a short range is enough: `F180` to `F1A0`. Run a full sweep only on addresses that answer, and never on `745`, `799` or `7CA` (see above).
 - Default timeout, except `7CA`, which first answers `7F 22 78` (response pending) and needed 125 ms.
 - `configuration.json` stores addresses in decimal, in a `generic11bit` section: `selectedECUs` lists the request addresses, and `addressing` alternates each request address with `{"receiveAddress": <response>, "flowControl": {}}`.
 

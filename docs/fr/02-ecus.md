@@ -28,8 +28,10 @@ Les numéros de série et le VIN sont volontairement absents : ils identifient l
 
 ## Ce que les scans établissent
 
+- En tout, 25 adresses de diagnostic répondent : 8 sur le bus 29 bits et 17 sur le bus 11 bits. Cela fait 24 calculateurs identifiés et un répondeur qui ne l'est pas (`7F1`/`7F9`). `DB` et `DC` sont deux adresses d'un même boîtier.
 - Le bus 29 bits porte exactement 8 calculateurs de diagnostic. P29 a essayé les 256 adresses cibles avec la source `F1` : seuls `2D`, `98`, `D4`, `DA`, `DB`, `DC`, `DD`, `DF` répondent. CS trouve les mêmes 8. Un sondage par script (`3E 00` puis `22 F1A0`, contact mis) trouve les mêmes 8 avec la source `F1` et rien du tout avec les sources testeur `F2` et `F3`.
 - L'adresse cible 29 bits est l'adresse fonctionnelle Renault de la table DDT.
+- ddt4all donne le même plan d'adresses à trois autres voitures : l'Alpine A290 (projet X1316A), la Renault 4 (X1317) et une compacte électrique pour Nissan (X1322). Ce qui est trouvé ici peut valoir pour elles ; personne ne l'a vérifié.
 - Trois calculateurs répondent à l'OBD-II légal (requête fonctionnelle `18DB33F1`) : `DA`, `DB`, `DD`. Rien ne répond à la requête fonctionnelle 11 bits `7DF`.
 - Le bus 11 bits porte 16 calculateurs identifiés : les 13 trouvés par CS, plus `714`, `7D8` et `7AA` trouvés par S11. Une dix-septième paire, `7F1`/`7F9`, répond mais n'est pas identifiée. Le second passage de S11 a sondé chaque adresse avec `3E 00` et `22 F1A0`, donc un calculateur qui ignore `3E 00` n'échappe plus ; un calculateur qui ne répond à aucun des deux, ou seulement dans un autre état du véhicule, échapperait encore.
 - Aucun calculateur n'accepte le service `21` (`7F 21 11` partout). Tout passe par l'UDS `22`.
@@ -67,21 +69,21 @@ Identification lue sur chaque calculateur :
 
 Notes :
 
-- `2D` : le MK C2 est le système de freinage découplé de Continental (ABS, ESC et amplificateur électrique dans un seul bloc). Les DIDs se regroupent de `4Axx` à `4Dxx`. À regarder : vitesses de roue, pression de freinage, partage entre freinage régénératif et freinage par friction. Le frein de parking électrique et l'auto hold sont probablement gérés ici.
-- `98` : la voiture a déjà un calculateur de climatisation de l'habitacle sur le bus 11 bits (`744`, BHTC), c'est donc un second calculateur thermique. Hypothèse : pompe à chaleur et circuit de refroidissement de la batterie. Son rôle exact est ouvert.
-- `D4` : la passerelle sépare la prise OBD des réseaux internes. La lecture par `22` passe sans authentification. 66 de ses 118 réponses ont été tronquées et sont à relire.
-- `DA` : l'équivalent de l'EVC de la Zoe, le chef d'orchestre de la traction, de la charge et de la gestion de l'énergie. Première cible pour les planificateurs de trajet. Le signalset OBDb avait trois commandes pour ce calculateur (`2003`, `20FE`, `21CC`) ; aucune ne répond sur la voiture 2026.
+- `2D` : le MK C2 est le système de freinage découplé de Continental (ABS, ESC et amplificateur électrique dans un seul bloc). Les DIDs se regroupent de `4Axx` à `4Dxx`. Les vitesses de roue, la vitesse du véhicule et l'état du frein de parking électrique ont été confirmés par des relevés en direct. Le partage entre freinage régénératif et freinage par friction et l'auto hold n'ont pas été cherchés.
+- `98` : la voiture a déjà un calculateur de climatisation de l'habitacle sur le bus 11 bits (`744`, BHTC), c'est donc un second calculateur thermique. Hypothèse : pompe à chaleur et circuit de refroidissement de la batterie. La table DDT dit seulement « air conditioning », et aucune source ouverte ne décrit ce calculateur. Son rôle exact est ouvert.
+- `D4` : la passerelle sépare la prise OBD des réseaux internes. La lecture par `22` passe sans authentification. 66 de ses 118 réponses ont été tronquées ; leur début et leur fin sont connus, et rien n'y justifie une seconde lecture. Il est parent de la passerelle sécurisée de la Zoe, qui se trouve à l'adresse `D2`, avec d'autres longueurs.
+- `DA` : l'équivalent de l'EVC de la Zoe, le chef d'orchestre de la traction, de la charge et de la gestion de l'énergie. Il recopie beaucoup de grandeurs des autres calculateurs, ce qui en fait la source la plus large pour les planificateurs de trajet ; les valeurs de la batterie sont plus fines sur `DB`. Le signalset OBDb avait trois commandes pour ce calculateur (`2003`, `20FE`, `21CC`) ; aucune ne répond sur la voiture 2026.
 - `DB` : le calculateur déjà couvert par le signalset OBDb (environ 150 commandes en `22 9xxx`), même famille que le LBC de la Zoe Ph2. Le pack 52 kWh compte 92 cellules en série ; le BMS expose 96 emplacements de tension, les quatre derniers lisent zéro. Le code fournisseur `e2cad` se lit E2-CAD, un bureau d'études français en électronique dont Ampere (groupe Renault) a pris 40 % en 2024 et qui travaille avec Renault depuis la Zoe. Le lien avec le BMS repose sur le champ fournisseur du calculateur lui-même ; la presse ne l'énonce pas.
-- `DC` : même boîtier que `DB` vu sous une seconde adresse, avec un logiciel distinct. Proche du LBC2 de la Zoe Ph2, avec l'impédance d'isolement haute tension.
-- `DD` : le nom OBD dit chargeur, le nom réseau dit DC/DC : le boîtier réunit le chargeur AC embarqué et le convertisseur haute tension vers 12 V. Un résumé public de démontage de la Renault 5 décrit un boîtier bidirectionnel « OBC + DC/DC » fabriqué par EVTECH (Zhejiang EV-Tech), ce qui concorde avec le champ fournisseur et le `ZJEV` du nom réseau.
-- `DF` : PEB signifie Power Electronics Box. DIDs en `70xx`, `E1xx`, `FDxx`. Pas encore relevé en roulant.
+- `DC` : même boîtier que `DB` vu sous une seconde adresse, avec un logiciel distinct. Même famille que le LBC2 de la Zoe Ph2, avec l'impédance d'isolement haute tension. Non suivi en direct.
+- `DD` : le nom OBD dit chargeur, le nom réseau dit DC/DC : le boîtier réunit le chargeur AC embarqué et le convertisseur haute tension vers 12 V. Un résumé public de démontage de la Renault 5 décrit un boîtier bidirectionnel « OBC + DC/DC » fabriqué par EVTECH (Zhejiang EV-Tech), ce qui concorde avec le champ fournisseur et le `ZJEV` du nom réseau. La table DDT appelle cette adresse « Supervisor-DCDC » et en garde une autre, `DE`, pour un chargeur : rien n'y répond sur cette voiture, et `DD` porte les deux fonctions.
+- `DF` : PEB signifie Power Electronics Box. DIDs en `70xx`, `E1xx`, `FDxx`. Seule la vitesse du véhicule a été suivie en direct.
 
 ## Bus 11 bits
 
 | Requête | Réponse | Adr. Renault | Nom Car Scanner | Fonction | Sigle DDT | Fournisseur | Nom réseau `F011` | Indice |
 |---|---|---|---|---|---|---|---|---|
 | `70C` | `700` | `25` | Chassis | Module de dynamique intégrée (châssis), probablement d'origine Nissan | IDM-CDM | `A701` | `N1PANA0540` | 3 |
-| `714` | `734` | non lue | absent de sa liste | Unité multimédia (OpenR Link) | MIU | Visteon | `RVISTEMIU2` | 5 |
+| `714` | `734` | `59` | absent de sa liste | Unité multimédia (OpenR Link) | MIU | Visteon | `RVISTEMIU2` | 5 |
 | `723` | `735` | `2B` | Intelligent brake assist | Radar avant (régulateur adaptatif, freinage d'urgence) | FRRAD | Bosch | `RBOSCHFRD3` | 4 |
 | `73F` | `761` | `81` | Vehicle stability control | Bruiteur pour piétons (AVAS) | VSP | `U2F` | `RAPTIVSP02` | 5 |
 | `742` | `762` | `04` | Active steering (DAST3) | Direction assistée électrique | EPS | NSK | `RNSKEPS001` | 5 |
@@ -89,16 +91,20 @@ Notes :
 | `744` | `764` | `29` | Heater & air conditioning | Climatisation (calculateur et façade) | HVAC | BHTC | `RBHTCCLIM2` | 5 |
 | `745` | `765` | `26` | BCM | Calculateur d'habitacle | UCH/BCM | Continental | `RCONTIBCM3` | 5 |
 | `74D` | `76D` | `27` | IPDM | Boîtier de distribution et de commutation 12 V | USM/UPC | `D807` | `RLEARUSM01` | 5 |
-| `74E` | `76E` | `0E` | Sonar | Aide au stationnement à ultrasons | UPA | Valeo | `RVALESONA1` | 5 |
+| `74E` | `76E` | `0E` | Sonar | Aide au stationnement à ultrasons | Parking Sonar | Valeo | `RVALESONA1` | 5 |
 | `752` | `772` | `2C` | SRS/Airbags | Airbags et prétensionneurs | Airbag-SRS | Veoneer (`255414`) | `RVEONAIRB2` | 5 |
 | `799` | `7B9` | `C0` | Hands free | Accès et démarrage mains libres | HFM | Continental | `RCONTIHFM4` | 5 |
-| `7AA` | `7AD` | non lue | absent de sa liste | Chargeur de téléphone à induction | WCGS | Forvia (`FCE_China`) | `RFORVWCBS2` | 5 |
-| `7CA` | `7DA` | `77` | Inter-vehicle communication module | Boîtier télématique (IVC, eCall, services connectés) | TCU/IVC | Valeo | `RVALEOIVC2` | 5 |
-| `7D8` | `7C8` | non lue | absent de sa liste | Modem CPL de charge (communication avec la borne) | PLC-PLGW | LG Innotek | `RLGINCPLC2` | 5 |
+| `7AA` | `7AD` | `82` | absent de sa liste | Chargeur de téléphone à induction | WCGS | Forvia (`FCE_China`) | `RFORVWCBS2` | 5 |
+| `7CA` | `7DA` | `77` | Inter-vehicle communication module | Boîtier télématique (IVC, eCall, services connectés) | DCM | Valeo | `RVALEOIVC2` | 5 |
+| `7D8` | `7C8` | `97` | absent de sa liste | Modem CPL de charge (communication avec la borne) | PLC-PLGW | LG Innotek | `RLGINCPLC2` | 5 |
 | `7DC` | `7DD` | `62` | Side magic bumper | Caméra frontale d'aide à la conduite | FCAM | ZF | `RZFFRCAMA2` | 5 |
-| `7F1` | `7F9` | non lue | absent de sa liste | Non identifié : ne répond qu'à la lecture du VIN | aucun | non lu | refusé | aucun |
+| `7F1` | `7F9` | aucune | absent de sa liste | Non identifié : ne répond qu'à la lecture du VIN | aucun | non lu | refusé | aucun |
 
 Le nom Car Scanner est faux ou trompeur pour `73F`, `7DC`, `723`, `742` et `7CA`.
+
+La table DDT donne deux fonctions à trois de ces paires : `73F`/`761` (aide au stationnement, adresse `21`, ou bruiteur piétons, `81`), `74D`/`76D` (`27` ou `42`, deux noms du boîtier de distribution de puissance) et `7DC`/`7DD` (« Side Magic Bumper », `30`, ou caméra frontale, `62`). L'identification lue sur la voiture tranche pour la première et la troisième.
+
+Identifiants lisibles : `70C` a été balayé en entier (264 DIDs) et `723` sur les deux tiers de la plage (37 DIDs trouvés). Quinze DIDs connus par d'autres modèles ont été essayés sur `743`. Les autres calculateurs n'ont donné que leur identification. Voir [03-11-bit-bus.md](03-11-bit-bus.md).
 
 | ECU | Pièce `F187` | Logiciel `F188` | Matériel `F191` | Fournisseur `F18A` | Logiciel `F194` | Version `F195` | VDIAG |
 |---|---|---|---|---|---|---|---|
@@ -121,7 +127,7 @@ Le nom Car Scanner est faux ou trompeur pour `73F`, `7DC`, `723`, `742` et `7CA`
 
 Notes :
 
-- `70C` : le sigle DDT désigne le châssis. CanZE liste la même paire sur la Zoe Ph2 sous le nom « Integrated Dynamics Control Module », avec des champs sur le maintien du frein, la demande de frein de parking et un réglage « société » dont la valeur par défaut est Nissan : un module de coordination du châssis d'origine Alliance. On n'a pas vérifié que le boîtier de la R5 répond aux mêmes DIDs, donc les noms CanZE ne sont pas encore repris. Son `F011` a une autre forme (pas de `R` initial, pas de sigle de fonction). « PANA » pourrait vouloir dire Panasonic : une supposition. Le code fournisseur `A701` n'est pas décodé.
+- `70C` : le sigle DDT désigne le châssis. CanZE liste la même paire sur la Zoe Ph2 sous le nom « Integrated Dynamics Control Module », avec des champs sur le maintien du frein, la demande de frein de parking et un réglage « société » dont la valeur par défaut est Nissan : un module de coordination du châssis d'origine Alliance. Au balayage, le boîtier de la R5 répond à moins d'un tiers des DIDs de cette liste, dont plus d'un tiers avec une autre longueur, et plusieurs noms donnent des valeurs impossibles à l'arrêt : les noms CanZE ne se transposent pas. Son `F011` a une autre forme (pas de `R` initial, pas de sigle de fonction). « PANA » pourrait vouloir dire Panasonic : une supposition. Le code fournisseur `A701` n'est pas décodé.
 - `714` : trouvé par S11, absent de la liste de Car Scanner (qui cherchait le multimédia sur `747`/`767`).
 - `752` : muet au premier passage de S11, il a répondu à `3E 00` et à `22 F1A0` au second. Il accepte donc bien `3E` ; le premier silence venait de l'état du véhicule ou d'une trame manquée, non établi. Son `F011` se lit Veoneer, airbag. Le même code fournisseur apparaît sur le calculateur d'airbag d'un autre modèle Renault dans un scan public.
 - `7AA` : trouvé au second passage de S11 seulement, muet au premier. Le nom réseau se lit Forvia, et « WCBS » est le terme Renault pour la base de charge à induction ; Forvia déclare fournir le chargeur à induction de la Renault 5. `FCE` désigne très probablement Faurecia Clarion Electronics : une déduction.
@@ -129,11 +135,11 @@ Notes :
 - `723` : « Intelligent brake assist » est le nom Nissan du freinage d'urgence par radar.
 - `73F` : Car Scanner annonce le contrôle de stabilité, mais l'ESC vit dans le bloc de freinage `2D`. La table DDT donne VSP (bruiteur piétons) pour cette paire.
 - `742` : `NSKCEPS` se lit NSK, EPS sur colonne : une direction assistée classique, pas une direction active.
-- `745` : la chaîne `F18A` complète mentionne un récepteur 433 MHz, donc le BCM héberge le récepteur radio (clé, probablement pression des pneus).
+- `745` : la chaîne `F18A` complète mentionne un récepteur 433 MHz, donc le BCM héberge le récepteur radio de la clé. Ne pas balayer ce calculateur : voir la mise en garde sur la vie privée dans [03-11-bit-bus.md](03-11-bit-bus.md).
 - `7D8` : trouvé par S11. Modem à courants porteurs pour la borne de charge (CCS). Il a répondu `7F 3E 21` (occupé) à `3E 00` au premier passage et positivement au second ; il sert normalement les lectures `22`.
 - `7CA` : répond d'abord `78` (réponse en attente), à `22` comme à `3E`, d'où le délai de 125 ms qu'il lui faut dans Pelican.
-- `743` : le seul calculateur 11 bits du signalset OBDb, avec des signaux hérités de modèles thermiques. Les commandes en service `21` sont refusées sur la voiture 2026.
+- `743` : le seul calculateur 11 bits du signalset OBDb, avec des signaux hérités de modèles thermiques. Les commandes en service `21` sont refusées sur la voiture 2026, et `0207`, que plusieurs signalsets appellent l'odomètre, se lit à zéro ici.
 
 ## Attendus et non trouvés
 
-Aucun calculateur n'a encore été identifié pour : caméra de recul, caméra de surveillance du conducteur, radars d'angle arrière, sélecteur de marche et commodos au volant, frein de parking électrique (probablement dans `2D`), surveillance de la pression des pneus (probablement dans `745`). Ils sont soit intégrés à un calculateur listé, soit sur une adresse qui ignore `3E 00`, soit hors d'atteinte derrière la passerelle. Une piste a été testée et refermée : la table DDT adresse plusieurs calculateurs de carrosserie et d'aide à la conduite (commodos, colonne de direction, caméra de surveillance du conducteur, caméra de recul, radars latéraux) sur le bus 29 bits avec la source testeur `F2` ou `F3`, alors que P29 n'a utilisé que la source `F1`. Le sondage des 256 adresses cibles avec chacune de ces deux sources n'a rendu aucune trame, alors que le même sondage avec `F1` a rendu les 8 calculateurs connus. Soit la passerelle ne relaie pas ces sources depuis la prise OBD, soit ces calculateurs ne sont pas montés : l'essai ne permet pas de trancher. Un seul état du véhicule.
+Aucun calculateur n'a encore été identifié pour : caméra de recul, caméra de surveillance du conducteur, radars d'angle arrière, sélecteur de marche et commodos au volant. Aucun calculateur séparé n'a été trouvé pour le frein de parking électrique : son état se lit sur `2D`. Quant aux pneus, la notice décrit un avertisseur indirect, calculé à partir des vitesses de roue : il n'y a donc peut-être aucune pression à lire. Les manquants sont soit intégrés à un calculateur listé, soit sur une adresse qui ne répond à aucun des deux sondages, soit hors d'atteinte derrière la passerelle. Une piste a été testée et refermée : la table DDT adresse plusieurs calculateurs de carrosserie et d'aide à la conduite (commodos, colonne de direction, caméra de surveillance du conducteur, caméra de recul, radars latéraux) sur le bus 29 bits avec la source testeur `F2` ou `F3`, alors que P29 n'a utilisé que la source `F1`. Le sondage des 256 adresses cibles avec chacune de ces deux sources n'a rendu aucune trame, alors que le même sondage avec `F1` a rendu les 8 calculateurs connus. Soit la passerelle ne relaie pas ces sources depuis la prise OBD, soit ces calculateurs ne sont pas montés : l'essai ne permet pas de trancher. Un seul état du véhicule.

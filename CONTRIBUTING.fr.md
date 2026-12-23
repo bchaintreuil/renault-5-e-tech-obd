@@ -13,7 +13,7 @@ Merci de votre aide. Ce dépôt documente ce que la prise OBD de la Renault 5 E-
 ## Trois règles
 
 1. **Lecture seule.** Les contributions doivent venir de requêtes de lecture uniquement (UDS `22`, `3E 00`, modes OBD-II `01` et `09`). Rien de ce qui écrit dans un calculateur, efface des défauts, pilote un actionneur, ouvre une session ou contourne l'accès sécurisé ne sera accepté, ni comme résultat ni comme outil.
-2. **Aucune donnée qui identifie une voiture.** Ne publiez jamais un VIN, un numéro de série, une position, un numéro d'immatriculation, un kilométrage, un historique de charge ou une liste de défauts, que ce soit dans une pull request, une issue ou une pièce jointe. Les fichiers de scan bruts et les enregistrements des applications contiennent de telles données : ne les joignez pas. Décrivez la preuve en mots (« égale à la tension du pack du Mode 01 ») et utilisez des valeurs inventées dans les exemples. Les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs sont bienvenus.
+2. **Aucune donnée qui identifie une voiture.** Ne publiez jamais un VIN, un numéro de série, une position, un numéro d'immatriculation, un kilométrage, un historique de charge ou une liste de défauts, que ce soit dans une pull request, une issue ou une pièce jointe. Les fichiers de scan bruts et les enregistrements des applications contiennent de telles données : ne les joignez pas. Décrivez la preuve en mots (« égale à la tension du pack du Mode 01 ») et utilisez des valeurs inventées dans les exemples. Les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs sont bienvenus. Ne balayez pas les calculateurs `745`, `799` et `7CA` : ils peuvent servir des données personnelles (voir [le bus 11 bits](docs/fr/03-11-bit-bus.md)).
 3. **Dites comment vous le savez.** Un décodage sans preuve est une supposition, et il sera consigné comme tel.
 
 ## Signaler un résultat
@@ -30,8 +30,8 @@ Ouvrez une issue ou une pull request avec :
 
 ## Modifier l'inventaire
 
-- [`data/pids-29bit.csv`](data/pids-29bit.csv) est la seule source des statuts des DIDs 29 bits (les DIDs des calculateurs 11 bits n'ont pas encore été balayés et n'ont pas de fichier). Modifiez le CSV, puis lancez `python3 tools/build_sheets.py` et committez avec lui les fiches régénérées. Ne modifiez jamais à la main les fichiers de `docs/en/pids/` et `docs/fr/pids/`.
-- Les statuts et l'indice de certitude sont définis dans la [méthode](docs/fr/01-method.md). N'utilisez `identified` que si la valeur a été vérifiée face à une lecture indépendante ou vient d'une source ouverte concordante avec la même longueur de réponse. Dans le doute, utilisez `probable` avec un indice bas.
+- [`data/pids-29bit.csv`](data/pids-29bit.csv) est la seule source des statuts des DIDs 29 bits (aucun inventaire n'est publié pour les calculateurs 11 bits). Modifiez le CSV, puis lancez `python3 tools/build_sheets.py` et committez avec lui les fiches régénérées. Ne modifiez jamais à la main les fichiers de `docs/en/pids/` et `docs/fr/pids/`.
+- Les statuts et l'indice de certitude sont définis dans la [méthode](docs/fr/01-method.md). N'utilisez `identified` que si la valeur a été vérifiée face à une lecture indépendante ou vient d'une source ouverte concordante avec la même longueur de réponse. Dans le doute, utilisez `probable` avec un indice bas. Quand le sens repose sur une source ou une norme seule, terminez les remarques par « source seule, non mesuré » ou « norme seule, non mesuré ».
 - Une formule reflète la nature de la valeur : signé seulement pour les grandeurs signées.
 - Gardez la colonne `example` fictive.
 - Si un résultat contredit une entrée existante, dites-le et gardez-en la trace dans les notes : les suppositions fausses sont utiles aux autres.
