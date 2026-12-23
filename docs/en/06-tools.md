@@ -16,9 +16,9 @@ Everything was done with a phone, a Bluetooth OBD adapter and a few scripts. No 
 
 - Sweeps a service over a DID range on the ECUs it discovers, or on the ones you select. The complete 29-bit sweep (discovery, services `21` and `22` from `0000` to `FFFF`, eight ECUs) took about seven hours.
 - Export: a `.pidinvestigation` file, a zip that contains `configuration.json`, `metadata.json` (list of sweeps), `results.ecumap` (the digest) and `db.sqlite` (the raw log).
-- **Count from `db.sqlite`, not from `results.ecumap`.** The digest omits DIDs whose long response was truncated. In the raw log, table `ZCOMMANDRESPONSE` has one line per exchange; sort by `ZTIMESTAMP`, not by primary key.
+- **Count from `db.sqlite`, not from `results.ecumap`.** The digest omits DIDs whose long response was truncated. The ECU sends the rest of such a response all the same: its last frames are logged under the following request, so that only the middle is lost. `tools/analysis/pelican_dids.py --tails` joins the two ends. In the raw log, table `ZCOMMANDRESPONSE` has one line per exchange; sort by `ZTIMESTAMP`, not by primary key.
 - Parsing traps: the logged command carries a trailing digit that is the expected frame count (`22F1901`), and a response may start with `7F 22 78` (response pending) before the real answer. Multi-frame responses must be reassembled (ISO-TP).
-- **Privacy: table `ZSESSION` contains the VIN**, and several DIDs return serial numbers or other numbers that belong to one car. Besides the VIN (`F190`, `F802`) and the serial number (`F18C`), the BMS returns identification numbers of the battery (`DB` `901B`, `901C`, `901D`), the traceability of its board (`9282` on `DB` and `DC`) and a vehicle identifier (`DB` `925E`); the thermal ECU returns a record that embeds the VIN (`98` `FE08`, and `FE0A` next to it is treated the same way); the brake ECU has a record that the definitions published for the Zoe name as the traceability of a sensor (`2D` `4B3A`); and on most of the ECUs swept, some of `FD00` to `FD04` return 256 bytes that look random (keys, signatures or certificates?), which the tools mask by default. Never publish a raw investigation file.
+- **Privacy: table `ZSESSION` and the file `metadata.json` contain the VIN**, and several DIDs return serial numbers or other numbers that belong to one car. Besides the VIN (`F190`, `F802`) and the serial number (`F18C`), the BMS returns identification numbers of the battery (`DB` `901B`, `901C`, `901D`), the traceability of its board (`9282` on `DB` and `DC`) and a vehicle identifier (`DB` `925E`); the thermal ECU returns a record that embeds the VIN (`98` `FE08`, and `FE0A` next to it is treated the same way); the brake ECU has a record that the definitions published for the Zoe name as the traceability of a sensor (`2D` `4B3A`); the gateway keeps mileages of the car (`D4` `0112` and `F1F0`); and on most of the ECUs swept, some of `FD00` to `FD04` return 256 bytes that look random (keys, signatures or certificates?), which the tools mask by default. Never publish a raw investigation file.
 - Scan sessions export in the same schema (`sessions.scanlogs/db.sqlite`).
 - Observed polling: commands under a debug filter for the vehicle's model year are read in bursts every 30 s whatever their requested frequency.
 
@@ -61,10 +61,14 @@ Behaviour observed:
 - 29-bit headers work. All imported sensors are read, not only those visible on screen, at 14 to 22 reads per second.
 - The base profile of the vehicle keeps being read alongside unless it is disabled; it took most of each cycle.
 - Priorities: only the values offered by the editor's menu were used (1/1, 1/4, 1/10, 1/25, 1/50, 1/100).
-- The recording is a CSV with one line per read; the time column is in seconds since local midnight.
-- Recordings may include latitude and longitude. Strip them before sharing.
+- The recording is a CSV with one line per read; the time column is in seconds since local midnight. The clock runs ahead of the true time by an amount fixed within a log, from zero to about a minute.
+- A line holds the result of the sensor formula, not the response: only the bytes named in the formula are known.
+- In our files, the answer to a sensor of the base profile also appears under every custom sensor that has the same command, whatever its header. A custom sensor `010D` sent to one ECU may therefore show the answer of another one. Sensors of service `22` are not concerned.
+- PID `9A` is answered by two ECUs, `DA` and `DB`; the values the app keeps look like those of the BMS.
+- `OBD Module Voltage` is measured by the adapter at the socket. It is not an answer of the car.
+- Recordings may include latitude and longitude, sometimes in lines written long after the last OBD reading. Strip them before sharing.
 
-Two lists are provided in [`data/carscanner/`](../../data/carscanner/): `r5-da-raw.csp` (the 1 034 supervisor DIDs that are safe to read, plus three brake references) and `r5-dd-raw.csp` (131 charger DIDs). Both return raw unsigned values and exclude the VIN (`F190`, `F802`) and the serial number (`F18C`). Sensor names are `ECUDA <DID>` and `ECUDD <DID>`. Note that `DD` `F010` returns part of a serial number: do not publish its value.
+Two lists are provided in [`data/carscanner/`](../../data/carscanner/): `r5-da-raw.csp` (the 1 028 supervisor DIDs that are safe to read, plus three brake references) and `r5-dd-raw.csp` (127 charger DIDs). Both return raw unsigned values. They leave out the VIN (`F190`, `F802`), the serial number (`F18C`), the programming fingerprint (`F010`, which holds part of a serial number on the charger) and the opaque blocks `FD00` to `FD04`. Sensor names are `ECUDA <DID>` and `ECUDD <DID>`.
 
 ## 11-bit identification scripts
 
@@ -81,6 +85,10 @@ Notes from writing them:
 - An adapter that is already connected to another app does not advertise: close the other apps first.
 - In the Pythonista release we used, `cb.write_characteristic_value` fails (a known issue fixed only in the beta), so the iPhone version talks to CoreBluetooth directly through `objc_util`, with the `cb` module kept as a fallback.
 - Only the iPhone version has run against the real car. The desktop version was tested in simulation only.
+
+## Analysis scripts
+
+[`tools/analysis/`](../../tools/analysis/) holds the scripts behind the cross-analysis: they index Car Scanner recordings and Pelican logs, try the layouts of open sources on the answers, compare ECUs with each other and grade what is known of each DID. They only read files already recorded, mask private answers, refuse to write inside the repository and run on made-up data with `--self-test`. Their [README](../../tools/analysis/README.md) says what each one does and what it taught us.
 
 ## Sheet generator
 
@@ -101,4 +109,6 @@ Notes from writing them:
 - CanZE: https://github.com/fesch/CanZE
 - ddt4all: https://github.com/cedricp/ddt4all
 - ABRP PID lists: https://github.com/iternio/ev-obd-pids
+- OVMS, module for the Zoe Ph2: https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3
+- WiCAN vehicle profiles: https://github.com/meatpiHQ/wican-fw
 - ISO 14229 (UDS), ISO 15765-2 (ISO-TP), SAE J1979 (OBD-II)

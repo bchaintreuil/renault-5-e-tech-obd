@@ -72,21 +72,22 @@ Notes :
 - **`soe` en Wh.** La documentation de l'API dit kWh, mais avec une équation en kWh l'application affiche zéro. Rester en Wh.
 - **Les bornes** viennent des caractéristiques publiées du pack (92 cellules NMC en série, moteur de 110 kW, charge DC de 100 kW), avec des marges. Ce ne sont pas des seuils du constructeur.
 - **Signe.** `SIGNED` n'est utilisé que pour le courant. La tension et l'odomètre sont non signés.
-- **`soc`** utilise l'état de charge utilisateur (`9002`), proche du tableau de bord, pas le SOC réel (`9001`), qui lit quelques points de plus.
-- **`odometer`** est lu sur le superviseur. `DB` `925F` (brut / 100) donne la même valeur et sert de repli. Ne pas utiliser `DB` `91CF` : c'est le kilométrage du pack, en retard sur l'odomètre d'un écart constant.
+- **`soc`** utilise la charge utilisateur (`9002`), pas la charge réelle (`9001`). Ce n'est pas non plus le pourcentage du tableau de bord : la voiture garde une marge de sûreté des deux côtés, environ 3 points en bas et 2 en haut, si bien que le tableau de bord affiche un peu moins près du vide et un peu plus près du plein. ABRP demande de préférence le chiffre du tableau de bord. Aucun DID ne le donne, mais il se calcule : affichée = (utilisateur - 2,9) / 0,95, contrôlé jusqu'à 10 % affichés environ (voir [04-findings.md](04-findings.md)). Une équation bâtie sur cette loi n'a pas encore été essayée dans l'application.
+- **`odometer`** est lu sur le superviseur. `DB` `925F` (brut / 100) donne la même valeur et sert de repli. Ne pas utiliser `DB` `91CF` : c'est le kilométrage gardé en mémoire par la batterie, réécrit par paliers et donc en retard sur l'odomètre d'un écart qui varie.
 - **`vehicle_reported_speed` plutôt que `speed` :** c'est la clé que les listes Renault d'ABRP utilisent pour la vitesse lue sur la prise. `speed` est alimentée par le GPS du téléphone.
 
 ### État de chaque clé
 
 | Clé | DID | État |
 |---|---|---|
-| `soe`, `soh`, `batt_temp`, `batt_temp_min`, `batt_temp_max` | `DB` `91C8`, `9003`, `9012` à `9014` | Répondent sur la voiture 2026, valeurs cohérentes avec l'affichage et avec d'autres applications |
-| `voltage` | `DB` `9006` | Cohérente avec la tension du pack du Mode 01 et avec le superviseur |
-| `current` | `DB` `9284` | Signe confirmé en roulant ; en charge AC et DC il est confirmé indirectement par le courant du Mode 01 |
-| `soc` | `DB` `9002` | Cohérent avec l'état de charge affiché |
-| `odometer` | `DA` `F4A6` | Confirmé sur trois trajets |
-| `vehicle_reported_speed` | `DA` `F40D` | Confirmée face à la vitesse du calculateur de frein, résolution de 1 km/h ; comparaison au compteur du tableau de bord encore à faire |
-| `ext_temp` | `DA` `F446` | Plausible ; pas encore comparée au tableau de bord au même moment |
+| `soe`, `batt_temp`, `batt_temp_min`, `batt_temp_max` | `DB` `91C8`, `9012` à `9014` | Confirmées : l'énergie suit ce que la batterie échange, les températures égalent la moyenne et les extrêmes des douze sondes |
+| `soh` | `DB` `9003` | N'a jamais changé dans nos relevés : son échelle repose donc sur les sources ouvertes |
+| `voltage` | `DB` `9006` | Confirmée : égale à la somme des tensions des 92 cellules. `9005` donne la même tension en deux octets |
+| `current` | `DB` `9284` | Signe et échelle confirmés par les compteurs d'énergie, en roulant et dans les deux types de charge |
+| `soc` | `DB` `9002` | Confirmée comme charge utilisateur, que le superviseur et le Mode 01 recopient ; le pourcentage affiché s'en déduit par le calcul |
+| `odometer` | `DA` `F4A6` | Confirmé : même valeur que `DB` `925F`, et le tableau de bord en montre la partie entière |
+| `vehicle_reported_speed` | `DA` `F40D` | Confirmée comme partie entière de la vitesse du calculateur de frein, donc un demi-km/h trop bas en moyenne. `DA` `01F0` donne la même vitesse à 0,01 km/h près pour le même temps de requête |
+| `ext_temp` | `DA` `F446` | Confirmée : égale au tableau de bord à un degré près |
 
 ## Comportement de l'application
 
@@ -107,23 +108,28 @@ Déduit, non vérifié :
 
 | Clé | Candidat | Avis |
 |---|---|---|
-| `is_charging` | `DA` `3050`, équation `A` | Probable : 1 tant que le courant de charge circule sur deux charges DC et deux charges AC, 0 câble branché en attente d'un départ programmé. Pas `304B`, déjà à 1 en attente. Utile mais pas nécessaire, l'application détecte déjà la charge |
-| `is_dcfc` | `DA` `305A`, bit 1 | Hypothèse : une seule charge rapide observée |
-| `is_parked` | `DA` `0296` (frein de parking) | La voiture n'a pas de position P : le frein de parking n'est qu'une approximation de « garé ». À n'utiliser que comme contournement explicite |
-| `kwh_charged` | `DB` `9243` | Énergie chargée cumulée, recoupée avec le compteur du superviseur `DA` `3061`. Ce qui est compté exactement (énergie prise voiture branchée hors session ?) reste ouvert |
+| `is_charging` | `DA` `3050`, équation `A` ; à défaut `DA` `3185` (1 ou 2) | Confirmé : 1 pendant deux charges DC et deux charges AC, 0 câble branché en attente d'un départ programmé. Il reste à 1 quand la batterie a atteint sa limite et que la prise est encore branchée : ABRP pourrait donc croire que la charge continue. Pas `304B` ni `3048`, qui commencent avant la charge, ni `DD` `5015`, aveugle à la charge DC. Utile mais pas nécessaire, l'application détecte déjà la charge |
+| `is_dcfc` | `DA` `3088`, équation `A` ; à défaut `305A` égal à 2 | Confirmé sur deux charges rapides : `3088` ne vaut 1 que pendant la charge rapide active, `305A` vaut 2 du branchement au débranchement |
+| `is_parked` | `DA` `0296` (frein de parking) | La voiture n'a pas de position P : le frein de parking n'est qu'une approximation de « garé », et vaut 0 à un arrêt court, pied sur le frein. À n'utiliser que comme contournement explicite |
+| `kwh_charged` | `DB` `9243` | Énergie chargée cumulée, recoupée avec le compteur du superviseur `DA` `3061` : elle compte l'énergie qui entre dans la batterie pendant une charge. Ce qu'ABRP attend n'est pas documenté, un total ou l'énergie de la session : laissée vide |
 | `power`, `speed`, `capacity` | aucun | Calculées ou fournies par ABRP |
 | `soc_bms`, `soc_factor` | aucun | Présentes dans l'éditeur, dans aucune liste officielle ; rôle inconnu |
 
-## Sources comparées sur route
+## Sources comparées dans les relevés
 
-La configuration ci-dessus est antérieure à un relevé sur route qui a comparé chaque grandeur sur le superviseur, sur le calculateur qui la produit et en Mode 01 ([04-findings.md](04-findings.md)). Elle n'a pas encore été révisée. En bref : vitesse, tension du pack, état de charge, kilométrage et température batterie se lisent de la même façon sur le superviseur que sur le BMS, donc le BMS n'est nécessaire que pour le courant, l'énergie et l'état de santé ; `01F0` donne la vitesse à 0,01 km/h là où `F40D` donne des km/h entiers. Un relevé de charge rapide et un relevé de charge alternative ont ensuite tranché les candidats ci-dessous pour `is_charging` (`3050` vaut 1 tant que le courant circule et 0 en attente d'un départ programmé), `is_dcfc` (`305A` vaut 2 du branchement au débranchement) et `kwh_charged` (`9243` compte l'énergie qui entre dans la batterie).
+Chaque grandeur a ensuite été comparée sur le superviseur, sur le calculateur qui la produit et en Mode 01, sur la précision, la fiabilité et la rapidité (mesures dans [04-findings.md](04-findings.md)). Les choix de la configuration ci-dessus tiennent, avec une exception : pour la vitesse, `01F0` avec l'équation `0.01*INT16(A:B)` vaut mieux que `F40D`. La configuration n'a pas été modifiée, parce que la nouvelle ligne n'a pas été essayée dans l'application.
+
+- **Courant, énergie, état de santé, températures de la batterie :** le BMS est la seule source fine. `F49A` sur le superviseur et le PID `9A` du Mode 01 donnent un courant renouvelé une fois par seconde et en retard d'à peu près autant : un repli, pas un équivalent.
+- **Charge, tension du pack, odomètre :** plusieurs lectures donnent la même valeur. La plus proche de sa source est la plus fine, pour le même temps de requête.
+- **Le Mode 01** n'est jamais le meilleur choix : valeurs tronquées, plus de retard, et 150 à 300 ms par requête quand il alterne avec le service `22`.
+- **Coût :** environ 45 ms par lecture et autant à chaque changement de calculateur. La liste ci-dessus demande un changement par boucle dans chaque sens, et devrait prendre bien moins d'une seconde : une estimation tirée des relevés Car Scanner, pas une mesure dans ABRP.
 
 ## Reste à vérifier
 
-1. `vehicle_reported_speed` face au compteur à vitesse stabilisée.
-2. `ext_temp` face au tableau de bord, à deux moments d'une journée.
-3. Une charge complète : tension du pack à 100 %, compteurs de charge avant et après.
-4. Le comportement de l'application pendant une charge rapide DC.
+1. Dans l'application, la vitesse lue sur `01F0` et le pourcentage affiché calculé à partir de `9002`.
+2. La loi du pourcentage affiché sous 10 % environ.
+3. Un relevé de charge complète : la borne de tension de la configuration doit laisser de la place au-dessus de la tension d'un pack plein.
+4. Le rôle de `soc_bms`, `soc_factor` et `kwh_charged` dans l'application.
 
 ## Sources
 

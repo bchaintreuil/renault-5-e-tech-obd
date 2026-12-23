@@ -34,7 +34,21 @@ A short log of what was done and in which order. It shows how the understanding 
 - Session review: several guesses made from the static scan are contradicted and withdrawn.
 - 11-bit probe by script with every response listened to: fourteen ECUs, two of them new (multimedia unit, charging PLC modem). The airbag ECU does not answer `3E 00`.
 - Audit of all documents before publication; this repository is created from the audited material, with every reading from the car removed.
+
+## 20 December 2026: test sessions
+
 - Tooling check of Car Scanner (read time, read order, priorities), then a standstill state test on the supervisor DIDs that had never moved, and a quick on-screen confirmation: 27 more DIDs proposed, three earlier readings corrected.
 - Road log of the quantities readable in several places: the supervisor copies of speed, pack voltage, state of charge, odometer and battery temperature equal the source ECU, and only the pack current is better read on the BMS.
 - DC fast charge log: charge states split into current flowing, session and connector; supervisor power and current confirmed against the BMS; nine states first tied to AC charging turn out to follow the supervisor sleep state.
 - AC charge log with a scheduled start: the waiting state separates "current flowing" from "charge requested"; one reading made after the fast charge is corrected, and the supervisor integer state of charge turns out not to be the displayed value.
+- Second run of the 11-bit probe, with two requests per address: three more pairs answer, the airbag ECU, the wireless phone charger and `7F1`, which is still not identified.
+
+## 21 to 23 December 2026: cross-analysis
+
+- All the logs, the static sweep and the open sources read together by script (see [`tools/analysis/`](../../tools/analysis/)): each DID against every log that holds it, each quantity against its other readings.
+- Open sources: the definitions published for the Zoe Ph2 are the origin of nearly all the names found elsewhere. The names of quantities and states were tried one by one on the supervisor, and none was confirmed.
+- Clocks: the clock of the app runs ahead by an amount fixed within each log, up to about a minute. The delays reported earlier between announcements and logs came mostly from it.
+- Displayed percentage: found in no DID, but computed from the user state of charge by a simple law.
+- Published readings found wrong: `DA` `3048` is not the power received, `0259` and `30BA` are temperatures and not a 12 V voltage, `30A4` is not the state of the locks, `DD` `3005` counts in steps of 0.05 A. The full list is in [04-findings.md](04-findings.md).
+- Independent review: a sample of the conclusions is judged again without sight of them, and a few more are corrected.
+- Inventory rewritten from the result: 800 DIDs identified, 526 probable, 1 435 unknown, with the nature of the evidence in the notes.

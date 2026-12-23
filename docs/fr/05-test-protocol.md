@@ -78,7 +78,7 @@ La méthode réellement utilisée.
 - Les capteurs sont nommés `ECU` + adresse + DID (`ECUDA F449`) pour pouvoir filtrer l'affichage sur un calculateur. Désactiver le profil de base de l'application, sinon ses quelque 150 capteurs sont lus à chaque cycle.
 - Cadence : la priorité 1/N de l'éditeur est le champ `SkipCycles` = N - 1. Repères à chaque cycle, valeurs de 2 et 4 octets 1/4, octets seuls 1/10, tables 1/50, identification 1/100.
 - Un premier tour complet d'environ 1 000 DIDs prend un peu plus d'une minute ; les repères reviennent ensuite toutes les 2 à 3 s.
-- Mesuré plus tard : environ 45 ms par lecture sur un même calculateur, et 50 à 85 ms de plus quand la lecture suivante va à un autre calculateur. Les capteurs sont lus dans l'ordre du fichier d'import, et tous les capteurs filtrés sont lus, quelle que soit la partie de la liste affichée.
+- Mesuré plus tard : environ 45 ms par lecture, environ 60 ms sur le calculateur de frein, et environ 45 ms de plus quand la lecture suivante va à un autre calculateur. Les capteurs sont lus dans l'ordre du fichier d'import, et tous les capteurs filtrés sont lus, quelle que soit la partie de la liste affichée.
 - Tous les capteurs d'une même priorité sont lus dans le même cycle, et les capteurs lus à chaque cycle attendent pendant ce temps. Répartir un groupe lent sur plusieurs priorités (1/10, 1/15, 1/25) pour raccourcir ces salves.
 - Une commande n'est envoyée qu'une fois par cycle même quand plusieurs capteurs l'utilisent : répéter un capteur repère dans la liste ne le fait pas lire plus souvent. Les formules peuvent utiliser des octets au-delà du quatrième.
 - L'enregistrement s'exporte en CSV, une ligne par lecture (`SECONDS`, `PID`, `VALUE`, `UNITS`), l'heure en secondes depuis minuit, heure locale. Arrêter l'enregistrement avant de quitter l'application.
@@ -91,12 +91,12 @@ Un jeu court de signaux déjà compris, lus vite, pour ancrer tout le reste :
 | ECU | DID | Grandeur | Décodage |
 |---|---|---|---|
 | `DA` | `F449` | Pédale d'accélérateur | brut / 2,55, % |
-| `DA` | `F40D` | Vitesse | brut, km/h |
-| `DB` | `9284` | Courant de la batterie | -(brut signé) / 1000, A |
+| `DA` | `F40D` ; `01F0` | Vitesse | brut, km/h entiers ; brut / 100, km/h |
+| `DB` | `9284` | Courant de la batterie, positif en décharge | -(brut signé) / 1000, A |
 | `DB` | `9005` | Tension de la batterie | brut / 10, V |
 | `2D` | `4B04` | Vitesse du véhicule | brut / 100, km/h |
-| `2D` | `4B07` | Accélération longitudinale | (brut - 127) x 0,1, m/s² |
-| `2D` | `4B0E` | Pression de freinage | brut, bar |
+| `2D` | `4B07` | Accélération longitudinale ; voit aussi la pente | (brut - 127) x 0,1, m/s², zéro à contrôler à l'arrêt sur sol plat |
+| `2D` | `4B0E` | Pression de freinage | brut signé, bar d'après la source |
 
 Le courant multiplié par la tension donne la puissance électrique, repère principal pour trouver le couple, le régime et la puissance du moteur. Les PIDs normalisés du Mode 01 lus en parallèle (vitesse, pédale, état de charge, tension et courant du pack) sont eux aussi des repères indépendants.
 
@@ -140,7 +140,7 @@ Ne changer qu'une chose entre deux états. Attendre 30 s après chaque changemen
 
 ### A3. Consommateurs (prête à rouler, N), un à la fois, deux minutes chacun
 
-Chauffage au maximum ; climatisation au plus froid ; réglage Eco de la climatisation ; dégivrage arrière puis avant ; feux de croisement, feux de route, feux de détresse ; sièges et volant chauffants. Les repères sont la sortie du DC/DC (`DD` `3005`) et le courant de la batterie.
+Chauffage au maximum ; climatisation au plus froid ; réglage Eco de la climatisation ; dégivrage arrière puis avant ; feux de croisement, feux de route, feux de détresse ; sièges et volant chauffants. Les repères sont la sortie du DC/DC (`DD` `3005`, courant, et `3013`, puissance) et le courant de la batterie.
 
 ### A4. Charge AC
 
@@ -218,12 +218,13 @@ Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 10. **Relevé sur route des grandeurs en double.** Environ 400 capteurs sur un roulage libre d'une vingtaine de kilomètres : les grandeurs lues à plusieurs endroits à chaque cycle, les autres doublons un cycle sur quatre, les DIDs variables du superviseur plus rarement. Niveaux de régénération, modes de conduite et régulateur annoncés à la voix.
 11. **Relevé de charge rapide.** Le superviseur en entier, les DIDs d'énergie du BMS et le chargeur, depuis un court trajet d'approche avec navigation vers la borne jusqu'après le débranchement. Relevés de charge pris en photos de l'écran de la borne. La voiture a été éteinte avant le branchement ; la prise a continué de répondre alors que le superviseur se déclarait en veille.
 12. **Relevé de charge alternative à départ programmé.** Même liste sur un boîtier de charge mobile monophasé : trappe ouverte, câble branché pendant que le programmateur retenait la charge, charge forcée, limite de charge baissée puis remontée, câble débranché en charge, rebranché en attente, débranché. Relevés du boîtier pris en captures de son application.
+13. **Analyse croisée.** Tous les relevés, le balayage statique et les sources ouvertes relus ensemble par script (voir [`tools/analysis/`](../../tools/analysis/)) : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures, les horloges des relevés remises à l'heure. Un échantillon des conclusions a ensuite été rejugé sans les connaître. Plusieurs lectures publiées ont été retirées : elles sont listées dans [04-findings.md](04-findings.md).
 
 Enseignements :
 
 - Le passage d'élimination vaut la peine d'être fait en premier, mais il écarte des DIDs qui ne changent qu'avec un réglage non touché ce jour-là. Le niveau de régénération et l'auto hold ont été recherchés dans la liste complète, et ne sont pas sur le superviseur.
 - Des DIDs d'état lus seulement toutes les 30 s ne servent à rien pour des actions annoncées : les lire à chaque cycle.
-- Les annonces vocales précédaient l'horloge de l'enregistrement de 15 à 40 s, différemment sur chaque relevé. Recaler chaque relevé sur un évènement mesuré.
+- Les annonces vocales semblaient précéder le relevé de 15 à 40 s, différemment à chaque fois. La cause principale a été trouvée plus tard : l'horloge de l'application avance sur l'heure vraie, d'un écart fixe dans un relevé. Recaler chaque relevé sur un évènement mesuré.
 - Sur environ 800 DIDs constants sur un trajet, environ 760 n'ont réagi à aucune des trente actions. L'essai élimine bien plus qu'il ne trouve, et c'est son intérêt.
 - Un tour de liste d'une demi-minute date une action à une demi-minute près, et un appui de 5 s sur le frein utilisé comme marqueur est manqué la plupart du temps. Tenir le marqueur plus longtemps qu'un tour de liste, ou garder une liste assez courte pour tourner en quelques secondes.
 - Des actions faites à moins d'un tour de liste d'écart ne se distinguent plus après coup.
@@ -232,6 +233,7 @@ Enseignements :
 - Mettre les lectures à comparer dans le groupe lu à chaque cycle, l'une à côté de l'autre : deux lectures prises à 50 ms d'écart se comparent en transitoire, deux lectures prises à plusieurs secondes d'écart seulement sur les tronçons stables.
 - Avec 14 capteurs lus à chaque cycle et environ 390 plus lents, la période du groupe rapide était de 2 s en médiane et de plusieurs secondes dès qu'un groupe lent passait. Cela suffit pour classer des sources et mesurer un retard au quart de seconde, pas pour intégrer une énergie avec précision.
 - Vérifier que le profil intégré de l'application est désactivé : sa douzaine de requêtes Mode 01 était encore lue à chaque cycle et coûtait près d'une seconde à chaque fois.
+- Ne jamais découper un relevé par une heure écrite à la main : l'application peut écrire des lignes GPS longtemps après la dernière lecture OBD.
 - Vérifier l'horloge du relevé avant de dater quoi que ce soit : la colonne de temps du relevé de l'application avançait d'environ une minute sur l'horloge des annonces et des photos. Un évènement visible des deux côtés (ici l'énergie affichée par la borne face au compteur du BMS) donne le décalage. Le décalage n'est pas constant : un relevé ultérieur du même jour était à l'heure à dix secondes près.
 - Un état d'attente départage les états de charge : câble branché avec le programmateur qui retient la charge, certains états « en charge » sont déjà levés et d'autres non.
 - La pédale de frein ne peut pas servir de marqueur quand le superviseur est en veille : son DID lit alors « enfoncée » sans appui.

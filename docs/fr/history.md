@@ -34,7 +34,21 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - Bilan de la séance : plusieurs suppositions tirées du scan statique sont contredites et retirées.
 - Sondage 11 bits par script en écoutant toutes les réponses : quatorze calculateurs, dont deux nouveaux (unité multimédia, modem CPL de charge). Le calculateur d'airbag ne répond pas à `3E 00`.
 - Audit de tous les documents avant publication ; ce dépôt est créé à partir du matériau audité, toutes les lectures faites sur la voiture étant retirées.
+
+## 20 décembre 2026 : séances d'essais
+
 - Contrôle de l'outillage Car Scanner (durée de lecture, ordre de lecture, priorités), puis essai d'états à l'arrêt sur les DIDs du superviseur qui n'avaient jamais bougé, et confirmation rapide à l'écran : 27 DIDs proposés en plus, trois lectures antérieures corrigées.
 - Relevé sur route des grandeurs lisibles à plusieurs endroits : les copies du superviseur pour la vitesse, la tension du pack, l'état de charge, le kilométrage et la température batterie égalent le calculateur source, et seul le courant du pack se lit mieux sur le BMS.
 - Relevé de charge rapide : états de charge séparés en courant qui circule, session et connecteur ; puissance et courant du superviseur confirmés face au BMS ; neuf états d'abord rattachés à la charge alternative suivent en réalité la veille du superviseur.
 - Relevé de charge alternative à départ programmé : l'état d'attente sépare « le courant circule » de « charge demandée » ; une lecture faite après la charge rapide est corrigée, et l'état de charge entier du superviseur se révèle ne pas être la valeur affichée.
+- Second passage du sondage 11 bits, avec deux requêtes par adresse : trois paires de plus répondent, le calculateur d'airbag, le chargeur de téléphone à induction et `7F1`, qui n'est toujours pas identifié.
+
+## 21 au 23 décembre 2026 : analyse croisée
+
+- Tous les relevés, le balayage statique et les sources ouvertes relus ensemble par script (voir [`tools/analysis/`](../../tools/analysis/)) : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures.
+- Sources ouvertes : les définitions publiées pour la Zoe Ph2 sont à l'origine de presque tous les noms trouvés ailleurs. Les noms de grandeurs et d'états ont été essayés un par un sur le superviseur, et aucun n'a été confirmé.
+- Horloges : l'horloge de l'application avance d'un écart fixe dans chaque relevé, jusqu'à une minute environ. Les délais signalés plus tôt entre les annonces et les relevés venaient surtout de là.
+- Pourcentage affiché : trouvé dans aucun DID, mais calculé à partir de la charge utilisateur par une loi simple.
+- Lectures publiées reconnues fausses : `DA` `3048` n'est pas la puissance reçue, `0259` et `30BA` sont des températures et non une tension 12 V, `30A4` n'est pas l'état des serrures, `DD` `3005` compte par pas de 0,05 A. La liste complète est dans [04-findings.md](04-findings.md).
+- Relecture indépendante : un échantillon des conclusions est rejugé sans les connaître, et quelques autres sont corrigées.
+- Inventaire réécrit à partir du résultat : 800 DIDs identifiés, 526 probables, 1 435 inconnus, avec la nature de la preuve dans les remarques.

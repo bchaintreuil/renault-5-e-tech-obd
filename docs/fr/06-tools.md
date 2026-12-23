@@ -16,9 +16,9 @@ Tout a été fait avec un téléphone, un adaptateur OBD Bluetooth et quelques s
 
 - Balaie un service sur une plage de DIDs, sur les calculateurs qu'il découvre ou sur ceux qu'on sélectionne. Le balayage 29 bits complet (découverte, services `21` et `22` de `0000` à `FFFF`, huit calculateurs) a pris environ sept heures.
 - Export : un fichier `.pidinvestigation`, un zip qui contient `configuration.json`, `metadata.json` (liste des balayages), `results.ecumap` (le condensé) et `db.sqlite` (le journal brut).
-- **Compter à partir de `db.sqlite`, pas de `results.ecumap`.** Le condensé omet les DIDs dont la réponse longue a été tronquée. Dans le journal brut, la table `ZCOMMANDRESPONSE` a une ligne par échange ; trier par `ZTIMESTAMP`, pas par clé primaire.
+- **Compter à partir de `db.sqlite`, pas de `results.ecumap`.** Le condensé omet les DIDs dont la réponse longue a été tronquée. Le calculateur envoie quand même la suite d'une telle réponse : ses dernières trames sont journalisées sous la requête suivante, si bien que seul le milieu est perdu. `tools/analysis/pelican_dids.py --tails` réunit les deux bouts. Dans le journal brut, la table `ZCOMMANDRESPONSE` a une ligne par échange ; trier par `ZTIMESTAMP`, pas par clé primaire.
 - Pièges de lecture : la commande journalisée porte un chiffre final qui est le nombre de trames attendu (`22F1901`), et une réponse peut commencer par `7F 22 78` (réponse en attente) avant la vraie réponse. Les réponses sur plusieurs trames sont à réassembler (ISO-TP).
-- **Vie privée : la table `ZSESSION` contient le VIN**, et plusieurs DIDs renvoient des numéros de série ou d'autres numéros propres à une voiture. Outre le VIN (`F190`, `F802`) et le numéro de série (`F18C`), le BMS renvoie des numéros d'identification de la batterie (`DB` `901B`, `901C`, `901D`), la traçabilité de sa carte (`9282` sur `DB` et `DC`) et un identifiant du véhicule (`DB` `925E`) ; le calculateur thermique renvoie un enregistrement qui contient le VIN (`98` `FE08`, et `FE0A`, à côté, est traité de la même façon) ; le calculateur de frein a un enregistrement que les définitions publiées pour la Zoe nomment traçabilité d'un capteur (`2D` `4B3A`) ; et sur la plupart des calculateurs balayés, certains des DIDs `FD00` à `FD04` renvoient 256 octets d'allure aléatoire (clés, signatures ou certificats ?), que les outils masquent par défaut. Ne jamais publier un fichier d'investigation brut.
+- **Vie privée : la table `ZSESSION` et le fichier `metadata.json` contiennent le VIN**, et plusieurs DIDs renvoient des numéros de série ou d'autres numéros propres à une voiture. Outre le VIN (`F190`, `F802`) et le numéro de série (`F18C`), le BMS renvoie des numéros d'identification de la batterie (`DB` `901B`, `901C`, `901D`), la traçabilité de sa carte (`9282` sur `DB` et `DC`) et un identifiant du véhicule (`DB` `925E`) ; le calculateur thermique renvoie un enregistrement qui contient le VIN (`98` `FE08`, et `FE0A`, à côté, est traité de la même façon) ; le calculateur de frein a un enregistrement que les définitions publiées pour la Zoe nomment traçabilité d'un capteur (`2D` `4B3A`) ; la passerelle garde des kilométrages de la voiture (`D4` `0112` et `F1F0`) ; et sur la plupart des calculateurs balayés, certains des DIDs `FD00` à `FD04` renvoient 256 octets d'allure aléatoire (clés, signatures ou certificats ?), que les outils masquent par défaut. Ne jamais publier un fichier d'investigation brut.
 - Les sessions de scan s'exportent dans le même schéma (`sessions.scanlogs/db.sqlite`).
 - Cadence observée : les commandes placées sous un filtre de débogage pour l'année-modèle du véhicule sont lues par salves toutes les 30 s, quelle que soit la fréquence demandée.
 
@@ -61,10 +61,14 @@ Comportement observé :
 - Les en-têtes 29 bits fonctionnent. Tous les capteurs importés sont lus, pas seulement ceux visibles à l'écran, à 14 à 22 lectures par seconde.
 - Le profil de base du véhicule continue d'être lu en parallèle tant qu'il n'est pas désactivé ; il prenait l'essentiel de chaque cycle.
 - Priorités : seules les valeurs proposées par le menu de l'éditeur ont été utilisées (1/1, 1/4, 1/10, 1/25, 1/50, 1/100).
-- L'enregistrement est un CSV avec une ligne par lecture ; la colonne de temps est en secondes depuis minuit, heure locale.
-- Les enregistrements peuvent inclure la latitude et la longitude. Les retirer avant de partager.
+- L'enregistrement est un CSV avec une ligne par lecture ; la colonne de temps est en secondes depuis minuit, heure locale. L'horloge avance sur l'heure vraie d'un écart fixe dans un relevé, de zéro à une minute environ.
+- Une ligne contient le résultat de la formule du capteur, pas la réponse : seuls les octets nommés dans la formule sont connus.
+- Dans nos fichiers, la réponse à un capteur du profil de base apparaît aussi sous tous les capteurs personnalisés qui ont la même commande, quel que soit leur en-tête. Un capteur personnalisé `010D` envoyé à un calculateur peut donc montrer la réponse d'un autre. Les capteurs du service `22` ne sont pas concernés.
+- Deux calculateurs répondent au PID `9A`, `DA` et `DB` ; les valeurs que l'application garde ressemblent à celles du BMS.
+- `OBD Module Voltage` est mesuré par l'adaptateur à la prise. Ce n'est pas une réponse de la voiture.
+- Les enregistrements peuvent inclure la latitude et la longitude, parfois dans des lignes écrites longtemps après la dernière lecture OBD. Les retirer avant de partager.
 
-Deux listes sont fournies dans [`data/carscanner/`](../../data/carscanner/) : `r5-da-raw.csp` (les 1 034 DIDs du superviseur qui peuvent être lus sans risque, plus trois repères du frein) et `r5-dd-raw.csp` (131 DIDs du chargeur). Toutes deux renvoient des valeurs brutes non signées et excluent le VIN (`F190`, `F802`) et le numéro de série (`F18C`). Les capteurs s'appellent `ECUDA <DID>` et `ECUDD <DID>`. Attention, `DD` `F010` renvoie une partie d'un numéro de série : ne pas publier sa valeur.
+Deux listes sont fournies dans [`data/carscanner/`](../../data/carscanner/) : `r5-da-raw.csp` (les 1 028 DIDs du superviseur qui peuvent être lus sans risque, plus trois repères du frein) et `r5-dd-raw.csp` (127 DIDs du chargeur). Toutes deux renvoient des valeurs brutes non signées. Elles laissent de côté le VIN (`F190`, `F802`), le numéro de série (`F18C`), l'empreinte de programmation (`F010`, qui contient une partie d'un numéro de série sur le chargeur) et les blocs opaques `FD00` à `FD04`. Les capteurs s'appellent `ECUDA <DID>` et `ECUDD <DID>`.
 
 ## Scripts d'identification 11 bits
 
@@ -81,6 +85,10 @@ Notes d'écriture :
 - Un adaptateur déjà connecté à une autre application ne s'annonce plus : fermer d'abord les autres applications.
 - Dans la version de Pythonista que nous avons utilisée, `cb.write_characteristic_value` échoue (problème connu, corrigé seulement dans la bêta), donc la version iPhone parle directement à CoreBluetooth par `objc_util`, le module `cb` étant gardé en secours.
 - Seule la version iPhone a tourné sur la vraie voiture. La version pour ordinateur n'a été testée qu'en simulation.
+
+## Scripts d'analyse
+
+[`tools/analysis/`](../../tools/analysis/) contient les scripts de l'analyse croisée : ils indexent les relevés Car Scanner et les journaux Pelican, essaient les définitions des sources ouvertes sur les réponses, comparent les calculateurs entre eux et notent ce que l'on sait de chaque DID. Ils ne lisent que des fichiers déjà enregistrés, masquent les réponses privées, refusent d'écrire dans le dépôt et tournent sur des données inventées avec `--self-test`. Leur [README](../../tools/analysis/README.fr.md) dit ce que fait chacun et ce qu'il nous a appris.
 
 ## Générateur de fiches
 
@@ -101,4 +109,6 @@ Notes d'écriture :
 - CanZE : https://github.com/fesch/CanZE
 - ddt4all : https://github.com/cedricp/ddt4all
 - Listes de PIDs d'ABRP : https://github.com/iternio/ev-obd-pids
+- OVMS, module de la Zoe Ph2 : https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3
+- Profils de véhicules WiCAN : https://github.com/meatpiHQ/wican-fw
 - ISO 14229 (UDS), ISO 15765-2 (ISO-TP), SAE J1979 (OBD-II)

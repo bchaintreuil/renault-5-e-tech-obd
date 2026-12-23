@@ -7,42 +7,50 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 ## Calculateurs
 
 1. Quels calculateurs répondent dans d'autres états du véhicule (contact coupé, prête à rouler, charge AC, charge DC) ? La découverte a été faite voiture branchée, charge terminée (29 bits et Car Scanner), et contact mis (sondage 11 bits).
-2. Pourquoi le calculateur d'airbag `752` ignore-t-il `3E 00` ? Un sondage avec `22 F1A0` devrait l'attraper, ainsi que tout autre calculateur au même comportement.
-3. `F194` et `F195` des deux calculateurs trouvés en dernier (`714`, `7D8`) n'ont pas été lus.
+2. Pourquoi le calculateur d'airbag `752` et le chargeur à induction `7AA` sont-ils restés muets à un sondage et ont-ils répondu au suivant ? Un calculateur qui ne se réveille que dans certains états aurait échappé aux deux.
+3. Qu'est `7F1`, qui ne sert que la lecture du VIN et ne figure dans aucune table connue ?
 4. Qu'est exactement `98` ? Pompe à chaleur, circuit thermique de la batterie, ou les deux. Un relevé avec chauffage, puis avec préconditionnement de la batterie, devrait le dire.
-5. Que pilote `70C`, et quel est son fournisseur (`A701`, nom réseau `N1PANA0540`) ?
-6. Quels fournisseurs se cachent derrière `e2cad` (BMS), `A427`, `D807`, `U2F`, `255414`, `B408` ?
-7. Où sont la caméra de recul, la caméra de surveillance du conducteur, les radars arrière, le sélecteur de marche et les commodos, la surveillance de la pression des pneus ?
-8. Les autres finitions et la batterie de 40 kWh exposent-elles les mêmes calculateurs, DIDs et références de logiciel ?
+5. Que pilote `70C`, et quel est son fournisseur (`A701`, nom réseau `N1PANA0540`) ? Les noms publiés pour la Zoe ne se transposent pas.
+6. Quels fournisseurs se cachent derrière `A427` (`98`), `D807` (`74D`) et `U2F` (`73F`) ? Les noms réseau font penser à Denso, Lear et Aptiv.
+7. Où sont la caméra de recul, la caméra de surveillance du conducteur, les radars arrière, le sélecteur de marche et les commodos ?
+8. Les autres finitions, la batterie de 40 kWh et les voitures qui partagent le même plan d'adresses (Alpine A290, Renault 4) exposent-elles les mêmes calculateurs, DIDs et références de logiciel ?
 
 ## Lecture
 
-9. Relire les 90 réponses longues tronquées dans le balayage (`D4` 66, `DA` 20, `DF` 2, `98` 2), avec contrôle de flux.
-10. Exploiter un balayage `22` complet des calculateurs 11 bits. Rien n'est publié pour eux au-delà de l'identification.
-11. Un calculateur accepte-t-il plusieurs DIDs dans une seule requête `22` ? Cela multiplierait le débit des relevés.
-12. Pourquoi Pelican ne charge-t-il pas un signalset forké (voir [06-tools.md](06-tools.md)) ?
+9. Un calculateur accepte-t-il plusieurs DIDs dans une seule requête `22` ? Cela multiplierait le débit des relevés.
+10. Le combiné d'instruments `743` n'a été interrogé que sur quinze DIDs. Un balayage pourrait chercher le pourcentage affiché ou l'autonomie annoncée. Ne pas balayer `745`, `799` et `7CA` (voir [03-11-bit-bus.md](03-11-bit-bus.md)).
+11. Pourquoi Pelican ne charge-t-il pas un signalset forké (voir [06-tools.md](06-tools.md)) ?
 
-## Décodage
+## Conduite
 
-13. **Niveau de régénération, auto hold, One Pedal, mode de conduite :** non trouvés sur le superviseur, à l'arrêt avec une action à la fois comme sur route. Chercher sur le calculateur de frein `2D` (204 DIDs) et du côté 11 bits.
-14. **Onduleur `DF`** (663 DIDs, jamais relevé en direct) : régime moteur, couple, courants de phase, températures. Vérifier l'hypothèse des flottants sur la plage `E1xx`.
-15. **Calculateur de frein `2D` :** vitesses de roue, freinage régénératif ou par friction, états du frein de parking, échelle de la vitesse de lacet.
-16. **Chargeur `DD` en charge rapide DC**, et sur une borne triphasée.
-17. **Superviseur contact coupé et hors charge :** fait à l'arrêt pour les DIDs constants sur un trajet, sans atteindre la veille du superviseur. Neuf états suivent cette veille pendant une charge ; il manque un relevé voiture en veille et hors charge. Reste à faire pour les DIDs qui varient sur un trajet.
-18. Historique des charges du superviseur, `3063` à `3070` : plusieurs champs ne sont pas décodés.
-19. Les températures supposées de `DA` et `DD` (brut - 40, ou brut / 10 - 40) : cinq sur `DA` égalent les températures batterie du BMS ; confirmer les autres face à un changement de température connu.
-20. Chauffage : cinq DIDs du superviseur changent avec le conditionnement d'air sans distinguer le froid du chaud. Préconditionnement de l'habitacle, V2L : rien d'observé à ce jour. Préconditionnement de la batterie avant une charge rapide : aucun état du superviseur ne change au lancement de la navigation vers une borne, alors que le liquide de la batterie se réchauffe ensuite plus vite que sur un trajet ordinaire.
+12. **Niveau de régénération, auto hold, One Pedal :** non trouvés sur le superviseur, à l'arrêt avec une action à la fois comme sur route. Les autres calculateurs n'ont presque pas été lus pendant ces essais : chercher sur le calculateur de frein `2D` et du côté 11 bits.
+13. **Onduleur `DF`** (663 DIDs, seule la vitesse suivie en direct) : courants de phase, températures, couple, régime moteur. Les meilleurs candidats pour un premier relevé sont dans [04-findings.md](04-findings.md). Vérifier l'hypothèse des flottants sur la plage `E1xx`.
+14. **Calculateur de frein `2D` :** partage entre freinage régénératif et freinage par friction, échelle de la vitesse de lacet, zéro de l'accélération longitudinale `4B07`, échelle de la pression de freinage `4B0E`.
+15. **Courant du pack sur le superviseur :** `DA` `03DB` a été contrôlé à l'arrêt et en charge. Son retard et son échelle en forte décharge ne sont pas connus. Si les deux sont bons, une liste pour un seul calculateur pourrait donner la puissance en roulant.
+16. **Valeurs qui changent de palier avec la vitesse** (`DA` `10D4`, `E111`, `E14D`, `E150`) : à quoi servent-elles ? Les comparer aux ventilateurs, au compresseur et au son pour piétons pendant une accélération douce de 0 à 40 km/h.
+17. Huit DIDs du superviseur changent sans raison trouvée : `015E`, `0174`, `01C8`, `0293`, `03DD`, `1243`, `30B0`, `E107`. Cinq font de même sur le chargeur : `0147`, `3031`, `5007`, `5026`, `5037`.
+
+## Charge
+
+18. **Rôle de `DA` `3048` :** puissance prévue, puissance permise, ou autre chose ? Le lire avec `F4B3`, `DB` `9018` et le courant du pack au début et à la fin d'une charge alternative.
+19. **Charge alternative à 7 ou 11 kW, et sur une borne d'un autre calibre :** les relevés ne couvrent que la charge monophasée de faible puissance. Le signal pilote (`DA` `E187`, `3055`, `DD` `5032`) et les mesures du chargeur gardent-ils le même décodage, et où sont les trois phases ?
+20. **Limite de décharge du V2L :** `DA` `3186` et `314A` égalent tous deux le réglage de la voiture étudiée. Changer le réglage et voir lequel suit.
+21. **Préconditionnement de la batterie :** vu une fois, en route vers une borne rapide choisie dans la navigation de la voiture. `DA` `3073` est peut-être le chauffage du liquide. Qu'est-ce qui le déclenche, et à quelle distance et quelle température ?
+22. **Fin d'une charge :** les codes de `DA` `308D` reposent sur quelques cas connus.
+23. **Températures de l'électronique de puissance** (`DD` `3022`, `3036`, recopiées dans `DA` `0259`) : l'échelle est établie, pas l'emplacement de la sonde.
+24. Chauffage : l'échelle de la puissance du compresseur `DA` `31B3` n'a été contrôlée qu'à puissance modérée, et l'énergie du chauffage de l'habitacle `31D5` est une supposition.
 
 ## Batterie
 
-21. Tension du pack à 100 %, pour fixer la tension maximale par cellule. Quel DID porte l'état de charge affiché ? Sur huit relevés le tableau de bord est jusqu'à un point sous l'état de charge utilisateur du BMS à faible charge et jusqu'à un point au-dessus à forte charge, et il ne correspond ni à l'état de charge utilisateur ni à l'état de charge réel arrondis.
-22. Que comptent réellement `9243` (énergie chargée), `9210` et `9215` (compteurs de charges) ? Sur une charge rapide, `9243` monte d'environ 98 % de l'énergie comptée par la borne et le compteur de charges partielles `9215` d'une unité. Même question pour `9245` et `9247`, qui comptent plus sur un trajet que tension fois courant.
-23. Origine de l'écart constant entre le kilométrage du pack `91CF` et l'odomètre.
-24. Courant `9284` à forte puissance et en charge rapide DC, face à une référence.
-25. `9013`, `9014` : sont-ils vraiment le minimum et le maximum des 12 sondes ?
-26. Trier les DIDs de `DC` qui ne font que doubler `DB`.
+25. La loi du pourcentage affiché sous 10 % environ (voir [04-findings.md](04-findings.md)).
+26. La fin d'une charge complète : tension du pack, et ce que fait la batterie après que le tableau de bord a affiché 100 % (remplissage, équilibrage des cellules, ou les deux).
+27. Que compte `DB` `9215` ? La source en fait un compteur de charges partielles, mais il bouge plus souvent que le compteur de charges du superviseur. Le lire avant et après chaque branchement.
+28. Qu'est-ce qui fait réécrire à la batterie le kilométrage gardé dans `DB` `91CF` ?
+29. La tension 12 V du BMS, `DB` `9011` : le diviseur 1 024 vient de la source. Un multimètre trancherait.
+30. L'état de santé `DB` `9003` n'a jamais bougé. Son échelle demande une voiture dont la batterie a vieilli.
+31. `DC` n'a jamais été suivi en direct : impédance d'isolement, et DIDs qui ne font que doubler `DB`.
 
 ## Publication
 
-27. Proposer les signaux confirmés au dépôt OBDb de ce modèle (filtres d'année-modèle pour les commandes qui ne répondent pas en 2026, formules corrigées pour `9005` et `9006`, numéro de cellule manquant dans `9256`).
-28. Proposer la liste ABRP ([07-abrp.md](07-abrp.md)) au dépôt de PIDs d'ABRP.
+32. Proposer les signaux confirmés au dépôt OBDb de ce modèle (filtres d'année-modèle pour les commandes qui ne répondent pas en 2026, formules corrigées pour `9005` et `9006`, numéro de cellule manquant dans `9256`).
+33. La liste de [07-abrp.md](07-abrp.md) a été proposée au dépôt de PIDs d'ABRP. Essayer la ligne de vitesse plus fine et le pourcentage affiché dans l'application, puis les ajouter à cette proposition.
