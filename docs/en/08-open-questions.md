@@ -20,7 +20,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 9. Does any ECU accept several DIDs in one `22` request? It would multiply the logging throughput.
 10. The instrument cluster `743` was asked for fifteen DIDs only. A sweep could look for the displayed percentage or the announced range. Do not sweep `745`, `799` and `7CA` (see [03-11-bit-bus.md](03-11-bit-bus.md)).
 11. Why did Pelican load our second fork of the signalset and not the first one (see [06-tools.md](06-tools.md))? The name of the fork is one candidate among others.
-12. **Answers longer than four bytes:** our Car Scanner lists keep only the first bytes, four in nearly every case. For 193 supervisor DIDs and 48 charger DIDs, the bytes after them are known from the static scan alone, and nobody has seen whether they move. Formulas that name the last bytes, or a probe that keeps whole answers, would tell.
+12. **Answers longer than four bytes:** the Car Scanner lists used for our logs keep only the first bytes, four in nearly every case. For 193 supervisor DIDs and 48 charger DIDs, the bytes after them are known from the static scan alone, and nobody has seen whether they move. Formulas that name the last bytes, or a probe that keeps whole answers, would tell.
 
 ## Driving
 
@@ -44,7 +44,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 ## Battery
 
-27. The law of the displayed percentage below about 10 % (see [04-findings.md](04-findings.md)).
+27. The law of the displayed percentage below about 10 % and close to full, and on another car: does it depend on the health of the battery, its temperature or the software (see [04-findings.md](04-findings.md))?
 28. The end of a full charge: pack voltage, and what the battery does after the dashboard shows 100 % (filling, balancing of the cells, or both).
 29. What does `DB` `9215` count? The source calls it a counter of partial charges, but it moves more often than the charge counter of the supervisor. Read it before and after each plug-in.
 30. What makes the battery rewrite the mileage kept in `DB` `91CF`?
@@ -56,3 +56,4 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 34. Propose the confirmed signals to the OBDb repository for this model (model-year filters for commands that do not answer in 2026, corrected formulas for `9005` and `9006`, missing cell number in `9256`).
 35. An earlier version of the list of [07-abrp.md](07-abrp.md) has been proposed to ABRP's PID repository. Bring that proposal up to date with the present list (`soc_bms`, whose role is unknown, can stay out), and say in it what has not been checked in the app yet (see "Still to check" on that page).
+36. Try the sensor files of [09-car-scanner.md](09-car-scanner.md) in Car Scanner: do they import, do the bit masks and the bytes beyond the tenth work, which codes stand for the other units (kW, kWh, W, Hz, mV, mΩ, h, hPa...), which code does each ABRP role have, and what does the app send for it?

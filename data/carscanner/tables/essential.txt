@@ -1,0 +1,98 @@
+# ecu did[/part] | French short name | English short name | min | max | cycles skipped (0 = read at every cycle)
+DB 9002|Charge util.|User SOC|0|100|3
+DB 9001|Charge réelle|Real SOC|0|100|9
+DB 9003|Santé SOH|SOH|0|100|99
+DB 9005|Tension|Voltage|250|420|0
+DB 9284|Courant|Current|-400|400|0
+DA F49A/3|Puissance|Power|-110|130|0
+DB 91C8|Énergie dispo|Energy left|0|55|9
+DA 0324|Énergie à 100 %|Energy at 100 %|0|60|99
+DB 91C6|R charge|R charging|0|400|24
+DB 91C7|R décharge|R discharging|0|400|24
+DB 9012|T° moyenne|Avg temp|-30|60|9
+DB 9013|T° mini|Min temp|-30|60|9
+DB 9014|T° maxi|Max temp|-30|60|9
+DB 91CD|T° liquide|Coolant temp|-30|60|9
+DC 9015|Isolement|Insulation|0|5000|49
+DB 9007|Cellule haute|Highest cell|2.5|4.5|3
+DB 9009|Cellule basse|Lowest cell|2.5|4.5|3
+DB 9009/spread|Écart cellules|Cell spread|0|100|3
+DB 9008|N° cell. haute|Highest cell no.|1|92|3
+DB 900A|N° cell. basse|Lowest cell no.|1|92|3
+DB 9242|N° sonde froide|Coldest sensor|1|12|24
+DB 9243|Chargée total|Charged total|0|100000|24
+DB 9245|Déchargée total|Discharged tot.|0|100000|24
+DB 9247|Récupérée total|Regen total|0|100000|24
+DB 9210|Charges compl.|Full charges|0|1000|99
+DA 01F0|Vitesse|Speed|0|160|0
+DA 0394|Vitesse affichée|Displayed speed|0|160|3
+DA 020D|Sélecteur|Selector|0|5|3
+DA 01C2|Alimentation|Power state|0|2|3
+DA 0338|Régulateur|Cruise ctrl|0|8|9
+DA 031E|Ceinture|Seat belt|0|2|9
+DA 034C|Porte cond.|Driver door|0|1|9
+DA 02D2|Détresse|Hazards|0|1|9
+DA F4A6|Odomètre|Odometer|0|500000|49
+DA 02A3|Couple|Torque|-250|250|0
+DA 3066|Couple demandé|Torque request|-250|250|0
+DA 01DE|Limite couple|Torque limit|0|300|3
+DA 30DC|Régime|Motor speed|-5000|15000|0
+DA 30B1|Puiss. méca.|Mech. power|-110|130|0
+DA 30AF|Limite traction|Traction limit|0|130|3
+DA 0323|Limite régén.|Regen limit|0|130|3
+DA 01F5|Accélérateur|Accelerator|0|100|0
+DA 0299|Réponse moteur|Drive response|0|2|9
+DA 3050|Charge active|Charging|0|1|3
+DA 305A|Type de prise|Plug type|0|2|3
+DA 30A2|Avancement|Progress|0|6|3
+DA 502E|Limite charge|Charge limit|0|100|49
+DA 3186|Limite V2L|V2L limit|0|100|49
+DA 502C|Puiss. borne|Station power|0|110|3
+DA 3048|Puiss. permise|Allowed power|0|130|3
+DB 9018|Puiss. max batt.|Max chg power|0|130|3
+DA F4B3|Puiss. reçue|Received power|0|110|3
+DA 305F|Chargée partiel|Partial kWh in|0|2000|24
+DA E187|Pilote|Pilot duty|0|100|9
+DA 5023|Courant DC|DC current|0|350|3
+DA 5028|Limite DC|DC limit|0|350|9
+DA 304C|T° prise AC|AC inlet T|-30|120|9
+DA 5025|T° prise DC|DC inlet T|-30|120|9
+DD 5000|Tension secteur|Mains volts|0|260|3
+DD 5005|Courant secteur|Mains amps|0|32|3
+DD 5011|Puiss. secteur|Mains power|0|11500|3
+DD 5024|Fréquence|Frequency|0|60|49
+DD 5009|Sortie chargeur|Charger output|0|40|3
+DD 5032|Annoncé borne|Offered amps|0|40|9
+DD 3022|T° électron.|Electronics T|-30|120|9
+DA F446|T° extérieure|Outside temp|-30|50|49
+DA 31B3|Compresseur|Compressor|0|6000|3
+DA 30B7|Circuit therm.|Thermal power|0|8000|3
+DA 0401|Clim|Climate|0|40|9
+DA 038E|Pression atm.|Baro pressure|700|1100|99
+DA 0129|Réseau 12 V|12 V network|9|16|3
+DA 012B|Consigne 14 V|14 V setpoint|9|16|9
+DD 3004|Sortie 14 V|14 V output|9|16|3
+DD 3005|Courant 14 V|14 V current|0|200|3
+DD 3013|Puiss. 14 V|14 V power|0|3000|3
+2D 4B00|Roue AvG|Wheel FL|0|160|3
+2D 4B01|Roue AvD|Wheel FR|0|160|3
+2D 4B02|Roue ArG|Wheel RL|0|160|3
+2D 4B03|Roue ArD|Wheel RR|0|160|3
+2D 4B0E|Pression frein|Brake pressure|-2|120|0
+2D 4B07|Accél. longi.|Long. accel.|-10|10|0
+2D 4C21|Km dep. calib.|Km since calib.|0|50000|99
+DA 0296|Frein parking|Parking brake|0|1|9
+DA 30C4/1|Dern. ch. type|Last chg type|0|2|99
+DA 3065/1|Dern. ch. début|Last chg from|0|100|99
+DA 306D/1|Dern. ch. fin|Last chg to|0|100|99
+DA 3064/1|Dern. ch. durée|Last chg time|0|1500|99
+DA 5005/1|Dern. ch. puiss.|Last chg power|0|110|99
+DA 3068/1|Dern. T° batt.|Last chg batt T|-30|60|99
+DA 3069/1|Dern. T° prise|Last chg inlet T|-30|120|99
+DA 306E/1|Dern. ch. km|Last chg km|0|500000|99
+DA 011D|Temps prête|Ready time|0|30000|49
+DA 30D3|Charges > 5 min|Charges > 5 min|0|5000|99
+DA 30CF|Charges rapides|DC charges|0|5000|99
+DA 31D8|Mises en route|Ready starts|0|50000|99
+DA 026B|Pédale de frein|Brake pedal|0|1|3
+DA 012C|Éveil|Wake state|0|3|3

@@ -26,12 +26,13 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 | **2 761 identifiants lisibles, bus 29 bits seulement** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits. Les 16 calculateurs du bus 11 bits sont identifiés, mais aucun inventaire de PIDs n'est publié pour eux : un a été balayé en entier et un autre en partie, à l'arrêt seulement |
 | **802 identifiés, 523 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 436 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 503 DIDs ont été suivis en direct et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
 | **Une méthode** | Comment trouver les calculateurs, balayer les identifiants, et confirmer leur signification par des relevés en roulant et en charge |
-| **Des fichiers prêts à l'emploi** | Listes de capteurs Car Scanner, une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
+| **Des fichiers prêts à l'emploi** | Fichiers de capteurs Car Scanner (pas encore essayés dans l'application), une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
 
 ## Par où commencer
 
 - Vous voulez les valeurs de batterie, de vitesse ou de charge pour une application : les [résultats](docs/fr/04-findings.md), puis la fiche du calculateur dans [docs/fr/pids/](docs/fr/pids/).
 - Vous utilisez A Better Routeplanner : [la configuration](docs/fr/07-abrp.md).
+- Vous utilisez Car Scanner : [les fichiers de capteurs](docs/fr/09-car-scanner.md).
 - Vous voulez poursuivre le travail sur votre propre voiture : [méthode](docs/fr/01-method.md), [protocole d'essais](docs/fr/05-test-protocol.md), [outils](docs/fr/06-tools.md), [questions ouvertes](docs/fr/08-open-questions.md).
 
 ## Contenu
@@ -46,20 +47,21 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 | [docs/fr/06-tools.md](docs/fr/06-tools.md) | Pelican, Car Scanner, scripts : formats et pièges |
 | [docs/fr/07-abrp.md](docs/fr/07-abrp.md) | Configuration A Better Routeplanner |
 | [docs/fr/08-open-questions.md](docs/fr/08-open-questions.md) | Ce qui reste à faire |
+| [docs/fr/09-car-scanner.md](docs/fr/09-car-scanner.md) | Fichiers de capteurs pour Car Scanner : noms, marques, rôles ABRP, ce qui n'a pas été contrôlé |
 | [docs/fr/history.md](docs/fr/history.md) | Ordre des évènements |
 | [docs/fr/pids/](docs/fr/pids/) | Une fiche par calculateur 29 bits, générée à partir du CSV. Aucune fiche pour les calculateurs 11 bits |
 | [docs/en/](docs/en/) | Les mêmes documents en anglais |
 | [data/pids-29bit.csv](data/pids-29bit.csv) | L'inventaire des DIDs des huit calculateurs 29 bits (rien pour les calculateurs 11 bits), seule source de leurs statuts |
 | [data/ecus.csv](data/ecus.csv) | L'inventaire des calculateurs |
-| [data/carscanner/](data/carscanner/) | Listes de capteurs personnalisés pour Car Scanner (valeurs brutes) |
-| [tools/](tools/) | Scripts de sondage 11 bits, générateur de fiches, scripts d'analyse, contrôle de confidentialité |
+| [data/carscanner/](data/carscanner/) | Fichiers de capteurs pour Car Scanner : capteurs nommés (générés) et valeurs brutes |
+| [tools/](tools/) | Scripts de sondage 11 bits, générateurs des fiches et des fichiers de capteurs, scripts d'analyse, contrôle de confidentialité |
 | [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md), [AGENTS.md](AGENTS.md) | Comment contribuer ; consignes pour les assistants de programmation IA |
 
 ### Colonnes de `data/pids-29bit.csv`
 
 `ecu` (adresse cible), `request_id` (identifiant CAN de la requête), `did`, `length_bytes` (longueur des données de la réponse ; pour les 90 réponses tronquées, la longueur annoncée par le calculateur), `status` (`identified`, `probable`, `unknown`), `confidence` (1 à 5), `evidence` (`measured`, mesuré, `source` ou `hypothesis`, hypothèse, vide quand le sens est inconnu), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`. La notation des décodages est expliquée dans la [méthode](docs/fr/01-method.md).
 
-Après une modification du CSV, régénérer les fiches avec `python3 tools/build_sheets.py`.
+Après une modification du CSV, régénérer les fiches avec `python3 tools/build_sheets.py` et les fichiers Car Scanner avec `python3 tools/build_carscanner.py`.
 
 ## Aucune donnée de la voiture
 

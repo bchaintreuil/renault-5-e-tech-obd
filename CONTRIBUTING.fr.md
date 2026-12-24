@@ -31,6 +31,7 @@ Ouvrez une issue ou une pull request avec :
 ## Modifier l'inventaire
 
 - [`data/pids-29bit.csv`](data/pids-29bit.csv) est la seule source des statuts des DIDs 29 bits (aucun inventaire n'est publié pour les calculateurs 11 bits). Modifiez le CSV, puis lancez `python3 tools/build_sheets.py` et committez avec lui les fiches régénérées. Ne modifiez jamais à la main les fichiers de `docs/en/pids/` et `docs/fr/pids/`.
+- Les quatre fichiers nommés de `data/carscanner/` (`r5-essential-*.csp`, `r5-full-*.csp`) sont générés aussi : lancez `python3 tools/build_carscanner.py` après une modification du CSV ou des tables de `data/carscanner/tables/`, et committez les fichiers avec elle.
 - Les statuts et l'indice de certitude sont définis dans la [méthode](docs/fr/01-method.md). N'utilisez `identified` que si la valeur a été vérifiée face à une lecture indépendante ou vient d'une source ouverte concordante avec la même longueur de réponse. Dans le doute, utilisez `probable` avec un indice bas. Quand le sens repose sur une source ou une norme seule, terminez les remarques par « source seule, non mesuré » ou « norme seule, non mesuré ».
 - Une formule reflète la nature de la valeur : signé seulement pour les grandeurs signées.
 - Gardez la colonne `example` fictive.

@@ -74,7 +74,7 @@ Cette méthode a échoué pour nous le 19 décembre 2026 et a fonctionné le 24 
 
 La méthode utilisée pour presque tous les relevés.
 
-- Un fichier d'import (`.csp`, un tableau JSON) contient un capteur par DID : en-tête `DADAF1` pour le superviseur, commande `22` + DID, formule donnant la valeur brute non signée des quatre premiers octets au plus, sans unité. Des listes prêtes à l'emploi sont dans [`data/carscanner/`](../../data/carscanner/).
+- Un fichier d'import (`.csp`, un tableau JSON) contient un capteur par DID : en-tête `DADAF1` pour le superviseur, commande `22` + DID, formule donnant la valeur brute non signée des quatre premiers octets au plus, sans unité. Des listes de ce genre, prêtes à l'emploi, sont `r5-da-raw.csp` et `r5-dd-raw.csp` dans [`data/carscanner/`](../../data/carscanner/). Les fichiers aux capteurs nommés, à côté, ont un autre usage (voir [09-car-scanner.md](09-car-scanner.md)).
 - Les capteurs sont nommés `ECU` + adresse + DID (`ECUDA F449`) pour pouvoir filtrer l'affichage sur un calculateur. Désactiver le profil de base de l'application, sinon ses quelque 150 capteurs sont lus à chaque cycle.
 - Cadence : la priorité 1/N de l'éditeur est le champ `SkipCycles` = N - 1. Repères à chaque cycle, valeurs de 2 et 4 octets 1/4, octets seuls 1/10, tables 1/50, identification 1/100.
 - Un premier tour complet d'environ 1 000 DIDs prend un peu plus d'une minute ; les repères reviennent ensuite toutes les 2 à 3 s.

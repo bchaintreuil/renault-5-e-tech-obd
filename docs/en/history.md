@@ -63,4 +63,6 @@ A short log of what was done and in which order. It shows how the understanding 
 - The two Pelican sessions, compared with the other logs, give a meaning to the high voltage of the inverter and to a coolant temperature of the second thermal ECU, and confirm that three of the bus bar voltages (`DB` `9222` to `9224`) follow the pack current. The slow leak warnings that the source announces on the brake ECU do not read as warnings.
 - The distance since the last calibration of the tyre pressure monitoring is confirmed (`2D` `4C21`). The notes of the inventory were compared again with the logs: some fifty rows corrected, statuses unchanged, and the states that the source gives for 47 DIDs of the brake ECU added.
 - A short log of the start of an AC charge, with the BMS and the charger read together, agrees with the earlier charges.
+- Four sensor files for Car Scanner are published with the script that builds them (see [09-car-scanner.md](09-car-scanner.md)). They have not been tried in the app yet.
+- The user state of charge becomes the recommended value everywhere. The law of the displayed one, adjusted on a single car, is now presented as experimental (see [04-findings.md](04-findings.md)); its revision waits for a recording close to full.
 - Inventory at the end of the day: 802 DIDs identified, 523 probable, 1 436 unknown.

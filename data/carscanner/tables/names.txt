@@ -1,0 +1,569 @@
+# ecu did[/part] | theme | French name | English name | formula, when it is not the one of the CSV | unit, same case
+# --- brake ECU 2D
+2D 0100|DRV|Angle du volant|Steering wheel angle
+2D 012F|BRK|Tension d'alimentation du calculateur de frein, échelle douteuse|Brake ECU supply voltage, doubtful scale
+2D 4B00|BRK|Vitesse roue avant gauche|Front left wheel speed
+2D 4B01|BRK|Vitesse roue avant droite|Front right wheel speed
+2D 4B02|BRK|Vitesse roue arrière gauche|Rear left wheel speed
+2D 4B03|BRK|Vitesse roue arrière droite|Rear right wheel speed
+2D 4B04|BRK|Vitesse du véhicule vue par le frein|Vehicle speed seen by the brake ECU
+2D 4B06|CNT|Odomètre interne du frein|Brake ECU internal odometer
+2D 4B07|DRV|Accélération longitudinale vue par le frein, zéro à contrôler|Longitudinal acceleration, brake ECU, zero to be checked
+2D 4B0B|DRV|Accélération latérale|Lateral acceleration
+2D 4B0C|DRV|Vitesse de lacet, brut|Yaw rate, raw
+2D 4B0D|BRK|État de l'interrupteur d'activation|Activation switch state
+2D 4B0E|BRK|Pression de freinage, échelle selon la source|Braking pressure, scale per the source||bar
+2D 4B11|BRK|Pédale de frein|Brake pedal
+2D 4B14|DRV|Feux de détresse vus par le frein|Hazard lights seen by the brake ECU
+2D 4B15|BRK|Feux stop|Brake lights
+2D 4B1A|BRK|État du véhicule vu par le frein|Vehicle status seen by the brake ECU
+2D 4B20|DIA|Freinage d'urgence piétons|Pedestrian emergency braking
+2D 4B23|DIA|Configuration, niveau d'hybridation|Configuration, hybridisation level
+2D 4B24|DIA|Configuration, circonférence des pneus|Configuration, tyre circumference
+2D 4B26|DIA|Configuration, type de boîte|Configuration, gearbox type
+2D 4B27|DIA|Configuration, type de frein de parking|Configuration, parking brake type
+2D 4B2A|DIA|Fonction MULTIEXP|MULTIEXP function
+2D 4B2B|DIA|Assistance au freinage d'urgence HBA|Brake assist HBA
+2D 4B2C|DIA|Fonction EBP|EBP function
+2D 4B30|DIA|Freinage d'urgence AEBS|Emergency braking AEBS
+2D 4B31|DIA|Aide au démarrage en côte HSA|Hill start assist HSA
+2D 4B33|DIA|Variante de calibration du frein|Brake calibration variant
+2D 4B34|DIA|État de remplissage du circuit de frein|Brake circuit filling status
+2D 4B36|DIA|Décalage de l'angle du volant|Steering wheel angle offset
+2D 4B37|DIA|Décalage de l'accélération latérale, échelle douteuse|Lateral acceleration offset, doubtful scale
+2D 4B38|DIA|Décalage de l'accélération longitudinale, échelle douteuse|Longitudinal acceleration offset, doubtful scale
+2D 4B3C|DIA|Orientation du capteur ESC|ESC sensor orientation
+2D 4B3E|DIA|Antipatinage ASR|Traction control ASR
+2D 4B3F|DIA|Type de freinage d'urgence AEB|Emergency braking AEB type
+2D 4B40|DIA|Contrôle de trajectoire AYC|Yaw control AYC
+2D 4B42|DRV|Vitesse de rotation du volant|Steering wheel speed
+2D 4B43|DIA|Fonction BLA|BLA function
+2D 4B45|DIA|Passerelle des capteurs intégrés|Integrated sensors gateway
+2D 4B49|DIA|Fonction HLA|HLA function
+2D 4B52|DIA|Fonction GCC|GCC function
+2D 4B54|DIA|Fonction SSF|SSF function
+2D 4B57|DIA|Mode banc à rouleaux|Roller bench mode
+2D 4B5C|DIA|Fonction OBD du frein|Brake OBD function
+2D 4B5E|DIA|Fonction BCR|BCR function
+2D 4B61|DIA|Fonction DTV|DTV function
+2D 4BBA|DIA|Indicateurs de défaut en développement|Malfunction flags in development
+2D 4BBB|DIA|Capteurs de vitesse de roue signés|Signed wheel speed sensors
+2D 4BBD|DIA|Surveillance de l'accélération longitudinale|Longitudinal acceleration monitoring
+2D 4BD5|DIA|Diagnostic évolué AEBS|AEBS evolved diagnostic
+2D 4BD6/1|DIA|Seuil de freinage AEBS, piéton|AEBS braking threshold, pedestrian|A*256+B|N·m
+2D 4BD6/2|DIA|Seuil de freinage AEBS, ville|AEBS braking threshold, city|C*256+D|N·m
+2D 4BD6/3|DIA|Seuil de freinage AEBS, fort|AEBS braking threshold, strong|E*256+F|N·m
+2D 4BD9|DIA|Paramètre SWA, configuration|SWA parameter configuration
+2D 4BDB|DIA|Fonction SSF, mode de configuration 2|SSF function, configuration mode 2
+2D 4BF0|TYR|Surveillance indirecte des pneus|Indirect tyre monitoring
+2D 4BFE|TYR|Distance avant demande de calibration automatique|Distance before automatic calibration request
+2D 4BFF|TYR|Durée avant demande de calibration automatique|Time before automatic calibration request
+2D 4C00|TYR|Pneu avant gauche, crevaison, valeur non décodée|Front left tyre, puncture, value not decoded
+2D 4C01|TYR|Pneu avant droit, crevaison, valeur non décodée|Front right tyre, puncture, value not decoded
+2D 4C02|TYR|Pneu arrière gauche, crevaison, valeur non décodée|Rear left tyre, puncture, value not decoded
+2D 4C03|TYR|Pneu arrière droit, crevaison, valeur non décodée|Rear right tyre, puncture, value not decoded
+2D 4C04|TYR|Pneu avant gauche, surveillance, pas une alerte|Front left tyre, monitoring value, not a warning
+2D 4C05|TYR|Pneu avant droit, surveillance, pas une alerte|Front right tyre, monitoring value, not a warning
+2D 4C06|TYR|Pneu arrière gauche, surveillance, pas une alerte|Rear left tyre, monitoring value, not a warning
+2D 4C07|TYR|Pneu arrière droit, surveillance, pas une alerte|Rear right tyre, monitoring value, not a warning
+2D 4C08|TYR|Calibration des pneus 0, kilométrage|Tyre calibration 0, mileage
+2D 4C09|TYR|Calibration des pneus 1, kilométrage|Tyre calibration 1, mileage
+2D 4C0A|TYR|Calibration des pneus 2, kilométrage|Tyre calibration 2, mileage
+2D 4C0B|TYR|Calibration des pneus 3, kilométrage|Tyre calibration 3, mileage
+2D 4C0C|TYR|Alerte des pneus 0, kilométrage|Tyre warning 0, mileage
+2D 4C0D|TYR|Alerte des pneus 1, kilométrage|Tyre warning 1, mileage
+2D 4C0E|TYR|Alerte des pneus 2, kilométrage|Tyre warning 2, mileage
+2D 4C0F|TYR|Alerte des pneus 3, kilométrage|Tyre warning 3, mileage
+2D 4C10|TYR|Calibration des pneus 0, température|Tyre calibration 0, temperature
+2D 4C11|TYR|Calibration des pneus 1, température|Tyre calibration 1, temperature
+2D 4C12|TYR|Calibration des pneus 2, température|Tyre calibration 2, temperature
+2D 4C13|TYR|Calibration des pneus 3, température|Tyre calibration 3, temperature
+2D 4C14|TYR|Alerte des pneus 0, température|Tyre warning 0, temperature
+2D 4C15|TYR|Alerte des pneus 1, température|Tyre warning 1, temperature
+2D 4C16|TYR|Alerte des pneus 2, température|Tyre warning 2, temperature
+2D 4C17|TYR|Alerte des pneus 3, température|Tyre warning 3, temperature
+2D 4C18|TYR|Calibration des pneus 0, âge de la voiture|Tyre calibration 0, age of the car
+2D 4C19|TYR|Calibration des pneus 1, âge de la voiture|Tyre calibration 1, age of the car
+2D 4C1A|TYR|Calibration des pneus 2, âge de la voiture|Tyre calibration 2, age of the car
+2D 4C1C|TYR|Alerte des pneus 0, âge de la voiture|Tyre warning 0, age of the car
+2D 4C1D|TYR|Alerte des pneus 1, âge de la voiture|Tyre warning 1, age of the car
+2D 4C1E|TYR|Alerte des pneus 2, âge de la voiture|Tyre warning 2, age of the car
+2D 4C1F|TYR|Alerte des pneus 3, âge de la voiture|Tyre warning 3, age of the car
+2D 4C20|TYR|Temps depuis la dernière calibration|Time since the last calibration
+2D 4C21|TYR|Distance depuis la dernière calibration|Distance since the last calibration
+2D 4C22|TYR|Calibration par rayon de roulement, état brut|Rolling radius calibration, raw state|A*256+B
+2D 4C23|TYR|Calibration par spectre avant gauche, état brut|Spectrum calibration front left, raw state|A*256+B
+2D 4C24|TYR|Calibration par spectre avant droite, état brut|Spectrum calibration front right, raw state|A*256+B
+2D 4C25|TYR|Calibration par spectre arrière gauche, état brut|Spectrum calibration rear left, raw state|A*256+B
+2D 4C26|TYR|Calibration par spectre arrière droite, état brut|Spectrum calibration rear right, raw state|A*256+B
+2D 4C2C|TYR|Temps d'activité du module WSA, brut|WSA module on time, raw|A
+2D 4C2D|TYR|Temps d'activité du module WRA|WRA module on time
+2D 4C2E|TYR|Alerte automatique par la distance|Automatic alert by distance
+2D 4C2F|TYR|Alerte automatique par la durée|Automatic alert by time
+2D 4D01|DIA|Frein de parking, configuration du véhicule, brut|Parking brake, vehicle configuration, raw
+2D 4D02|DIA|Frein de parking, trames d'étude|Parking brake, studies CAN frames
+2D 4D03|DIA|Frein de parking, mode usine|Parking brake, factory mode
+2D 4D06|BRK|Frein de parking droit, tension d'alimentation de l'actionneur|Right parking brake, actuator supply voltage
+2D 4D07|BRK|Frein de parking gauche, tension d'alimentation de l'actionneur|Left parking brake, actuator supply voltage
+2D 4D08|BRK|Frein de parking droit, courant nominal du moteur|Right parking brake, nominal actuator current
+2D 4D09|BRK|Frein de parking gauche, courant nominal du moteur|Left parking brake, nominal actuator current
+2D 4D0A|BRK|Pente vue par le frein de parking|Slope seen by the parking brake|SIGNED(A)|%g
+2D 4D0B|BRK|Frein de parking droit, force de serrage, unité supposée|Right parking brake, clamping force, unit assumed
+2D 4D0C|BRK|Frein de parking gauche, force de serrage, unité supposée|Left parking brake, clamping force, unit assumed
+2D 4D0E|BRK|Commande du frein de parking, état|Parking brake switch, state
+2D 4D0F|BRK|Frein de parking, niveau de défaillance|Parking brake, failure level
+2D 4D10|BRK|Frein de parking, nombre de freinages en roulant|Parking brake, dynamic braking count
+2D 4D11|BRK|Frein de parking gauche|Left parking brake
+2D 4D12|BRK|Frein de parking droit|Right parking brake
+2D 4D13/1|BRK|Température d'un disque, premier mot|Brake disc temperature, first word|A*256+B|°C
+2D 4D13/2|BRK|Température d'un disque, second mot|Brake disc temperature, second word|C*256+D|°C
+2D 4D14|BRK|Température maximale vue d'un disque|Highest brake disc temperature seen
+2D 4D15|BRK|Kilométrage à la température maximale d'un disque|Mileage at the highest brake disc temperature
+2D 4D16|BRK|Frein de parking, serrages manuels|Parking brake, manual applications
+2D 4D17|BRK|Frein de parking, serrages, classe « moins de 5 »|Parking brake, applications, class "less 5"
+2D 4D18|BRK|Frein de parking, serrages, classe « moins de 10 »|Parking brake, applications, class "less 10"
+2D 4D19|BRK|Frein de parking, serrages, classe « moins de 20 »|Parking brake, applications, class "less 20"
+2D 4D1A|BRK|Frein de parking, serrages, classe « moins de 25 »|Parking brake, applications, class "less 25"
+2D 4D1B|BRK|Frein de parking, serrages, classe « plus de 25 »|Parking brake, applications, class "more 25"
+2D 4D1C|BRK|Frein de parking, resserrages, compteur « OnWheelTop »|Parking brake, reclamps, "OnWheelTop" counter
+2D 4D1D|BRK|Frein de parking, resserrages, compteur « HTR »|Parking brake, reclamps, "HTR" counter
+2D 4D1E|BRK|Vitesse de référence du frein de parking|Parking brake reference speed
+2D 4D1F|BRK|Témoin du frein de parking|Parking brake lamp
+2D 4D20|BRK|Frein de parking, affichage d'un défaut|Parking brake, malfunction display
+2D 4D21|BRK|Alerte véhicule non immobilisé|Vehicle not immobilised warning
+2D 4D22|BRK|Alerte frein de parking non serré|Parking brake not tightened warning
+2D 4D23|BRK|Serrage du frein de parking indisponible|Parking brake tightening unavailable
+2D 4D24|BRK|Affichage « appuyez sur le frein »|Brake pedal request display
+2D 4D25|BRK|Affichage du freinage dynamique|Dynamic braking display
+2D 4D26|BRK|Alerte de démarrage empêché|Take-off inhibition warning
+2D 4D27|BRK|Frein de parking, état de la diode|Parking brake, LED state
+2D 4D28|BRK|Frein de parking, témoin de défaut|Parking brake, malfunction lamp
+# --- BMS DB
+DB 9001|BAT|Charge réelle|Real state of charge
+DB 9002|BAT|Charge utilisateur, pas celle du tableau de bord|User state of charge, not the dashboard figure
+DB 9003|BAT|État de santé SOH|State of health SOH
+DB 9005|BAT|Tension du pack|Pack voltage
+DB 9006|BAT|Somme des tensions des cellules|Sum of the cell voltages
+DB 9007|CEL|Tension de la cellule la plus haute|Highest cell voltage
+DB 9008|CEL|Numéro de la cellule la plus haute|Number of the highest cell|A+1
+DB 9009|CEL|Tension de la cellule la plus basse|Lowest cell voltage
+DB 9009/spread|CEL|Écart entre la plus haute et la plus basse|Spread between highest and lowest cell|({=DB 9007}-(A*256+B)/1024)*1000|mV
+DB 900A|CEL|Numéro de la cellule la plus basse|Number of the lowest cell|A+1
+DB 900D|BAT|Courant du pack, valeur CAN (+ entre dans la batterie)|Pack current, CAN value (+ into the battery)
+DB 900E|BAT|Puissance maximale en régénération|Maximum regeneration power
+DB 900F|BAT|Puissance maximale en décharge|Maximum discharge power
+DB 9011|12V|Tension 12 V vue par le calculateur de la batterie de traction (BMS)|12 V voltage seen by the BMS
+DB 9012|BAT|Température moyenne|Average temperature
+DB 9013|BAT|Température la plus basse|Lowest temperature
+DB 9014|BAT|Température la plus haute|Highest temperature
+DB 9018|CHG|Puissance de charge maximale admise par la batterie|Maximum charging power accepted by the battery
+DB 9019|CHG|Indicateur de fin de charge|End of charge flag
+DB 9129|DIA|Contrôleurs secondaires en défaut (0 = aucun, sinon code brut)|Secondary controllers in failure (0 = none, otherwise raw code)|A*256+B
+DB 912B|CEL|Équilibrage des cellules en cours (0 = aucun, sinon somme des octets)|Cell balancing active (0 = none, otherwise sum of the bytes)|A+B+C+D+E+F+G+H+I+J+K+L
+DB 912F|DIA|Sondes de température en défaut (0 = aucune, sinon somme des octets)|Temperature sensors in failure (0 = none, otherwise sum of the bytes)|A+B+C+D
+DB 9130|DIA|Tension d'alimentation du capteur de courant|Current sensor supply voltage|(A*256+B)/1024|V
+DB 9173|DIA|Sonde du liquide, tension brute|Coolant sensor, raw voltage
+DB 9174|DIA|Sonde de surface, sans doute absente, tension brute|Skin temperature sensor, probably not fitted, raw voltage
+DB 91B7|THM|Température de la carte de la batterie|BMS board temperature
+DB 91B9|BAT|Charge réelle, borne basse|Real state of charge, lower bound
+DB 91BA|BAT|Charge réelle, borne haute|Real state of charge, upper bound
+DB 91BC|BAT|Santé, puissance disponible|Health, available power
+DB 91BD|BAT|Santé, puissance de régénération|Health, regeneration power
+DB 91BE|DIA|Contrôle de la référence 5 V du processeur principal, échelle non vérifiée|Main CPU 5 V reference check, scale not verified
+DB 91C1|CNT|Âge du pack depuis la première mise sous tension|Pack age since first power-up
+DB 91C6|BAT|Résistance interne en charge|Internal resistance, charging
+DB 91C7|BAT|Résistance interne en décharge|Internal resistance, discharging
+DB 91C8|BAT|Énergie disponible|Available energy
+DB 91CA|DIA|Commande du relais 1 (principal)|Relay 1 control (main)
+DB 91CB|DIA|Commande du relais 2 (précharge)|Relay 2 control (precharge)
+DB 91CC|DIA|Barres de liaison en défaut (0 = aucune, sinon code brut)|Bus bars in failure (0 = none, otherwise raw code)|A*256+B
+DB 91CD|BAT|Température du liquide, à l'entrée selon la source|Coolant temperature, at the inlet according to the source
+DB 91CF|CNT|Kilométrage mémorisé par la batterie|Mileage stored by the battery
+DB 91D0|DIA|Retour du relais 1 (charge)|Relay 1 feedback (charge)
+DB 91DF|DIA|Retour du relais 2 (précharge)|Relay 2 feedback (precharge)|(A@&1)
+DB 91E5|DIA|Forçage VBATP1, demande|VBATP1 bypass, request
+DB 91E6|DIA|Forçage VBATP1, valeur|VBATP1 bypass, value
+DB 91E7|DIA|Forçage de l'alimentation 12 V du capteur de courant, demande|Current sensor 12 V supply bypass, request
+DB 91E8|DIA|Forçage de l'alimentation 12 V du capteur de courant, valeur|Current sensor 12 V supply bypass, value
+DB 91E9|DIA|Forçage du relais 1, demande|Relay 1 bypass, request
+DB 91EA|DIA|Forçage du relais 1, valeur|Relay 1 bypass, value
+DB 91EB|DIA|Forçage du relais 2, demande|Relay 2 bypass, request
+DB 91EC|DIA|Forçage du relais 2, valeur|Relay 2 bypass, value
+DB 91ED|DIA|Forçage du relais 3, demande|Relay 3 bypass, request
+DB 91EE|DIA|Forçage du relais 3, valeur|Relay 3 bypass, value
+DB 91F3|DIA|Retour du relais 3|Relay 3 feedback
+DB 91F6|DIA|Boucle de sécurité, prise de service|Interlock, service plug
+DB 91F7|DIA|Boucle de sécurité, batterie|Interlock, traction battery
+DB 91F8|DIA|Boucle de sécurité 3|Interlock 3
+DB 91F9|DIA|Boucle de sécurité 4|Interlock 4
+DB 9210|CNT|Nombre de charges complètes|Number of complete charges
+DB 9215|CNT|Charges partielles selon la source, sens non établi|Partial charges per the source, meaning not established
+DB 9216|DIA|Causes du mode de sécurité, codage inconnu, octets additionnés|Safety mode causes, coding unknown, bytes added up|A+B+C+D+E+F+G+H
+DB 9217|DIA|Commande du relais 3|Relay 3 control
+DB 9218|DIA|Commande du relais 4|Relay 4 control
+DB 9219|DIA|Retour du relais 4|Relay 4 feedback
+DB 921A|DIA|Forçage du relais 4, demande|Relay 4 bypass, request
+DB 921B|DIA|Forçage du relais 4, valeur|Relay 4 bypass, value
+DB 921C|BAT|Température de surface, sonde sans doute absente|Skin temperature, probe probably not fitted
+DB 921D|DIA|Capteur de courant en défaut|Current sensor failure
+DB 921E|DIA|Capteur de courant, code d'erreur|Current sensor, error code
+DB 9241|CEL|Numéro de la sonde la plus chaude|Number of the hottest sensor
+DB 9242|CEL|Numéro de la sonde la plus froide|Number of the coldest sensor
+DB 9243|CNT|Énergie entrée dans la batterie en charge, total|Energy into the battery while charging, total
+DB 9244|CNT|Énergie déchargée, maintien de charge (sans objet)|Energy discharged, charge sustaining (not applicable)||kWh
+DB 9245|CNT|Énergie déchargée, total|Energy discharged, total
+DB 9246|CNT|Énergie récupérée, maintien de charge (sans objet)|Energy regenerated, charge sustaining (not applicable)||kWh
+DB 9247|CNT|Énergie récupérée en roulant, total|Energy regenerated while driving, total
+DB 9248|BAT|Santé, dégradation k|Health, degradation k
+DB 9249|BAT|Santé, dégradation k-1|Health, degradation k-1
+DB 924A|BAT|Santé, modèle k|Health, model k
+DB 924B|BAT|Santé, modèle k-1|Health, model k-1
+DB 924C|BAT|Santé, algorithme k|Health, algorithm k
+DB 924E|BAT|Santé, coefficient alpha k|Health, alpha coefficient k
+DB 924F|CNT|Équilibrage, quantité totale|Balancing, total charge
+DB 9250|CNT|Équilibrage, durée totale|Balancing, total time
+DB 9251|CNT|Équilibrage en veille, quantité|Balancing while asleep, charge
+DB 9252|CNT|Équilibrage en veille, durée|Balancing while asleep, time
+DB 9254|CEL|Tension de la cellule la plus basse, valeur à 20 ms|Lowest cell voltage, 20 ms value
+DB 9255|CEL|Tension de la cellule la plus haute, valeur à 20 ms|Highest cell voltage, 20 ms value
+DB 9256|DIA|Cellules en défaut (0 = aucune, sinon somme des octets)|Cells in failure (0 = none, otherwise sum of the bytes)|A+B+C+D+E+F+G+H+I+J+K+L
+DB 9259|DIA|Mode du calculateur de la batterie (BMS)|BMS mode
+DB 925B|DIA|État de redémarrage du processeur principal|Main CPU reset status
+DB 925C|DIA|État des relais|Relay status
+DB 925F|CNT|Odomètre recopié par la batterie|Odometer copied by the BMS
+DB 9261|CNT|Temps absolu du véhicule|Absolute time of the vehicle
+DB 9262|CNT|Équilibrage voiture éveillée, quantité|Balancing while awake, charge
+DB 9263|CNT|Équilibrage voiture éveillée, durée|Balancing while awake, time
+DB 9264|CNT|Temps de boost total transmis par le superviseur|Total boost time sent by the supervisor
+DB 9265|CNT|Énergie en mode CD au début de la transition CD-CS|Energy in CD mode at CD-CS transition start||kWh
+DB 9266|DIA|Santé, position dans la table de moyenne|Health, average table index
+DB 9267|BAT|Santé, modèle RSA|Health, RSA model
+DB 9268|BAT|Santé de la résistance, en charge, brut|Resistance health, charging, raw|A*256+B
+DB 9269|BAT|Santé de la résistance, en décharge, brut|Resistance health, discharging, raw|A*256+B
+DB 926B|CNT|Temps absolu au début de la transition CD-CS|Absolute time at CD-CS transition start
+DB 926D|DIA|Séquence d'écriture autorisée, état|Writing sequence authorised, state
+DB 9279|DIA|Position dans le journal des missions|Index in the mission log
+DB 927A|DIA|Cellules dont la santé est en défaut (0 = aucune, sinon somme des octets)|Cells with a health failure (0 = none, otherwise sum of the bytes)|A+B+C+D+E+F+G+H+I+J+K+L
+DB 927B|DIA|Puce principale (ASIC), erreur interne (0 = aucune, sinon code brut)|Main ASIC, internal error (0 = none, otherwise raw code)|A*256+B
+DB 927C|DIA|Puce principale (ASIC), défaut de communication (0 = aucun, sinon code brut)|Main ASIC, communication failure (0 = none, otherwise raw code)|A
+DB 927D|DIA|Puce principale (ASIC), défaut OC (0 = aucun, sinon code brut)|Main ASIC, OC failure (0 = none, otherwise raw code)|(A@&7)
+DB 927E|DIA|Puce principale (ASIC), défaut HVMUX (0 = aucun, sinon code brut)|Main ASIC, HVMUX failure (0 = none, otherwise raw code)|(A@&3)
+DB 927F|DIA|Puce principale (ASIC), défaut SCW (0 = aucun, sinon code brut)|Main ASIC, SCW failure (0 = none, otherwise raw code)|(A@&3)
+DB 9281|DIA|Temporisation avant sommeil active|Sleep delay enabled
+DB 9284|BAT|Courant du pack (+ sort de la batterie)|Pack current (+ out of the battery)
+DB 9286|BAT|Courant du pack, seconde lecture (+ sort de la batterie)|Pack current, second reading (+ out of the battery)
+DB 92A2|CEL|Tension de cellule, maximum ou seuil|Cell voltage, maximum or threshold
+DB 92C6|CNT|Temps absolu, variante|Absolute time, variant
+DB 92CB|THM|Température, organe inconnu|Temperature, unknown part||°C
+DB 9363|BAT|Santé, variante 1|Health, variant 1
+DB 9364|BAT|Santé, variante 2|Health, variant 2
+DB F45B|BAT|Charge utilisateur, copie du PID 5B|User state of charge, copy of PID 5B
+DB F49A/1|BAT|Tension, copie du PID 9A de la batterie|Voltage, copy of the BMS PID 9A|(C*256+D)/64|V
+DB F49A/2|BAT|Courant, copie du PID 9A de la batterie, sens non vérifié|Current, copy of the BMS PID 9A, direction not verified|(SIGNED(E)*256+F)/10|A
+DB F4B2|BAT|Santé, copie du PID B2|Health, copy of PID B2
+DB F4BE/1|BAT|Santé du système, copie du PID BE|System health, copy of PID BE|B*0.4|%
+DB F4BE/2|BAT|Santé du pack A, copie du PID BE|Pack A health, copy of PID BE|C*0.4|%
+# --- second BMS entity DC
+DC 9007|CEL|Tension de la cellule la plus haute, seconde entité|Highest cell voltage, second BMS entity
+DC 9008|CEL|Cellule la plus haute, rang brut, seconde entité|Highest cell, raw rank, second BMS entity
+DC 9009|CEL|Tension de la cellule la plus basse, seconde entité|Lowest cell voltage, second BMS entity
+DC 900A|CEL|Cellule la plus basse, rang brut, seconde entité|Lowest cell, raw rank, second BMS entity
+DC 9013|BAT|Température la plus basse, seconde entité|Lowest temperature, second BMS entity
+DC 9014|BAT|Température la plus haute, seconde entité|Highest temperature, second BMS entity
+DC 9015|BAT|Résistance d'isolement haute tension|High voltage insulation resistance|(A*256+B)/5|kΩ
+DC 9129|DIA|Contrôleurs secondaires en défaut, seconde entité (0 = aucun, sinon code brut)|Secondary controllers in failure, second BMS entity (0 = none, otherwise raw code)|A*256+B
+DC 91B8|THM|Température de la carte, seconde entité|Board temperature, second BMS entity
+DC 91BF|DIA|Contrôle de la référence 5 V, échelle non vérifiée, seconde entité|5 V reference check, scale not verified, second BMS entity
+DC 91FA|DIA|Mesure d'isolement Um, brute|Insulation measurement Um, raw
+DC 91FB|DIA|Mesure d'isolement Um|Insulation measurement Um
+DC 91FC|12V|Tension 12 V, seconde entité|12 V voltage, second BMS entity
+DC 91FD|DIA|Forçage VBATP2, demande|VBATP2 bypass, request
+DC 91FE|DIA|Forçage VBATP2, valeur|VBATP2 bypass, value
+DC 9201|DIA|Forçage S1, demande|S1 bypass, request
+DC 9202|DIA|Forçage S1, valeur|S1 bypass, value
+DC 9203|DIA|Forçage S2, demande|S2 bypass, request
+DC 9204|DIA|Forçage S2, valeur|S2 bypass, value
+DC 9205|DIA|Forçage P0VP isolement, demande|P0VP isolation bypass, request
+DC 9206|DIA|Forçage P0VP isolement, valeur|P0VP isolation bypass, value
+DC 9207|DIA|Forçage P60VP isolement, demande|P60VP isolation bypass, request
+DC 9208|DIA|Forçage P60VP isolement, valeur|P60VP isolation bypass, value
+DC 920A|DIA|Mesure d'isolement IRDD|Insulation measurement IRDD
+DC 920B|BAT|Énergie nominale du pack|Nominal energy of the pack
+DC 9259|DIA|Mode, seconde entité|Mode, second BMS entity
+DC 925A|CEL|Sonde la plus chaude, rang brut, seconde entité|Hottest sensor, raw rank, second BMS entity
+DC 925B|CEL|Sonde la plus froide, rang brut, seconde entité|Coldest sensor, raw rank, second BMS entity
+DC 925C|DIA|État des relais, seconde entité|Relay status, second BMS entity
+DC 925D|DIA|Puce ASIC, erreur interne, seconde entité (0 = aucune, sinon code brut)|ASIC, internal error, second BMS entity (0 = none, otherwise raw code)|A*256+B
+DC 9261|CNT|Temps absolu, seconde entité|Absolute time, second BMS entity
+DC 9262|CNT|Kilométrage, seconde entité|Mileage, second BMS entity
+DC 9281|DIA|Condition de sommeil forcée|Sleep condition forced
+# --- charger DD
+DD 3000|DRV|Vitesse vue par le chargeur|Vehicle speed seen by the charger
+DD 3001|THM|Chargeur, température 3001|Charger, temperature 3001
+DD 3002|BAT|Haute tension après les contacteurs|High voltage, downstream of the contactors
+DD 3003|12V|Courant haute tension, rôle non établi|High voltage current, role not established
+DD 3004|12V|Convertisseur 14 V, tension de sortie|14 V converter, output voltage
+DD 3005|12V|Convertisseur 14 V, courant de sortie|14 V converter, output current
+DD 3006|DIA|Tension d'un étage interne|Voltage of an internal stage
+DD 3007|DIA|État réinitialisé au branchement 1|State reset on plug-in 1|A
+DD 3010|12V|Tension 12 V vue par le chargeur|12 V voltage seen by the charger
+DD 3012|12V|Puissance, limite ou réserve|Power, limit or reserve
+DD 3013|12V|Convertisseur 14 V, puissance|14 V converter, power
+DD 3015|CHG|Charge active, grandeur à deux niveaux|Charging active, two-level value
+DD 3020|CHG|Charge active, état du chargeur 1|Charging active, charger state 1
+DD 3021|CHG|Charge active, état du chargeur 2|Charging active, charger state 2
+DD 3022|THM|Électronique de puissance, étage non établi|Power electronics, stage not established
+DD 3023|12V|Tension 12 V vue par le chargeur, seconde lecture|12 V voltage seen by the charger, second reading
+DD 3030|DIA|État réinitialisé au branchement 2|State reset on plug-in 2|A
+DD 3032|BAT|Haute tension côté batterie|High voltage, battery side
+DD 3033|DIA|État réinitialisé au branchement 3|State reset on plug-in 3|A
+DD 3034|DIA|État réinitialisé au branchement 4|State reset on plug-in 4|A
+DD 3035|12V|Convertisseur 14 V, signal brut du courant|14 V converter, raw current signal|A*256+B
+DD 3036|THM|Électronique de puissance, étage non établi, seconde mesure|Power electronics, stage not established, second reading
+DD 5000|CHG|Secteur, tension|Mains, voltage
+DD 5001|CHG|Secteur présent, état du chargeur|Mains present, charger state
+DD 5002|CHG|Secteur, tension, seconde mesure|Mains, voltage, second reading
+DD 5003|CHG|Grandeur active en charge AC, 5003|Value active during AC charging, 5003
+DD 5004|CHG|Grandeur active en charge AC, 5004|Value active during AC charging, 5004
+DD 5005|CHG|Secteur, courant|Mains, current
+DD 5006|CHG|Secteur, courant, seconde mesure|Mains, current, second reading
+DD 5008|BAT|Haute tension après les contacteurs, seconde lecture|High voltage, downstream of the contactors, second reading
+DD 5009|CHG|Chargeur embarqué, courant de sortie, valable en charge AC|On-board charger, output current, valid in AC charging only
+DD 500A|CHG|Chargeur embarqué, bus continu intermédiaire|On-board charger, intermediate DC bus
+DD 500B|CHG|Secteur présent, autre codage|Mains present, other coding
+DD 5010|CHG|Secteur, puissance, seconde lecture|Mains, power, second reading
+DD 5011|CHG|Secteur, puissance|Mains, power
+DD 5015|CHG|Secteur présent|Mains present
+DD 5017|CHG|Secteur, fréquence nominale|Mains, nominal frequency
+DD 501F|THM|Chargeur, grandeur thermique lente|Charger, slow thermal value
+DD 5020|CHG|Secteur présent, seconde lecture|Mains present, second reading
+DD 5021|THM|Chargeur, température 5021|Charger, temperature 5021
+DD 5022|THM|Chargeur, température 5022|Charger, temperature 5022
+DD 5023|THM|Chargeur, température 5023|Charger, temperature 5023
+DD 5024|CHG|Secteur, fréquence|Mains, frequency
+DD 5025|CHG|Secteur, tension nominale|Mains, nominal voltage
+DD 5029|CHG|Secteur, limite ou consigne de courant|Mains, current limit or setpoint
+DD 5030|CHG|Secteur présent, troisième codage|Mains present, third coding
+DD 5032|CHG|Borne AC, courant maximal annoncé|AC charge point, maximum current offered
+DD 5036|BAT|Haute tension côté batterie, seconde lecture|High voltage, battery side, second reading
+# --- inverter DF
+DF 0129|12V|Tension 12 V vue par l'onduleur|12 V voltage seen by the inverter
+DF 0159|12V|Tension 12 V vue par l'onduleur, seconde mesure|12 V voltage seen by the inverter, second reading
+DF 015A|CNT|Temps depuis la première mise sous tension, onduleur, minutes|Time since first power-up, inverter, minutes
+DF 015B|CNT|Temps depuis la première mise sous tension, onduleur, secondes|Time since first power-up, inverter, seconds
+DF 1009|THM|Onduleur, température 1009|Inverter, temperature 1009||°C
+DF 7006|THM|Onduleur, température 7006|Inverter, temperature 7006||°C
+DF 7010|THM|Onduleur, température 7010|Inverter, temperature 7010
+DF 7011|THM|Onduleur, température 7011|Inverter, temperature 7011
+DF 7079|THM|Onduleur, température de l'électronique 7079|Inverter, electronics temperature 7079
+DF 707A|THM|Onduleur, température de l'électronique 707A|Inverter, electronics temperature 707A
+DF 707E|THM|Onduleur, température de l'électronique 707E|Inverter, electronics temperature 707E
+DF 707F|THM|Onduleur, température de l'électronique 707F|Inverter, electronics temperature 707F
+DF 7082|THM|Onduleur, température de l'électronique 7082|Inverter, electronics temperature 7082
+DF 7083|THM|Onduleur, température de l'électronique 7083|Inverter, electronics temperature 7083
+DF 7085|THM|Onduleur, température 7085|Inverter, temperature 7085||°C
+DF 7091|MOT|Onduleur, haute tension|Inverter, high voltage
+DF 7092|MOT|Onduleur, haute tension, seconde mesure|Inverter, high voltage, second reading
+DF E136|MOT|Onduleur, haute tension, nombre flottant|Inverter, high voltage, floating point
+DF E137|MOT|Onduleur, haute tension, nombre flottant, seconde lecture|Inverter, high voltage, floating point, second reading
+DF E166|12V|Onduleur, tension 12 V E166|Inverter, 12 V voltage E166||V
+DF E16E|12V|Onduleur, tension 12 V E16E|Inverter, 12 V voltage E16E||V
+DF FD21|BAT|Charge utilisateur vue par l'onduleur|User state of charge seen by the inverter||%
+DF FD45|12V|Onduleur, tension 12 V FD45|Inverter, 12 V voltage FD45||V
+DF FD55|12V|Onduleur, tension 12 V FD55|Inverter, 12 V voltage FD55||V
+DF FD76|12V|Onduleur, tension 12 V FD76|Inverter, 12 V voltage FD76||V
+DF FD7F|12V|Onduleur, tension 12 V FD7F|Inverter, 12 V voltage FD7F||V
+DF FDA1|12V|Onduleur, tension 12 V FDA1|Inverter, 12 V voltage FDA1||V
+DF FDA3|12V|Onduleur, tension 12 V FDA3|Inverter, 12 V voltage FDA3||V
+DF F40D|DRV|Vitesse vue par l'onduleur, copie du PID 0D|Vehicle speed seen by the inverter, copy of PID 0D|A|km/h
+DF F41F|CNT|Temps depuis le démarrage, onduleur|Run time since start, inverter|A*256+B|s
+DF F421|DIA|Distance parcourue témoin de défaut (MIL) allumé, onduleur|Distance travelled with MIL on, inverter|A*256+B|km
+DF F430|DIA|Cycles de chauffe depuis l'effacement, onduleur|Warm-ups since DTCs cleared, inverter|A
+DF F431|DIA|Distance depuis l'effacement des défauts, onduleur|Distance since DTCs cleared, inverter|A*256+B|km
+DF F442|12V|Tension du calculateur, onduleur|Control module voltage, inverter|(A*256+B)/1000|V
+DF F449|MOT|Pédale d'accélérateur, capteur D brut, onduleur|Accelerator pedal, raw sensor D, inverter|A/2.55|%
+DF F44A|MOT|Pédale d'accélérateur, capteur E brut, onduleur|Accelerator pedal, raw sensor E, inverter|A/2.55|%
+DF F44D|DIA|Temps témoin de défaut (MIL) allumé, onduleur|Run time with MIL on, inverter|A*256+B|min
+DF F44E|DIA|Temps depuis l'effacement des défauts, onduleur|Time since DTCs cleared, inverter|A*256+B|min
+DF F4A6|CNT|Odomètre vu par l'onduleur|Odometer seen by the inverter|(A*16777216+B*65536+C*256+D)/10|km
+# --- thermal ECU 98 and gateway D4
+98 3006|THM|Second calculateur thermique, température 3006|Second thermal ECU, temperature 3006||°C
+98 3008|THM|Second calculateur thermique, température 3008|Second thermal ECU, temperature 3008
+98 3009|THM|Second calculateur thermique, température 3009|Second thermal ECU, temperature 3009
+98 300A|THM|Second calculateur thermique, température 300A|Second thermal ECU, temperature 300A
+98 301B|THM|Liquide de la batterie, second calculateur thermique|Battery coolant, second thermal ECU
+98 3026|THM|Second calculateur thermique, température 3026|Second thermal ECU, temperature 3026||°C
+D4 C001|CNT|Kilométrage vu par la passerelle|Mileage seen by the gateway
+# --- supervisor DA: special cases
+DA 0116/1|CHG|Charge active, champ 0116 (1 oui)|Charging active, field 0116 (1 yes)|A
+DA 0116/2|DRV|Contact coupé, champ 0116 (1 oui)|Ignition off, field 0116 (1 yes)|(B@&1)
+DA 0116/3|MOT|Accélérateur enfoncé, champ 0116 (1 oui)|Accelerator pressed, field 0116 (1 yes)|(B@&2)/2
+DA 0116/4|DRV|Rapport engagé, champ 0116 (1 oui)|Gear engaged, field 0116 (1 yes)|(B@&8)/8
+DA 0116/5|DRV|Voiture en mouvement, champ 0116 (1 oui)|Car moving, field 0116 (1 yes)|(B@&16)/16
+DA 02A2|BRK|Grandeur liée au freinage, second octet, unité inconnue|Quantity tied to braking, second byte, unit unknown|B
+DA 032F/1|DRV|Sélecteur en N, champ 032F (1 oui)|Selector in N, field 032F (1 yes)|(A@&16)/16
+DA 032F/2|BRK|Pédale de frein, champ 032F (1 oui)|Brake pedal, field 032F (1 yes)|(A@&4)/4
+DA 032F/3|DRV|Régulateur ou limiteur sélectionné, champ 032F, à préciser (1 oui)|Cruise control or limiter selected, field 032F, to be refined (1 yes)|(A@&1)
+DA 0330/1|BRK|Frein de parking serré, champ 0330 (1 oui ; 0 possible voiture endormie)|Parking brake applied, field 0330 (1 yes; may read 0 when asleep)|(A@&16)/16
+DA 0330/2|DRV|Marche arrière, champ 0330 (1 oui)|Reverse, field 0330 (1 yes)|(A@&2)/2
+DA 0393/1|MOT|Accélérateur en fin de course, champ 0393 (1 oui)|Accelerator at end of travel, field 0393 (1 yes)|(A@&4)/4
+DA 0393/2|DRV|Limiteur sélectionné, champ 0393 (1 oui)|Speed limiter selected, field 0393 (1 yes)|(A@&8)/8
+DA 03DC|CNT|Nombre de passages en marche arrière|Number of reverse selections|A*16777216+B*65536+C*256+D
+DA 30BD/1|CNT|Distance par tranche de vitesse 1, moins de 35 km/h environ|Distance per speed band 1, below about 35 km/h|(A*16777216+B*65536+C*256+D)-2147483648|km
+DA 30BD/2|CNT|Distance par tranche de vitesse 2, seuils inconnus|Distance per speed band 2, limits unknown|(E*16777216+F*65536+G*256+H)-2147483648|km
+DA 30BD/3|CNT|Distance par tranche de vitesse 3, seuils inconnus|Distance per speed band 3, limits unknown|(I*16777216+J*65536+K*256+L)-2147483648|km
+DA 30BD/4|CNT|Distance par tranche de vitesse 4, seuils inconnus|Distance per speed band 4, limits unknown|(M*16777216+N*65536+O*256+P)-2147483648|km
+DA F40D|DRV|Vitesse, copie du PID 0D|Vehicle speed, copy of PID 0D|A|km/h
+DA F41F|CNT|Temps depuis le démarrage|Run time since start|A*256+B|s
+DA F442|12V|Tension 12 V, copie du PID 42|12 V voltage, copy of PID 42|(A*256+B)/1000|V
+DA F446|THM|Température extérieure|Outside temperature|A-40|°C
+DA F449|MOT|Pédale d'accélérateur, capteur D brut, miroir du PID 49|Accelerator pedal, raw sensor D, mirror of PID 49|A/2.55|%
+DA F44A|MOT|Pédale d'accélérateur, capteur E brut, miroir du PID 4A|Accelerator pedal, raw sensor E, mirror of PID 4A|A/2.55|%
+DA F45B|BAT|Charge utilisateur, superviseur, miroir du PID 5B|User state of charge, supervisor, mirror of PID 5B|A/2.55|%
+DA F49A/1|BAT|Tension, PID 9A du superviseur|Voltage, supervisor PID 9A|(C*256+D)/64|V
+DA F49A/2|BAT|Courant, PID 9A du superviseur (+ sort de la batterie)|Current, supervisor PID 9A (+ out of the battery)|(SIGNED(E)*256+F)/10|A
+DA F49A/3|BAT|Puissance de la batterie (+ sort de la batterie), environ 1 s de retard|Battery power (+ out of the battery), about 1 s late|(C*256+D)/64*(SIGNED(E)*256+F)/10000|kW
+DA F4A6|CNT|Odomètre|Odometer|(A*16777216+B*65536+C*256+D)/10|km
+DA F4B2|BAT|Santé, PID B2 du superviseur|Health, supervisor PID B2
+DA F4B3|CHG|Puissance de charge reçue par la batterie|Charging power received by the battery|(B*256+C)/20|kW
+DA F4B7/1|BAT|Température la plus basse, PID B7|Lowest temperature, PID B7|B-40|°C
+DA F4B7/2|BAT|Température la plus haute, PID B7|Highest temperature, PID B7|C-40|°C
+DA F4B7/3|BAT|Température moyenne, PID B7|Average temperature, PID B7|D-40|°C
+DA F4BE/1|BAT|Santé du système, PID BE|System health, PID BE|B*0.4|%
+DA F4BE/2|BAT|Santé du pack A, PID BE|Pack A health, PID BE|C*0.4|%
+DA 5004|HIS|Dernier branchement, minutes depuis une origine inconnue|Last plug-in, minutes from an unknown origin|A*16777216+B*65536+C*256+D|min
+DA 10D4|THM|Grandeur à paliers 10D4, nature inconnue|Stepped value 10D4, nature unknown
+DA E10D|THM|Grandeur à paliers 10D4, seconde lecture, nature inconnue|Stepped value 10D4, second reading, nature unknown
+DA E111|THM|Grandeur à paliers E111, nature inconnue|Stepped value E111, nature unknown
+DA 02A3|MOT|Couple du moteur|Motor torque
+DA 502E|CHG|Limite de charge réglée (affichée)|Charge limit set by the driver (displayed)
+DA 3186|CHG|Limite de décharge V2L réglée (affichée)|V2L discharge limit set by the driver (displayed)|A|%
+DA 502C|CHG|Puissance fournie par la borne|Power supplied by the charging station
+DA 3048|CHG|Puissance de charge prévue ou permise|Charging power expected or allowed
+DA 0324|BAT|Énergie utilisable à 100 %|Usable energy at 100 %
+DA 0259|THM|Électronique de puissance, copie du superviseur|Power electronics, supervisor copy
+DA 30B6|BAT|Température du liquide à l'entrée, superviseur|Coolant inlet temperature, supervisor
+# --- supervisor DA: shortened names
+DA 0118|CNT|Temps en conduite urbaine, 1,6 à 60 km/h environ, récent|Time in city driving, about 1.6 to 60 km/h, recent
+DA 0119|CNT|Temps en conduite urbaine, 1,6 à 60 km/h environ, total|Time in city driving, about 1.6 to 60 km/h, total
+DA 0197|MOT|Seconde limite de couple, nature inconnue|Second torque limit, nature unknown
+DA 0198|MOT|Seconde limite de couple, autre échelle, nature inconnue|Second torque limit, other scale, nature unknown
+DA 01BF|MOT|Troisième limite de couple, nature inconnue|Third torque limit, nature unknown
+DA 01DD|MOT|Troisième limite de couple, seconde lecture, nature inconnue|Third torque limit, second reading, nature unknown
+DA 01A3|THM|Grandeur liée à la température de l'électronique de puissance, nature inconnue|Quantity tied to the power electronics temperature, nature unknown
+DA 0355|DIA|Conditions générales d'un cycle de conduite réunies|General conditions of a driving cycle met
+DA 0319|DRV|Prête à rouler, ou charge active|Ready to drive, or charge active
+DA 3055|CHG|Signal pilote, rapport cyclique entier|Control pilot, duty cycle, whole percent
+DA E187|CHG|Signal pilote, rapport cyclique|Control pilot, duty cycle
+DA 304C|CHG|Température de la prise alternative, sonde 1|AC inlet temperature, sensor 1
+DA 501E|CHG|Température de la prise alternative, sonde 2|AC inlet temperature, sensor 2
+DA 501F|CHG|Température de la prise alternative, sonde 3|AC inlet temperature, sensor 3
+DA 5025|CHG|Température de la prise rapide, sonde 1|DC inlet temperature, sensor 1
+DA 5026|CHG|Température de la prise rapide, sonde 2|DC inlet temperature, sensor 2
+DA 5027|CHG|Température de la prise rapide, sonde 3|DC inlet temperature, sensor 3
+DA E13D|CHG|Prise alternative, sonde 1, tension brute|AC inlet, sensor 1, raw voltage
+DA E13E|CHG|Prise alternative, sonde 2, tension brute|AC inlet, sensor 2, raw voltage
+DA E13F|CHG|Prise alternative, sonde 3, tension brute|AC inlet, sensor 3, raw voltage
+DA E140|CHG|Prise alternative, quatrième lecture, tension brute|AC inlet, fourth reading, raw voltage
+DA E143|CHG|Prise rapide, sonde 1, tension brute|DC inlet, sensor 1, raw voltage
+DA E144|CHG|Prise rapide, sonde 2, tension brute|DC inlet, sensor 2, raw voltage
+DA 3049|CHG|Borne rapide, courant, ampères entiers|DC charger, current, whole amperes
+DA 5023|CHG|Borne rapide, courant|DC charger, current
+DA 5028|CHG|Charge rapide, limite de courant|DC fast charge, current limit
+DA 5029|CHG|Charge rapide, limite de puissance|DC fast charge, power limit
+DA 304E|CHG|Secteur, tension vue par le superviseur|Mains, voltage seen by the supervisor
+DA 3052|CHG|Secteur, courant vu par le superviseur|Mains, current seen by the supervisor
+DA 502D|CHG|Puissance disponible pour la charge|Power available for charging
+DA 30A5|CHG|Puissance de charge maximale admise par la batterie, superviseur|Maximum charging power accepted by the battery, supervisor
+DA 0323|BAT|Puissance de régénération maximale admise, selon la source|Maximum regeneration power accepted, according to the source
+DA 30B2|THM|Copie d'une grandeur thermique lente du chargeur, unité inconnue|Copy of a slow thermal value of the charger, unit unknown
+DA 308B|THM|Suit la grandeur à paliers 10D4, nature inconnue|Follows the stepped value 10D4, nature unknown
+DA 308C|THM|Grandeur à paliers 10D4 divisée par 100, nature inconnue|Stepped value 10D4 divided by 100, nature unknown
+DA 30BC|THM|Grandeur à paliers 10D4 divisée par 100, seconde lecture, nature inconnue|Stepped value 10D4 divided by 100, second reading, nature unknown
+DA 30EE|THM|Grandeur à paliers E111 divisée par 100, nature inconnue|Stepped value E111 divided by 100, nature unknown
+DA 025D|THM|Change avec la grandeur à paliers E111, codage inconnu|Changes with the stepped value E111, coding unknown
+DA 02C8|MOT|Indicateur de 0 à 100 lié à la demande de puissance|Indicator from 0 to 100 tied to the power demand
+DA 0292|MOT|Indicateur de 0 à 100 lié à 02C8, nature inconnue|Indicator from 0 to 100 tied to 02C8, nature unknown
+DA 3075|CHG|Charge demandée, premier octet|Charge requested, first byte
+DA E141|CHG|Charge demandée, troisième octet|Charge requested, third byte
+DA 5024|CHG|Paramètre de la charge rapide 5024, nature inconnue|DC fast charge parameter 5024, nature unknown
+DA 502A|CHG|Paramètre de la charge rapide 502A, nature inconnue|DC fast charge parameter 502A, nature unknown
+DA 5015|CHG|Prise de charge déverrouillée|Charging plug unlocked
+DA E153|CHG|Prise de charge déverrouillée E153|Charging plug unlocked E153
+DA E154|CHG|Prise de charge déverrouillée E154|Charging plug unlocked E154
+DA E155|CHG|Prise de charge déverrouillée E155|Charging plug unlocked E155
+DA 3145|BAT|Température du liquide à l'entrée, superviseur, seconde lecture|Coolant inlet temperature, supervisor, second reading
+DA 30B3|BAT|Température la plus haute, superviseur|Highest temperature, supervisor
+DA 30B4|BAT|Température la plus basse, superviseur|Lowest temperature, supervisor
+DA 3093|BAT|Température moyenne, superviseur|Average temperature, supervisor
+DA 02C1|BAT|Tension, superviseur|Voltage, supervisor
+DA 03DB|BAT|Courant, superviseur (+ entre dans la batterie)|Current, supervisor (+ into the battery)
+DA 01A1|BAT|Haute tension après les contacteurs, superviseur|High voltage, downstream of the contactors, supervisor
+DA 1153|BAT|Haute tension après les contacteurs, superviseur, 1153|High voltage, downstream of the contactors, supervisor, 1153
+DA 02BE|CEL|Cellule la plus basse, superviseur|Lowest cell voltage, supervisor
+DA 02BF|CEL|Cellule la plus haute, superviseur|Highest cell voltage, supervisor
+DA 01B9|BAT|Charge utilisateur, superviseur, pour cent entiers|User state of charge, supervisor, whole percent
+DA 026F|BAT|Charge utilisateur, superviseur|User state of charge, supervisor
+DA 3011|BAT|Charge réelle, superviseur|Real state of charge, supervisor
+DA 01F0|DRV|Vitesse du véhicule|Vehicle speed
+DA 11C8|DRV|Vitesse du véhicule 11C8|Vehicle speed 11C8
+DA 30CE|DRV|Vitesse du véhicule 30CE|Vehicle speed 30CE
+DA 0129|12V|Tension du réseau 12 V|12 V network voltage
+DA 0159|12V|Tension du réseau 12 V, seconde mesure|12 V network voltage, second reading
+DA E10A|12V|Tension du réseau 12 V, autre lecture|12 V network voltage, other reading
+DA 0326|12V|Convertisseur 14 V, courant côté haute tension|14 V converter, current on the high voltage side
+DA 31D4|CNT|Énergie prise par le convertisseur 14 V|Energy drawn by the 14 V converter|(A*16777216+B*65536+C*256+D-2147483648)/3600000|kWh
+DA 0430|CNT|Durée d'éveil cumulée|Cumulative awake time|A*16777216+B*65536+C*256+D-2147483648|s
+DA 0433|CNT|Vitesse moyenne depuis une remise à zéro ancienne ou depuis l'origine|Average speed since an old reset or since the origin
+DA 017D|CNT|Distance par pas de 10 m, compteur brut|Distance in 10 m steps, raw counter
+DA 30A4|DRV|Portes verrouillées il y a peu|Doors locked recently
+DA F0D0|CNT|Odomètre, km entiers, superviseur|Odometer, whole km, supervisor
+DA F0D3|CNT|Compteur de temps F0D3|Time counter F0D3||min
+DF F0D0|CNT|Odomètre, km entiers, onduleur|Odometer, whole km, inverter
+DF F0D3|CNT|Temps depuis la première mise sous tension, onduleur, F0D3|Time since first power-up, inverter, F0D3
+DA 019D|MOT|Régime moteur, seconde lecture|Motor speed, second reading||rpm
+DA 015A|CNT|Temps absolu depuis la première mise sous tension, minutes|Absolute time since first power-up, minutes
+DA 015B|CNT|Temps absolu depuis la première mise sous tension, secondes|Absolute time since first power-up, seconds
+DA 31EC|CHG|Prise rapide branchée|DC plug inserted
+# --- cumulative counters: zero at 0x80000000, like their neighbours 015B, 3061 and 30BD
+DA 30DF|CNT|Durée d'éveil cumulée, seconde lecture|Cumulative awake time, second reading|A*16777216+B*65536+C*256+D-2147483648|s
+DA 30E2|CNT|Durée d'éveil cumulée, troisième lecture|Cumulative awake time, third reading|A*16777216+B*65536+C*256+D-2147483648|s
+DA 318A|CNT|Durée d'éveil cumulée, quatrième lecture|Cumulative awake time, fourth reading|A*16777216+B*65536+C*256+D-2147483648|s
+DA 318B|CNT|Durée d'éveil cumulée, cinquième lecture|Cumulative awake time, fifth reading|A*16777216+B*65536+C*256+D-2147483648|s
+DA 0432|CNT|Temps passé en traction|Time spent in traction|A*16777216+B*65536+C*256+D-2147483648|s
+DA 31D3|CNT|Énergie prise par le compresseur de climatisation|Energy drawn by the climate compressor|(A*16777216+B*65536+C*256+D-2147483648)/3600000|kWh
+DA 31D5|CNT|Énergie prise par le chauffage de l'habitacle|Energy drawn by the cabin heating|(A*16777216+B*65536+C*256+D-2147483648)/3600000|kWh
+DA 31D6|CNT|Énergie prise par le chauffage de la batterie|Energy drawn by the battery heating|(A*16777216+B*65536+C*256+D-2147483648)/3600000|kWh
+DA 016F|CNT|Réveils après un sommeil complet, compteur brut|Wake-ups after a full sleep, raw counter
+DA 039F|CNT|Réveils après un sommeil complet|Wake-ups after a full sleep
+# --- other names and scales set by hand
+DA 0394|DRV|Vitesse affichée au tableau de bord, jamais sous 20|Speed shown on the dashboard, never below 20
+DA 019F|MOT|Couple du moteur, autre lecture, non tranché|Motor torque, other reading, not settled
+DA 03F5|BRK|Pédale de frein enfoncée franchement|Brake pedal firmly pressed
+DA 0116/6|BRK|Pédale de frein enfoncée, champ 0116 (1 oui)|Brake pedal pressed, field 0116 (1 yes)|(B@&4)/4
+DA 02A1|MOT|Couple demandé par l'accélérateur, valable en roulant|Torque requested by the accelerator, valid while driving
+DA 31CE|THM|Puissance du chauffage de l'habitacle, valeur brute|Power of the cabin heating, raw value
+DA 30B1|MOT|Puissance mécanique du moteur|Mechanical power of the motor|(SIGNED(A)*16777216+B*65536+C*256+D)/1000|kW
+DA 30AF|MOT|Limite de puissance de traction, 0,1 si pas prête|Traction power limit, 0.1 when not ready|(A*16777216+B*65536+C*256+D)/1000|kW
+DA 011D|CNT|Temps prête à rouler, total|Time ready to drive, total|((A@&63)*16777216+B*65536+C*256+D)/1800|h
+DA 01DE|MOT|Limite de couple du moteur, pas de 1/32 Nm|Motor torque limit, 1/32 Nm steps
+DA 0401|THM|Conditionnement d'air en marche, froid ou chaud|Climate system running, cooling or heating
+DA 305F|CHG|Énergie chargée depuis la dernière remise à zéro|Energy charged since the last restart from zero
+2D 4BD6/4|DIA|Seuil de freinage AEBS, modéré|AEBS braking threshold, moderate|G*256+H|N·m
+DA E10B|BRK|Pédale de frein enfoncée franchement|Brake pedal firmly pressed
+DA 3050|CHG|Charge active|Charging active
+DA 0189|THM|Pression du fluide frigorigène, calculée, valeur brute, unité inconnue|Refrigerant pressure, computed, raw value, unit unknown
+DA 01EB|MOT|Pédale d'accélérateur, piste 1, valeur brute|Accelerator pedal, track 1, raw value
+DA 01EC|MOT|Pédale d'accélérateur, piste 2, valeur brute|Accelerator pedal, track 2, raw value
+DA 029D|MOT|Pédale d'accélérateur, suit la piste 1, valeur brute|Accelerator pedal, follows track 1, raw value
+DA 029E|MOT|Pédale d'accélérateur, suit la piste 1, seconde lecture, valeur brute|Accelerator pedal, follows track 1, second reading, raw value
+DA 029F|MOT|Demande du conducteur à l'accélérateur|Driver demand from the accelerator|A|%
+DA 02A8|MOT|Course de la pédale d'accélérateur (0 à 250)|Accelerator pedal travel (0 to 250)
+DA 02A9|MOT|Course de la pédale d'accélérateur, seconde piste (0 à 255)|Accelerator pedal travel, second track (0 to 255)
+DA 02AA|MOT|Pédale d'accélérateur, autre échelle (0 à 255)|Accelerator pedal, other scale (0 to 255)
+DA 0339|DRV|Consigne liée au régulateur de vitesse (-20000 au repos)|Setpoint related to cruise control (-20000 at rest)
+DA 0193|DRV|Prête à rouler|Ready to drive
+DA 01BA|DRV|Prête à rouler|Ready to drive
+DA 0219|DRV|Prête à rouler|Ready to drive
+DA 0349|DRV|Prête à rouler|Ready to drive
+DA 0256|DRV|État combiné : prête à rouler ou charge|Combined state: ready to drive or charging

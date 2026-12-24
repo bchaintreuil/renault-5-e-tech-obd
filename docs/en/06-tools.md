@@ -49,10 +49,11 @@ The app imports and exports custom sensors as a `.csp` file, a JSON array with o
 | `HDR` | Header: `DADAF1` addresses the supervisor in 29-bit (priority byte `18` implied) |
 | `CMD` | Command, for example `22F449` |
 | `FR` | Formula on the data bytes `A`, `B`, `C`, `D`... |
-| `UN` | Unit code (`0` none, `1` km/h; other codes not explored) |
+| `UN` | Unit code: `0` none, `1` km/h, `3` km, `6` rpm, `7` °, `10` V, `13` Nm, `14` %, `15` °C, `17` s, `18` min, `48` bar, `59` A. The codes of the other units (kW, kWh, W, Hz, mV, mΩ, kΩ, h, hPa, m/s²...) are not known |
 | `MIN`, `MAX` | Display bounds |
 | `SkipCycles` | N - 1 for the priority 1/N shown in the editor |
 | `Id` | Identifier; the import renumbers them |
+| `ABRPRole` | Role of the sensor for A Better Routeplanner, `0` for none: see [09-car-scanner.md](09-car-scanner.md) |
 
 The other fields were copied unchanged from a sensor exported by the app.
 
@@ -68,7 +69,9 @@ Behaviour observed:
 - `OBD Module Voltage` is measured by the adapter at the socket. It is not an answer of the car.
 - Recordings may include latitude and longitude, sometimes in lines written long after the last OBD reading. Strip them before sharing.
 
-Two lists are provided in [`data/carscanner/`](../../data/carscanner/): `r5-da-raw.csp` (the 1 028 supervisor DIDs that are safe to read, plus three brake references) and `r5-dd-raw.csp` (127 charger DIDs). Both return raw unsigned values. They leave out the VIN (`F190`, `F802`), the serial number (`F18C`), the programming fingerprint (`F010`, which holds part of a serial number on the charger) and the opaque blocks `FD00` to `FD04`. Sensor names are `ECUDA <DID>` and `ECUDD <DID>`.
+Files with named sensors, in real units, are described in [09-car-scanner.md](09-car-scanner.md). They have not been tried in the app yet.
+
+Two lists of raw values, for decoding work, are also provided in [`data/carscanner/`](../../data/carscanner/): `r5-da-raw.csp` (the 1 028 supervisor DIDs that are safe to read, plus three brake references) and `r5-dd-raw.csp` (127 charger DIDs). Both return raw unsigned values. They leave out the VIN (`F190`, `F802`), the serial number (`F18C`), the programming fingerprint (`F010`, which holds part of a serial number on the charger) and the opaque blocks `FD00` to `FD04`. Sensor names are `ECUDA <DID>` and `ECUDD <DID>`.
 
 ## 11-bit identification scripts
 
@@ -93,6 +96,10 @@ Notes from writing them:
 ## Sheet generator
 
 [`tools/build_sheets.py`](../../tools/build_sheets.py) reads `data/pids-29bit.csv` and writes the sixteen per-ECU pages (English and French). Standard library only. Edit the CSV, never the generated pages.
+
+## Car Scanner file generator
+
+[`tools/build_carscanner.py`](../../tools/build_carscanner.py) writes the four named sensor files of `data/carscanner/` from the same CSV and from the tables of `data/carscanner/tables/`. Standard library only. Run it after any change of the CSV or of the tables, see [09-car-scanner.md](09-car-scanner.md).
 
 ## Privacy check
 

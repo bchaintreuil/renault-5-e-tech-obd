@@ -1,0 +1,13 @@
+# readings whose meaning is known or was proposed, left out of the files, with the reason
+DB 907F|cell 93: the pack has 92
+DB 9081|cell 94: the pack has 92
+DB 9082|cell 95: the pack has 92
+DB 9083|cell 96: the pack has 92
+DB 913D|thirteenth temperature sensor: the pack has 12
+DB 913E|fourteenth temperature sensor: the pack has 12
+DB 913F|fifteenth temperature sensor: the pack has 12
+DB 9141|sixteenth temperature sensor: the pack has 12
+DB 9182|thirteenth temperature sensor, raw voltage: the pack has 12
+DB 9183|fourteenth temperature sensor, raw voltage: the pack has 12
+DB 9184|fifteenth temperature sensor, raw voltage: the pack has 12
+DB 9185|sixteenth temperature sensor, raw voltage: the pack has 12

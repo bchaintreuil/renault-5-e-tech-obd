@@ -74,7 +74,7 @@ This method failed for us on 19 December 2026 and worked on 24 December with a n
 
 The method used for nearly all the logs.
 
-- An import file (`.csp`, a JSON array) holds one sensor per DID: header `DADAF1` for the supervisor, command `22` + DID, formula giving the unsigned raw value of the first four bytes at most, no unit. Ready-made lists are in [`data/carscanner/`](../../data/carscanner/).
+- An import file (`.csp`, a JSON array) holds one sensor per DID: header `DADAF1` for the supervisor, command `22` + DID, formula giving the unsigned raw value of the first four bytes at most, no unit. Ready-made lists of this kind are `r5-da-raw.csp` and `r5-dd-raw.csp` in [`data/carscanner/`](../../data/carscanner/). The files with named sensors next to them serve another purpose (see [09-car-scanner.md](09-car-scanner.md)).
 - Sensors are named `ECU` + address + DID (`ECUDA F449`) so that the display can be filtered on one ECU. Disable the app's base profile, otherwise its 150 or so sensors are read at every cycle.
 - Pace: the priority 1/N of the editor is the field `SkipCycles` = N - 1. References at every cycle, 2- and 4-byte values 1/4, single bytes 1/10, tables 1/50, identification 1/100.
 - A first full turn of about 1 000 DIDs takes a little over a minute; references then come back every 2 to 3 s.

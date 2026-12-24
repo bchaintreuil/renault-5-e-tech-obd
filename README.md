@@ -26,12 +26,13 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 | **2 761 readable identifiers, 29-bit bus only** | Every DID that answers UDS service `22` on the eight 29-bit ECUs. The 16 ECUs of the 11-bit bus are identified, but no PID inventory is published for them: one was swept in full and one in part, at standstill only |
 | **802 identified, 523 probable** | Each with its decoding, a confidence index and the evidence. 1 436 are still unknown. "Identified" does not mean "measured": 503 DIDs were followed in live logs and behave as their meaning says, and the notes tell when a meaning rests on a source or a standard alone |
 | **A method** | How to find ECUs, sweep identifiers, and confirm their meaning by logging while driving and charging |
-| **Ready-to-use files** | Car Scanner sensor lists, an A Better Routeplanner configuration, a probe script for the 11-bit bus |
+| **Ready-to-use files** | Car Scanner sensor files (not tried in the app yet), an A Better Routeplanner configuration, a probe script for the 11-bit bus |
 
 ## Where to start
 
 - You want the battery, speed or charging values for an app: [findings](docs/en/04-findings.md), then the sheet of the ECU in [docs/en/pids/](docs/en/pids/).
 - You use A Better Routeplanner: [the configuration](docs/en/07-abrp.md).
+- You use Car Scanner: [the sensor files](docs/en/09-car-scanner.md).
 - You want to continue the work on your own car: [method](docs/en/01-method.md), [test protocol](docs/en/05-test-protocol.md), [tools](docs/en/06-tools.md), [open questions](docs/en/08-open-questions.md).
 
 ## Contents
@@ -46,20 +47,21 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 | [docs/en/06-tools.md](docs/en/06-tools.md) | Pelican, Car Scanner, scripts: formats and traps |
 | [docs/en/07-abrp.md](docs/en/07-abrp.md) | A Better Routeplanner configuration |
 | [docs/en/08-open-questions.md](docs/en/08-open-questions.md) | What remains to be done |
+| [docs/en/09-car-scanner.md](docs/en/09-car-scanner.md) | Sensor files for Car Scanner: names, marks, ABRP roles, what was not checked |
 | [docs/en/history.md](docs/en/history.md) | Order of events |
 | [docs/en/pids/](docs/en/pids/) | One sheet per 29-bit ECU, generated from the CSV. No sheet for the 11-bit ECUs |
 | [docs/fr/](docs/fr/) | The same documents in French |
 | [data/pids-29bit.csv](data/pids-29bit.csv) | The DID inventory of the eight 29-bit ECUs (nothing for the 11-bit ECUs), single source of truth for their statuses |
 | [data/ecus.csv](data/ecus.csv) | The ECU inventory |
-| [data/carscanner/](data/carscanner/) | Custom sensor lists for Car Scanner (raw values) |
-| [tools/](tools/) | 11-bit probe scripts, sheet generator, analysis scripts, privacy check |
+| [data/carscanner/](data/carscanner/) | Sensor files for Car Scanner: named sensors (generated) and raw values |
+| [tools/](tools/) | 11-bit probe scripts, sheet and sensor file generators, analysis scripts, privacy check |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) | How to contribute; instructions for AI coding assistants |
 
 ### Columns of `data/pids-29bit.csv`
 
 `ecu` (target address), `request_id` (CAN identifier of the request), `did`, `length_bytes` (data length of the response; for the 90 truncated responses, the length the ECU announced), `status` (`identified`, `probable`, `unknown`), `confidence` (1 to 5), `evidence` (`measured`, `source` or `hypothesis`, empty when the meaning is unknown), `meaning_en`, `meaning_fr`, `decoding_en`, `decoding_fr`, `example`, `notes_en`, `notes_fr`. The notation of the decodings is explained in the [method](docs/en/01-method.md).
 
-After editing the CSV, regenerate the sheets with `python3 tools/build_sheets.py`.
+After editing the CSV, regenerate the sheets with `python3 tools/build_sheets.py` and the Car Scanner files with `python3 tools/build_carscanner.py`.
 
 ## No data from the car
 
