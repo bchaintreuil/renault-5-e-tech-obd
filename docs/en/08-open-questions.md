@@ -9,7 +9,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 1. Which ECUs answer in other vehicle states (ignition off, ready to drive, AC charging, DC charging)? Discovery was done plugged in with the charge finished (29-bit and Car Scanner) and with ignition on (11-bit probe).
 2. Why did the airbag ECU `752` and the wireless charger `7AA` stay silent during one probe and answer during the next? An ECU that wakes up only in some states would have escaped both.
 3. What is `7F1`, which serves nothing but the VIN read and is in no known table?
-4. What exactly is `98`? Heat pump, battery thermal circuit, or both. A log with heating, then with battery preconditioning, should tell.
+4. What exactly is `98`? Heat pump, battery thermal circuit, or both. One of its temperatures, `301B`, is probably that of the battery coolant. A log with heating, then with battery preconditioning, should tell.
 5. What does `70C` drive, and what is its supplier (`A701`, network name `N1PANA0540`)? The names published for the Zoe do not carry over.
 6. Who are the suppliers behind `A427` (`98`), `D807` (`74D`) and `U2F` (`73F`)? The network names suggest Denso, Lear and Aptiv.
 7. Where are the reversing camera, the driver monitoring camera, the rear radars, the gear selector and stalks?

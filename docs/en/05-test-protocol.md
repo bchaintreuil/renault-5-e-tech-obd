@@ -72,7 +72,7 @@ This method failed for us on 19 December 2026 and worked on 24 December with a n
 
 ### M3. Custom sensors in Car Scanner
 
-The method actually used.
+The method used for nearly all the logs.
 
 - An import file (`.csp`, a JSON array) holds one sensor per DID: header `DADAF1` for the supervisor, command `22` + DID, formula giving the unsigned raw value of the first four bytes at most, no unit. Ready-made lists are in [`data/carscanner/`](../../data/carscanner/).
 - Sensors are named `ECU` + address + DID (`ECUDA F449`) so that the display can be filtered on one ECU. Disable the app's base profile, otherwise its 150 or so sensors are read at every cycle.
@@ -219,6 +219,7 @@ With method M3, on the supervisor `DA` then on the charger `DD`:
 11. **DC fast charge log.** The whole supervisor, the BMS energy DIDs and the charger, from a short approach drive with navigation to the station until after unplugging. Charge readings taken as photos of the station screen. The car was switched off before plugging in; the socket kept answering while the supervisor reported itself asleep.
 12. **AC charge log with a scheduled start.** Same list on a single-phase portable charging unit: flap opened, cable plugged in while the scheduler held the charge, charge forced, charge limit lowered and raised, cable unplugged while charging, plugged back in waiting, unplugged. Readings of the charging unit taken as screenshots of its app.
 13. **Cross-analysis.** All the logs, the static sweep and the open sources read together by script (see [`tools/analysis/`](../../tools/analysis/)): each DID against every log that holds it, each quantity against its other readings, the clocks of the logs set right. A sample of the conclusions was then judged again without sight of them. Several published readings were withdrawn: they are listed in [04-findings.md](04-findings.md).
+14. **Short logs after the cross-analysis.** With method M3, the discharge limit of the V2L changed twice at standstill, each change announced, then the start of an AC charge with the BMS and the charger read together. With method M2, two Pelican sessions on short drives, the second one until just after the car was plugged in: they gave the first live readings of `DF`, `98` and `2D` DIDs that no Car Scanner list held.
 
 Lessons:
 

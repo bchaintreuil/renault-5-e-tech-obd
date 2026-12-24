@@ -54,7 +54,7 @@ French version: [ecu-98-hvac2.md](../../fr/pids/ecu-98-hvac2.md)
 | 3008 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
 | 3009 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
 | 300A | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
-| 3026 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
+| 3026 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence ; same value at two dates while its neighbours vary: perhaps a setpoint (hypothesis) |
 
 ## Unknown (44)
 

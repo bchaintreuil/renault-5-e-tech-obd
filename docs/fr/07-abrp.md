@@ -98,7 +98,7 @@ Ce que nos relevés disent de chaque lecture, quoi que l'application en fasse.
 | `voltage` | `DB` `9006` | Confirmée : égale à la somme des tensions des 92 cellules. `9005` donne la même tension en deux octets |
 | `current` | `DB` `9284` | Signe et échelle confirmés par les compteurs d'énergie, en roulant et dans les deux types de charge |
 | `soc` | `DB` `9002` | Confirmée comme charge utilisateur, que le superviseur et le Mode 01 recopient ; le pourcentage affiché s'en déduit par le calcul |
-| `kwh_charged` | `DB` `9243` | Confirmée comme total, recoupée avec le compteur du superviseur `DA` `3061` : elle compte l'énergie qui entre dans la batterie pendant une charge |
+| `kwh_charged` | `DB` `9243` | Sa hausse est confirmée : elle compte l'énergie qui entre dans la batterie pendant une charge, et le compteur du superviseur `DA` `3061` monte avec elle. Sa valeur absolue n'a pas été contrôlée |
 | `soc_bms` | `DB` `9001` | Confirmée comme charge réelle : le superviseur publie la même valeur (`DA` `3011`) |
 | `odometer` | `DA` `F4A6` | Confirmé : même valeur que `DB` `925F`, et le tableau de bord en montre la partie entière |
 | `vehicle_reported_speed` | `DA` `01F0` | Confirmée : égale à la vitesse du calculateur de frein, à 0,01 km/h près. `F40D` n'en est que la partie entière, donc un demi-km/h trop bas en moyenne, pour le même temps de requête |

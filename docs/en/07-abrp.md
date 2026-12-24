@@ -98,7 +98,7 @@ What our logs say of each reading, whatever the app does with it.
 | `voltage` | `DB` `9006` | Confirmed: equals the sum of the 92 cell voltages. `9005` gives the same voltage in two bytes |
 | `current` | `DB` `9284` | Sign and scale confirmed by the energy counters, while driving and in both charge types |
 | `soc` | `DB` `9002` | Confirmed as the user state of charge, which the supervisor and Mode 01 copy; the displayed percentage is computed from it |
-| `kwh_charged` | `DB` `9243` | Confirmed as a total, cross-checked with the supervisor counter `DA` `3061`: it counts the energy that enters the battery during a charge |
+| `kwh_charged` | `DB` `9243` | Its increase is confirmed: it counts the energy that enters the battery during a charge, and the supervisor counter `DA` `3061` rises with it. Its absolute value was not checked |
 | `soc_bms` | `DB` `9001` | Confirmed as the real state of charge: the supervisor publishes the same value (`DA` `3011`) |
 | `odometer` | `DA` `F4A6` | Confirmed: same value as `DB` `925F`, and the dashboard shows its whole part |
 | `vehicle_reported_speed` | `DA` `01F0` | Confirmed: equal to the brake ECU speed, to 0.01 km/h. `F40D` is only its whole part, hence half a km/h too low on average, for the same request time |

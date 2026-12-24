@@ -54,7 +54,7 @@ Version anglaise : [ecu-98-hvac2.md](../../en/pids/ecu-98-hvac2.md)
 | 3008 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
 | 3009 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
 | 300A | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
-| 3026 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 3026 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; même valeur à deux dates alors que ses voisins varient : peut-être une consigne (hypothèse) |
 
 ## Inconnus (44)
 

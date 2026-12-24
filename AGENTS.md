@@ -36,7 +36,7 @@ Use the definitions of [docs/en/01-method.md](docs/en/01-method.md) and nothing 
 
 A formula reflects the nature of the value: signed only for signed quantities (current, motor speed), unsigned for an odometer, a voltage or a counter, even when the result would be the same. When a quantity can be read in several places (Mode 01, the supervisor `DA`, the ECU that produces it), no source has priority by principle: compare the readings on precision, reliability and speed, keep the best overall choice, and record the measurements behind it.
 
-Notation: "raw" is the number formed by the data bytes, most significant first; bytes are numbered from 1 after the DID; "[bits a-b]" counts from the most significant bit, which is bit 0. In the notes, `22xxxx` is a DID of the same ECU and `DADB 22xxxx` a DID of `DB`.
+Notation: "raw" is the number formed by the data bytes, most significant first; bytes are numbered from 1 after the DID; "[bits a-b]" counts from the most significant bit, which is bit 0. "bit n" without brackets counts from the least significant bit of the byte or word (bit 0 = 0x01), and the mask is given in the formula. In the notes, `22xxxx` is a DID of the same ECU and `DADB 22xxxx` a DID of `DB`.
 
 Three states of charge exist and must not be mixed up: real (`DB` `9001`), user (`DB` `9002`) and displayed (computed, in no DID). In French: charge réelle, charge utilisateur, charge affichée.
 

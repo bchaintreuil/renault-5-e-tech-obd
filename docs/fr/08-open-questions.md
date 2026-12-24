@@ -9,7 +9,7 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 1. Quels calculateurs répondent dans d'autres états du véhicule (contact coupé, prête à rouler, charge AC, charge DC) ? La découverte a été faite voiture branchée, charge terminée (29 bits et Car Scanner), et contact mis (sondage 11 bits).
 2. Pourquoi le calculateur d'airbag `752` et le chargeur à induction `7AA` sont-ils restés muets à un sondage et ont-ils répondu au suivant ? Un calculateur qui ne se réveille que dans certains états aurait échappé aux deux.
 3. Qu'est `7F1`, qui ne sert que la lecture du VIN et ne figure dans aucune table connue ?
-4. Qu'est exactement `98` ? Pompe à chaleur, circuit thermique de la batterie, ou les deux. Un relevé avec chauffage, puis avec préconditionnement de la batterie, devrait le dire.
+4. Qu'est exactement `98` ? Pompe à chaleur, circuit thermique de la batterie, ou les deux. Une de ses températures, `301B`, est probablement celle du liquide de la batterie. Un relevé avec chauffage, puis avec préconditionnement de la batterie, devrait le dire.
 5. Que pilote `70C`, et quel est son fournisseur (`A701`, nom réseau `N1PANA0540`) ? Les noms publiés pour la Zoe ne se transposent pas.
 6. Quels fournisseurs se cachent derrière `A427` (`98`), `D807` (`74D`) et `U2F` (`73F`) ? Les noms réseau font penser à Denso, Lear et Aptiv.
 7. Où sont la caméra de recul, la caméra de surveillance du conducteur, les radars arrière, le sélecteur de marche et les commodos ?

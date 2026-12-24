@@ -72,7 +72,7 @@ Cette méthode a échoué pour nous le 19 décembre 2026 et a fonctionné le 24 
 
 ### M3. Capteurs personnalisés dans Car Scanner
 
-La méthode réellement utilisée.
+La méthode utilisée pour presque tous les relevés.
 
 - Un fichier d'import (`.csp`, un tableau JSON) contient un capteur par DID : en-tête `DADAF1` pour le superviseur, commande `22` + DID, formule donnant la valeur brute non signée des quatre premiers octets au plus, sans unité. Des listes prêtes à l'emploi sont dans [`data/carscanner/`](../../data/carscanner/).
 - Les capteurs sont nommés `ECU` + adresse + DID (`ECUDA F449`) pour pouvoir filtrer l'affichage sur un calculateur. Désactiver le profil de base de l'application, sinon ses quelque 150 capteurs sont lus à chaque cycle.
@@ -219,6 +219,7 @@ Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 11. **Relevé de charge rapide.** Le superviseur en entier, les DIDs d'énergie du BMS et le chargeur, depuis un court trajet d'approche avec navigation vers la borne jusqu'après le débranchement. Relevés de charge pris en photos de l'écran de la borne. La voiture a été éteinte avant le branchement ; la prise a continué de répondre alors que le superviseur se déclarait en veille.
 12. **Relevé de charge alternative à départ programmé.** Même liste sur un boîtier de charge mobile monophasé : trappe ouverte, câble branché pendant que le programmateur retenait la charge, charge forcée, limite de charge baissée puis remontée, câble débranché en charge, rebranché en attente, débranché. Relevés du boîtier pris en captures de son application.
 13. **Analyse croisée.** Tous les relevés, le balayage statique et les sources ouvertes relus ensemble par script (voir [`tools/analysis/`](../../tools/analysis/)) : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures, les horloges des relevés remises à l'heure. Un échantillon des conclusions a ensuite été rejugé sans les connaître. Plusieurs lectures publiées ont été retirées : elles sont listées dans [04-findings.md](04-findings.md).
+14. **Relevés courts après l'analyse croisée.** Avec la méthode M3, la limite de décharge du V2L changée deux fois à l'arrêt, chaque changement annoncé, puis le début d'une charge alternative, BMS et chargeur lus ensemble. Avec la méthode M2, deux sessions Pelican sur de courts trajets, la seconde poursuivie juste après le branchement : elles ont donné les premières lectures en direct de DIDs de `DF`, `98` et `2D` qu'aucune liste Car Scanner ne contenait.
 
 Enseignements :
 
