@@ -55,4 +55,4 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 ## Publication
 
 34. Proposer les signaux confirmés au dépôt OBDb de ce modèle (filtres d'année-modèle pour les commandes qui ne répondent pas en 2026, formules corrigées pour `9005` et `9006`, numéro de cellule manquant dans `9256`).
-35. Une version antérieure de la liste de [07-abrp.md](07-abrp.md) a été proposée au dépôt de PIDs d'ABRP. Quand les nouvelles lignes auront été vues dans l'application pendant une charge et sur route, les ajouter à cette proposition.
+35. Une version antérieure de la liste de [07-abrp.md](07-abrp.md) a été proposée au dépôt de PIDs d'ABRP. Mettre cette proposition à jour avec la liste actuelle (`soc_bms`, dont le rôle est inconnu, peut rester en dehors), en y disant ce qui n'a pas encore été contrôlé dans l'application (voir « Reste à vérifier » sur cette page).

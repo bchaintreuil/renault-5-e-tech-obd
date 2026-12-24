@@ -2,7 +2,7 @@
 
 French version: [../fr/07-abrp.md](../fr/07-abrp.md)
 
-A working configuration of ABRP's "OBD PID editor" for the Renault 5 E-Tech (52 kWh, model year 2026), built from the decodings of this repository. Read only (UDS service `22`). Every key was read in the app with the car at standstill; how the app behaves during a charge or on the road has not been seen yet with this version (see "Still to check").
+A working configuration of ABRP's "OBD PID editor" for the Renault 5 E-Tech (52 kWh, model year 2026), built from the decodings of this repository. Read only (UDS service `22`). Every key was read in the app with the car at standstill, first without charging, then at the start of an AC charge (see "Behaviour of the app"). What the app shows with this version while driving, during a DC charge and at the end of a charge has not been checked yet (see "Still to check").
 
 ## What the editor offers
 
@@ -81,7 +81,7 @@ Notes:
 - **Signedness.** `SIGNED` is used only for the current. Voltage and odometer are unsigned.
 - **`soc`** gives the percentage of the dashboard, which ABRP asks for when possible. No DID holds it: the equation computes it from the user state of charge (`9002`), displayed = (user - 2.9) / 0.95, a law checked down to about 10 % displayed (see [04-findings.md](04-findings.md)). The dashboard stops at 100, the equation does not: it can go slightly above with a full battery. The raw `9002`, equation `0.01*INT16(A:B)`, is not the dashboard figure: the car keeps a safety margin on both sides, about 3 points at the bottom and 2 at the top, so the dashboard shows a little less near empty and a little more near full.
 - **`soc_bms`** receives the real state of charge (`9001`). The role of this key is not documented, and the app displays `soc`, not `soc_bms`. It can be left out.
-- **`kwh_charged`** receives a total that only grows, the energy that has entered the battery in all its charges. Whether ABRP expects a total or the energy of the session is not documented, and what it does with this value has not been seen. It can be left out.
+- **`kwh_charged`** receives a total that only grows: the energy that enters the battery during its charges. Its increase was checked, not its absolute value. Whether ABRP expects a total or the energy of the session is not documented. The energy added that the app shows for a charge did not seem to come from it in the one charge seen with this key (see "Behaviour of the app"), and no other use is known. It can be left out.
 - **`is_charging`, `is_dcfc`** are useful. The first is not needed, the app showed an AC charge without it; that it tells DC from AC without the second is only deduced. Fallbacks: `DA` `3185` for the first (1 or 2), `DA` `305A` equal to 2 for the second. Do not use `304B` or `3048`, which start before the charge, nor `DD` `5015`, blind to DC charging.
 - **`is_parked`** is an approximation: the car has no P position, so the list reads the parking brake. It reads 0 at a short stop with the foot on the brake, and it once read 0 with the brake applied, during a long sleep before the ignition was switched on; it read 1 in the three other logs that caught the car asleep. The selector position is probably a better choice: `22020D`, equation `A==3` (N, the rest position of this car). It read N in every log with the car off, asleep or charging, and D or R while driving and at stops in gear. It would take a stop in N for a parked car, and has not been tried in the app. The key can also be left out.
 - **`odometer`** is read on the supervisor. `DB` `925F` (raw / 100) gives the same value and is the fallback. Do not use `DB` `91CF`: it is the mileage stored by the battery, rewritten by steps and therefore behind the odometer by an amount that varies.
@@ -103,7 +103,7 @@ What our logs say of each reading, whatever the app does with it.
 | `odometer` | `DA` `F4A6` | Confirmed: same value as `DB` `925F`, and the dashboard shows its whole part |
 | `vehicle_reported_speed` | `DA` `01F0` | Confirmed: equal to the brake ECU speed, to 0.01 km/h. `F40D` is only its whole part, hence half a km/h too low on average, for the same request time |
 | `ext_temp` | `DA` `F446` | Confirmed: equal to the dashboard within one degree |
-| `is_charging` | `DA` `3050` | Confirmed: 1 during two DC and two AC charges, 0 while plugged in waiting for a scheduled start. In the static scan, made with an AC charge at its limit and the plug still in, it was still at 1 (never logged live), so ABRP could believe that the charge goes on |
+| `is_charging` | `DA` `3050` | Confirmed: 1 during two DC and two AC charges, and in the first minutes of two other AC charges, 0 while plugged in waiting for a scheduled start. In the static scan, made with an AC charge at its limit and the plug still in, it was still at 1 (never logged live), so ABRP could believe that the charge goes on |
 | `is_dcfc` | `DA` `3088` | Confirmed on two fast charges: 1 only while the fast charge is active. `305A` is 2 from plugging in until unplugging |
 | `is_parked` | `DA` `0296` | Confirmed as the state of the parking brake, which is not quite "parked" |
 
@@ -113,9 +113,11 @@ Observed:
 
 - AT commands are accepted in the loop and the switch from `DB` to `DA` works.
 - At standstill and not charging, the test button gets a value for each of the sixteen keys, and the three `Boolean` keys read as expected (parked, not charging).
-- The app displays `soc`, not `soc_bms`. The computed percentage was then within one point of the dashboard, but at a mid-range state of charge, where the raw `9002` would have been too.
+- At the start of an AC charge, the test button gets a value for each key again: `is_charging` and `is_parked` read 1, `is_dcfc` reads 0, and `kwh_charged` had grown since the charge began. The app showed its charging screen, but that screen had begun before the adapter was connected to the app, from another source of data: what `is_charging` triggers is not known.
+- The app displays `soc`, not `soc_bms`. The computed percentage was within one point of the dashboard, at a mid-range state of charge, where the raw `9002` would have been too, and near empty, on arrival from a long drive, where the raw `9002` would not.
 - `soe` does not change the capacity that the app displays.
 - `power` is displayed without being assigned: the app computes voltage times current.
+- In the history of the app, the energy added by a charge is, for most charges, the rise of the state of charge that the app received multiplied by the capacity it holds for the car, not a metered energy. One charge was seen with `kwh_charged`, while it was still running: the value shown was well below the energy that had entered the battery, and fits a partial rise of the state of charge better than the counter. That is a clue, not a proof.
 - With the first version of the list, which had no `is_charging`, a "charging" graph appeared during an AC charge, and not at standstill with a small consumption.
 - With that same version, regeneration while driving was not counted as charging.
 
@@ -143,8 +145,8 @@ Each quantity was then compared on the supervisor, on the ECU that produces it a
 
 ## Still to check
 
-1. In the app, during a charge and at its end: `is_charging`, `is_dcfc`, and what ABRP does with `kwh_charged`.
-2. In the app, the computed percentage above about 88 % or below about 28 % displayed, where it differs from the raw `9002` by at least 1.5 points.
+1. In the app, a DC charge and the end of a charge: `is_charging`, `is_dcfc`, and whether ABRP uses `kwh_charged` at all.
+2. In the app, the computed percentage above about 88 % displayed, where it differs from the raw `9002` by at least 1.5 points.
 3. In the app, the speed read on `01F0` and `is_parked` while driving. Both DIDs were followed on the road, but in Car Scanner.
 4. The law of the displayed percentage below about 10 %.
 5. A log of a full charge: the voltage bound of the configuration must leave room above the voltage of a full pack.
