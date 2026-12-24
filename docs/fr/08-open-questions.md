@@ -55,5 +55,5 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 ## Publication
 
 34. Proposer les signaux confirmés au dépôt OBDb de ce modèle (filtres d'année-modèle pour les commandes qui ne répondent pas en 2026, formules corrigées pour `9005` et `9006`, numéro de cellule manquant dans `9256`).
-35. Une version antérieure de la liste de [07-abrp.md](07-abrp.md) a été proposée au dépôt de PIDs d'ABRP. Mettre cette proposition à jour avec la liste actuelle (`soc_bms`, dont le rôle est inconnu, peut rester en dehors), en y disant ce qui n'a pas encore été contrôlé dans l'application (voir « Reste à vérifier » sur cette page).
+35. La liste de [07-abrp.md](07-abrp.md), sans `soc_bms`, dont le rôle est inconnu, a été proposée au dépôt de PIDs d'ABRP. Compléter cette proposition à mesure que les points de « Reste à vérifier » sur cette page sont réglés.
 36. Essayer dans Car Scanner les fichiers de capteurs de [09-car-scanner.md](09-car-scanner.md) : s'importent-ils, les masques de bits et les octets au-delà du dixième marchent-ils, quels codes désignent les autres unités (kW, kWh, W, Hz, mV, mΩ, h, hPa...), quel est le code de chaque rôle ABRP, et qu'envoie l'application pour chacun ?

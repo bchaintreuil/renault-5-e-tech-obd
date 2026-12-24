@@ -55,5 +55,5 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 ## Publication
 
 34. Propose the confirmed signals to the OBDb repository for this model (model-year filters for commands that do not answer in 2026, corrected formulas for `9005` and `9006`, missing cell number in `9256`).
-35. An earlier version of the list of [07-abrp.md](07-abrp.md) has been proposed to ABRP's PID repository. Bring that proposal up to date with the present list (`soc_bms`, whose role is unknown, can stay out), and say in it what has not been checked in the app yet (see "Still to check" on that page).
+35. The list of [07-abrp.md](07-abrp.md), without `soc_bms`, whose role is unknown, has been proposed to ABRP's PID repository. Complete that proposal as the points listed under "Still to check" on that page are settled.
 36. Try the sensor files of [09-car-scanner.md](09-car-scanner.md) in Car Scanner: do they import, do the bit masks and the bytes beyond the tenth work, which codes stand for the other units (kW, kWh, W, Hz, mV, mΩ, h, hPa...), which code does each ABRP role have, and what does the app send for it?

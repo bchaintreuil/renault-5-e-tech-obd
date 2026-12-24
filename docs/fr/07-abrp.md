@@ -2,7 +2,7 @@
 
 English version: [../en/07-abrp.md](../en/07-abrp.md)
 
-Une configuration fonctionnelle de l'« OBD PID editor » d'ABRP pour la Renault 5 E-Tech (52 kWh, année-modèle 2026), construite à partir des décodages de ce dépôt. Lecture seule (service UDS `22`). Toutes les clés ont été lues dans l'application, voiture à l'arrêt, d'abord hors charge, puis au début d'une charge AC (voir « Comportement de l'application »). Ce que l'application affiche avec cette version en roulant, pendant une charge DC et à la fin d'une charge n'a pas encore été contrôlé (voir « Reste à vérifier »).
+Une configuration fonctionnelle de l'« OBD PID editor » d'ABRP pour la Renault 5 E-Tech (52 kWh, année-modèle 2026), construite à partir des décodages de ce dépôt. Lecture seule (service UDS `22`). Toutes les clés ont été lues dans l'application, voiture à l'arrêt, d'abord hors charge, puis au début d'une charge AC, `soc` avec une équation qui a changé depuis (voir « Comportement de l'application »). Ce que l'application affiche avec cette version en roulant, pendant une charge DC et à la fin d'une charge n'a pas encore été contrôlé (voir « Reste à vérifier »).
 
 ## Ce que propose l'éditeur
 
@@ -63,7 +63,7 @@ Boucle :
 | `229014` | `batt_temp_max` | `Number` | `INT16(A:B)/16-40` | -40 | 80 |
 | `229006` | `voltage` | `Number` | `0.0009765625*INT32(A:B:C:D)` | 230 | 420 |
 | `229284` | `current` | `Number` | `0.001*INT32(SIGNED(A):B:C:D)*-1` | -400 | 600 |
-| `229002` | `soc` | `Number` | `(0.01*INT16(A:B)-2.9)/0.95` | -5 | 105 |
+| `229002` | `soc` | `Number` | `0.01*INT16(A:B)` | -5 | 105 |
 | `229243` | `kwh_charged` | `Number` | `0.001*INT32(A:B:C:D)` | 0 | 1000000 |
 | `229001` | `soc_bms` | `Number` | `0.01*INT16(A:B)-3` | -5 | 105 |
 | `ATSHDADAF1`, `ATCRA18DAF1DA`, `ATFCSH18DADAF1` | | | | | |
@@ -79,7 +79,8 @@ Notes :
 - **`soe` en Wh.** La documentation de l'API dit kWh, mais avec une équation en kWh l'application affiche zéro. Rester en Wh.
 - **Les bornes** viennent des caractéristiques publiées du pack (92 cellules NMC en série, moteur de 110 kW, charge DC de 100 kW), avec des marges. Ce ne sont pas des seuils du constructeur. La borne haute de la tension est large exprès : aucune charge complète n'a encore été relevée.
 - **Signe.** `SIGNED` n'est utilisé que pour le courant. La tension et l'odomètre sont non signés.
-- **`soc`** donne le pourcentage du tableau de bord, qu'ABRP demande de préférence. Aucun DID ne le contient : l'équation le calcule à partir de la charge utilisateur (`9002`), affichée = (utilisateur - 2,9) / 0,95, une loi contrôlée au-dessus de 10 % affichés environ (voir [04-findings.md](04-findings.md)). Le tableau de bord s'arrête à 100, l'équation non : elle peut dépasser un peu, batterie pleine. La valeur brute de `9002`, équation `0.01*INT16(A:B)`, n'est pas le chiffre du tableau de bord : la voiture garde une marge de sûreté des deux côtés, environ 3 points en bas et 2 en haut, si bien que le tableau de bord affiche un peu moins près du vide et un peu plus près du plein.
+- **`soc`** reçoit la charge utilisateur du BMS (`9002`), sans correction. Ce n'est pas le pourcentage du tableau de bord, qu'ABRP demande de préférence : aucun des DIDs lus jusqu'ici ne le contient. Sur la voiture étudiée, `9002` donne environ 3 points de plus que le tableau de bord près du vide, reste à un point près environ au milieu de l'échelle (entre 40 et 80 % à peu près), et donne environ 2 points de moins près du plein, où la comparaison est indirecte. ABRP peut donc indiquer qu'il reste quelques pour cent alors que le tableau de bord est proche de 0 : en tenir compte en choisissant le niveau de charge à l'arrivée. La valeur est envoyée telle quelle parce que l'écart n'a été mesuré que sur une voiture, et qu'il peut changer avec la version, l'état de santé, la température ou le logiciel.
+- **Pourcentage du tableau de bord, expérimental.** Il peut se calculer à partir de `9002`, et une version antérieure de cette page le faisait. La formule n'a été calée que sur une voiture et elle est en cours de révision : elle n'est donc plus recommandée ici. Ce qu'on en sait est dans [04-findings.md](04-findings.md), sous « Charge affichée (expérimental) ».
 - **`soc_bms`** reçoit la charge réelle (`9001`). Le rôle de cette clé n'est pas documenté, et l'application affiche `soc`, pas `soc_bms`. Elle peut être omise.
 - **`kwh_charged`** reçoit un total qui ne fait que croître : l'énergie qui entre dans la batterie pendant ses charges. Sa hausse a été contrôlée, pas sa valeur absolue. Rien ne documente si ABRP attend un total ou l'énergie de la session. L'énergie ajoutée que l'application affiche pour une charge ne semblait pas en venir dans la seule charge vue avec cette clé (voir « Comportement de l'application »), et aucun autre usage n'est connu. Elle peut être omise.
 - **`is_charging`, `is_dcfc`** sont utiles. La première n'est pas nécessaire, l'application a montré une charge AC sans elle ; qu'elle distingue la charge DC sans la seconde n'est que déduit. Replis : `DA` `3185` pour la première (1 ou 2), `DA` `305A` égal à 2 pour la seconde. Ne pas utiliser `304B` ni `3048`, qui commencent avant la charge, ni `DD` `5015`, aveugle à la charge DC.
@@ -97,7 +98,7 @@ Ce que nos relevés disent de chaque lecture, quoi que l'application en fasse.
 | `soh` | `DB` `9003` | N'a jamais changé dans nos relevés : son échelle repose donc sur les sources ouvertes |
 | `voltage` | `DB` `9006` | Confirmée : égale à la somme des tensions des 92 cellules. `9005` donne la même tension en deux octets |
 | `current` | `DB` `9284` | Signe et échelle confirmés par les compteurs d'énergie, en roulant et dans les deux types de charge |
-| `soc` | `DB` `9002` | Confirmée comme charge utilisateur, que le superviseur et le Mode 01 recopient ; le pourcentage affiché s'en déduit par le calcul |
+| `soc` | `DB` `9002` | Confirmée comme charge utilisateur, que le superviseur et le Mode 01 recopient. Le tableau de bord suit une autre échelle |
 | `kwh_charged` | `DB` `9243` | Sa hausse est confirmée : elle compte l'énergie qui entre dans la batterie pendant une charge, et le compteur du superviseur `DA` `3061` monte avec elle. Sa valeur absolue n'a pas été contrôlée |
 | `soc_bms` | `DB` `9001` | Confirmée comme charge réelle : le superviseur publie la même valeur (`DA` `3011`) |
 | `odometer` | `DA` `F4A6` | Confirmé : même valeur que `DB` `925F`, et le tableau de bord en montre la partie entière |
@@ -109,15 +110,15 @@ Ce que nos relevés disent de chaque lecture, quoi que l'application en fasse.
 
 ## Comportement de l'application
 
-Constaté :
+Constaté avec la liste ci-dessus, sauf mention contraire. L'équation de `soc` calculait alors le pourcentage du tableau de bord ; la charge utilisateur (`9002`) sans correction n'a servi dans l'application qu'avec la première version de la liste :
 
 - Les commandes AT sont acceptées dans la boucle et la bascule de `DB` vers `DA` fonctionne.
 - À l'arrêt et hors charge, le bouton d'essai obtient une valeur pour chacune des seize clés, et les trois clés `Boolean` lisent ce qui est attendu (garée, pas en charge).
 - Au début d'une charge AC, le bouton d'essai obtient de nouveau une valeur pour chaque clé : `is_charging` et `is_parked` lisent 1, `is_dcfc` lit 0, et `kwh_charged` avait augmenté depuis le début de la charge. L'application affichait son écran de recharge, mais cet écran avait commencé avant que l'adaptateur soit connecté à l'application, à partir d'une autre source de données : ce que `is_charging` déclenche n'est pas connu.
-- L'application affiche `soc`, pas `soc_bms`. Le pourcentage calculé était à moins d'un point du tableau de bord, à un niveau de charge moyen, où la valeur brute de `9002` l'aurait été aussi, et près du vide, à l'arrivée d'un long trajet, où elle ne l'aurait pas été.
+- L'application affiche `soc`, pas `soc_bms`. Le pourcentage calculé par la formule alors présente dans la liste, celle qui est en cours de révision, était à moins d'un point du tableau de bord dans les deux comparaisons faites : à un niveau de charge moyen, où la charge utilisateur (`9002`) sans correction l'aurait été aussi, et près du vide, à l'arrivée d'un long trajet, où elle aurait été trop haute d'environ 3 points.
 - `soe` ne change pas la capacité que l'application affiche.
 - `power` s'affiche sans être attribuée : l'application calcule la tension multipliée par le courant.
-- Dans l'historique de l'application, l'énergie ajoutée par une charge est, pour la plupart des charges, la hausse du niveau de charge que l'application a reçu, multipliée par la capacité qu'elle retient pour la voiture, pas une énergie comptée. Une charge a été vue avec `kwh_charged`, alors qu'elle était encore en cours : la valeur affichée était bien inférieure à l'énergie entrée dans la batterie, et correspond mieux à une hausse partielle du niveau de charge qu'au compteur. C'est un indice, pas une preuve.
+- Dans l'historique de l'application, où presque toutes les charges sont antérieures à cette liste, l'énergie ajoutée par une charge est, pour la plupart d'entre elles, la hausse du niveau de charge que l'application a reçu, multipliée par la capacité qu'elle retient pour la voiture, pas une énergie comptée. Une charge a été vue avec `kwh_charged`, alors qu'elle était encore en cours : la valeur affichée était bien inférieure à l'énergie entrée dans la batterie, et correspond mieux à une hausse partielle du niveau de charge qu'au compteur. C'est un indice, pas une preuve.
 - Avec la première version de la liste, qui n'avait pas `is_charging`, un graphique de « recharge » est apparu pendant une charge AC, et pas à l'arrêt avec une petite consommation.
 - Avec cette même version, la régénération en roulant n'a pas été comptée comme une recharge.
 
@@ -146,9 +147,9 @@ Chaque grandeur a ensuite été comparée sur le superviseur, sur le calculateur
 ## Reste à vérifier
 
 1. Dans l'application, une charge DC et la fin d'une charge : `is_charging`, `is_dcfc`, et si ABRP se sert de `kwh_charged` pour quoi que ce soit.
-2. Dans l'application, le pourcentage calculé au-dessus de 88 % affichés environ, là où il s'écarte de la valeur brute de `9002` d'au moins 1,5 point.
-3. Dans l'application, la vitesse lue sur `01F0` et `is_parked` en roulant. Les deux DIDs ont été suivis sur route, mais dans Car Scanner.
-4. La loi du pourcentage affiché sous 10 % environ.
+2. Dans l'application, la charge utilisateur (`9002`) sans correction à côté du tableau de bord, près du vide et près du plein, et l'effet de l'écart sur la prévision à l'arrivée.
+3. Dans l'application, la vitesse lue sur `01F0` et `is_parked` en roulant, et le sélecteur `020D` à la place du frein de parking pour `is_parked`. Ces DIDs ont été suivis sur route, mais dans Car Scanner.
+4. La formule expérimentale du pourcentage affiché : sa révision, puis un contrôle près du vide et près du plein, à d'autres températures, avec d'autres niveaux logiciels et sur d'autres voitures.
 5. Un relevé de charge complète : la borne de tension de la configuration doit laisser de la place au-dessus de la tension d'un pack plein.
 6. Le rôle de `soc_bms` et `soc_factor` dans l'application.
 
