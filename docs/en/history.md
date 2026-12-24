@@ -52,3 +52,10 @@ A short log of what was done and in which order. It shows how the understanding 
 - Published readings found wrong: `DA` `3048` is not the power received, `0259` and `30BA` are temperatures and not a 12 V voltage, `30A4` is not the state of the locks, `DD` `3005` counts in steps of 0.05 A. The full list is in [04-findings.md](04-findings.md).
 - Independent review: a sample of the conclusions is judged again without sight of them, and a few more are corrected.
 - Inventory rewritten from the result: 800 DIDs identified, 526 probable, 1 435 unknown, with the nature of the evidence in the notes.
+- ABRP configuration revised from the result (displayed percentage computed, finer speed, charging flags and energy charged) and tried in the app at standstill: every key answers.
+
+## 24 December 2026: V2L limit, second check of the decodings
+
+- Short log at standstill, the discharge limit of the V2L changed twice on the screen of the car: `DA` `3186` follows it, `314A` does not and goes back to unknown. The 625 other DIDs read in that log did not move (long answers were read on their first four bytes only); their notes keep the count of logs of the cross-analysis.
+- While a full sensor list for Car Scanner was being written, the decodings it uses were compared with the static scan and the logs. The counters of time awake of the supervisor start at `0x80000000`; the same zero is assumed for its energy counters and for the time spent in traction. `DA` `01DB` is probably the odometer at the start of the last ten charges.
+- Some scales taken from the Zoe give impossible values on the BMS and the brake ECU, and some of their answers are only filler. They are withdrawn or marked in the notes.

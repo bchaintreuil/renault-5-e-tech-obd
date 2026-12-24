@@ -172,15 +172,15 @@ French version: [ecu-db-bms.md](../../fr/pids/ecu-db-bms.md)
 | 9060 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
 | 9080 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
 | 9120 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
-| 9130 | 2 | 4/5 | source | HV CAN current sensor supply voltage(Wxx_bat_i_can_sply_dg) | raw [V] | 0x0168 -> 360 V | CanZE Zoe Ph2 ; source only, not measured |
-| 913D | 2 | 4/5 | source | Temperature sensor n°13 value[Wtx_temp[12]] | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; source only, not measured |
-| 913E | 2 | 4/5 | source | Temperature sensor n°14 value[Wtx_temp[13]] | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; source only, not measured |
-| 913F | 2 | 4/5 | source | Temperature sensor n°15 value[Wtx_temp[14]] | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; source only, not measured |
+| 9130 | 2 | 4/5 | source | HV CAN current sensor supply voltage(Wxx_bat_i_can_sply_dg) | raw/1024 [V]? | 0x3600 -> 13.5 V | CanZE Zoe Ph2 ; the source gives raw in volts, which is impossible ; at raw/1024, the scale of 229011, it agrees with the 12 V voltage 229011 of the same scan (hypothesis) ; source only, not measured |
+| 913D | 2 | 4/5 | source | Temperature sensor n°13 value[Wtx_temp[12]] | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; the four DIDs of sensors 13 to 16 read the same implausibly high value in the full scan, and their raw voltages (229182 to 229185) read zero: probably no probe, this pack has 12 ; source only, not measured |
+| 913E | 2 | 4/5 | source | Temperature sensor n°14 value[Wtx_temp[13]] | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; the four DIDs of sensors 13 to 16 read the same implausibly high value in the full scan, and their raw voltages (229182 to 229185) read zero: probably no probe, this pack has 12 ; source only, not measured |
+| 913F | 2 | 4/5 | source | Temperature sensor n°15 value[Wtx_temp[14]] | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; the four DIDs of sensors 13 to 16 read the same implausibly high value in the full scan, and their raw voltages (229182 to 229185) read zero: probably no probe, this pack has 12 ; source only, not measured |
 | 9140 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
-| 9141 | 2 | 4/5 | source | Temperature sensor n°16 value[Wtx_temp[15]] | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; source only, not measured |
+| 9141 | 2 | 4/5 | source | Temperature sensor n°16 value[Wtx_temp[15]] | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; the four DIDs of sensors 13 to 16 read the same implausibly high value in the full scan, and their raw voltages (229182 to 229185) read zero: probably no probe, this pack has 12 ; source only, not measured |
 | 9160 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
 | 9173 | 2 | 4/5 | source | Cooling temperature(raw voltage) T1_MEA(Wxx_raw_temp_1_v) | raw x 0.00195312 [bits 4-15] [V] |  | CanZE Zoe Ph2 ; changes between two reads ; moves by one step between the two reads of the scan ; source only, not measured |
-| 9174 | 2 | 4/5 | source | Skin temperature(raw voltage) T2_MEA(Wxx_raw_temp_2_v) | raw x 0.00195312 [bits 4-15] [V] |  | CanZE Zoe Ph2 ; source only, not measured |
+| 9174 | 2 | 4/5 | source | Skin temperature(raw voltage) T2_MEA(Wxx_raw_temp_2_v) | raw x 0.00195312 [bits 4-15] [V] |  | CanZE Zoe Ph2 ; probably no probe: see 22921C ; source only, not measured |
 | 9175 | 1 | 4/5 | source | Temperature sensor n°1 raw AD voltage(Wtx_raw_temp_v[0]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
 | 9176 | 1 | 4/5 | source | Temperature sensor n°2 raw AD voltage(Wtx_raw_temp_v[1]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
 | 9177 | 1 | 4/5 | source | Temperature sensor n°3 raw AD voltage(Wtx_raw_temp_v[2]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
@@ -194,15 +194,15 @@ French version: [ecu-db-bms.md](../../fr/pids/ecu-db-bms.md)
 | 917F | 1 | 4/5 | source | Temperature sensor n°11 raw AD voltage(Wtx_raw_temp_v[10]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
 | 9180 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
 | 9181 | 1 | 4/5 | source | Temperature sensor n°12 raw AD voltage(Wtx_raw_temp_v[11]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
-| 9182 | 1 | 4/5 | source | Temperature sensor n°13 raw AD voltage(Wtx_raw_temp_v[12]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
-| 9183 | 1 | 4/5 | source | Temperature sensor n°14 raw AD voltage(Wtx_raw_temp_v[13]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
-| 9184 | 1 | 4/5 | source | Temperature sensor n°15 raw AD voltage(Wtx_raw_temp_v[14]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
-| 9185 | 1 | 4/5 | source | Temperature sensor n°16 raw AD voltage(Wtx_raw_temp_v[15]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; source only, not measured |
+| 9182 | 1 | 4/5 | source | Temperature sensor n°13 raw AD voltage(Wtx_raw_temp_v[12]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; reads zero in the full scan: probably no probe, see 22913D ; source only, not measured |
+| 9183 | 1 | 4/5 | source | Temperature sensor n°14 raw AD voltage(Wtx_raw_temp_v[13]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; reads zero in the full scan: probably no probe, see 22913D ; source only, not measured |
+| 9184 | 1 | 4/5 | source | Temperature sensor n°15 raw AD voltage(Wtx_raw_temp_v[14]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; reads zero in the full scan: probably no probe, see 22913D ; source only, not measured |
+| 9185 | 1 | 4/5 | source | Temperature sensor n°16 raw AD voltage(Wtx_raw_temp_v[15]) | raw x 0.0625 [V] | 0x3E -> 3.875 V | CanZE Zoe Ph2 ; reads zero in the full scan: probably no probe, see 22913D ; source only, not measured |
 | 91A0 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
 | 91B7 | 2 | 4/5 | source | Temperature of the BMS board, processor (°C) (CanZE: Board temperature (Main CPU)(Wxx_raw_cpu_temp)) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 ; moves in live logs within a plausible range ; source only, not measured |
 | 91BC | 2 | 4/5 | source | Battery SOH (Available Power calculation)(Zxx_sohap) | raw x 0.1 [%] | 0x01F4 -> 50 % | CanZE Zoe Ph2 ; source only, not measured |
 | 91BD | 2 | 4/5 | source | Battery SOH (Generated Power calculation)(Zxx_sohgp) | raw x 0.1 [%] | 0x01F4 -> 50 % | CanZE Zoe Ph2 ; source only, not measured |
-| 91BE | 2 | 4/5 | source | ADC 5V reference / P5VPREF_DIAG (MAIN CPU)(Wxx_raw_5v_ref_diag) | raw x 0.00195312 [bits 4-15] [V] |  | CanZE Zoe Ph2 ; source only, not measured |
+| 91BE | 2 | 4/5 | source | ADC 5V reference / P5VPREF_DIAG (MAIN CPU)(Wxx_raw_5v_ref_diag) | raw x 0.00195312 [bits 4-15] [V] |  | CanZE Zoe Ph2 ; the source scale gives a value far from the 5 V of the name: scale not checked ; source only, not measured |
 | 91C0 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
 | 91C1 | 3 | 4/5 | source | Pack Time Life (since 1st power-up)(Wxx_abs_time_pack) | raw [min] |  | CanZE Zoe Ph2 ; source only, not measured |
 | 91CA | 1 | 4/5 | source | Main relay control request(Wxx_chg_rly_ctl) | raw [bits 7-7] |  | CanZE Zoe Ph2 ; source only, not measured |
@@ -210,7 +210,7 @@ French version: [ecu-db-bms.md](../../fr/pids/ecu-db-bms.md)
 | 91D0 | 1 | 4/5 | source | Charge relay diag feedback (RELAY1_DIAG)(Wbx_chg_rly_ctl_dg) | raw [bits 7-7] |  | CanZE Zoe Ph2 ; source only, not measured |
 | 91D1 | 50 | 4/5 | source | Charge Deplating Driving history (T°Max/BSOC)(Ztx_drv_cd_mtrx).25 ; Charge Deplating Driving history (T°Max/BSOC)(Ztx_drv_cd_mtrx).24 ; Charge Deplating Driving history (T°Max/BSOC)(Ztx_drv_cd_mtrx).23 (+22 signals) |  |  | CanZE Zoe Ph2 ; usage history of the car: do not publish its content ; source only, not measured |
 | 91D2 | 50 | 4/5 | source | Parking history (T°Max/BSOC)(Zxx_prk_mtrx).25 ; Parking history (T°Max/BSOC)(Zxx_prk_mtrx).24 ; Parking history (T°Max/BSOC)(Zxx_prk_mtrx).23 (+22 signals) |  |  | CanZE Zoe Ph2 ; usage history of the car: do not publish its content ; source only, not measured |
-| 91DF | 1 | 4/5 | source | Precharge relay diag feedback (RELAY2_DIAG)(Wbx_rly_2_ctl_dg) | raw [bits 7-7] [%] |  | CanZE Zoe Ph2 ; source only, not measured |
+| 91DF | 1 | 4/5 | source | Precharge relay diag feedback (RELAY2_DIAG)(Wbx_rly_2_ctl_dg) | raw [bits 7-7] |  | CanZE Zoe Ph2 ; source only, not measured |
 | 91E0 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
 | 91E5 | 1 | 4/5 | source | VBATP1_CMD - Bypass request(Wbx_lv_sply_byp_req) | raw [bits 7-7] |  | CanZE Zoe Ph2 ; source only, not measured |
 | 91E6 | 1 | 4/5 | source | VBATP1_CMD - Bypass value(Wbx_lv_sply_byp_val) | raw [bits 7-7] |  | CanZE Zoe Ph2 ; source only, not measured |
@@ -279,8 +279,8 @@ French version: [ecu-db-bms.md](../../fr/pids/ecu-db-bms.md)
 | 9265 | 4 | 4/5 | source | Sum of KWh in CD mode at transisition start | raw x 0.001 |  | CanZE Zoe Ph2 ; source only, not measured |
 | 9266 | 1 | 4/5 | source | SOHE average buffer table current index | raw [bits 2-7] |  | CanZE Zoe Ph2 ; source only, not measured |
 | 9267 | 2 | 4/5 | source | SOHE RSA model | raw x 0.01 [%] | 0x1388 -> 50 % | CanZE Zoe Ph2 ; source only, not measured |
-| 9268 | 2 | 4/5 | source | Estimated SOHR for charge direction | (raw + 9900) x 0.01 [%] |  | CanZE Zoe Ph2 ; source only, not measured |
-| 9269 | 2 | 4/5 | source | Estimated SOHR for discharge direction | (raw + 9900) x 0.01 [%] |  | CanZE Zoe Ph2 ; source only, not measured |
+| 9268 | 2 | 4/5 | source | Estimated SOHR for charge direction | raw x 0.01 [%]? |  | CanZE Zoe Ph2 ; the source formula, (raw + 9900) x 0.01 %, gives an implausible result for a recent battery: withdrawn ; at raw x 0.01, the scale of 22924A and 229267, it would be plausible (hypothesis) ; source only, not measured |
+| 9269 | 2 | 4/5 | source | Estimated SOHR for discharge direction | raw x 0.01 [%]? |  | CanZE Zoe Ph2 ; the source formula, (raw + 9900) x 0.01 %, gives an implausible result for a recent battery: withdrawn ; at raw x 0.01, the scale of 22924A and 229267, it would be plausible (hypothesis) ; source only, not measured |
 | 926A | 40 | 4/5 | source | SOHE average buffer table.19 ; SOHE average buffer table.18 ; SOHE average buffer table.17 (+17 signals) |  |  | CanZE Zoe Ph2 ; source only, not measured |
 | 926B | 3 | 4/5 | source | Abstime at transistion start | raw [min] |  | CanZE Zoe Ph2 ; source only, not measured |
 | 926D | 1 | 4/5 | source | Boolean to authorize DID writing sequence(Wbx_did_wrt_seq) | raw [bits 7-7] |  | CanZE Zoe Ph2 ; source only, not measured |
@@ -355,7 +355,7 @@ French version: [ecu-db-bms.md](../../fr/pids/ecu-db-bms.md)
 | 92B1 | 192 | 1/5 | hypothesis | Per-cell table (96 x 2 bytes) |  |  | 192 bytes = 96 x 2 |
 | 92B2 | 192 | 1/5 | hypothesis | Per-cell table (96 x 2 bytes) |  |  | 192 bytes = 96 x 2 |
 | 92CB | 2 | 1/5 | hypothesis | Temperature (°C) | raw/16-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
-| 9364 | 2 | 1/5 | hypothesis | SOH (%), variante | raw/100 [%] | 0x1388 -> 50 % |  |
+| 9364 | 2 | 1/5 | hypothesis | SOH (%), variante | raw/100 [%] | 0x1388 -> 50 % | next to 229363 ; exceeds 100 % in the full scan: name and scale not checked |
 
 ## Unknown (89)
 

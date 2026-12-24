@@ -2,7 +2,7 @@
 
 Requête `18DA2DF1`, réponse `18DAF12D`, service UDS `22`. Nom réseau (`F011`) : `RCONTIEBA2`.
 
-204 DIDs répondent : 19 identifiés, 145 probables, 40 inconnus. Preuve des deux premiers : 11 mesurés, 141 connus par une source ou une norme seule, 12 hypothèses.
+204 DIDs répondent : 19 identifiés, 145 probables, 40 inconnus. Preuve des deux premiers : 11 mesurés, 140 connus par une source ou une norme seule, 13 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
@@ -84,43 +84,43 @@ Version anglaise : [ecu-2d-brake.md](../../en/pids/ecu-2d-brake.md)
 | 4BBB | 1 | 4/5 | source | Signed Wheel Speed Sensors Configuration | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4BBD | 1 | 4/5 | source | Ax monitoring inhibition state | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4BD5 | 1 | 4/5 | source | AEBS evolved diagnostic activation deactivation | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4BD6 | 8 | 4/5 | source | AEBS Braking Levels.MaxPedThreshold.ADAS ; AEBS Braking Levels.MaxCityThreshold.ADAS ; AEBS Braking Levels.MaxStrongThreshold.ADAS (+1 signaux) | raw [bits 0-15] [N·m] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
+| 4BD6 | 8 | 4/5 | source | AEBS Braking Levels : MaxPedThreshold.ADAS ; MaxCityThreshold.ADAS ; MaxStrongThreshold.ADAS ; MaxModerateThreshold.ADAS | 4 x 2 octets, raw [N·m] : piéton, ville, fort, modéré |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; les seuils ville et fort lisent une valeur de remplissage dans le balayage complet ; source seule, non mesuré |
 | 4BD9 | 1 | 4/5 | source | SWA parameter configuration | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4BDB | 1 | 4/5 | source | ConfigModeSSF2 | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4BF0 | 1 | 4/5 | source | TPMS Indirect function inhibition state | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4BFE | 1 | 4/5 | source | TPMS KmForAutomaticCalibDemand | raw x 50 [km] | 0xF7 -> 12350 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4BFF | 1 | 4/5 | source | TPMS DaysForAutomaticCalibDemand | raw x 2 [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C00 | 1 | 4/5 | source | TPMS WarningIndicatorPunctureFrontLeft | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C01 | 1 | 4/5 | source | TPMS WarningIndicatorPunctureFrontRight | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C02 | 1 | 4/5 | source | TPMS WarningIndicatorPunctureRearLeft | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C03 | 1 | 4/5 | source | TPMS WarningIndicatorPunctureRearRight | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C04 | 1 | 4/5 | source | TPMS WarningIndicatorDiffusionFrontLeft | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C05 | 1 | 4/5 | source | TPMS WarningIndicatorDiffusionFrontRight | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C06 | 1 | 4/5 | source | TPMS WarningIndicatorDiffusionRearLeft | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C07 | 1 | 4/5 | source | TPMS WarningIndicatorDiffusionRearRight | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
+| 4C00 | 1 | 4/5 | source | TPMS WarningIndicatorPunctureFrontLeft | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; ne lit ni 0 ni 1 dans le balayage complet : valeur non décodée (« non disponible » ?), à ne pas prendre pour une alerte ; source seule, non mesuré |
+| 4C01 | 1 | 4/5 | source | TPMS WarningIndicatorPunctureFrontRight | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; ne lit ni 0 ni 1 dans le balayage complet : valeur non décodée (« non disponible » ?), à ne pas prendre pour une alerte ; source seule, non mesuré |
+| 4C02 | 1 | 4/5 | source | TPMS WarningIndicatorPunctureRearLeft | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; ne lit ni 0 ni 1 dans le balayage complet : valeur non décodée (« non disponible » ?), à ne pas prendre pour une alerte ; source seule, non mesuré |
+| 4C03 | 1 | 4/5 | source | TPMS WarningIndicatorPunctureRearRight | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; ne lit ni 0 ni 1 dans le balayage complet : valeur non décodée (« non disponible » ?), à ne pas prendre pour une alerte ; source seule, non mesuré |
+| 4C04 | 1 | 4/5 | source | TPMS WarningIndicatorDiffusionFrontLeft | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; ne lit ni 0 ni 1 dans le balayage complet : valeur non décodée (« non disponible » ?), à ne pas prendre pour une alerte ; source seule, non mesuré |
+| 4C05 | 1 | 4/5 | source | TPMS WarningIndicatorDiffusionFrontRight | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; ne lit ni 0 ni 1 dans le balayage complet : valeur non décodée (« non disponible » ?), à ne pas prendre pour une alerte ; source seule, non mesuré |
+| 4C06 | 1 | 4/5 | source | TPMS WarningIndicatorDiffusionRearLeft | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; ne lit ni 0 ni 1 dans le balayage complet : valeur non décodée (« non disponible » ?), à ne pas prendre pour une alerte ; source seule, non mesuré |
+| 4C07 | 1 | 4/5 | source | TPMS WarningIndicatorDiffusionRearRight | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; ne lit ni 0 ni 1 dans le balayage complet : valeur non décodée (« non disponible » ?), à ne pas prendre pour une alerte ; source seule, non mesuré |
 | 4C08 | 2 | 4/5 | source | TPMS CalibrationKmHistory0 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; plus 224C21, donne l'odomètre 224B06 à 1 km près dans le balayage complet ; source seule, non mesuré |
 | 4C09 | 2 | 4/5 | source | TPMS CalibrationKmHistory1 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C0A | 2 | 4/5 | source | TPMS CalibrationKmHistory2 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C0B | 2 | 4/5 | source | TPMS CalibrationKmHistory3 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C0C | 2 | 4/5 | source | TPMS WarningKmHistory0 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C0D | 2 | 4/5 | source | TPMS WarningKmHistory1 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C0E | 2 | 4/5 | source | TPMS WarningKmHistory2 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C0F | 2 | 4/5 | source | TPMS WarningKmHistory3 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
+| 4C0C | 2 | 4/5 | source | TPMS WarningKmHistory0 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une distance ; source seule, non mesuré |
+| 4C0D | 2 | 4/5 | source | TPMS WarningKmHistory1 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une distance ; source seule, non mesuré |
+| 4C0E | 2 | 4/5 | source | TPMS WarningKmHistory2 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une distance ; source seule, non mesuré |
+| 4C0F | 2 | 4/5 | source | TPMS WarningKmHistory3 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une distance ; source seule, non mesuré |
 | 4C10 | 1 | 4/5 | source | TPMS CalibrationTemperatureHistory0 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C11 | 1 | 4/5 | source | TPMS CalibrationTemperatureHistory1 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C12 | 1 | 4/5 | source | TPMS CalibrationTemperatureHistory2 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C13 | 1 | 4/5 | source | TPMS CalibrationTemperatureHistory3 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C14 | 1 | 4/5 | source | TPMS WarningTemperatureHistory0 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C15 | 1 | 4/5 | source | TPMS WarningTemperatureHistory1 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C16 | 1 | 4/5 | source | TPMS WarningTemperatureHistory2 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C17 | 1 | 4/5 | source | TPMS WarningTemperatureHistory3 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
+| 4C14 | 1 | 4/5 | source | TPMS WarningTemperatureHistory0 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; les quatre bits sont tous à un dans le balayage complet, comme 224C0C et 224C1C : une valeur de remplissage, pas une température ; source seule, non mesuré |
+| 4C15 | 1 | 4/5 | source | TPMS WarningTemperatureHistory1 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; les quatre bits sont tous à un dans le balayage complet, comme 224C0C et 224C1C : une valeur de remplissage, pas une température ; source seule, non mesuré |
+| 4C16 | 1 | 4/5 | source | TPMS WarningTemperatureHistory2 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; les quatre bits sont tous à un dans le balayage complet, comme 224C0C et 224C1C : une valeur de remplissage, pas une température ; source seule, non mesuré |
+| 4C17 | 1 | 4/5 | source | TPMS WarningTemperatureHistory3 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; les quatre bits sont tous à un dans le balayage complet, comme 224C0C et 224C1C : une valeur de remplissage, pas une température ; source seule, non mesuré |
 | 4C18 | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtCalibrationHistory0 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; plus 224C20, concorde avec le temps absolu de l'onduleur (DADF 22015A) dans le balayage complet ; source seule, non mesuré |
 | 4C19 | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtCalibrationHistory1 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C1A | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtCalibrationHistory2 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C1C | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory0 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C1D | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory1 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C1E | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory2 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C1F | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory3 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
+| 4C1C | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory0 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une durée ; source seule, non mesuré |
+| 4C1D | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory1 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une durée ; source seule, non mesuré |
+| 4C1E | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory2 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une durée ; source seule, non mesuré |
+| 4C1F | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory3 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une durée ; source seule, non mesuré |
 | 4C20 | 1 | 4/5 | source | TPMS TimeFromLastCalibration | raw x 2 [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; plus 224C18, concorde avec le temps absolu de l'onduleur (DADF 22015A) dans le balayage complet ; source seule, non mesuré |
 | 4C21 | 2 | 4/5 | source | TPMS KmFromLastCalibration | raw [km] | 0x3039 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; plus 224C08, donne l'odomètre 224B06 à 1 km près dans le balayage complet ; source seule, non mesuré |
 | 4C22 | 2 | 4/5 | source | TPMS CalibStatusRollRadius.7 ; TPMS CalibStatusRollRadius.6 ; TPMS CalibStatusRollRadius.5 (+4 signaux) | raw [bits 2-3] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
@@ -128,7 +128,6 @@ Version anglaise : [ecu-2d-brake.md](../../en/pids/ecu-2d-brake.md)
 | 4C24 | 2 | 4/5 | source | TPMS CalibStatusRollSpectrum_FR.8 ; TPMS CalibStatusRollSpectrum_FR.7 ; TPMS CalibStatusRollSpectrum_FR.6 (+5 signaux) | raw [bits 0-1] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C25 | 2 | 4/5 | source | TPMS CalibStatusRollSpectrum_RL.8 ; TPMS CalibStatusRollSpectrum_RL.7 ; TPMS CalibStatusRollSpectrum_RL.6 (+5 signaux) | raw [bits 0-1] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C26 | 2 | 4/5 | source | TPMS CalibStatusRollSpectrum_RR.8 ; TPMS CalibStatusRollSpectrum_RR.7 ; TPMS CalibStatusRollSpectrum_RR.6 (+5 signaux) | raw [bits 0-1] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4C2C | 1 | 4/5 | source | TPMS WSAModuleOntime | raw x 2.55 [%] | 0x14 -> 51 % | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C2D | 1 | 4/5 | source | TPMS WRAModuleOntime | raw [%] | 0x32 -> 50 % | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C2E | 1 | 4/5 | source | TPMS AutomaticAlertByKm | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C2F | 1 | 4/5 | source | TPMS AutomaticAlertByDays | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
@@ -140,7 +139,7 @@ Version anglaise : [ecu-2d-brake.md](../../en/pids/ecu-2d-brake.md)
 | 4D07 | 1 | 4/5 | source | EPB.ActuatorBatteryVoltageRL | raw x 0.1 [V] | 0x27 -> 3.9 V | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D08 | 1 | 4/5 | source | EPB.ActuatorCurrentnominalValueRR | raw x 0.2 [A] | 0x32 -> 10 A | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D09 | 1 | 4/5 | source | EPB.ActuatorCurrentnominalValueRL | raw x 0.2 [A] | 0x32 -> 10 A | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4D0A | 1 | 4/5 | source | EPB.VehicleForwardSlope | raw [%g] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
+| 4D0A | 1 | 4/5 | source | EPB.VehicleForwardSlope | int8, signé [%g] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D0E | 1 | 4/5 | source | EPB.SwitchState | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D0F | 1 | 4/5 | source | EPB.FailureLevel | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D10 | 1 | 4/5 | source | EPB.DynamicBrakingCounter | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
@@ -152,8 +151,8 @@ Version anglaise : [ecu-2d-brake.md](../../en/pids/ecu-2d-brake.md)
 | 4D19 | 3 | 4/5 | source | EPB.ApplyCounterLess20 | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D1A | 3 | 4/5 | source | EPB.ApplyCounterLess25 | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D1B | 3 | 4/5 | source | EPB.ApplyCounterMore25 | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4D1C | 3 | 4/5 | source | EPB.ReclampCounterOnWheelTop | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
-| 4D1D | 3 | 4/5 | source | EPB.ReclampCounterHTR | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
+| 4D1C | 3 | 4/5 | source | EPB.ReclampCounterOnWheelTop | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit la plus grande valeur d'un décompte de 16 bits dans le balayage complet : une valeur de remplissage, ou un décompte saturé ? ; source seule, non mesuré |
+| 4D1D | 3 | 4/5 | source | EPB.ReclampCounterHTR | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit la plus grande valeur d'un décompte de 16 bits dans le balayage complet : une valeur de remplissage, ou un décompte saturé ? ; source seule, non mesuré |
 | 4D20 | 1 | 4/5 | source | EPB.ParkingBrakeMalfunctionDisplay | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D21 | 1 | 4/5 | source | EPB.NotImmobilizedVehicleWarning | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4D22 | 1 | 4/5 | source | EPB.NotTightenedWarning | raw |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
@@ -173,6 +172,7 @@ Version anglaise : [ecu-2d-brake.md](../../en/pids/ecu-2d-brake.md)
 | 4B3A | 20 | 2/5 | hypothèse | Steering Wheel Angle Traceability.Serial Number ; Steering Wheel Angle Traceability.Year ; Steering Wheel Angle Traceability.Month (+3 signaux) |  |  | CanZE Zoe Ph2 ; longueur différente (20 octets au lieu de 16) : seul le nom est repris ; traçabilité d'un capteur : ne jamais publier son contenu |
 | 4BA2 | 78 | 2/5 | hypothèse | ECU Activities.ActivationTimers.EBD duration ; ECU Activities.ActivationTimers.ABSdurationbypressure level.C1.K1 ; ECU Activities.ActivationTimers.ABSdurationbypressure level.C1.K2 (+38 signaux) |  |  | CanZE Zoe Ph2 ; longueur différente (78 octets au lieu de 77) : seul le nom est repris ; historique d'usage de la voiture : ne pas publier son contenu |
 | 4C1B | 2 | 2/5 | hypothèse | TPMS-DaysSince1stIgn.AtCalib.History3 |  |  | CanZE Zoe Ph2, qui lui donne 1 octet ; 2 octets ici, comme ses voisins 224C18 à 224C1A, donc sans doute le même format (hypothèse) |
+| 4C2C | 1 | 2/5 | hypothèse | TPMS WSAModuleOntime | raw, échelle non établie |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; l'échelle de la Zoe, raw x 2,55 %, donne plus de 100 % : retirée ; pour cent entiers, comme 224C2D ? ; nom non vérifié |
 | 4D04 | 6 | 2/5 | hypothèse | EPB.PBC_version |  |  | CanZE Zoe Ph2 ; longueur différente (6 octets au lieu de 27) : seul le nom est repris |
 | 4D0B | 2 | 2/5 | hypothèse | EPB.BrakeForceEstimated ValueRight | raw [N] ? |  | CanZE Zoe Ph2 ; longueur différente (2 octets au lieu de 1) : la formule de la source, un octet x 0,1 kN, ne s'applique pas ; une force en newtons sur deux octets serait plausible frein serré (hypothèse) |
 | 4D0C | 2 | 2/5 | hypothèse | EPB.BrakeForceEstimated ValueLeft | raw [N] ? |  | CanZE Zoe Ph2 ; longueur différente (2 octets au lieu de 1) : la formule de la source, un octet x 0,1 kN, ne s'applique pas ; une force en newtons sur deux octets serait plausible frein serré (hypothèse) |
