@@ -2,13 +2,13 @@
 
 Requête `18DA2DF1`, réponse `18DAF12D`, service UDS `22`. Nom réseau (`F011`) : `RCONTIEBA2`.
 
-204 DIDs répondent : 19 identifiés, 145 probables, 40 inconnus. Preuve des deux premiers : 14 mesurés, 135 connus par une source ou une norme seule, 15 hypothèses.
+204 DIDs répondent : 20 identifiés, 144 probables, 40 inconnus. Preuve des deux premiers : 15 mesurés, 134 connus par une source ou une norme seule, 15 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
 Version anglaise : [ecu-2d-brake.md](../../en/pids/ecu-2d-brake.md)
 
-## Identifiés (19)
+## Identifiés (20)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
@@ -31,8 +31,9 @@ Version anglaise : [ecu-2d-brake.md](../../en/pids/ecu-2d-brake.md)
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J95274R |  | DID normalisé ISO 14229 |
 | F194 | 10 | 5/5 | source | systemSupplierECUSoftwareNumber | MKC2E |  | DID normalisé ISO 14229 |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | NC2CG002261  -  MLC7015 |  | DID normalisé ISO 14229 |
+| 4C21 | 2 | 4/5 | mesuré | Distance depuis le dernier étalonnage de la surveillance des pneus (km) (CanZE : TPMS KmFromLastCalibration) | raw [km] | 0x3039 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; plus 224C08, donne l'odomètre 224B06 à 1 km près dans le balayage complet ; repart de zéro quand l'étalonnage est réinitialisé depuis l'écran de la voiture : action confirmée, et la distance s'accorde avec l'odomètre ; deux relevés seulement |
 
-## Probables (145)
+## Probables (144)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
@@ -118,7 +119,6 @@ Version anglaise : [ecu-2d-brake.md](../../en/pids/ecu-2d-brake.md)
 | 4C1E | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory2 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une durée ; source seule, non mesuré |
 | 4C1F | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory3 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; lit une valeur de remplissage dans le balayage complet, pas une durée ; source seule, non mesuré |
 | 4C20 | 1 | 4/5 | source | TPMS TimeFromLastCalibration | raw x 2 [d] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; plus 224C18, concorde avec le temps absolu de l'onduleur (DADF 22015A) dans le balayage complet ; source seule, non mesuré |
-| 4C21 | 2 | 4/5 | source | TPMS KmFromLastCalibration | raw [km] | 0x3039 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; plus 224C08, donne l'odomètre 224B06 à 1 km près dans le balayage complet ; source seule, non mesuré |
 | 4C22 | 2 | 4/5 | source | TPMS CalibStatusRollRadius.7 ; TPMS CalibStatusRollRadius.6 ; TPMS CalibStatusRollRadius.5 (+4 signaux) | raw [bits 2-3] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C23 | 2 | 4/5 | source | TPMS CalibStatusRollSpectrum_FL.8 ; TPMS CalibStatusRollSpectrum_FL.7 ; TPMS CalibStatusRollSpectrum_FL.6 (+5 signaux) | raw [bits 0-1] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
 | 4C24 | 2 | 4/5 | source | TPMS CalibStatusRollSpectrum_FR.8 ; TPMS CalibStatusRollSpectrum_FR.7 ; TPMS CalibStatusRollSpectrum_FR.6 (+5 signaux) | raw [bits 0-1] |  | CanZE Zoe Ph2 (ABS-VDC), longueur identique ; source seule, non mesuré |
