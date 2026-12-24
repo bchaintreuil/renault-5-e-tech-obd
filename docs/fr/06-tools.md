@@ -101,6 +101,10 @@ Notes d'écriture :
 
 [`tools/build_carscanner.py`](../../tools/build_carscanner.py) écrit les quatre fichiers de capteurs nommés de `data/carscanner/` à partir du même CSV et des tables de `data/carscanner/tables/`. Bibliothèque standard seulement. Le lancer après toute modification du CSV ou des tables, voir [09-car-scanner.md](09-car-scanner.md).
 
+## Générateur d'images
+
+[`tools/build_figures.py`](../../tools/build_figures.py) écrit les images SVG de `docs/en/figures/` et `docs/fr/figures/`, en version claire et sombre, à partir de `data/pids-29bit.csv` et de `data/ecus.csv`. Bibliothèque standard seulement. Le lancer après toute modification de ces deux fichiers. Il s'arrête quand une adresse, un total ou l'exemple de la question ne leur correspond plus. Les noms des calculateurs et la grille sur la recharge sont écrits dans le script : les contrôler à la main avec les fichiers CSV.
+
 ## Contrôle de confidentialité
 
 [`tools/check_privacy.py`](../../tools/check_privacy.py) lit des fichiers, des modifications indexées ou des commits et refuse ce qui ressemble à des données d'une voiture. Bibliothèque standard seulement, avec une option `--self-test` qui travaille sur des valeurs inventées.

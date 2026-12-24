@@ -4,6 +4,8 @@ English version: [../en/02-ecus.md](../en/02-ecus.md)
 
 Véhicule : Renault 5 E-Tech électrique, année-modèle 2026, finition techno, autonomie confort 52 kWh - 150 ch (110 kW), plateforme AmpR Small, architecture électronique SWEET400. Version lisible par une machine : [`data/ecus.csv`](../../data/ecus.csv).
 
+Les mêmes calculateurs en dessins : [10-architecture.md](10-architecture.md).
+
 Les numéros de série et le VIN sont volontairement absents : ils identifient la voiture.
 
 ## Sources
@@ -71,7 +73,7 @@ Notes :
 
 - `2D` : le MK C2 est le système de freinage découplé de Continental (ABS, ESC et amplificateur électrique dans un seul bloc). Les DIDs se regroupent de `4Axx` à `4Dxx`. Les vitesses de roue, la vitesse du véhicule et l'état du frein de parking électrique ont été confirmés par des relevés en direct. Le partage entre freinage régénératif et freinage par friction et l'auto hold n'ont pas été cherchés.
 - `98` : la voiture a déjà un calculateur de climatisation de l'habitacle sur le bus 11 bits (`744`, BHTC), c'est donc un second calculateur thermique. Hypothèse : pompe à chaleur et circuit de refroidissement de la batterie. La table DDT dit seulement « air conditioning », et aucune source ouverte ne décrit ce calculateur. Son rôle exact est ouvert.
-- `D4` : la passerelle sépare la prise OBD des réseaux internes. La lecture par `22` passe sans authentification. 66 de ses 118 réponses ont été tronquées ; leur début et leur fin sont connus, et rien n'y justifie une seconde lecture. Il est parent de la passerelle sécurisée de la Zoe, qui se trouve à l'adresse `D2`, avec d'autres longueurs.
+- `D4` : une passerelle sécurisée, sans doute entre la prise OBD et les réseaux internes ; sa place dans le câblage n'a pas été vérifiée. La lecture par `22` passe sans authentification. 66 de ses 118 réponses ont été tronquées ; leur début et leur fin sont connus, et rien n'y justifie une seconde lecture. Il est parent de la passerelle sécurisée de la Zoe, qui se trouve à l'adresse `D2`, avec d'autres longueurs.
 - `DA` : l'équivalent de l'EVC de la Zoe, le chef d'orchestre de la traction, de la charge et de la gestion de l'énergie. Il recopie beaucoup de grandeurs des autres calculateurs, ce qui en fait la source la plus large pour les planificateurs de trajet ; les valeurs de la batterie sont plus fines sur `DB`. Le signalset OBDb avait trois commandes pour ce calculateur (`2003`, `20FE`, `21CC`) ; aucune ne répond sur la voiture 2026.
 - `DB` : le calculateur déjà couvert par le signalset OBDb (environ 150 commandes en `22 9xxx`), même famille que le LBC de la Zoe Ph2. Le pack 52 kWh compte 92 cellules en série ; le BMS expose 96 emplacements de tension, les quatre derniers lisent zéro. Le code fournisseur `e2cad` se lit E2-CAD, un bureau d'études français en électronique dont Ampere (groupe Renault) a pris 40 % en 2024 et qui travaille avec Renault depuis la Zoe. Le lien avec le BMS repose sur le champ fournisseur du calculateur lui-même ; la presse ne l'énonce pas.
 - `DC` : même boîtier que `DB` vu sous une seconde adresse, avec un logiciel distinct. Même famille que le LBC2 de la Zoe Ph2, avec l'impédance d'isolement haute tension. Non suivi en direct.

@@ -101,6 +101,10 @@ Notes from writing them:
 
 [`tools/build_carscanner.py`](../../tools/build_carscanner.py) writes the four named sensor files of `data/carscanner/` from the same CSV and from the tables of `data/carscanner/tables/`. Standard library only. Run it after any change of the CSV or of the tables, see [09-car-scanner.md](09-car-scanner.md).
 
+## Figure generator
+
+[`tools/build_figures.py`](../../tools/build_figures.py) writes the SVG figures of `docs/en/figures/` and `docs/fr/figures/`, in a light and a dark version, from `data/pids-29bit.csv` and `data/ecus.csv`. Standard library only. Run it after any change of these two files. It stops when an address, a total or the example of the request no longer matches them. The names of the ECUs and the grid on charging are written in the script: check them by hand against the CSV files.
+
 ## Privacy check
 
 [`tools/check_privacy.py`](../../tools/check_privacy.py) reads files, staged changes or commits and refuses what looks like data from a car. Standard library only, with a `--self-test` that runs on made-up values.
