@@ -2,13 +2,13 @@
 
 Request `18DADAF1`, response `18DAF1DA`, UDS service `22`. Network name (`F011`): `RBOSCHEVC3`.
 
-1040 DIDs answer: 179 identified, 204 probable, 657 unknown. Evidence for the first two: 305 measured, 42 from a source or a standard alone, 36 hypotheses.
+1040 DIDs answer: 180 identified, 202 probable, 658 unknown. Evidence for the first two: 308 measured, 41 from a source or a standard alone, 33 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
 French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 
-## Identified (179)
+## Identified (180)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 30EF | 1 | 5/5 | measured | DC fast charge active, inverted, second reading | 0 during an active DC fast charge, 1 otherwise |  | checked against the battery current of the BMS |
 | 3145 | 1 | 5/5 | measured | Coolant temperature at the battery inlet, second reading (°C) | raw-40 [°C] |  | DADB 2291CD to the whole degree, as 2230B6, in three logs |
 | 31B3 | 2 | 5/5 | measured | Electrical power of the climate compressor (W) | raw x 10 [W] |  | air conditioning and heat pump ; scale checked on the balance of the currents seen by the supervisor, at moderate power only ; zero with the climate system off, and the refrigerant pressure rises with it |
-| 31D4 | 4 | 5/5 | measured | Energy taken by the 14 V converter on the high-voltage side (J) | raw [J], cumulative counter |  | its pace is the converter power read on the charger (DADD 223013), in two logs |
+| 31D4 | 4 | 5/5 | measured | Energy taken by the 14 V converter on the high-voltage side (J) | raw-0x80000000 [J], cumulative counter |  | its pace is the converter power read on the charger (DADD 223013), in two logs ; zero assumed, by analogy with the awake-time counter 220430 |
 | 5011 | 1 | 5/5 | measured | DC fast charge active, other reading | 1 during an active DC fast charge, 0 otherwise |  | checked against the battery current of the BMS |
 | 5013 | 1 | 5/5 | measured | DC fast charge active, other reading | 1 during an active DC fast charge, 0 otherwise |  | checked against the battery current of the BMS |
 | 5014 | 1 | 5/5 | measured | DC fast charge active, other reading | 1 during an active DC fast charge, 0 otherwise |  | checked against the battery current of the BMS |
@@ -151,16 +151,17 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 0393 | 2 | 4/5 | measured | Bit field: accelerator end of travel, speed limiter | bit 10 = pedal at end of travel, bit 11 = speed limiter selected |  | follows 2201FA and 2202C6 and the announced actions, in three logs ; the other bits never changed |
 | 03F5 | 1 | 4/5 | measured | Brake pedal pressed | 1 released or light press, 4 firmly pressed |  | agrees with the pedal state 2201F3 whenever the two are read together ; reads released while the supervisor is asleep, unlike 2201F3 |
 | 03F7 | 1 | 4/5 | measured | Brake pedal pressed | 1 released, 2 pressed |  | agrees with the pedal state 2201F3 whenever the two are read together ; reads released while the supervisor is asleep, unlike 2201F3 |
-| 0430 | 4 | 4/5 | measured | Time awake, cumulative (s) | raw [s], origin unknown |  | one step per second as long as the car is awake, stops during a complete sleep ; same counter as 2230DF and 2230E2 |
+| 0430 | 4 | 4/5 | measured | Time awake, cumulative (s) | raw-0x80000000 [s] |  | one step per second as long as the car is awake, stops during a complete sleep ; same counter as 2230DF and 2230E2 ; zero checked: the total agrees with the whole hours of 22045F to about 1 % |
 | 0442 | 1 | 4/5 | measured | Powertrain response setting, other coding | 1 normal, 3 eco, 2 sport |  | changes together with 220299, whose value it gives in another coding ; follows the announced changes in three logs, at standstill and on the road |
 | 1086 | 1 | 4/5 | measured | Not ready to drive, other coding | 1 ready, 2 otherwise, 0 instead of 2 around a complete sleep (bit 0 = ready) |  | follows 220193 without exception |
 | 309B | 1 | 4/5 | measured | Gear engaged (R or D) | 1 engaged, 0 in N |  | agrees with the selector 22020D on every read of twelve logs |
 | 309C | 1 | 4/5 | measured | Selector in N | 1 in N, 0 in R or D |  | inverse of 22309B ; agrees with the selector 22020D on every read of eleven logs |
 | 30DC | 2 | 4/5 | measured | Motor speed (rpm), signed | int16 [rpm] |  | equals 22019D minus 32768, in two logs |
-| 30DF | 4 | 4/5 | measured | Time awake, cumulative, second reading (s) | raw [s], origin unknown |  | same counter as 220430: one step per second as long as the car is awake, stops during a complete sleep |
-| 30E2 | 4 | 4/5 | measured | Time awake, cumulative, third reading (s) | raw [s], origin unknown |  | same counter as 220430: one step per second as long as the car is awake, stops during a complete sleep |
-| 318A | 4 | 4/5 | measured | Time awake, cumulative, own offset (s) | raw [s], origin unknown |  | one step per second as long as the car is awake, stops during a complete sleep ; restarts about one second after 220430 at each wake-up |
-| 318B | 4 | 4/5 | measured | Time awake, cumulative, own offset, second reading (s) | raw [s], origin unknown |  | as 22318A |
+| 30DF | 4 | 4/5 | measured | Time awake, cumulative, second reading (s) | raw-0x80000000 [s] |  | same counter as 220430: one step per second as long as the car is awake, stops during a complete sleep ; same zero |
+| 30E2 | 4 | 4/5 | measured | Time awake, cumulative, third reading (s) | raw-0x80000000 [s] |  | same counter as 220430: one step per second as long as the car is awake, stops during a complete sleep ; same zero |
+| 3186 | 1 | 4/5 | measured | Discharge limit of the V2L set by the driver (%) | raw [%] | 0x32 -> 50 % | follows the two announced changes of that setting, in one log ; the only one to change among the 626 DIDs read in that log, the long ones on their first four bytes only ; constant in the eight other logs that read it, at the value it held before the first change ; whether the V2L stops at that displayed percentage was not tested |
+| 318A | 4 | 4/5 | measured | Time awake, cumulative, separate counter (s) | raw-0x80000000 [s] |  | one step per second as long as the car is awake, stops during a complete sleep ; restarts about one second after 220430 at each wake-up ; the total agrees with 220430, and with the whole hours of 22045F, to about 1 % |
+| 318B | 4 | 4/5 | measured | Time awake, cumulative, separate counter, second reading (s) | raw-0x80000000 [s] |  | as 22318A |
 | 31A7 | 1 | 4/5 | measured | Ignition on | 1 on, 0 off |  | ignition on and off found in two logs |
 | 5001 | 2 | 4/5 | measured | Gear engaged (R or D) | 1000 engaged, 0 in N |  | agrees with the selector 22020D on every read of eleven logs |
 | 502E | 1 | 4/5 | measured | Charge limit set by the driver, in displayed percent (%) | raw [%] | 0x32 -> 50 % | follows every announced change of the limit, in two logs ; on the scale of the dashboard, not of the user state of charge DADB 229002 |
@@ -181,7 +182,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F4A0 | 4 | 4/5 | source | OBD PID $A0: supported PIDs A1-C0 |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs |
 | F4A4 | 4 | 4/5 | source | OBD PID $A4: transmission actual gear |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; constant while driving and in every selector position: present but not populated ; standard only, not measured |
 | F4B2 | 1 | 4/5 | source | OBD PID $B2: state of health of the traction battery (%) | raw/2.55 [%] |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; populated, with the same value as the Mode 01 PID $B2 served by the BMS ; constant in every log ; standard only, not measured |
-| F4B3 | 19 | 4/5 | source | OBD PID $B3: actual charging power of the HV battery (kW) | bytes 2-3, unsigned, /20 [kW] ; the other fields are known from the standard only |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; power entering the battery during a charge, checked against the BMS in both charge types ; zero while driving, regeneration included |
+| F4B3 | 19 | 4/5 | measured | OBD PID $B3: actual charging power of the HV battery (kW) | bytes 2-3, unsigned, /20 [kW] ; the other fields are known from the standard only |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; power entering the battery during a charge, checked against the BMS in both charge types ; zero while driving, regeneration included |
 | F4BE | 10 | 4/5 | source | OBD PID $BE: state of health of the HV battery, system and packs (%) | byte 1: support bits ; byte 2 the system, byte 3 pack A, then the other packs, raw x 0.4 [%], 0xFF absent |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; constant in every log ; standard only, not measured |
 | F4C0 | 4 | 4/5 | source | OBD PID $C0: supported PIDs C1-E0 |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs |
 | F4E0 | 4 | 4/5 | source | OBD PID $E0: supported PIDs E1-FF |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs |
@@ -192,7 +193,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F80F | 17 | 4/5 | source | OBD InfoType $0F: type approval number |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) ; the content looks like a Renault part reference ; name not checked against the standard |
 | F810 | 1 | 4/5 | source | OBD InfoType $10: protocol identification |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
 
-## Probable (204)
+## Probable (202)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
@@ -205,11 +206,12 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 015C | 2 | 4/5 | measured | Atmospheric pressure, raw voltage of the sensor | raw |  | proportional to the pressure 22038E in nine logs |
 | 016F | 4 | 4/5 | measured | Counter of wake-ups after a complete sleep of the car | raw |  | advances only in the intervals where the awake-time counters (220430, 22318A, 22318B) lose time ; not a charge counter |
 | 0186 | 1 | 4/5 | measured | Climate system running, or car not ready | 6 when the climate system runs or the car is not ready, 1 when the car is ready and the climate system off |  | follows announced climate and heating actions ; same value for cold and hot air ; not a flag of the climate system alone, since it also reads 6 with the car off |
-| 018F | 1 | 4/5 | measured | Climate system running, or car not ready, second reading | 6 when the climate system runs or the car is not ready, 1 when the car is ready and the climate system off (2 in passing) |  | same behaviour as 220186 ; not a flag of the climate system alone |
+| 018F | 1 | 4/5 | measured | Climate system running, or car not ready, second reading | 6 when the climate system runs or the car is not ready, 1 when the car is ready and the climate system off (2 in passing) ; 7 sometimes in place of 6 |  | same behaviour as 220186 ; not a flag of the climate system alone ; 7 read in three logs: in passing with the car ready in two of them, and from an AC charge to the end of the log, unplugged, in the third ; reason not found |
 | 01C7 | 40 | 4/5 | measured | History of the last 10 charges: car driven since the previous charge | 10 x 4 bytes, most recent first, raw + 600000: 1 yes, 0 no |  | the table shifts by one entry at each charge ; agrees with every charge known from the logs |
 | 01D3 | 40 | 4/5 | measured | History of the last 10 charges: odometer (km) | 10 x 4 bytes, most recent first, raw-0xFF800000 [km] |  | same quantity as 22306E with another offset ; within one kilometre of the odometer at the known charges |
 | 01D5 | 10 | 4/5 | measured | History of the last 10 charges: user state of charge at the start (%) | 10 x 1 byte, most recent first, raw/2.55 [%] |  | written as soon as the charge starts ; same quantity as 223065, finer |
 | 01D7 | 10 | 4/5 | measured | History of the last 10 charges: user state of charge at the end (%) | 10 x 1 byte, most recent first, raw/2.55 [%] |  | written when the charge ends ; same quantity as 22306D, finer |
+| 01DB | 40 | 4/5 | measured | History of the last 10 charges: odometer at the start of the charge (km) | 10 x 4 bytes, most recent first, (raw-0xFFFF0001)/10 [km], modulo 2^32 (wrap assumed) |  | written when the charge starts ; within half a kilometre of the odometer for four charges seen in the logs ; same quantity as 2201D3, finer ; some entries read zero or close to it instead, the most recent one included, for a reason not found (seen after an interrupted charge): 2201D3 is safer |
 | 01F5 | 2 | 4/5 | measured | Accelerator pedal position (%) | raw/10 [%], 0 foot off the pedal |  | linear function of pedal track 2 (2201EC) after a small dead zone, in three logs ; full scale extrapolated, full travel not read |
 | 0262 | 4 | 4/5 | measured | Ready to drive | four bytes at 0xFF when not ready, at 0 when ready |  | no exception in ten logs ; could be a 4-byte quantity that is invalid outside the ready state |
 | 026D | 1 | 4/5 | measured | Climate compressor stopped | 1 stopped, 0 running |  | agrees with the compressor power 2231B3, zero or not, on every read of nine logs ; its switching every one to three minutes is the cycle of the compressor |
@@ -231,7 +233,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 03FA | 1 | 4/5 | measured | Supervisor asleep | 1 asleep, 0 awake or ready |  | follows the wake state 22012C in ten logs, car off, charging or not ; the first reading "specific to AC charging" is withdrawn |
 | 0401 | 1 | 4/5 | measured | Climate system running (cooling or heating) | 40 running, 10 off |  | follows the announced climate and heating actions ; same value for cold and hot air ; two short drops without an announced action ; which component it reflects is not established |
 | 0408 | 1 | 4/5 | measured | Supervisor asleep | 1 asleep, 0 awake or ready |  | follows the wake state 22012C in ten logs, car off, charging or not ; the first reading "specific to AC charging" is withdrawn |
-| 0432 | 4 | 4/5 | measured | Time spent in traction (s) | raw [s] |  | at most one step per second, and only while the motor pulls ; not an energy |
+| 0432 | 4 | 4/5 | measured | Time spent in traction (s) | raw-0x80000000 [s] |  | at most one step per second, and only while the motor pulls ; not an energy ; zero assumed to be that of 220430: the total stays below the time ready to drive 22011D |
 | 045F | 2 | 4/5 | measured | Time awake, cumulative, whole hours (h) | raw [h] |  | follows 220430 in nine logs |
 | 304B | 1 | 4/5 | measured | Charge requested | 1 plugged in while a charge is awaited or active (timer, AC, DC), 0 otherwise, also once a DC charge is over with the plug still in |  | one value per phase in every charge log ; to detect a charge in progress, use 223050 |
 | 304C | 1 | 4/5 | measured | Temperature of a probe of the AC charging inlet (°C) | raw-40 [°C] |  | follows 22501E and 22501F within one degree in eight logs ; the three move apart from the probes of the DC inlet (225025 to 225027) during a charge |
@@ -259,7 +261,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 3089 | 1 | 4/5 | measured | Plug inserted, whatever its type, second reading | 1 plugged in, 0 otherwise |  | same value as 223083 in every charge log ; not a charge in progress |
 | 308A | 1 | 4/5 | measured | Plugged in without an active charge, second reading | 1 while waiting for the timer or once a DC charge is over with the plug still in, 0 otherwise |  | as 223082 ; also read at 1 for a moment at the start of one DC fast charge |
 | 308C | 1 | 4/5 | measured | 2210D4 divided by 100 (role not established) | raw |  | same steps as 2210D4 in ten logs |
-| 30A2 | 1 | 4/5 | measured | Progress of the charge | 0 no session, 1 waiting for the timer, 3 charge active with current, 2 charge over with the plug still in |  | one value per phase in every charge log ; 2 also read in AC with the battery at its limit |
+| 30A2 | 1 | 4/5 | measured | Progress of the charge | 0 no session, 1 waiting for the timer, 3 charge active with current, 2 charge over with the plug still in, 6 flap open before the plug is seen |  | one value per phase of the charge in every charge log ; 2 also read in AC with the battery at its limit ; 6 read once in each of two logs, the only readings made with the flap open (223058) and no plug seen yet (22305A): state of the open flap, or detection of the plug? (hypothesis) |
 | 30A3 | 1 | 4/5 | measured | AC charge active, other coding | 4 during an active AC charge, 0 otherwise, also while waiting for the timer and in DC fast charge |  | one value per phase in every charge log |
 | 30A4 | 1 | 4/5 | measured | Doors locked recently, not the state of the locks | goes to 1 when the doors lock, back to 0 about two minutes later with the doors still locked ; stays at 1 during charges |  | follows announced locking in two logs and the automatic locking at departure ; 0 does not mean unlocked |
 | 30B1 | 4 | 4/5 | measured | Mechanical power of the motor (W) | int32 [W], 100 at rest |  | equals torque (2202A3) times motor speed (22019D) in five logs, within a few percent |
@@ -269,8 +271,8 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 30D3 | 2 | 4/5 | measured | Counter of charges longer than five minutes | raw |  | one step about five minutes after the start of a charge, AC or DC ; not a number of cells, as first supposed |
 | 30EE | 1 | 4/5 | measured | 22E111 divided by 100 (role not established) | raw |  | rounded, checked on four levels ; the first reading as "not ready to drive" is withdrawn |
 | 3185 | 1 | 4/5 | measured | Powertrain mode | 0 neither ready nor charging, 1 DC fast charge active, 2 AC charge active, 4 ready to drive |  | one value per phase in every log ; 0 while waiting for the timer |
-| 31D3 | 4 | 4/5 | measured | Energy taken by the climate compressor (J) | raw [J], cumulative counter |  | its pace is the compressor power 2231B3 in eight logs |
-| 31D6 | 4 | 4/5 | measured | Energy taken by the battery heating (J) | raw [J], cumulative counter |  | advances only while the battery coolant is being heated: before and at the start of DC fast charges ; not a charge counter, as first published |
+| 31D3 | 4 | 4/5 | measured | Energy taken by the climate compressor (J) | raw-0x80000000 [J], cumulative counter |  | its pace is the compressor power 2231B3 in eight logs ; zero assumed, by analogy with the awake-time counter 220430 |
+| 31D6 | 4 | 4/5 | measured | Energy taken by the battery heating (J) | raw-0x80000000 [J], cumulative counter |  | advances only while the battery coolant is being heated: before and at the start of DC fast charges ; not a charge counter, as first published ; zero assumed, by analogy with the awake-time counter 220430 |
 | 31EC | 1 | 4/5 | measured | DC plug inserted | 2 while a DC plug is in, charging or not, 0 otherwise |  | one value per phase in every charge log |
 | 5004 | 40 | 4/5 | measured | Time of the last plug-in, AC or DC (min) | first 4 bytes, same origin as 223063 ; the nine other entries were at zero in the scan |  | one step at each plug-in read, none otherwise |
 | 5005 | 20 | 4/5 | measured | History of the last 10 charges: average power supplied by the station or the mains (kW) | 10 x 2 bytes, most recent first, raw [kW] |  | written when the charge ends |
@@ -368,15 +370,12 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 012F | 1 | 2/5 | hypothesis | State specific to AC charging | raw |  | changes only during AC charging ; constant through repeated off, ignition and ready cycles in two logs, which rules out the ignition-off reading ; did not change during a DC fast charge with the supervisor asleep ; in a second AC charge, changes during two of the supervisor sleep periods and returns afterwards |
 | 0196 | 2 | 2/5 | hypothesis | Temperature of a traction part? (°C) | raw/275 - 40 [°C]? |  | rises while driving ; scale guessed, part unknown ; not the 12 V network voltage |
 | 01C5 | 20 | 2/5 | hypothesis | History of the last 10 charges: energy of the auxiliaries since the previous charge (kWh)? | 10 x 2 bytes, most recent first, raw-15000 [kWh]? |  | thermal circuit or 14 V converter: both readings remain possible |
-| 01DB | 40 | 2/5 | hypothesis | History of the last 10 charges: odometer at the start of the charge (km)? | 10 x 4 bytes, most recent first |  | close to 2201D3, from which it departs after an interrupted charge |
 | 0265 | 1 | 2/5 | hypothesis | State that follows the supervisor sleep state | raw |  | changes when the wake state (22012C) goes to 0 and returns when it leaves 0, during a DC fast charge with the car switched off ; first seen during AC charging, hence the earlier reading "specific to AC charging", withdrawn ; constant through repeated off, ignition and ready cycles, in which the supervisor does not go to sleep ; in an AC charge during which the supervisor fell asleep and woke several times, active only inside the sleep periods, within the polling period |
 | 02A6 | 1 | 2/5 | hypothesis | Last mode of the car? | 4 once the car has been ready, 2 since an AC plug was inserted, 1 since a DC plug was inserted ; 0, 1 or 2 with the supervisor asleep |  | keeps its value afterwards, so its value at rest depends on what came before |
 | 02C8 | 1 | 2/5 | hypothesis | Indicator from 0 to 100 tied to the power demand? | raw |  | 100 at standstill and at a steady pace, drops within seconds on hard accelerations, recovers in tens of seconds, lower ceiling at high speed |
 | 305B | 1 | 2/5 | hypothesis | DC fast charge over, plug still in? | 1 in that phase, 0 in all the others |  | read at the end of two DC fast charges |
 | 3073 | 1 | 2/5 | hypothesis | Heating of the battery coolant running? | 100 running, 0 otherwise |  | read at 100 in three stretches only, each with the battery coolant warming up: on the way to a DC station set in the navigation, and at the start of DC fast charges |
 | 308D | 10 | 2/5 | hypothesis | History of the last 10 charges: cause of the end? | 10 x 1 byte, most recent first: 1 limit reached, 3 stopped by the driver, 8 interruption or unplugging, 2 seen once, unexplained |  | read against the few charges whose end is known |
-| 314A | 1 | 2/5 | hypothesis | Discharge limit of the V2L set by the driver (%)? | raw [%]? |  | holds the value of that setting, as 223186 does ; never seen to change, so not proven |
-| 3186 | 1 | 2/5 | hypothesis | Discharge limit of the V2L set by the driver (%)? | raw [%]? |  | holds the value of that setting, as 22314A does ; never seen to change, so not proven |
 | 31D2 | 1 | 2/5 | hypothesis | State related to the driver seat belt | 2 at rest, 1 around belt actions |  | changed once without 22031E changing |
 | 5008 | 10 | 2/5 | hypothesis | History of the last 10 charges: flag, stop wanted by the driver? | 10 x 1 byte, most recent first: 1 on some charges, 0 on the others |  | reads 1 exactly when 22308D reads 2 or 3 |
 | 5029 | 2 | 2/5 | hypothesis | Power limit of the DC fast charge (kW)? | raw/20 [kW] ; 0 in AC charge |  | high at the opening of the session, then steps down by 5 kW towards the actual power and stays above it ; keeps its last value after unplugging ; a power, not a current as first published ; the role of limit is an assumption |
@@ -398,10 +397,10 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 3042 | 2 | 1/5 | hypothesis | Counter related to AC charges? | raw |  | one step at the start of an AC charge, none in DC fast charge ; but several steps during one night with a single known start ; not a battery current, as other Renault data would suggest |
 | 306A | 10 | 1/5 | hypothesis | History of the last 10 charges: temperature (°C), other sensor | 10 x 1 byte, most recent first, raw-40 [°C] |  | all 0x28, the rest value of the neighbouring tables |
 | 31CE | 2 | 1/5 | hypothesis | Power of the cabin heating? | raw |  | few readings with the heating on |
-| 31D5 | 4 | 1/5 | hypothesis | Energy taken by the cabin heating (J)? | raw [J]?, cumulative counter |  | sits next to the energy counters 2231D3, 2231D4 and 2231D6 ; few readings with the heating on |
+| 31D5 | 4 | 1/5 | hypothesis | Energy taken by the cabin heating (J)? | raw-0x80000000 [J]?, cumulative counter |  | sits next to the energy counters 2231D3, 2231D4 and 2231D6 ; few readings with the heating on ; zero assumed, by analogy with the awake-time counter 220430 |
 | 31EA | 4 | 1/5 | hypothesis | Counter related to the driver leaving the car at the end of a trip? | raw |  | few events |
 
-## Unknown (657)
+## Unknown (658)
 
 | DID | Bytes | Remarks |
 |---|---|---|
@@ -861,6 +860,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 3146 | 160 | truncated in the scan: start and end read, middle missing ; a table of 4-byte counters, all zero in the part read |
 | 3147 | 80 | table or structure ; first 4 bytes constant in the 8 live logs that read it |
 | 3148 | 80 | table or structure ; first 4 bytes constant in the 8 live logs that read it |
+| 314A | 1 | earlier reading as the discharge limit of the V2L withdrawn: it did not follow the two announced changes of that setting, which 223186 follows ; constant in every live log that reads it |
 | 314B | 2 | all zero in the standstill scan ; constant in the 8 live logs that read it |
 | 314D | 80 | table or structure ; first 4 bytes constant in the 8 live logs that read it |
 | 314E | 1 | constant in the 8 live logs that read it |

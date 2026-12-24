@@ -53,3 +53,9 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - Relecture indépendante : un échantillon des conclusions est rejugé sans les connaître, et quelques autres sont corrigées.
 - Inventaire réécrit à partir du résultat : 800 DIDs identifiés, 526 probables, 1 435 inconnus, avec la nature de la preuve dans les remarques.
 - Configuration ABRP révisée d'après le résultat (pourcentage affiché calculé, vitesse plus fine, indicateurs de charge en cours et énergie chargée) et essayée dans l'application à l'arrêt : toutes les clés répondent.
+
+## 24 décembre 2026 : limite du V2L, second contrôle des décodages
+
+- Court relevé à l'arrêt, limite de décharge du V2L changée deux fois sur l'écran de la voiture : `DA` `3186` la suit, `314A` non et redevient inconnu. Les 625 autres DIDs lus dans ce relevé n'ont pas bougé (les réponses longues n'ont été lues que sur leurs quatre premiers octets) ; leurs remarques gardent le décompte de relevés de l'analyse croisée.
+- Pendant l'écriture d'une liste complète de capteurs pour Car Scanner, les décodages repris ont été comparés au balayage statique et aux relevés. Les compteurs de durée d'éveil du superviseur partent de `0x80000000` ; le même zéro est supposé pour ses compteurs d'énergie et pour le temps passé en traction. `DA` `01DB` est probablement l'odomètre au début des dix dernières charges.
+- Certaines échelles venues de la Zoe donnent des valeurs impossibles sur le BMS et le calculateur de frein, et certaines de leurs réponses ne sont que du remplissage. Elles sont retirées ou signalées dans les remarques.
