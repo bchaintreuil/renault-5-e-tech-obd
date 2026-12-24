@@ -39,15 +39,23 @@ No reading from the studied car appears here. Evidence is described in words ("m
 |---|---|---|
 | Real, over the whole battery | `DB` `9001` ; `DA` `3011` | (raw - 300) / 100, % ; raw / 2, % |
 | User, over the part the car lets you use | `DB` `9002` ; `DA` `026F`, `01B9`, `F45B` ; Mode 01 `5B` | raw / 100, % ; raw x 100 / 65 535, whole %, raw / 2.55 ; raw / 2.55, truncated to the percent |
-| Displayed on the dashboard | in no DID found | computed, see below |
+| Displayed on the dashboard | in no DID found | experimental law, see below |
 
-The percentage of the dashboard was found in no DID of the 29-bit bus, but it can be computed from the user state of charge:
+The user state of charge (`DB` `9002`) is the recommended value: it is read directly, with the finest step. It is not the figure of the dashboard, which is lower when the battery is low.
+
+### Displayed state of charge (experimental)
+
+**This law was adjusted on a single car.** Whether it depends on the health of the battery, on its temperature or on the software is not known: do not use it on another car without checking it. It is also being revised: readings of 24 December below 10 % displayed show a gap of about half a point.
+
+The percentage of the dashboard was found in no DID of the 29-bit bus, but on this car it can be computed from the user state of charge:
 
 > displayed = (user - 2.9) / 0.95, rounded to the unit and capped at 100
 
 The law gives the exact displayed figure in some thirty-five comparisons, from about a quarter full to nearly full, and holds to within one point down to about 10 % displayed. Below that it is an extrapolation. The two scales cross near 58 %.
 
 In other words, the car keeps a safety margin on both sides that the dashboard does not show: 0 % displayed falls near 3 % of user state of charge, and 100 % displayed near 98 %. No source describes the exact role of this margin.
+
+### Gap between real and user
 
 The gap between the real and the user state of charge is not constant: from almost nothing to four or five points, depending on the temperature and the level of the battery. It seems to grow when the battery cools (probable; the two effects were not separated).
 

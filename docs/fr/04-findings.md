@@ -39,15 +39,23 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 |---|---|---|
 | Réelle, sur toute la batterie | `DB` `9001` ; `DA` `3011` | (brut - 300) / 100, % ; brut / 2, % |
 | Utilisateur, sur la part que la voiture laisse utiliser | `DB` `9002` ; `DA` `026F`, `01B9`, `F45B` ; Mode 01 `5B` | brut / 100, % ; brut x 100 / 65 535, % entier, brut / 2,55 ; brut / 2,55, tronqué au pour cent |
-| Affichée au tableau de bord | dans aucun DID trouvé | calculée, voir ci-dessous |
+| Affichée au tableau de bord | dans aucun DID trouvé | loi expérimentale, voir ci-dessous |
 
-Le pourcentage du tableau de bord n'a été trouvé dans aucun DID du bus 29 bits, mais il se calcule à partir de la charge utilisateur :
+La charge utilisateur (`DB` `9002`) est la valeur recommandée : elle se lit directement, avec le pas le plus fin. Ce n'est pas le chiffre du tableau de bord, qui est plus bas quand la batterie est basse.
+
+### Charge affichée (expérimental)
+
+**Cette loi a été ajustée sur une seule voiture.** On ignore si elle dépend de la santé de la batterie, de sa température ou du logiciel : ne pas l'employer sur une autre voiture sans la contrôler. Elle est aussi en cours de révision : des lectures du 24 décembre sous 10 % affichés montrent un écart d'environ un demi-point.
+
+Le pourcentage du tableau de bord n'a été trouvé dans aucun DID du bus 29 bits, mais sur cette voiture il se calcule à partir de la charge utilisateur :
 
 > affichée = (utilisateur - 2,9) / 0,95, arrondie à l'unité et plafonnée à 100
 
 La loi donne le chiffre affiché exact dans environ trente-cinq comparaisons, d'un quart de charge à presque pleine, et tient à un point près jusqu'à 10 % affichés environ. En dessous, c'est une extrapolation. Les deux échelles se croisent vers 58 %.
 
 Autrement dit, la voiture garde de chaque côté une marge de sûreté que le tableau de bord ne montre pas : 0 % affiché tombe vers 3 % de charge utilisateur, et 100 % affichés vers 98 %. Aucune source ne décrit le rôle exact de cette marge.
+
+### Écart entre réelle et utilisateur
 
 L'écart entre la charge réelle et la charge utilisateur n'est pas constant : de presque rien à quatre ou cinq points, selon la température et le niveau de la batterie. Il semble grandir quand la batterie refroidit (probable ; les deux effets n'ont pas été séparés).
 
