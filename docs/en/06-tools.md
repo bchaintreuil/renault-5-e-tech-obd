@@ -22,16 +22,16 @@ Everything was done with a phone, a Bluetooth OBD adapter and a few scripts. No 
 - Scan sessions export in the same schema (`sessions.scanlogs/db.sqlite`).
 - Observed polling: commands under a debug filter for the vehicle's model year are read in bursts every 30 s whatever their requested frequency.
 
-### Custom signalsets: not loaded
+### Custom signalsets: loaded from a fork
 
-Pelican can take its signal definitions from a fork of an OBDb repository (Parameters, Change source), from the fork's default branch. We never got it to load ours. Session exports show no signalset-loaded event and no Renault `22` request, only standard PIDs, with:
+Pelican can take its signal definitions from a fork of an OBDb repository (Parameters, Change source), from the fork's default branch. On 24 December 2026 it loaded ours: a new fork that keeps the name of the upstream repository, read by Pelican 5.3. What the exports of two scan sessions show:
 
-- the full list of provisional signals (about 1 000 commands);
-- a list of 23;
-- the upstream file plus a single signal, with or without a test case, then as a `dbg` candidate the way upstream adds new commands;
-- a default branch strictly identical to upstream.
+- **Proof of loading:** table `ZSESSIONEVENT` of the export holds an event of type 16 that names the repository, the file and the commit in use. The `22` requests then follow the fork. A marker word in the name of a signal shows the same thing on the screen.
+- The file held 298 commands, none under a debug filter for the year of the car. In the longer session, each of them got a positive answer at least once.
+- Not everything is read all the time. The 96 commands of the cell voltages and most of the signals tied to a metric of the app were read in a loop, 108 commands in all. The others were read only now and then, probably while they were on the screen. A metric is not a guarantee: tied to the state of charge, `DB` `9002` stayed out of the loop, and the app went on reading PID `5B` of Mode 01. To log a signal without interruption, keep it on the screen, and check in the export that it was read.
+- Pace: about eight reads per second.
 
-The cause is unknown (server-side allow list, caching or validation are all possible). Note that `raw.githubusercontent.com` may serve the previous version of a file for a minute to a few minutes after a push, which makes quick tests misleading. If you plan live logging through Pelican with your own signals, check first that your fork is loaded at all.
+An earlier attempt, on 19 December, failed with another fork: no loading event and no Renault `22` request, with the full list of provisional signals (about 1 000 commands), with a list of 23, with the upstream file plus a single signal, and with a branch identical to upstream. The cause was not found. That fork had another name than the upstream repository, and `raw.githubusercontent.com` may serve the previous version of a file for a minute to a few minutes after a push, which makes quick tests misleading. Look for the loading event before you rely on a log.
 
 ## Car Scanner
 

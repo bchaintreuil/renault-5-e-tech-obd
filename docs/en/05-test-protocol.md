@@ -68,7 +68,7 @@ Full set B1 to B12: about 6 min. Reduced set (B1, B2, B5, B6): about 2 min 15. C
 
 Declare the identifiers to follow as provisional signals in a fork of the OBDb signalset, let Pelican read them in a loop while driving, and export the session.
 
-This method did not work for us: Pelican never loaded our fork, even when it was identical to the upstream repository (see [06-tools.md](06-tools.md)). It is described because it may work for others.
+This method failed for us on 19 December 2026 and worked on 24 December with a new fork (see [06-tools.md](06-tools.md)). Pelican does not read every signal in a loop: check in the export that yours were.
 
 ### M3. Custom sensors in Car Scanner
 

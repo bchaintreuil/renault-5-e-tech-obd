@@ -19,7 +19,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 9. Does any ECU accept several DIDs in one `22` request? It would multiply the logging throughput.
 10. The instrument cluster `743` was asked for fifteen DIDs only. A sweep could look for the displayed percentage or the announced range. Do not sweep `745`, `799` and `7CA` (see [03-11-bit-bus.md](03-11-bit-bus.md)).
-11. Why does Pelican not load a forked signalset (see [06-tools.md](06-tools.md))?
+11. Why did Pelican load our second fork of the signalset and not the first one (see [06-tools.md](06-tools.md))? The name of the fork is one candidate among others.
 12. **Answers longer than four bytes:** our Car Scanner lists keep only the first bytes, four in nearly every case. For 193 supervisor DIDs and 48 charger DIDs, the bytes after them are known from the static scan alone, and nobody has seen whether they move. Formulas that name the last bytes, or a probe that keeps whole answers, would tell.
 
 ## Driving

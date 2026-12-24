@@ -68,7 +68,7 @@ Jeu complet B1 à B12 : environ 6 min. Jeu réduit (B1, B2, B5, B6) : environ 2 
 
 Déclarer les identifiants à suivre comme signaux provisoires dans un fork du signalset OBDb, laisser Pelican les lire en boucle en roulant, et exporter la session.
 
-Cette méthode n'a pas fonctionné pour nous : Pelican n'a jamais chargé notre fork, même identique au dépôt d'origine (voir [06-tools.md](06-tools.md)). Elle est décrite parce qu'elle peut fonctionner pour d'autres.
+Cette méthode a échoué pour nous le 19 décembre 2026 et a fonctionné le 24 décembre avec un nouveau fork (voir [06-tools.md](06-tools.md)). Pelican ne lit pas tous les signaux en boucle : vérifier dans l'export que les vôtres l'ont été.
 
 ### M3. Capteurs personnalisés dans Car Scanner
 

@@ -19,7 +19,7 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 
 9. Un calculateur accepte-t-il plusieurs DIDs dans une seule requête `22` ? Cela multiplierait le débit des relevés.
 10. Le combiné d'instruments `743` n'a été interrogé que sur quinze DIDs. Un balayage pourrait chercher le pourcentage affiché ou l'autonomie annoncée. Ne pas balayer `745`, `799` et `7CA` (voir [03-11-bit-bus.md](03-11-bit-bus.md)).
-11. Pourquoi Pelican ne charge-t-il pas un signalset forké (voir [06-tools.md](06-tools.md)) ?
+11. Pourquoi Pelican a-t-il chargé notre second fork du signalset et pas le premier (voir [06-tools.md](06-tools.md)) ? Le nom du fork est un candidat parmi d'autres.
 12. **Réponses de plus de quatre octets :** nos listes Car Scanner ne gardent que les premiers octets, quatre dans presque tous les cas. Pour 193 DIDs du superviseur et 48 du chargeur, les octets suivants ne sont connus que par le balayage statique, et personne n'a vu s'ils bougent. Des formules qui nomment les derniers octets, ou une sonde qui garde les réponses entières, le diraient.
 
 ## Conduite
