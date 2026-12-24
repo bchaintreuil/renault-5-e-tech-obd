@@ -22,16 +22,16 @@ Tout a été fait avec un téléphone, un adaptateur OBD Bluetooth et quelques s
 - Les sessions de scan s'exportent dans le même schéma (`sessions.scanlogs/db.sqlite`).
 - Cadence observée : les commandes placées sous un filtre de débogage pour l'année-modèle du véhicule sont lues par salves toutes les 30 s, quelle que soit la fréquence demandée.
 
-### Signalsets personnalisés : non chargés
+### Signalsets personnalisés : chargés depuis un fork
 
-Pelican peut prendre ses définitions de signaux dans un fork d'un dépôt OBDb (Parameters, Change source), sur la branche par défaut du fork. Nous n'avons jamais réussi à lui faire charger le nôtre. Les exports de session ne montrent ni évènement de chargement de signalset ni requête `22` Renault, seulement des PIDs normalisés, avec :
+Pelican peut prendre ses définitions de signaux dans un fork d'un dépôt OBDb (Parameters, Change source), sur la branche par défaut du fork. Le 24 décembre 2026, il a chargé le nôtre : un nouveau fork qui garde le nom du dépôt d'origine, lu par Pelican 5.3. Ce que montrent les exports de deux sessions de scan :
 
-- la liste complète de signaux provisoires (environ 1 000 commandes) ;
-- une liste de 23 ;
-- le fichier d'origine plus un seul signal, avec ou sans cas de test, puis en candidat `dbg` à la manière dont le dépôt d'origine ajoute les nouvelles commandes ;
-- une branche par défaut strictement identique à l'origine.
+- **Preuve du chargement :** la table `ZSESSIONEVENT` de l'export contient un évènement de type 16 qui nomme le dépôt, le fichier et le commit utilisés. Les requêtes `22` suivent alors le fork. Un mot repère dans le nom d'un signal montre la même chose à l'écran.
+- Le fichier contenait 298 commandes, aucune sous un filtre de débogage pour l'année de la voiture. Dans la session la plus longue, chacune a reçu au moins une réponse positive.
+- Tout n'est pas lu en permanence. Les 96 commandes des tensions de cellules et la plupart des signaux liés à une métrique de l'application ont été lus en boucle, 108 commandes en tout, à trois cadences : quelques-unes chaque seconde (tension et courant du pack, vitesse, sélecteur), quelques-unes toutes les cinq secondes, les cellules en un bloc une fois par minute. Les autres n'ont été lus que de temps en temps, sans doute pendant qu'ils étaient à l'écran. Une métrique ne garantit rien : lié à la charge, `DB` `9002` est resté hors de la boucle, et l'application a continué de lire le PID `5B` du Mode 01. Pour enregistrer un signal sans interruption, le garder à l'écran, et vérifier dans l'export qu'il a été lu.
+- Cadence : environ huit lectures par seconde. Pendant la lecture du bloc des cellules, la tension et le courant du pack ne sont pas lus : un trou d'une dizaine de secondes au plus chaque minute, à compter quand on intègre une énergie sur ces relevés.
 
-La cause est inconnue (liste d'autorisation côté serveur, cache ou validation sont tous possibles). À noter : `raw.githubusercontent.com` peut servir la version précédente d'un fichier pendant une à quelques minutes après un push, ce qui rend les tests rapides trompeurs. Si vous prévoyez des relevés en direct par Pelican avec vos propres signaux, vérifiez d'abord que votre fork est chargé.
+Un premier essai, le 19 décembre, avait échoué avec un autre fork : ni évènement de chargement ni requête `22` Renault, avec la liste complète de signaux provisoires (environ 1 000 commandes), avec une liste de 23, avec le fichier d'origine plus un seul signal, et avec une branche identique à l'origine. La cause n'a pas été trouvée. Ce fork portait un autre nom que le dépôt d'origine, et `raw.githubusercontent.com` peut servir la version précédente d'un fichier pendant une à quelques minutes après un push, ce qui rend les tests rapides trompeurs. Chercher l'évènement de chargement avant de se fier à un relevé.
 
 ## Car Scanner
 
@@ -49,10 +49,11 @@ L'application importe et exporte les capteurs personnalisés dans un fichier `.c
 | `HDR` | En-tête : `DADAF1` adresse le superviseur en 29 bits (octet de priorité `18` implicite) |
 | `CMD` | Commande, par exemple `22F449` |
 | `FR` | Formule sur les octets de données `A`, `B`, `C`, `D`... |
-| `UN` | Code d'unité (`0` aucune, `1` km/h ; autres codes non explorés) |
+| `UN` | Code d'unité : `0` aucune, `1` km/h, `3` km, `6` tr/min, `7` °, `10` V, `13` Nm, `14` %, `15` °C, `17` s, `18` min, `48` bar, `59` A. Les codes des autres unités (kW, kWh, W, Hz, mV, mΩ, kΩ, h, hPa, m/s²...) ne sont pas connus |
 | `MIN`, `MAX` | Bornes d'affichage |
 | `SkipCycles` | N - 1 pour la priorité 1/N affichée dans l'éditeur |
 | `Id` | Identifiant ; l'import les renumérote |
+| `ABRPRole` | Rôle du capteur pour A Better Routeplanner, `0` pour aucun : voir [09-car-scanner.md](09-car-scanner.md) |
 
 Les autres champs ont été recopiés tels quels depuis un capteur exporté par l'application.
 
@@ -68,7 +69,9 @@ Comportement observé :
 - `OBD Module Voltage` est mesuré par l'adaptateur à la prise. Ce n'est pas une réponse de la voiture.
 - Les enregistrements peuvent inclure la latitude et la longitude, parfois dans des lignes écrites longtemps après la dernière lecture OBD. Les retirer avant de partager.
 
-Deux listes sont fournies dans [`data/carscanner/`](../../data/carscanner/) : `r5-da-raw.csp` (les 1 028 DIDs du superviseur qui peuvent être lus sans risque, plus trois repères du frein) et `r5-dd-raw.csp` (127 DIDs du chargeur). Toutes deux renvoient des valeurs brutes non signées. Elles laissent de côté le VIN (`F190`, `F802`), le numéro de série (`F18C`), l'empreinte de programmation (`F010`, qui contient une partie d'un numéro de série sur le chargeur) et les blocs opaques `FD00` à `FD04`. Les capteurs s'appellent `ECUDA <DID>` et `ECUDD <DID>`.
+Des fichiers aux capteurs nommés, en unités réelles, sont décrits dans [09-car-scanner.md](09-car-scanner.md). Ils n'ont pas encore été essayés dans l'application.
+
+Deux listes de valeurs brutes, pour le travail de décodage, sont aussi fournies dans [`data/carscanner/`](../../data/carscanner/) : `r5-da-raw.csp` (les 1 028 DIDs du superviseur qui peuvent être lus sans risque, plus trois repères du frein) et `r5-dd-raw.csp` (127 DIDs du chargeur). Toutes deux renvoient des valeurs brutes non signées. Elles laissent de côté le VIN (`F190`, `F802`), le numéro de série (`F18C`), l'empreinte de programmation (`F010`, qui contient une partie d'un numéro de série sur le chargeur) et les blocs opaques `FD00` à `FD04`. Les capteurs s'appellent `ECUDA <DID>` et `ECUDD <DID>`.
 
 ## Scripts d'identification 11 bits
 
@@ -93,6 +96,10 @@ Notes d'écriture :
 ## Générateur de fiches
 
 [`tools/build_sheets.py`](../../tools/build_sheets.py) lit `data/pids-29bit.csv` et écrit les seize pages par calculateur (anglais et français). Bibliothèque standard seulement. Modifier le CSV, jamais les pages générées.
+
+## Générateur des fichiers Car Scanner
+
+[`tools/build_carscanner.py`](../../tools/build_carscanner.py) écrit les quatre fichiers de capteurs nommés de `data/carscanner/` à partir du même CSV et des tables de `data/carscanner/tables/`. Bibliothèque standard seulement. Le lancer après toute modification du CSV ou des tables, voir [09-car-scanner.md](09-car-scanner.md).
 
 ## Contrôle de confidentialité
 

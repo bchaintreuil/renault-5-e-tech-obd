@@ -2,7 +2,7 @@
 
 Request `18DADFF1`, response `18DAF1DF`, UDS service `22`. Network name (`F011`): `RVITESPEB2`.
 
-663 DIDs answer: 173 identified, 42 probable, 448 unknown. Evidence for the first two: 1 measured, 187 from a source or a standard alone, 27 hypotheses.
+663 DIDs answer: 173 identified, 42 probable, 448 unknown. Evidence for the first two: 2 measured, 187 from a source or a standard alone, 26 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
@@ -201,35 +201,35 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 | F1A0 | 1 | 4/5 | source | diagnosticVersion | 20 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A1 | 10 | 4/5 | source | Part number (Nissan variant) | 291A51801R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A2 | 10 | 4/5 | source | Configuration file reference |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| 7091 | 2 | 3/5 | measured | High voltage seen by the inverter (V) | raw/10 [V] | 0x0E10 -> 360 V | stays slightly below the pack voltage at two distant charge levels, in the full scan and in one log ; three moments only ; 227092, 22E136 and 22E137 close to it in the full scan, not read since |
 | F013 | 10 | 3/5 | source | Secondary Operational Reference |  |  | same DID named in CanZE (ABS-VDC) |
 | 0129 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 [V] | 0x0546 -> 13.5 V | same DID on the HEVC ; changes between two reads ; the '12 V' readings of this ECU form three groups in the same scan: different measuring points, or different quantities ; never followed live |
 | 0159 | 2 | 2/5 | hypothesis | 12 V network voltage, second measurement? (V) | raw/100 [V] | 0x0546 -> 13.5 V | same DID on the HEVC ; changes between two reads ; same group as 220129 ; never followed live |
-| 7091 | 2 | 2/5 | hypothesis | HV voltage, side not established (V) | raw/10 [V] | 0x0E10 -> 360 V | close to the pack voltage in the full scan, like 227092, 22E136 and 22E137 ; input of the inverter or battery side: not established ; never followed live |
+| 7079 | 1 | 2/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083, in a plausible temperature range ; drops by several degrees within minutes after the car stops, as a temperature would, seen once ; offset of 40 not checked |
+| 707E | 1 | 2/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 ; drops by several degrees within minutes after the car stops, as a temperature would, seen once ; offset of 40 not checked |
+| 7082 | 1 | 2/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 ; drops by several degrees within minutes after the car stops, as a temperature would, seen once ; offset of 40 not checked |
 | 7092 | 2 | 2/5 | hypothesis | HV voltage, second measurement, side not established (V) | raw/10 [V] | 0x0E10 -> 360 V | close to 227091 in the full scan ; never followed live |
 | E136 | 4 | 2/5 | hypothesis | HV voltage as an IEEE 754 float32, side not established (V) | float32 big-endian [V] |  | close to 227091 and 227092 in the full scan ; changes between two reads ; the floats of this ECU are all in the E1xx block, where 32 of the 56 answers of 4 bytes read as one ; never followed live |
 | E137 | 4 | 2/5 | hypothesis | HV voltage as an IEEE 754 float32, second reading, side not established (V) | float32 big-endian [V] |  | close to 22E136 in the full scan ; never followed live |
-| E166 | 2 | 2/5 | hypothesis | 12 V network voltage (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads |
-| E16E | 2 | 2/5 | hypothesis | 12 V network voltage (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads |
+| E166 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| E16E | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | F0A5 | 1 | 2/5 | hypothesis | FOTA cancel counter |  |  | same DID named in CanZE (LBC2) ; never followed live: not testable |
 | F816 | 17 | 2/5 | source | OBD InfoType $16 (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; the supervisor keeps a counter of ready-to-drive starts under this number (DADA 22F816), not checked here ; no source read names this InfoType |
 | F88D | 16 | 2/5 | source | OBD InfoType $8D (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; no source read names this one |
 | F896 | 8 | 2/5 | source | OBD InfoType $96 (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; the supervisor keeps a counter of ready-to-drive starts under this number (DADA 22F896), not checked here ; no source read names this InfoType |
 | FD21 | 2 | 2/5 | hypothesis | User SOC (%) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads |
-| FD45 | 2 | 2/5 | hypothesis | 12 V network voltage (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads |
-| FD55 | 2 | 2/5 | hypothesis | 12 V network voltage (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence |
-| FD76 | 2 | 2/5 | hypothesis | 12 V network voltage (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence |
-| FD7F | 2 | 2/5 | hypothesis | 12 V network voltage (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence |
-| FDA1 | 2 | 2/5 | hypothesis | 12 V network voltage (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads |
-| FDA3 | 2 | 2/5 | hypothesis | 12 V network voltage (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence |
+| FD45 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FD55 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FD76 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FD7F | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FDA1 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FDA3 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | 1009 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 7006 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 7010 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | within the range of the temperatures read elsewhere |
 | 7011 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C |  |
-| 7079 | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083, in a plausible temperature range |
 | 707A | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
-| 707E | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
 | 707F | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
-| 7082 | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
 | 7083 | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
 | 7085 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
 

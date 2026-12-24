@@ -1,0 +1,205 @@
+# ecu did | French legend | English legend | formula, when it is not the whole number
+DA 0106|7 coupé, 0 mis|7 off, 0 on
+DA 012C|0 endormie, 1 éveillée, 3 prête|0 asleep, 1 awake, 3 ready
+DA 012F|4 presque toujours, 0 parfois endormi|4 almost always, 0 at times asleep
+DA 0265|1 le plus souvent, 0 surtout endormie|1 most of the time, 0 mostly asleep
+DA 0181|1 oui|1 yes
+DA 0186|6 oui, 1 non|6 yes, 1 no
+DA 018F|6 ou 7 oui, 1 non, 2 de passage|6 or 7 yes, 1 no, 2 in passing
+DA 0193|4 oui, 0 non|4 yes, 0 no
+DA 01BA|1 oui|1 yes
+DA 01C2|0 contact mis, 1 prête, 2 coupée|0 ignition on, 1 ready, 2 off
+DA 01E8|1 oui|1 yes
+DA 01EF|3 oui, 0 non|3 yes, 0 no
+DA 01F3|1 oui, ou superviseur endormi|1 yes, or supervisor asleep
+DA 01FA|1 oui|1 yes
+DA 020D|2 R, 3 N, 4 D|2 R, 3 N, 4 D
+DA 020F|1 R, 2 N, 3 D|1 R, 2 N, 3 D
+DA 0215|1 oui, 3 non|1 yes, 3 no
+DA 0219|1 oui|1 yes
+DA 0256|170 prête, 85 charge AC, 43 charge DC, 0 autre|170 ready, 85 AC charge, 43 DC charge, 0 other
+DA 0262|0 oui, 255 non|0 yes, 255 no|A
+DA 026A|1 non, 2 appui léger, 4 oui|1 no, 2 light press, 4 yes
+DA 026B|1 oui|1 yes
+DA 026D|1 oui|1 yes
+DA 0272|3 oui, 1 non|3 yes, 1 no
+DA 0295|1 oui|1 yes
+DA 0296|1 oui ; 0 possible voiture endormie|1 yes; may read 0 when asleep
+DA 0299|0 normale, 1 éco, 2 sport|0 normal, 1 eco, 2 sport
+DA 02A6|4 prête, 2 prise AC, 1 prise DC|4 ready, 2 AC plug, 1 DC plug
+DA 02C5|1 oui|1 yes
+DA 02C6|1 oui|1 yes
+DA 02D2|1 oui|1 yes
+DA 02D3|6 prête, 3 contact mis, 2 coupée, 0 endormie, 5 de passage|6 ready, 3 ignition on, 2 off, 0 asleep, 5 in passing
+DA 0319|1 oui|1 yes
+DA 031E|1 oui, 0 bouclée, 2 porte ouverte aussi|1 yes, 0 fastened, 2 door open too
+DA 032C|2 oui, 0 non|2 yes, 0 no
+DA 032D|4 oui, 0 non|4 yes, 0 no
+DA 032E|8 oui, 0 non|8 yes, 0 no
+DA 0338|0 aucun, 3 sélectionné, 4 suspendu, 6 actif, 8 de passage|0 off, 3 selected, 4 suspended, 6 regulating, 8 in passing
+DA 033E|0 contact mis, 1 coupé, 2 ou 3 endormi|0 ignition on, 1 off, 2 or 3 asleep
+DA 0349|2 oui, 0 non|2 yes, 0 no
+DA 034C|1 oui|1 yes
+DA 0355|1 oui|1 yes
+DA 0390|0 ou 16 non, 128 appui léger, 144 oui, autre : endormie|0 or 16 no, 128 light press, 144 yes, other: asleep|A
+DA 03E2|1 oui|1 yes
+DA 03E3|1 oui|1 yes
+DA 03E4|1 oui|1 yes
+DA 03E7|1 oui|1 yes
+DA 03F5|1 non ou appui léger, 4 oui|1 no or light press, 4 yes
+DA 03F7|1 non, 2 oui|1 no, 2 yes
+DA 03FA|1 oui|1 yes
+DA 0401|40 oui, 10 non|40 yes, 10 no
+DA 0408|1 oui|1 yes
+DA 0442|1 normale, 2 sport, 3 éco|1 normal, 2 sport, 3 eco
+DA 1086|0 ou 2 oui, 1 non|0 or 2 yes, 1 no
+DA 304B|1 oui|1 yes
+DA 3050|1 oui|1 yes
+DA 3053|3 oui, 0 non|3 yes, 0 no
+DA 3054|7 oui, 11 non|7 yes, 11 no
+DA 3056|0 aucune, 5 active, 8 ou 9 branchée sans charge|0 none, 5 active, 8 or 9 plugged in, not charging
+DA 3057|3 oui, 4 non|3 yes, 4 no
+DA 3058|1 oui|1 yes
+DA 305A|0 aucune, 1 AC, 2 DC|0 none, 1 AC, 2 DC
+DA 305B|1 oui|1 yes
+DA 305C|1 oui, 4 non|1 yes, 4 no
+DA 305D|1 oui, 4 non|1 yes, 4 no
+DA 3072|245 oui, 25 non, 242 autre état de marche|245 yes, 25 no, 242 another running state
+DA 3073|100 oui, 0 non|100 yes, 0 no
+DA 3075|170 oui, 0 non|170 yes, 0 no|A
+DA 3076|1 oui|1 yes
+DA 3082|1 oui|1 yes
+DA 3083|1 oui|1 yes
+DA 3087|1 oui|1 yes
+DA 3088|1 oui|1 yes
+DA 3089|1 oui|1 yes
+DA 308A|1 oui|1 yes
+DA 309B|1 oui|1 yes
+DA 309C|1 oui|1 yes
+DA 309D|9 oui, 18 non|9 yes, 18 no
+DA 30A2|0 aucune, 1 en attente, 2 finie, 3 en cours, 6 trappe ouverte sans prise|0 none, 1 waiting, 2 over, 3 charging, 6 flap open, no plug
+DA 30A3|4 oui, 0 non|4 yes, 0 no
+DA 30A4|1 oui|1 yes
+DA 30E1|0 oui, 1 non|0 yes, 1 no
+DA 30EF|0 oui, 1 non|0 yes, 1 no
+DA 3185|0 aucun, 1 charge DC, 2 charge AC, 4 prête|0 none, 1 DC charge, 2 AC charge, 4 ready
+DA 31A7|1 oui|1 yes
+DA 31CB|0 aucune, 208 climatisation ?, 133 début de charge DC ?|0 none, 208 climate system?, 133 DC charge start?
+DA 31D0|2 oui, 0 non|2 yes, 0 no
+DA 31EC|2 oui, 0 non|2 yes, 0 no
+DA 5001|1000 oui, 0 non|1000 yes, 0 no
+DA 5011|1 oui|1 yes
+DA 5013|1 oui|1 yes
+DA 5014|1 oui|1 yes
+DA 5015|1 oui|1 yes
+DA 5019|0 aucune, 1 préparation, 10 active|0 none, 1 preparing, 10 active
+DA 501A|0 aucune, 2 de passage, 6 active, 9 finie|0 none, 2 in passing, 6 active, 9 over
+DA 501B|2 oui, 1 non|2 yes, 1 no
+DA 501D|0 aucune, 1 préparation, 6 active|0 none, 1 preparing, 6 active
+DA 5024|412 prise rapide branchée, 0 sinon|412 DC plug in, 0 otherwise
+DA E10B|1 oui, ou superviseur endormi|1 yes, or supervisor asleep
+DA E10F|16 mis, 18 coupé|16 on, 18 off|B
+DA E138|5 mis, 6 coupé|5 on, 6 off
+DA E141|78 oui, 0 non|78 yes, 0 no|C
+DA E142|13 ou 14 aucune, 48 en attente ou à la limite, 54 AC, 53 DC|13 or 14 none, 48 waiting or at the limit, 54 AC, 53 DC|A
+DA E145|45 ou 46 sans courant, 51 ou 52 AC, 26 DC|45 or 46 no current, 51 or 52 AC, 26 DC|A
+DA E146|32 oui, 0 non|32 yes, 0 no|A
+DA E147|10000 oui, 0 non|10000 yes, 0 no
+DA E149|10000 oui, 0 non|10000 yes, 0 no
+DA E14A|1 oui|1 yes
+DA E14D|1 oui|1 yes
+DA E14E|32 oui, 0 non|32 yes, 0 no|A
+DA E14F|10000 oui, 0 non|10000 yes, 0 no
+DA E150|1 oui|1 yes
+DA E151|32 oui, 0 non|32 yes, 0 no|A
+DA E152|10000 oui, 0 non|10000 yes, 0 no
+DA E153|8192 oui, 0 non|8192 yes, 0 no
+DA E154|10000 oui, 0 non|10000 yes, 0 no
+DA E155|8192 oui, 0 non|8192 yes, 0 no
+DA E157|9599 oui, 999 non, 9499 autre état de marche|9599 yes, 999 no, 9499 another running state
+DA E16A|1 oui|1 yes
+DA E175|32 oui, 0 non|32 yes, 0 no|A
+DA E177|1 oui|1 yes
+DA E17A|55 oui, 29 non|55 yes, 29 no|A
+DA E17B|55 oui, 29 non|55 yes, 29 no|A
+DA E17D|55 oui, 29 non|55 yes, 29 no|A
+DA E17E|55 oui, 56 non|55 yes, 56 no|A
+DA E185|97 aucune, 64 AC, 78 ou 79 DC|97 none, 64 AC, 78 or 79 DC|A
+DD 3015|249 ou 250 oui, 270 non|249 or 250 yes, 270 no
+DD 3020|132 oui, 52 non, 0, 92 ou 100 transition|132 yes, 52 no, 0, 92 or 100 transition
+DD 3021|133 oui, 116 non, 100 transition|133 yes, 116 no, 100 transition
+DD 5001|130 ou 131 oui, 133 ou 134 non, 132 presque sans courant|130 or 131 yes, 133 or 134 no, 132 almost no current
+DD 500B|5 oui, 3 non|5 yes, 3 no
+DD 5015|1 oui|1 yes
+DD 5020|1 oui|1 yes
+DD 5030|1 oui, 4 non|1 yes, 4 no
+2D 4D11|2 serré, 3 desserré|2 applied, 3 released
+2D 4D12|2 serré, 3 desserré|2 applied, 3 released
+2D 4D1F|1 serré, 0 desserré, 3 de passage|1 applied, 0 released, 3 in passing
+DA 308B|15 ou 0|15 or 0
+DA 502A|462 dès le début d'une charge rapide, 0 avant|462 from the start of a DC fast charge, 0 before
+DA 02A7|0 au repos|0 at rest
+DA 03F0|0 au repos|0 at rest
+DA 0386|0 au repos|0 at rest
+DA 03F2|0 au repos|0 at rest
+DA 31D2|2 au repos, 1 action|2 at rest, 1 action
+2D 4C0C|327675 = case vide|327675 = empty slot
+2D 4C0D|327675 = case vide|327675 = empty slot
+2D 4C0E|327675 = case vide|327675 = empty slot
+2D 4C0F|327675 = case vide|327675 = empty slot
+2D 4C14|45 = case vide|45 = empty slot
+2D 4C15|45 = case vide|45 = empty slot
+2D 4C16|45 = case vide|45 = empty slot
+2D 4C17|45 = case vide|45 = empty slot
+2D 4C1C|8190 = case vide|8190 = empty slot
+2D 4C1D|8190 = case vide|8190 = empty slot
+2D 4C1E|8190 = case vide|8190 = empty slot
+2D 4C1F|8190 = case vide|8190 = empty slot
+2D 4BBA|0 inhibés, 170 non inhibés|0 inhibited, 170 not inhibited
+2D 4B45|0 désactivée, 170 activée, 255 non configurée|0 off, 170 on, 255 not configured
+2D 4B11|0 relâchée, 1 appuyée, 255 indisponible|0 released, 1 pressed, 255 unavailable
+2D 4B20|0 actif, 170 désactivé, 255 non configuré|0 on, 170 off, 255 not configured
+2D 4B2B|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B2C|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B30|0 actif, 170 désactivé, 255 non configuré|0 on, 170 off, 255 not configured
+2D 4B31|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B3E|0 actif, 170 désactivé, 255 non configuré|0 on, 170 off, 255 not configured
+2D 4B40|0 actif, 170 désactivé, 255 non configuré|0 on, 170 off, 255 not configured
+2D 4B43|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B49|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B52|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B54|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B57|0 actif, 170 désactivé, 255 non configuré|0 on, 170 off, 255 not configured
+2D 4B5C|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B5E|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4B61|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4BF0|0 active, 170 désactivée, 255 non configurée|0 on, 170 off, 255 not configured
+2D 4BD5|0 actif, 170 désactivé, 255 non configuré|0 on, 170 off, 255 not configured
+2D 4BBD|0 surveillée, 170 inhibée|0 monitored, 170 inhibited
+2D 4B2A|0 mode 1, 85 mode 2, 170 non activée, 255 non configurée|0 mode 1, 85 mode 2, 170 not activated, 255 not configured
+2D 4B0D|0 relâché, 1 appuyé|0 released, 1 pressed
+2D 4B14|0 éteints, 1 allumés|0 off, 1 on
+2D 4B15|0 éteints, 1 allumés|0 off, 1 on
+2D 4B1A|0 endormi, 2 coupure en attente, 5 contact mis, 6 démarrage, 7 en marche|0 asleep, 2 cut-off pending, 5 ignition on, 6 starting, 7 powertrain running
+2D 4B23|0 thermique, 51 hybride complet, 68 électrique|0 ICE, 51 full hybrid, 68 EV
+2D 4B26|1 manuelle, 2 automatique, 3 CVT, 4 DCT|1 manual, 2 automatic, 3 CVT, 4 DCT
+2D 4B27|1 manuel, 2 assisté, 3 tambour électrique, 4 étrier électrique|1 manual, 2 assisted, 3 electric drum, 4 electric caliper
+2D 4B34|0 rempli, 176 ou 192 échec, 255 vide|0 filled, 176 or 192 failure, 255 empty
+2D 4B3C|1 volant à gauche, 2 volant à droite, 255 non configurée|1 left-hand drive, 2 right-hand drive, 255 not configured
+2D 4B3F|1 ADAS, 2 radar, 255 non configuré|1 ADAS, 2 radar, 255 not configured
+2D 4BBB|1 aucun, 2 avant, 3 arrière, 4 tous|1 none, 2 front, 3 rear, 4 all
+2D 4BD9|1 EPS, 2 SWA, 255 non configuré|1 EPS, 2 SWA, 255 not configured
+2D 4BDB|0 Renault, 170 Nissan, 255 non configuré|0 Renault, 170 Nissan, 255 not configured
+2D 4D02|0 à 3 enregistreur actif, 255 coupé|0 to 3 logger on, 255 off
+2D 4D03|0 client, 255 usine|0 customer, 255 factory
+2D 4D0E|0 neutre, 1 serrer, 2 desserrer, 3 indisponible|0 neutral, 1 apply, 2 release, 3 unavailable
+2D 4D0F|0 aucune, 1 voyant orange, 2 voyant rouge STOP|0 none, 1 orange lamp, 2 red STOP lamp
+2D 4D20|0 aucun, 1 mineur, 2 majeur|0 none, 1 minor, 2 major
+2D 4D28|0 aucun, 1 mineur, 2 majeur, 3 indisponible|0 none, 1 minor, 2 major, 3 unavailable
+2D 4D21|1 oui|1 yes
+2D 4D22|1 oui|1 yes
+2D 4D25|1 oui|1 yes
+2D 4D23|0 non, 1 oui, 3 réémission|0 no, 1 yes, 3 re-emission
+2D 4D24|0 non, 1 oui, 3 réémission|0 no, 1 yes, 3 re-emission
+2D 4D26|0 non, 1 oui, 2 indisponible, 3 réémission|0 no, 1 yes, 2 unavailable, 3 re-emission
+2D 4D27|0 éteinte, 1 allumée, 3 clignotante|0 off, 1 on, 3 flashing

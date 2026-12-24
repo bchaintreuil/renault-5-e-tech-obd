@@ -1,0 +1,11 @@
+# "ABRP role override" of Car Scanner, one sensor per role: ecu did[/part] | role, as the app writes it
+DB 9002|soc
+DB 91C8|soe
+DB 9003|soh
+DB 9005|voltage
+DB 9284|current
+DA F49A/3|power
+DB 9012|batteryTemperature
+DA F446|externalTemperature
+DA 01F0|speed
+DA F4A6|odometer

@@ -68,13 +68,13 @@ Jeu complet B1 à B12 : environ 6 min. Jeu réduit (B1, B2, B5, B6) : environ 2 
 
 Déclarer les identifiants à suivre comme signaux provisoires dans un fork du signalset OBDb, laisser Pelican les lire en boucle en roulant, et exporter la session.
 
-Cette méthode n'a pas fonctionné pour nous : Pelican n'a jamais chargé notre fork, même identique au dépôt d'origine (voir [06-tools.md](06-tools.md)). Elle est décrite parce qu'elle peut fonctionner pour d'autres.
+Cette méthode a échoué pour nous le 19 décembre 2026 et a fonctionné le 24 décembre avec un nouveau fork (voir [06-tools.md](06-tools.md)). Pelican ne lit pas tous les signaux en boucle : vérifier dans l'export que les vôtres l'ont été.
 
 ### M3. Capteurs personnalisés dans Car Scanner
 
-La méthode réellement utilisée.
+La méthode utilisée pour presque tous les relevés.
 
-- Un fichier d'import (`.csp`, un tableau JSON) contient un capteur par DID : en-tête `DADAF1` pour le superviseur, commande `22` + DID, formule donnant la valeur brute non signée des quatre premiers octets au plus, sans unité. Des listes prêtes à l'emploi sont dans [`data/carscanner/`](../../data/carscanner/).
+- Un fichier d'import (`.csp`, un tableau JSON) contient un capteur par DID : en-tête `DADAF1` pour le superviseur, commande `22` + DID, formule donnant la valeur brute non signée des quatre premiers octets au plus, sans unité. Des listes de ce genre, prêtes à l'emploi, sont `r5-da-raw.csp` et `r5-dd-raw.csp` dans [`data/carscanner/`](../../data/carscanner/). Les fichiers aux capteurs nommés, à côté, ont un autre usage (voir [09-car-scanner.md](09-car-scanner.md)).
 - Les capteurs sont nommés `ECU` + adresse + DID (`ECUDA F449`) pour pouvoir filtrer l'affichage sur un calculateur. Désactiver le profil de base de l'application, sinon ses quelque 150 capteurs sont lus à chaque cycle.
 - Cadence : la priorité 1/N de l'éditeur est le champ `SkipCycles` = N - 1. Repères à chaque cycle, valeurs de 2 et 4 octets 1/4, octets seuls 1/10, tables 1/50, identification 1/100.
 - Un premier tour complet d'environ 1 000 DIDs prend un peu plus d'une minute ; les repères reviennent ensuite toutes les 2 à 3 s.
@@ -219,6 +219,7 @@ Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 11. **Relevé de charge rapide.** Le superviseur en entier, les DIDs d'énergie du BMS et le chargeur, depuis un court trajet d'approche avec navigation vers la borne jusqu'après le débranchement. Relevés de charge pris en photos de l'écran de la borne. La voiture a été éteinte avant le branchement ; la prise a continué de répondre alors que le superviseur se déclarait en veille.
 12. **Relevé de charge alternative à départ programmé.** Même liste sur un boîtier de charge mobile monophasé : trappe ouverte, câble branché pendant que le programmateur retenait la charge, charge forcée, limite de charge baissée puis remontée, câble débranché en charge, rebranché en attente, débranché. Relevés du boîtier pris en captures de son application.
 13. **Analyse croisée.** Tous les relevés, le balayage statique et les sources ouvertes relus ensemble par script (voir [`tools/analysis/`](../../tools/analysis/)) : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures, les horloges des relevés remises à l'heure. Un échantillon des conclusions a ensuite été rejugé sans les connaître. Plusieurs lectures publiées ont été retirées : elles sont listées dans [04-findings.md](04-findings.md).
+14. **Relevés courts après l'analyse croisée.** Avec la méthode M3, la limite de décharge du V2L changée deux fois à l'arrêt, chaque changement annoncé, puis le début d'une charge alternative, BMS et chargeur lus ensemble. Avec la méthode M2, deux sessions Pelican sur de courts trajets, la seconde poursuivie juste après le branchement : elles ont donné les premières lectures en direct de DIDs de `DF`, `98` et `2D` qu'aucune liste Car Scanner ne contenait.
 
 Enseignements :
 

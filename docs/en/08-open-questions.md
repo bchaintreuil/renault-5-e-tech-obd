@@ -9,7 +9,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 1. Which ECUs answer in other vehicle states (ignition off, ready to drive, AC charging, DC charging)? Discovery was done plugged in with the charge finished (29-bit and Car Scanner) and with ignition on (11-bit probe).
 2. Why did the airbag ECU `752` and the wireless charger `7AA` stay silent during one probe and answer during the next? An ECU that wakes up only in some states would have escaped both.
 3. What is `7F1`, which serves nothing but the VIN read and is in no known table?
-4. What exactly is `98`? Heat pump, battery thermal circuit, or both. A log with heating, then with battery preconditioning, should tell.
+4. What exactly is `98`? Heat pump, battery thermal circuit, or both. One of its temperatures, `301B`, is probably that of the battery coolant. A log with heating, then with battery preconditioning, should tell.
 5. What does `70C` drive, and what is its supplier (`A701`, network name `N1PANA0540`)? The names published for the Zoe do not carry over.
 6. Who are the suppliers behind `A427` (`98`), `D807` (`74D`) and `U2F` (`73F`)? The network names suggest Denso, Lear and Aptiv.
 7. Where are the reversing camera, the driver monitoring camera, the rear radars, the gear selector and stalks?
@@ -19,13 +19,13 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 9. Does any ECU accept several DIDs in one `22` request? It would multiply the logging throughput.
 10. The instrument cluster `743` was asked for fifteen DIDs only. A sweep could look for the displayed percentage or the announced range. Do not sweep `745`, `799` and `7CA` (see [03-11-bit-bus.md](03-11-bit-bus.md)).
-11. Why does Pelican not load a forked signalset (see [06-tools.md](06-tools.md))?
-12. **Answers longer than four bytes:** our Car Scanner lists keep only the first bytes, four in nearly every case. For 193 supervisor DIDs and 48 charger DIDs, the bytes after them are known from the static scan alone, and nobody has seen whether they move. Formulas that name the last bytes, or a probe that keeps whole answers, would tell.
+11. Why did Pelican load our second fork of the signalset and not the first one (see [06-tools.md](06-tools.md))? The name of the fork is one candidate among others.
+12. **Answers longer than four bytes:** the Car Scanner lists used for our logs keep only the first bytes, four in nearly every case. For 193 supervisor DIDs and 48 charger DIDs, the bytes after them are known from the static scan alone, and nobody has seen whether they move. Formulas that name the last bytes, or a probe that keeps whole answers, would tell.
 
 ## Driving
 
 13. **Regeneration level, auto hold, One Pedal:** not found on the supervisor, at standstill with one action at a time or on the road. The other ECUs were hardly read during these tests: look on the brake ECU `2D` and on the 11-bit side.
-14. **Inverter `DF`** (663 DIDs, only the speed followed live): phase currents, temperatures, torque, motor speed. The best candidates for a first log are in [04-findings.md](04-findings.md). Check the float hypothesis on the `E1xx` range.
+14. **Inverter `DF`** (663 DIDs, only the speed followed without interruption): phase currents, temperatures, torque, motor speed. The best candidates for a first log are in [04-findings.md](04-findings.md). Check the float hypothesis on the `E1xx` range.
 15. **Brake ECU `2D`:** split between regenerative and friction braking, yaw-rate scale, zero of the longitudinal acceleration `4B07`, scale of the brake pressure `4B0E`.
 16. **Pack current on the supervisor:** `DA` `03DB` was checked at standstill and while charging. Its lag and its scale in a strong discharge are not known. If both are good, a list for one ECU could give the power while driving.
 17. **Values that change level with speed** (`DA` `10D4`, `E111`, `E14D`, `E150`): what are they for? Compare them with the fans, the compressor and the pedestrian sound during a slow acceleration from 0 to 40 km/h.
@@ -44,7 +44,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 ## Battery
 
-27. The law of the displayed percentage below about 10 % (see [04-findings.md](04-findings.md)).
+27. The law of the displayed percentage below about 10 % and close to full, and on another car: does it depend on the health of the battery, its temperature or the software (see [04-findings.md](04-findings.md))?
 28. The end of a full charge: pack voltage, and what the battery does after the dashboard shows 100 % (filling, balancing of the cells, or both).
 29. What does `DB` `9215` count? The source calls it a counter of partial charges, but it moves more often than the charge counter of the supervisor. Read it before and after each plug-in.
 30. What makes the battery rewrite the mileage kept in `DB` `91CF`?
@@ -55,4 +55,5 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 ## Publication
 
 34. Propose the confirmed signals to the OBDb repository for this model (model-year filters for commands that do not answer in 2026, corrected formulas for `9005` and `9006`, missing cell number in `9256`).
-35. An earlier version of the list of [07-abrp.md](07-abrp.md) has been proposed to ABRP's PID repository. Once the new lines have been seen in the app during a charge and on the road, add them to that proposal.
+35. The list of [07-abrp.md](07-abrp.md), without `soc_bms`, whose role is unknown, has been proposed to ABRP's PID repository. Complete that proposal as the points listed under "Still to check" on that page are settled.
+36. Try the sensor files of [09-car-scanner.md](09-car-scanner.md) in Car Scanner: do they import, do the bit masks and the bytes beyond the tenth work, which codes stand for the other units (kW, kWh, W, Hz, mV, mΩ, h, hPa...), which code does each ABRP role have, and what does the app send for it?
