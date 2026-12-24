@@ -25,7 +25,7 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 ## Conduite
 
 13. **Niveau de régénération, auto hold, One Pedal :** non trouvés sur le superviseur, à l'arrêt avec une action à la fois comme sur route. Les autres calculateurs n'ont presque pas été lus pendant ces essais : chercher sur le calculateur de frein `2D` et du côté 11 bits.
-14. **Onduleur `DF`** (663 DIDs, seule la vitesse suivie en direct) : courants de phase, températures, couple, régime moteur. Les meilleurs candidats pour un premier relevé sont dans [04-findings.md](04-findings.md). Vérifier l'hypothèse des flottants sur la plage `E1xx`.
+14. **Onduleur `DF`** (663 DIDs, seule la vitesse suivie sans interruption) : courants de phase, températures, couple, régime moteur. Les meilleurs candidats pour un premier relevé sont dans [04-findings.md](04-findings.md). Vérifier l'hypothèse des flottants sur la plage `E1xx`.
 15. **Calculateur de frein `2D` :** partage entre freinage régénératif et freinage par friction, échelle de la vitesse de lacet, zéro de l'accélération longitudinale `4B07`, échelle de la pression de freinage `4B0E`.
 16. **Courant du pack sur le superviseur :** `DA` `03DB` a été contrôlé à l'arrêt et en charge. Son retard et son échelle en forte décharge ne sont pas connus. Si les deux sont bons, une liste pour un seul calculateur pourrait donner la puissance en roulant.
 17. **Valeurs qui changent de palier avec la vitesse** (`DA` `10D4`, `E111`, `E14D`, `E150`) : à quoi servent-elles ? Les comparer aux ventilateurs, au compresseur et au son pour piétons pendant une accélération douce de 0 à 40 km/h.

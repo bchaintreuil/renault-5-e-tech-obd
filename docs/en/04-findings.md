@@ -14,13 +14,13 @@ No reading from the studied car appears here. Evidence is described in words ("m
 | `DC` | BMS, second entity | 93 | 53 | 15 | 25 | no |
 | `DA` | Supervisor (HEVC) | 1 040 | 180 | 202 | 658 | yes, eighteen logs, every DID that is safe to read |
 | `DD` | Charger and DC/DC | 133 | 39 | 52 | 42 | yes, six logs |
-| `DF` | Inverter | 663 | 173 | 42 | 448 | the speed only |
-| `2D` | Brake system | 204 | 19 | 145 | 40 | eleven DIDs |
-| `98` | Second thermal ECU | 82 | 15 | 23 | 44 | no |
+| `DF` | Inverter | 663 | 173 | 42 | 448 | the speed, and a few readings of the high voltage |
+| `2D` | Brake system | 204 | 19 | 145 | 40 | fourteen DIDs |
+| `98` | Second thermal ECU | 82 | 15 | 23 | 44 | one DID, a few readings |
 | `D4` | Gateway | 118 | 15 | 13 | 90 | no |
 | Total, 29-bit bus | | 2 761 | 801 | 524 | 1 436 | |
 
-"Identified" does not mean "measured". After the cross-analysis of December 2026 and the short V2L log of 24 December, 494 DIDs have been followed in the live logs with a behaviour that fits the meaning given: 308 on the supervisor, 138 on the BMS, 36 on the charger, eleven on the brake ECU and one on the inverter. The other identified DIDs are identification data, maps of the DIDs served, standard mirrors, or quantities named by an open source for the same ECU family. The notes of these last ones say "source only, not measured" or "standard only, not measured".
+"Identified" does not mean "measured". After the cross-analysis of December 2026 and the logs of 24 December, 502 DIDs have been followed in the live logs with a behaviour that fits the meaning given: 308 on the supervisor, 141 on the BMS, 36 on the charger, fourteen on the brake ECU, two on the inverter and one on the second thermal ECU. The other identified DIDs are identification data, maps of the DIDs served, standard mirrors, or quantities named by an open source for the same ECU family. The notes of these last ones say "source only, not measured" or "standard only, not measured".
 
 ## General rules that held
 
@@ -163,7 +163,7 @@ The most useful ECU and the largest: 1 040 DIDs. It coordinates traction and cha
 | `502D` | Power available for the charge | raw / 20, kW | probable 4 |
 | `502E` | Charge limit set by the driver, in displayed percent | whole % | identified 4 |
 | `3186` | Discharge limit of the V2L set by the driver | whole % | identified 4 |
-| `305F` ; `3061` | Energy charged, recent and total | whole kWh ; raw - 0x80000000, kWh | identified 5 |
+| `305F` ; `3061` | Energy charged, since the last restart from zero and total | whole kWh ; raw - 0x80000000, kWh | identified 5 |
 | `304C`, `501E`, `501F` ; `5025` to `5027` | Temperature of the AC inlet ; of the DC inlet | raw - 40, °C | probable 4 |
 
 `3048` was first published here as the charging power received, which is wrong. In a DC fast charge it is the whole part of the power the battery allows (`DB` `9018`), also when the battery receives less. In an AC charge it is set before the current starts, far below that limit. To know what the battery receives, multiply its voltage by its current.
@@ -334,28 +334,29 @@ In the one AC charge measured with the BMS alongside, about 94 % of the power dr
 
 ## Inverter `DF`
 
-Only the vehicle speed (`F40D`) was followed live. Everything else comes from the static scan:
+Only the vehicle speed (`F40D`) was followed without interruption. A few DIDs were read twice in a Pelican session of 24 December. Everything else comes from the static scan:
 
 - 138 DIDs are masks that list the DIDs served.
 - Of the 135 DID numbers it shares with the Zoe Ph2, more than half have another length: the Zoe names do not carry over.
 - The 4-byte answers of the `E1xx` block often read as IEEE 754 big-endian floats. `E136` and `E137` decoded that way, like `7091` and `7092` in tenths of a volt, equal the high voltage read elsewhere at the same moment. If confirmed, the block is already in physical units.
+- `7091` (raw / 10, V) stays slightly below the pack voltage at two distant charge levels: probably the high voltage seen by the inverter. `7079`, `707E` and `7082` drop within minutes after the car stops, as temperatures would.
 - `015A`, `015B` and `F0D3` hold the same absolute time as on the supervisor.
 - The best candidates for a first driving log are the DIDs that already moved between two reads at standstill: 4-byte signed integers oscillating around zero in `7038` to `703E` (phase currents, torque or speed). For trip planning, the supervisor already gives torque, motor speed and mechanical power.
 
 ## Brake system `2D`
 
-Same family as the brake ECU of the Zoe Ph2: 93 % of the DIDs they share have the same length. Its names carry over with caution. Eleven DIDs were followed live.
+Same family as the brake ECU of the Zoe Ph2: 93 % of the DIDs they share have the same length. Its names carry over with caution. Fourteen DIDs were followed live, three of them on a few readings.
 
 - **Confirmed:** the four wheel speeds `4B00` to `4B03` and the vehicle speed `4B04` (raw / 100, km/h); the parking brake `4D11`, `4D12` (2 applied, 3 released) and its lamp `4D1F`; the reference speed of the parking brake `4D1E` (raw / 100, km/h, not whole km/h).
-- **Probable:** the longitudinal acceleration `4B07`, an accelerometer that also sees the slope, with a scale checked against the speed and a zero that does not fall at the 127 of the source; the brake pressure `4B0E`, a signed value whose scale in bar comes from the source alone.
+- **Probable:** the longitudinal acceleration `4B07`, an accelerometer that also sees the slope, with a scale checked against the speed and a zero that does not fall at the 127 of the source; the brake pressure `4B0E`, a signed value whose scale in bar comes from the source alone; the brake pedal `4B11` (1 pressed); the clamping force of the parking brake `4D0B`, `4D0C`, zero when released, unit assumed.
 - **Dropped:** the Zoe formula of the yaw rate `4B0C`, which gives an impossible value at standstill, and the scale of `4C2C`, a share of time that would exceed 100 %.
-- **Not measured:** the 140 or so other names, which rest on the source alone. In the static scan, the tyre warnings `4C00` to `4C07` read neither 0 nor 1, and the history slots of these warnings (`4C0C` to `4C0F`, `4C14` to `4C17`, `4C1C` to `4C1F`) hold a filler value: do not take them for warnings. The split between regenerative and friction braking and the auto hold have not been looked for.
+- **Not measured:** the 135 or so other names, which rest on the source alone. In two surveys, the tyre warnings `4C00` to `4C07` read neither 0 nor 1, and `4C04` to `4C07`, the slow leak warnings of the source, changed between the two: their meaning is not established. The history slots of these warnings (`4C0C` to `4C0F`, `4C14` to `4C17`, `4C1C` to `4C1F`) hold a filler value. Do not take any of them for warnings. The split between regenerative and friction braking and the auto hold have not been looked for.
 
 This ECU answers only part of the requests during charges, down to one in five in a DC fast charge: do not build a charging display on it.
 
 ## Second thermal ECU `98` and gateway `D4`
 
-- `98`: 82 DIDs, role not established (heat pump, battery thermal circuit). No open source describes this ECU. A few answers read as plausible temperatures; nothing was followed live.
+- `98`: 82 DIDs, role not established (heat pump, battery thermal circuit). No open source describes this ECU. A few answers read as plausible temperatures. One of them, `301B`, equals the coolant temperature of the BMS (`DB` `91CD`) within one degree in one log: probably the battery coolant. No other meaning was confirmed live.
 - `D4`: 118 DIDs. It is related to the secure gateway of the Zoe, which shares 32 DID numbers with it, but the lengths often differ and no name was checked. Sixty-six of its long answers were truncated in the sweep. No measurement expected.
 
 ## Truncated answers
@@ -386,5 +387,5 @@ Almost everything published on these ECUs goes back to one source, the definitio
 - One car, one software level, three days of recordings in a mild winter, plus the short V2L log of 24 December. The logs of those three days cover mid-range states of charge; only the law of the displayed charge was checked lower, down to about 10 %. Nothing was read in hard frost, or at 7 or 11 kW in AC.
 - Four charges were followed, two AC and two DC, only two of them with the BMS read alongside. One wallbox rating was seen.
 - The state of health never moved: its scale comes from a source, not from a measurement.
-- The inverter, `DC`, `98` and `D4` were not followed live, and the brake ECU on eleven DIDs only.
+- `DC` and `D4` were not followed live. The inverter, `98` and the brake ECU were, on two, one and fourteen DIDs only.
 - Each DID was checked against the recordings that contain it, and a sample of the conclusions was judged again without access to them. An error contained in the recordings themselves would escape both.

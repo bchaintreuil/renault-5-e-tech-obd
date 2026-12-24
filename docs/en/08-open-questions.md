@@ -25,7 +25,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 ## Driving
 
 13. **Regeneration level, auto hold, One Pedal:** not found on the supervisor, at standstill with one action at a time or on the road. The other ECUs were hardly read during these tests: look on the brake ECU `2D` and on the 11-bit side.
-14. **Inverter `DF`** (663 DIDs, only the speed followed live): phase currents, temperatures, torque, motor speed. The best candidates for a first log are in [04-findings.md](04-findings.md). Check the float hypothesis on the `E1xx` range.
+14. **Inverter `DF`** (663 DIDs, only the speed followed without interruption): phase currents, temperatures, torque, motor speed. The best candidates for a first log are in [04-findings.md](04-findings.md). Check the float hypothesis on the `E1xx` range.
 15. **Brake ECU `2D`:** split between regenerative and friction braking, yaw-rate scale, zero of the longitudinal acceleration `4B07`, scale of the brake pressure `4B0E`.
 16. **Pack current on the supervisor:** `DA` `03DB` was checked at standstill and while charging. Its lag and its scale in a strong discharge are not known. If both are good, a list for one ECU could give the power while driving.
 17. **Values that change level with speed** (`DA` `10D4`, `E111`, `E14D`, `E150`): what are they for? Compare them with the fans, the compressor and the pedestrian sound during a slow acceleration from 0 to 40 km/h.

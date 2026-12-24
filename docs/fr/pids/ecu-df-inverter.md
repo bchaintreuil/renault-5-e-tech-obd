@@ -2,7 +2,7 @@
 
 Requête `18DADFF1`, réponse `18DAF1DF`, service UDS `22`. Nom réseau (`F011`) : `RVITESPEB2`.
 
-663 DIDs répondent : 173 identifiés, 42 probables, 448 inconnus. Preuve des deux premiers : 1 mesurés, 187 connus par une source ou une norme seule, 27 hypothèses.
+663 DIDs répondent : 173 identifiés, 42 probables, 448 inconnus. Preuve des deux premiers : 2 mesurés, 187 connus par une source ou une norme seule, 26 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
@@ -201,10 +201,13 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | F1A0 | 1 | 4/5 | source | diagnosticVersion (version de diagnostic) | 20 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A1 | 10 | 4/5 | source | Référence pièce (variante Nissan) | 291A51801R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A2 | 10 | 4/5 | source | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| 7091 | 2 | 3/5 | mesuré | Tension haute tension vue par l'onduleur (V) | raw/10 [V] | 0x0E10 -> 360 V | reste un peu en dessous de la tension du pack à deux niveaux de charge éloignés, dans le balayage complet et dans un relevé ; trois moments seulement ; 227092, 22E136 et 22E137 en sont proches dans le balayage complet, pas relus depuis |
 | F013 | 10 | 3/5 | source | Secondary Operational Reference |  |  | même DID nommé dans CanZE (ABS-VDC) |
 | 0129 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 [V] | 0x0546 -> 13.5 V | même DID sur le HEVC ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes dans le même balayage : points de mesure différents, ou grandeurs différentes ; jamais suivi en direct |
 | 0159 | 2 | 2/5 | hypothèse | Tension du réseau 12 V, seconde mesure ? (V) | raw/100 [V] | 0x0546 -> 13.5 V | même DID sur le HEVC ; varie entre deux lectures ; même groupe que 220129 ; jamais suivi en direct |
-| 7091 | 2 | 2/5 | hypothèse | Tension haute tension, côté non établi (V) | raw/10 [V] | 0x0E10 -> 360 V | proche de la tension du pack dans le balayage complet, comme 227092, 22E136 et 22E137 ; entrée de l'onduleur ou côté batterie : non établi ; jamais suivi en direct |
+| 7079 | 1 | 2/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083, dans une plage de température plausible ; baisse de plusieurs degrés dans les minutes qui suivent l'arrêt, comme une température, vu une fois ; décalage de 40 non vérifié |
+| 707E | 1 | 2/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 ; baisse de plusieurs degrés dans les minutes qui suivent l'arrêt, comme une température, vu une fois ; décalage de 40 non vérifié |
+| 7082 | 1 | 2/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 ; baisse de plusieurs degrés dans les minutes qui suivent l'arrêt, comme une température, vu une fois ; décalage de 40 non vérifié |
 | 7092 | 2 | 2/5 | hypothèse | Tension haute tension, seconde mesure, côté non établi (V) | raw/10 [V] | 0x0E10 -> 360 V | proche de 227091 dans le balayage complet ; jamais suivi en direct |
 | E136 | 4 | 2/5 | hypothèse | Tension haute tension en flottant IEEE 754 sur 32 bits, côté non établi (V) | float32 gros-boutiste [V] |  | proche de 227091 et 227092 dans le balayage complet ; varie entre deux lectures ; les flottants de ce calculateur sont tous dans le bloc E1xx, où 32 des 56 réponses de 4 octets se lisent ainsi ; jamais suivi en direct |
 | E137 | 4 | 2/5 | hypothèse | Tension haute tension en flottant IEEE 754 sur 32 bits, seconde lecture, côté non établi (V) | float32 gros-boutiste [V] |  | proche de 22E136 dans le balayage complet ; jamais suivi en direct |
@@ -225,11 +228,8 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | 7006 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 7010 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | dans la plage des températures lues ailleurs |
 | 7011 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C |  |
-| 7079 | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083, dans une plage de température plausible |
 | 707A | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
-| 707E | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
 | 707F | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
-| 7082 | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
 | 7083 | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
 | 7085 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 

@@ -2,7 +2,7 @@
 
 Requête `18DA98F1`, réponse `18DAF198`, service UDS `22`. Nom réseau (`F011`) : `RDENSHVAC2`.
 
-82 DIDs répondent : 15 identifiés, 23 probables, 44 inconnus. Preuve des deux premiers : 0 mesurés, 24 connus par une source ou une norme seule, 14 hypothèses.
+82 DIDs répondent : 15 identifiés, 23 probables, 44 inconnus. Preuve des deux premiers : 1 mesurés, 24 connus par une source ou une norme seule, 13 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
@@ -38,6 +38,8 @@ Version anglaise : [ecu-98-hvac2.md](../../en/pids/ecu-98-hvac2.md)
 | F1A0 | 1 | 4/5 | source | diagnosticVersion (version de diagnostic) | 04 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A1 | 10 | 4/5 | source | Référence pièce (variante Nissan) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A2 | 10 | 4/5 | source | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| 301B | 1 | 3/5 | mesuré | Température du liquide de la batterie (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale la température du liquide lue par le BMS (DADB 2291CD) à moins d'un degré dans un relevé, et s'accorde avec elle dans le balayage complet ; d'autres températures de la batterie étaient proches à ces moments ; plage de températures étroite |
+| 3006 | 1 | 2/5 | hypothèse | Température (°C) | raw-40 |  | baisse pendant que DADA 22E176 monte, vu une fois : peut-être le même circuit chaud ; décalage de 40 non vérifié |
 | DFEC | 32 | 2/5 | hypothèse | Bitmap des DIDs du bloc 0xECxx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce moins de DIDs que le balayage n'en a trouvé |
 | DFED | 32 | 2/5 | hypothèse | Bitmap des DIDs du bloc 0xEDxx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce moins de DIDs que le balayage n'en a trouvé |
 | ECDF | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
@@ -49,11 +51,9 @@ Version anglaise : [ecu-98-hvac2.md](../../en/pids/ecu-98-hvac2.md)
 | EEDF | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
 | FE08 | 129 | 2/5 | source | Enregistrement de 129 octets contenant le VIN |  |  | VIN lisible dans la trame : ne jamais publier son contenu |
 | FE09 | 129 | 2/5 | source | Enregistrement de 129 octets contenant le kilométrage (octets 7 à 10, /100) |  |  | même valeur que le BMS (DADB 22925F) et le calculateur de frein (DA2D 224B06) dans le balayage complet ; contient aussi trois températures en double : octets 65 à 67 = T + 40, puis mots 68 à 73 = T x 100, ce qui appuie le codage raw-40 du bloc 30xx ; jamais suivi en direct |
-| 3006 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 3008 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
 | 3009 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
 | 300A | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
-| 301B | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
 | 3026 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 
 ## Inconnus (44)

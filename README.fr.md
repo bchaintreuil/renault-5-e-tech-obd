@@ -24,7 +24,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 |---|---|
 | **24 calculateurs** | 8 sur le bus 29 bits, 16 sur le bus 11 bits, avec fonction, fournisseur, références de pièce et de logiciel. Une dix-septième adresse 11 bits répond sans se nommer |
 | **2 761 identifiants lisibles, bus 29 bits seulement** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits. Les 16 calculateurs du bus 11 bits sont identifiés, mais aucun inventaire de PIDs n'est publié pour eux : un a été balayé en entier et un autre en partie, à l'arrêt seulement |
-| **801 identifiés, 524 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 436 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 494 DIDs ont été suivis en direct et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
+| **801 identifiés, 524 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 436 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 502 DIDs ont été suivis en direct et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
 | **Une méthode** | Comment trouver les calculateurs, balayer les identifiants, et confirmer leur signification par des relevés en roulant et en charge |
 | **Des fichiers prêts à l'emploi** | Listes de capteurs Car Scanner, une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
 
