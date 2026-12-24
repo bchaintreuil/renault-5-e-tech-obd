@@ -32,6 +32,7 @@ Open an issue or a pull request with:
 
 - [`data/pids-29bit.csv`](data/pids-29bit.csv) is the single source of truth for the statuses of the 29-bit DIDs (no inventory is published for the 11-bit ECUs). Edit the CSV, then run `python3 tools/build_sheets.py` and commit the regenerated sheets with it. Never edit the files in `docs/en/pids/` and `docs/fr/pids/` by hand.
 - The four named files of `data/carscanner/` (`r5-essential-*.csp`, `r5-full-*.csp`) are generated too: run `python3 tools/build_carscanner.py` after a change of the CSV or of the tables of `data/carscanner/tables/`, and commit the files with it.
+- The figures of `docs/en/figures/` and `docs/fr/figures/` are generated as well: run `python3 tools/build_figures.py` after a change of the CSV or of `data/ecus.csv`, and commit them with it. The Mermaid diagrams of `docs/*/10-architecture.md` are written by hand: check them after a change of the ECU inventory.
 - Statuses and the confidence index are defined in the [method](docs/en/01-method.md). Use `identified` only when the value was checked against an independent reading or comes from a matching open source with the same response length. When in doubt, use `probable` with a low index. When the meaning rests on a source or a standard alone, end the notes with "source only, not measured" or "standard only, not measured".
 - A formula reflects the nature of the value: signed only for signed quantities.
 - Keep the `example` column fictitious.

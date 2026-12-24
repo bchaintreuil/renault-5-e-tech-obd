@@ -22,6 +22,11 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 
 « Identifié » ne veut pas dire « mesuré ». Après l'analyse croisée de décembre 2026 et les relevés du 24 décembre, 503 DIDs ont été suivis en direct avec un comportement qui convient au sens donné : 308 sur le superviseur, 141 sur le BMS, 36 sur le chargeur, quinze sur le calculateur de frein, deux sur l'onduleur et un sur le second calculateur thermique. Les autres DIDs identifiés sont des données d'identification, des listes de DIDs servis, des miroirs normalisés, ou des grandeurs nommées par une source ouverte pour la même famille de calculateur. Les notes de ces dernières disent « source seule, non mesuré » ou « norme seule, non mesuré ».
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/coverage-dark.svg">
+  <img alt="Barres empilées : DIDs identifiés, probables et inconnus de chaque calculateur 29 bits, les nombres du tableau ci-dessus." src="figures/coverage-light.svg" width="400">
+</picture>
+
 ## Règles générales qui se sont vérifiées
 
 - **`F4xx` utilise le codage du Mode 01, mais n'en est pas une copie.** Sur le superviseur, le DID `F4nn` porte la grandeur du PID SAE J1979 `nn` avec le codage normalisé. Contrôlé en direct pour la vitesse (`F40D`), l'odomètre (`F4A6`), la pédale (`F449`, `F44A`), l'état de charge (`F45B`), la tension 12 V (`F442`), la température extérieure (`F446`), la tension et le courant du pack (`F49A`) et les températures de la batterie (`F4B7`). La valeur peut pourtant différer de celle que rend le Mode 01 : `F45B` est arrondi là où le PID `5B`, auquel répond le BMS, est tronqué. Deux miroirs existent mais ne sont pas alimentés : le couple demandé (`F461`) et le rapport engagé (`F4A4`) restent constants dans toutes les situations. La plupart des miroirs de valeur du superviseur ne sont pas annoncés par ses propres masques (`F400`, `F420`...) : les masques ne listent donc pas tout ce qui se lit.
@@ -175,6 +180,11 @@ Le calculateur le plus utile et le plus gros : 1 040 DIDs. Il coordonne la tract
 | `3186` | Limite de décharge du V2L réglée par le conducteur | % entier | identifié 4 |
 | `305F` ; `3061` | Énergie chargée, depuis la dernière remise à zéro et totale | kWh entiers ; brut - 0x80000000, kWh | identifié 5 |
 | `304C`, `501E`, `501F` ; `5025` à `5027` | Température de la prise alternative ; de la prise rapide | brut - 40, °C | probable 4 |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/charging-dark.svg">
+  <img alt="Grille : DIDs 3058, 305A, 304B, 3050 et 30A2 du superviseur, trappe ouverte, prise alternative en attente et en charge, prise rapide en charge et finie." src="figures/charging-light.svg" width="400">
+</picture>
 
 `3048` a d'abord été publié ici comme la puissance de charge reçue, ce qui est faux. En charge rapide, c'est la partie entière de la puissance que la batterie admet (`DB` `9018`), même quand la batterie reçoit moins. En charge alternative, il est fixé avant que le courant passe, bien en dessous de cette limite. Pour savoir ce que la batterie reçoit, multiplier sa tension par son courant.
 

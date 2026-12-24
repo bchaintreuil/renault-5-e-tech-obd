@@ -22,6 +22,11 @@ No reading from the studied car appears here. Evidence is described in words ("m
 
 "Identified" does not mean "measured". After the cross-analysis of December 2026 and the logs of 24 December, 503 DIDs have been followed in the live logs with a behaviour that fits the meaning given: 308 on the supervisor, 141 on the BMS, 36 on the charger, fifteen on the brake ECU, two on the inverter and one on the second thermal ECU. The other identified DIDs are identification data, maps of the DIDs served, standard mirrors, or quantities named by an open source for the same ECU family. The notes of these last ones say "source only, not measured" or "standard only, not measured".
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/coverage-dark.svg">
+  <img alt="Stacked bars: identified, probable and unknown DIDs of each 29-bit ECU, the numbers of the table above." src="figures/coverage-light.svg" width="400">
+</picture>
+
 ## General rules that held
 
 - **`F4xx` uses the encoding of Mode 01, but is not a copy of it.** On the supervisor, DID `F4nn` carries the quantity of the SAE J1979 PID `nn` with the standard encoding. Checked live for speed (`F40D`), odometer (`F4A6`), pedal (`F449`, `F44A`), state of charge (`F45B`), 12 V voltage (`F442`), outside temperature (`F446`), pack voltage and current (`F49A`) and battery temperatures (`F4B7`). The value may still differ from the one Mode 01 returns: `F45B` is rounded where the PID `5B`, answered by the BMS, is truncated. Two mirrors exist but are not fed: demanded torque (`F461`) and actual gear (`F4A4`) stay constant in every situation. Most of the value mirrors of the supervisor are not announced by its own support masks (`F400`, `F420`...), so the masks do not list what can be read.
@@ -175,6 +180,11 @@ The most useful ECU and the largest: 1 040 DIDs. It coordinates traction and cha
 | `3186` | Discharge limit of the V2L set by the driver | whole % | identified 4 |
 | `305F` ; `3061` | Energy charged, since the last restart from zero and total | whole kWh ; raw - 0x80000000, kWh | identified 5 |
 | `304C`, `501E`, `501F` ; `5025` to `5027` | Temperature of the AC inlet ; of the DC inlet | raw - 40, °C | probable 4 |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/charging-dark.svg">
+  <img alt="Grid: DIDs 3058, 305A, 304B, 3050 and 30A2 of the supervisor, flap open, AC plug waiting and active, DC plug active and ended." src="figures/charging-light.svg" width="400">
+</picture>
 
 `3048` was first published here as the charging power received, which is wrong. In a DC fast charge it is the whole part of the power the battery allows (`DB` `9018`), also when the battery receives less. In an AC charge it is set before the current starts, far below that limit. To know what the battery receives, multiply its voltage by its current.
 

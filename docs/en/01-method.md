@@ -17,6 +17,11 @@ French version: [../fr/01-method.md](../fr/01-method.md)
 3. **Form a hypothesis** for each identifier from open sources (OBDb signalsets, CanZE, OVMS, WiCAN, the ABRP lists, ddt4all, ISO 14229 and SAE J1979), with a confidence index. Names written for another model are tried one by one on the answers of this car.
 4. **Confirm or reject** the hypothesis with live logs while the car is driven, charged or operated at standstill, one action at a time, compared with what the car displays and with independent readings. Then read all the logs together: each DID against every log that holds it, each quantity against its other readings, constants and negative results included.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/method-dark.svg">
+  <img alt="The four steps: 24 ECUs found, of which 8 on 29 bits, 2 761 identifiers listed, 1 325 with a meaning, 503 measured." src="figures/method-light.svg" width="400">
+</picture>
+
 ## Statuses and confidence
 
 Each DID of the 29-bit ECUs has exactly one status, held in [`data/pids-29bit.csv`](../../data/pids-29bit.csv). The per-ECU sheets in [pids/](pids/) are generated from that file.
@@ -49,6 +54,13 @@ In the live-logging sessions, three levels of proof were used before changing a 
 - Two readings of one quantity are compared pair by pair, within about a second, never by interpolation. The tolerance is written before the check, and rival readings (another signal, a shift in time) are tried the same way: a match counts only if the rivals do worse.
 - Record each choice with the measurements behind it. Each change of ECU costs several adapter commands, which counts on the speed side.
 - A tool constraint justifies a deviation from the standard definition only when it has been observed, and is then presented as a workaround.
+
+What a request and its answer look like, with a made-up value:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/request-dark.svg">
+  <img alt="Request 18DADBF1 229002, answer 18DAF1DB 6290021388, then 0x1388 = 5000, times 0.01, gives 50 %. Made-up value." src="figures/request-light.svg" width="400">
+</picture>
 
 ## Pitfalls found
 

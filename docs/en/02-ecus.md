@@ -4,6 +4,8 @@ French version: [../fr/02-ecus.md](../fr/02-ecus.md)
 
 Vehicle: Renault 5 E-Tech electric, model year 2026, techno trim, comfort range 52 kWh - 150 hp (110 kW), AmpR Small platform, SWEET400 electronic architecture. Machine-readable version: [`data/ecus.csv`](../../data/ecus.csv).
 
+The same ECUs in drawings: [10-architecture.md](10-architecture.md).
+
 Serial numbers and the VIN are left out on purpose: they identify the car.
 
 ## Sources
@@ -71,7 +73,7 @@ Notes:
 
 - `2D`: MK C2 is Continental's decoupled brake system (ABS, ESC and electric booster in one unit). DIDs cluster in `4Axx` to `4Dxx`. The wheel speeds, the vehicle speed and the state of the electric parking brake were confirmed in live logs. The split between regenerative and friction braking and the auto hold were not looked for.
 - `98`: the car already has a cabin climate ECU on the 11-bit bus (`744`, BHTC), so this is a second thermal ECU. Hypothesis: heat pump and battery cooling circuit. The DDT table only says "air conditioning", and no open source describes this ECU. Its exact role is open.
-- `D4`: the gateway separates the OBD socket from the internal networks. Reading with `22` passes without authentication. 66 of its 118 responses were truncated; their start and their end are known, and nothing in them calls for a second read. It is related to the secure gateway of the Zoe, which sits at address `D2`, with other lengths.
+- `D4`: a secure gateway, probably between the OBD socket and the internal networks; its place in the wiring was not checked. Reading with `22` passes without authentication. 66 of its 118 responses were truncated; their start and their end are known, and nothing in them calls for a second read. It is related to the secure gateway of the Zoe, which sits at address `D2`, with other lengths.
 - `DA`: the equivalent of the Zoe's EVC, the conductor of traction, charging and energy management. It copies many quantities of the other ECUs, which makes it the widest source for trip planners; the battery values are finer on `DB`. The OBDb signalset had three commands for this ECU (`2003`, `20FE`, `21CC`); none answers on the 2026 car.
 - `DB`: the ECU already covered by the OBDb signalset (about 150 commands in `22 9xxx`), same family as the Zoe Ph2 LBC. The 52 kWh pack has 92 cells in series; the BMS exposes 96 voltage slots, the last four read zero. The supplier code `e2cad` reads E2-CAD, a French electronics engineering firm in which Ampere (Renault group) took a 40 % stake in 2024 and which has worked with Renault since the Zoe. The link with the BMS rests on the ECU's own supplier field; the press does not state it.
 - `DC`: same unit as `DB` seen under a second address, with distinct software. Same family as the Zoe Ph2 LBC2, with the high-voltage insulation impedance. Not followed in live logs.

@@ -17,6 +17,11 @@ English version: [../en/01-method.md](../en/01-method.md)
 3. **Formuler une hypothèse** pour chaque identifiant à partir de sources ouvertes (signalsets OBDb, CanZE, OVMS, WiCAN, listes d'ABRP, ddt4all, ISO 14229 et SAE J1979), avec un indice de certitude. Les noms écrits pour un autre modèle sont essayés un par un sur les réponses de cette voiture.
 4. **Confirmer ou rejeter** l'hypothèse par des relevés en direct pendant que la voiture roule, charge ou est manipulée à l'arrêt, une action à la fois, comparés à ce que la voiture affiche et à des lectures indépendantes. Relire ensuite tous les relevés ensemble : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures, constantes et résultats négatifs compris.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/method-dark.svg">
+  <img alt="Les quatre étapes : 24 calculateurs trouvés, dont 8 en 29 bits, 2 761 identifiants listés, 1 325 avec un sens, 503 mesurés." src="figures/method-light.svg" width="400">
+</picture>
+
 ## Statuts et indice de certitude
 
 Chaque DID des calculateurs 29 bits a exactement un statut, tenu dans [`data/pids-29bit.csv`](../../data/pids-29bit.csv). Les fiches par calculateur de [pids/](pids/) sont générées à partir de ce fichier.
@@ -49,6 +54,13 @@ Dans les séances de relevés en direct, trois niveaux de preuve ont été utili
 - Deux lectures d'une même grandeur se comparent paire par paire, à environ une seconde près, jamais par interpolation. La tolérance est écrite avant le contrôle, et les lectures rivales (un autre signal, un décalage dans le temps) sont essayées de la même façon : un accord ne compte que si les rivales font moins bien.
 - Consigner chaque choix avec les mesures qui le fondent. Chaque changement de calculateur coûte plusieurs commandes à l'adaptateur, ce qui compte du côté de la rapidité.
 - Une contrainte d'outil ne justifie un écart à la définition normalisée que si elle a été constatée, et se présente alors comme un contournement.
+
+À quoi ressemblent une question et sa réponse, avec une valeur inventée :
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/request-dark.svg">
+  <img alt="Question 18DADBF1 229002, réponse 18DAF1DB 6290021388, puis 0x1388 = 5000, fois 0,01, donne 50 %. Valeur inventée." src="figures/request-light.svg" width="400">
+</picture>
 
 ## Pièges rencontrés
 
