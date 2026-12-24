@@ -35,14 +35,15 @@ block
   h7["<b>Aides à la conduite et sécurité</b>"]:3
   E723["<b>723</b><br/>radar avant"] E7DC["<b>7DC</b><br/>caméra avant"] E74E["<b>74E</b><br/>aide parking"]
   E752["<b>752</b><br/>airbags"] E73F["<b>73F</b><br/>bruiteur piétons"] space
-  vide["&nbsp;"]:3
+  v1["&nbsp;"]:3
+  v2["&nbsp;"]:3
   classDef titre fill:none,stroke:none
   classDef b29 fill:#1f6feb,stroke:#1f6feb,color:#ffffff
   classDef b11 fill:#007d5f,stroke:#007d5f,color:#ffffff
   classDef d29 fill:#1f6feb,stroke:#f0b429,stroke-width:3px,stroke-dasharray:6 4,color:#ffffff
   classDef d11 fill:#007d5f,stroke:#f0b429,stroke-width:3px,stroke-dasharray:6 4,color:#ffffff
   classDef gris fill:#57606a,stroke:#57606a,color:#ffffff
-  class h1,h2,h3,h4,h5,h6,h7,vide titre
+  class h1,h2,h3,h4,h5,h6,h7,v1,v2 titre
   class DA,DB,DD,DF,E2D,D4 b29
   class DC,E98 d29
   class E7D8,E742,E7DC,E74E,E752,E73F,E743,E714,E7AA,E745,E799,E74D,E744,E7CA b11
@@ -86,6 +87,7 @@ Bleu : 29 bits. Vert : 11 bits. Les 2 761 DIDs sont ceux des huit adresses 29 bi
 ```mermaid
 block
   columns 3
+  v0["&nbsp;"]:3
   DB["<b>DB</b><br/>batterie"] DD["<b>DD</b><br/>recharge, 12 V"] E2D["<b>2D</b><br/>freinage"]
   q1["niveau de charge,<br/>tension, courant,<br/>températures"] q2["secteur,<br/>courant du<br/>réseau 12 V"] q3["vitesse"]
   a1["▼"] a2["▼"] a3["▼"]
@@ -102,7 +104,7 @@ block
   class q1,q2,q3,q4 val
   class a1,a2,a3 fleche
   class N manque
-  class v1 vide
+  class v0,v1 vide
 ```
 
 Une flèche signifie que la même valeur a été lue des deux côtés. Le sens est déduit du rôle de chaque calculateur et, pour la batterie, des décimales perdues ou d'un retard : aucun message interne n'a été observé. D'autres échanges existent, par exemple l'odomètre que la batterie recopie.
@@ -112,6 +114,7 @@ Une flèche signifie que la même valeur a été lue des deux côtés. Le sens e
 ```mermaid
 block
   columns 3
+  v0["&nbsp;"]:3
   CH["<b>DD chargeur</b><br/>prise secteur"] BOR["<b>borne rapide</b>"] BAT["<b>DB batterie</b>"]
   a1["▼"] a2["▼"] a3["▲▼"]
   HT["<b>réseau haute tension</b>"]:3
@@ -119,6 +122,8 @@ block
   OND["<b>DF onduleur</b>"] CONV["<b>DD</b><br/>convertisseur"] CLIM["<b>compresseur</b>,<br/>chauffage batterie"]
   c1["▲▼"] c2["▼"] space
   MOT["<b>moteur</b>"] BT["<b>réseau 12 V</b>"] space
+  v1["&nbsp;"]:3
+  classDef vide fill:none,stroke:none
   classDef gris fill:#57606a,stroke:#57606a,color:#ffffff
   classDef fleche fill:none,stroke:none,color:#8b949e,font-size:22px
   classDef b29 fill:#1f6feb,stroke:#1f6feb,color:#ffffff
@@ -127,6 +132,7 @@ block
   class BOR,CLIM,MOT,BT gris
   class a1,a2,a3,b1,b2,b3,c1,c2 fleche
   class HT ht
+  class v0,v1 vide
 ```
 
 Bleu : élément dont nous lisons le calculateur. Gris : autre élément du circuit. `DD` apparaît deux fois : le même boîtier recharge la batterie sur le secteur et alimente le réseau 12 V. Une flèche double marque une énergie qui va dans les deux sens.
@@ -138,6 +144,7 @@ C'est un schéma de principe, pas un plan électrique. Nos bilans de puissance c
 ```mermaid
 block
   columns 3
+  v0["&nbsp;"]:3
   DB["<b>DB batterie</b><br/>produit la charge utilisateur"]:2 DA["<b>DA superviseur</b><br/>la recopie"]
   a1["▼"] a2["▼"] a3["▼"]
   S["<b>Service 22</b><br/>DB 9002"] M["<b>Mode 01</b><br/>PID 5B"] C["<b>Service 22</b><br/>DA 026F"]
@@ -145,6 +152,7 @@ block
   s2["<b>lecture<br/>conseillée</b>"] m2["jusqu'à 1,25 s<br/>de retard"] c2["jusqu'à 0,5 s<br/>de retard"]
   v1["&nbsp;"]:3
   v2["&nbsp;"]:3
+  v3["&nbsp;"]:3
   classDef vide fill:none,stroke:none
   classDef fleche fill:none,stroke:none,color:#8b949e,font-size:22px
   classDef b29 fill:#1f6feb,stroke:#1f6feb,color:#ffffff
@@ -157,7 +165,7 @@ block
   class s1,s2 mieux
   class m1,c1,m2,c2 val
   class a1,a2,a3 fleche
-  class v1,v2 vide
+  class v0,v1,v2,v3 vide
 ```
 
 La lecture conseillée est la colonne de gauche. Le Mode 01 vient du même calculateur, mais il tronque la valeur et arrive plus tard. Les écarts ont été relevés sur une voiture, quand la valeur est stable. La charge utilisateur n'est pas le pourcentage du tableau de bord.

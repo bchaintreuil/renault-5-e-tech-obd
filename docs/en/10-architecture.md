@@ -35,14 +35,15 @@ block
   h7["<b>Driver assistance and safety</b>"]:3
   E723["<b>723</b><br/>front radar"] E7DC["<b>7DC</b><br/>front camera"] E74E["<b>74E</b><br/>parking aid"]
   E752["<b>752</b><br/>airbags"] E73F["<b>73F</b><br/>pedestrian sound"] space
-  vide["&nbsp;"]:3
+  v1["&nbsp;"]:3
+  v2["&nbsp;"]:3
   classDef titre fill:none,stroke:none
   classDef b29 fill:#1f6feb,stroke:#1f6feb,color:#ffffff
   classDef b11 fill:#007d5f,stroke:#007d5f,color:#ffffff
   classDef d29 fill:#1f6feb,stroke:#f0b429,stroke-width:3px,stroke-dasharray:6 4,color:#ffffff
   classDef d11 fill:#007d5f,stroke:#f0b429,stroke-width:3px,stroke-dasharray:6 4,color:#ffffff
   classDef gris fill:#57606a,stroke:#57606a,color:#ffffff
-  class h1,h2,h3,h4,h5,h6,h7,vide titre
+  class h1,h2,h3,h4,h5,h6,h7,v1,v2 titre
   class DA,DB,DD,DF,E2D,D4 b29
   class DC,E98 d29
   class E7D8,E742,E7DC,E74E,E752,E73F,E743,E714,E7AA,E745,E799,E74D,E744,E7CA b11
@@ -86,6 +87,7 @@ Blue: 29 bits. Green: 11 bits. The 2 761 DIDs are those of the eight 29-bit addr
 ```mermaid
 block
   columns 3
+  v0["&nbsp;"]:3
   DB["<b>DB</b><br/>battery"] DD["<b>DD</b><br/>charging, 12 V"] E2D["<b>2D</b><br/>brakes"]
   q1["charge level,<br/>voltage, current,<br/>temperatures"] q2["mains,<br/>current of the<br/>12 V network"] q3["speed"]
   a1["▼"] a2["▼"] a3["▼"]
@@ -102,7 +104,7 @@ block
   class q1,q2,q3,q4 val
   class a1,a2,a3 fleche
   class N manque
-  class v1 vide
+  class v0,v1 vide
 ```
 
 An arrow means that the same value was read on both sides. The direction is deduced from the role of each ECU and, for the battery, from lost decimals or from a delay: no internal message was observed. Other exchanges exist, for example the odometer that the battery copies.
@@ -112,6 +114,7 @@ An arrow means that the same value was read on both sides. The direction is dedu
 ```mermaid
 block
   columns 3
+  v0["&nbsp;"]:3
   CH["<b>DD charger</b><br/>mains socket"] BOR["<b>fast charger</b>"] BAT["<b>DB battery</b>"]
   a1["▼"] a2["▼"] a3["▲▼"]
   HT["<b>high-voltage network</b>"]:3
@@ -119,6 +122,8 @@ block
   OND["<b>DF inverter</b>"] CONV["<b>DD</b><br/>converter"] CLIM["<b>compressor</b>,<br/>battery heating"]
   c1["▲▼"] c2["▼"] space
   MOT["<b>motor</b>"] BT["<b>12 V network</b>"] space
+  v1["&nbsp;"]:3
+  classDef vide fill:none,stroke:none
   classDef gris fill:#57606a,stroke:#57606a,color:#ffffff
   classDef fleche fill:none,stroke:none,color:#8b949e,font-size:22px
   classDef b29 fill:#1f6feb,stroke:#1f6feb,color:#ffffff
@@ -127,6 +132,7 @@ block
   class BOR,CLIM,MOT,BT gris
   class a1,a2,a3,b1,b2,b3,c1,c2 fleche
   class HT ht
+  class v0,v1 vide
 ```
 
 Blue: element whose ECU we read. Grey: other element of the circuit. `DD` appears twice: the same unit charges the battery from the mains and feeds the 12 V network. A double arrow marks energy that goes both ways.
@@ -138,6 +144,7 @@ This is a schematic, not an electrical diagram. Our power balances confirm the m
 ```mermaid
 block
   columns 3
+  v0["&nbsp;"]:3
   DB["<b>DB battery</b><br/>produces the user state of charge"]:2 DA["<b>DA supervisor</b><br/>copies it"]
   a1["▼"] a2["▼"] a3["▼"]
   S["<b>Service 22</b><br/>DB 9002"] M["<b>Mode 01</b><br/>PID 5B"] C["<b>Service 22</b><br/>DA 026F"]
@@ -145,6 +152,7 @@ block
   s2["<b>recommended<br/>reading</b>"] m2["up to 1.25 s<br/>late"] c2["up to 0.5 s<br/>late"]
   v1["&nbsp;"]:3
   v2["&nbsp;"]:3
+  v3["&nbsp;"]:3
   classDef vide fill:none,stroke:none
   classDef fleche fill:none,stroke:none,color:#8b949e,font-size:22px
   classDef b29 fill:#1f6feb,stroke:#1f6feb,color:#ffffff
@@ -157,7 +165,7 @@ block
   class s1,s2 mieux
   class m1,c1,m2,c2 val
   class a1,a2,a3 fleche
-  class v1,v2 vide
+  class v0,v1,v2,v3 vide
 ```
 
 The recommended reading is the left column. Mode 01 comes from the same ECU, but it truncates the value and arrives later. The gaps were recorded on one car, while the value was steady. The user state of charge is not the percentage of the dashboard.
