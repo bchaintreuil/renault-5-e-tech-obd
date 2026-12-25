@@ -2,13 +2,88 @@
 
 English version: [../en/07-abrp.md](../en/07-abrp.md)
 
-Une configuration fonctionnelle de l'« OBD PID editor » d'ABRP pour la Renault 5 E-Tech (52 kWh, année-modèle 2026), construite à partir des décodages de ce dépôt. Lecture seule (service UDS `22`). Toutes les clés ont été lues dans l'application, voiture à l'arrêt, d'abord hors charge, puis au début d'une charge AC, `soc` avec une équation qui a changé depuis (voir « Comportement de l'application »). Ce que l'application affiche avec cette version en roulant, pendant une charge DC et à la fin d'une charge n'a pas encore été contrôlé (voir « Reste à vérifier »).
+Une configuration fonctionnelle de l'« OBD PID editor » d'ABRP pour la Renault 5 E-Tech (52 kWh, année-modèle 2026), construite à partir des décodages de ce dépôt. Lecture seule (service UDS `22`). Toutes les clés ont été lues dans l'application, voiture à l'arrêt, d'abord hors charge, puis au début d'une charge AC, `soc` avec une équation qui a changé depuis (voir « Comportement de l'application »). Ce que l'application affiche avec cette version en roulant, pendant une charge DC et à la fin d'une charge n'a pas encore été contrôlé (voir « Reste à vérifier »). Pour la saisir dans l'application, suivre [Pas à pas](#pas-à-pas).
+
+## Pas à pas
+
+Comment saisir la [configuration](#configuration) de cette page dans l'application. Les captures ont été prises sur un iPhone en décembre 2026, avec l'application en français : les noms lus à l'écran sont entre guillemets. Les numéros orange sont ceux des étapes. L'heure du téléphone, les identifiants, une autre connexion du véhicule et les valeurs lues sur la voiture sont coupés ou masqués, sauf deux vitesses qui indiquent 0 à l'arrêt. L'interface montrée appartient à la société qui publie ABRP.
+
+### Avant de commencer
+
+- **Un adaptateur Bluetooth Low Energy (BLE).** ABRP ne prend pas en charge le Bluetooth classique et donne [une liste d'adaptateurs](https://abrp.featurebase.app/en/help/articles/7457755-choosing-an-obd-device).
+- **La voiture à l'arrêt et allumée,** le téléphone à côté, et l'adaptateur libre : si une autre application comme Car Scanner y est connectée, ABRP ne peut pas s'en servir.
+- **La [configuration](#configuration) sous la main.** Copier et coller plutôt que taper : un seul caractère faux suffit à faire échouer une ligne, ou à envoyer une autre requête que celle voulue.
+- **Seulement des requêtes de lecture.** L'éditeur prévient que de mauvaises commandes peuvent abîmer la voiture. Dans cette liste, chaque ligne envoyée à la voiture commence par `22`, une requête de lecture ; les lignes qui commencent par `AT` règlent seulement l'adaptateur. Ne pas ajouter une commande que l'on ne comprend pas.
+
+### Connecter l'adaptateur
+
+1. **Ajouter l'adaptateur OBD.** Le brancher sur la prise OBD. Dans ABRP, ouvrir les réglages, choisir le véhicule, puis ses connexions (`Settings`, puis `Edit Connections`, dans l'aide d'ABRP en anglais). Sur la ligne « Adaptateur OBD », toucher « Connecter » et suivre l'application. La ligne doit finir sous « Connexions ajoutées », comme ci-dessous.
+2. **Ouvrir « Éditeur OBD PID »,** plus bas sur le même écran, sous « Commandes OBD avancées ».
+
+<img alt="Écran des connexions. 1 : adaptateur OBD, sous les connexions ajoutées. 2 : éditeur OBD PID, sous les commandes OBD avancées." src="../images/abrp/01-connections.png" width="280" align="top">
+
+### Saisir les commandes
+
+3. **« Version du protocole OBD » :** choisir `7`.
+4. **« Commande de maintien en direct » :** laisser le champ vide.
+5. **« Commandes d'initialisation » :** ajouter les sept lignes de la [configuration](#configuration), dans son ordre, avec « Ajouter une commande ». Si la liste contient déjà d'autres commandes, en faire une capture d'écran, puis les supprimer : « Supprimer la commande » est en bas de chaque fiche.
+6. **« Commandes de récupération de données » :** vider la liste de la même façon si elle n'est pas vide, puis ajouter les lignes du tableau placé sous « Boucle » dans la [configuration](#configuration), dans son ordre, comme expliqué plus bas.
+
+<img alt="Écran de l'éditeur, avec les quatre réglages à remplir, numérotés de 3 à 6, et le test, numéroté 7." src="../images/abrp/02-editor.png" width="280" align="top"> <img alt="Deux écrans : le choix du protocole, avec 7 coché parmi 6, 7 et générique, et le champ vide de la commande de maintien." src="../images/abrp/03-protocol-and-keep-alive.png" width="280" align="top"> <img alt="Les sept commandes d'initialisation, de ATZ à ATFCSM1." src="../images/abrp/04-init-commands.png" width="280" align="top">
+
+Le tableau placé sous « Boucle » donne vingt-deux lignes, car chacune de ses deux rangées de commandes `AT` en contient trois, à saisir une par une. L'ordre compte : les lignes `AT` choisissent le calculateur qui répond aux lignes suivantes. Chaque ligne a sa propre fiche, où « Commande OBD » contient la commande :
+
+| Champ de la fiche | Commande `AT` | Commande `22`, type `Number` | Commande `22`, type `Boolean` |
+|---|---|---|---|
+| Clé de télémétrie | Vide | Colonne « Clé » | Colonne « Clé » |
+| Équation | Vide | Colonne « Équation » | Colonne « Équation » |
+| Type de données | `Number` | `Number` | `Boolean` |
+| Minimum, Maximum | Vides | Colonnes « Min » et « Max » | Absents |
+| Associations | 0 | 0 | 0 |
+
+<img alt="Fiche d'une commande AT : seule la commande ATSHDADBF1 est remplie." src="../images/abrp/05-command-at.png" width="280" align="top"> <img alt="Fiche de la commande 2291C8 : clé soe, équation INT24(A:B:C), type Number, minimum 0, maximum 60000." src="../images/abrp/06-command-number.png" width="280" align="top"> <img alt="Fiche de la commande 223050 : clé is_charging, équation A==1, type Boolean, pas de bornes, 0 association." src="../images/abrp/07-command-boolean.png" width="280" align="top">
+
+Aucun bouton ne valide une fiche : revenir à la liste avec la flèche en haut à gauche, et l'application garde ce qui a été saisi. [L'aide d'ABRP](https://abrp.featurebase.app/en/help/articles/2478825-obd-pid-editor) parle d'un bouton « update » (mettre à jour), que l'application utilisée ici en décembre 2026 n'a pas. La configuration entière se sauvegarde à l'étape 10, sur l'écran de test.
+
+Une fois tout saisi, la liste se lit comme ci-dessous (les deux captures se recouvrent), et l'écran de l'éditeur compte 7 commandes d'initialisation et 22 commandes de données.
+
+<img alt="Commandes de données, première partie : de ATSHDADBF1 à ATCRA18DAF1DA." src="../images/abrp/08-data-commands-1.png" width="280" align="top"> <img alt="Commandes de données, seconde partie : de 229284 à 220296, la dernière." src="../images/abrp/09-data-commands-2.png" width="280" align="top">
+
+### Tester, puis sauvegarder
+
+7. **« Identifiant du paramètre de test »** (traduction maladroite de « test PIDs », tester les PIDs), sur l'écran de l'éditeur : le toucher pour ouvrir l'écran de test, « Tester les PID ».
+8. **« Démarrer » :** l'application se connecte à l'adaptateur, envoie les commandes d'initialisation, puis les commandes de données.
+9. **Lire le résultat.** Les commandes d'initialisation et de récupération de données doivent indiquer « Réussi ». La commande de maintien indique « Inutile », ce qui est normal puisqu'elle est vide. Faire ensuite défiler « Données TLM analysées » : chacune des seize clés du tableau doit avoir une valeur. L'application ajoute elle-même `power` et `speed`. Comparer `odometer`, `ext_temp` et `soc` avec le tableau de bord ; pour `soc`, un écart d'environ 3 points est normal près du vide et près du plein (voir les notes de la configuration).
+10. **« Sauvegarder »,** une fois le test réussi.
+
+<img alt="Écran de test : résultat des trois groupes de commandes (9), journal, valeurs lues, bouton Sauvegarder (10), bouton Démarrer (8). Les identifiants et la tension sont masqués." src="../images/abrp/10-test.png" width="280" align="top">
+
+Ensuite :
+
+- Dans « Données temps réel » du véhicule, les valeurs lues par cette liste doivent porter la mention « OBD », avec un âge récent. D'autres, comme l'autonomie ou la capacité, peuvent venir d'une autre source, et cet écran ne montre pas toutes les clés de la liste.
+- « Soumettre la configuration » et « Réinitialiser la configuration » ne sont pas nécessaires.
+- La liste est [enregistrée sur le téléphone](https://abrp.featurebase.app/p/enable-obd-pid-editor-in-web-interface-for-protocol-porting), selon l'équipe d'ABRP : s'attendre à la saisir de nouveau sur un autre téléphone.
+- Ne pas publier telle quelle une capture du test : son journal montre l'identifiant de l'adaptateur et un numéro de véhicule, et ses valeurs comprennent l'odomètre.
+- Retirer l'adaptateur en quittant la voiture. ABRP [prévient](https://abrp.featurebase.app/en/help/articles/8378485-link-your-vehicle-via-an-obd-device) que tous les adaptateurs BLE qu'il connaît acceptent à certains moments la connexion de n'importe quelle personne à proximité.
+
+### Si quelque chose ne marche pas
+
+| Ce que l'on voit | Ce qu'il faut vérifier |
+|---|---|
+| « Adaptateur OBD » n'est pas proposé | Le véhicule choisi dans ABRP : sans cette ligne, ABRP ne prend pas en charge l'OBD pour lui. L'équipe d'ABRP a [annoncé](https://abrp.featurebase.app/p/obd-support-for-renault-5-e-tech) cette prise en charge pour la Renault 5 en juillet 2025, sans nommer les versions. Sur la voiture étudiée, l'OBD a servi avec un modèle personnalisé, tiré de la Renault 5 E-Tech 52 kWh d'ABRP. L'autre voie est Car Scanner, voir [09-car-scanner.md](09-car-scanner.md) |
+| L'adaptateur n'est pas trouvé, ou l'initialisation échoue | La voiture est allumée, l'adaptateur est un modèle BLE, le téléphone autorise ABRP à utiliser le Bluetooth, et aucune autre application n'est connectée à l'adaptateur |
+| Toutes les valeurs d'un calculateur manquent | Les trois lignes `AT` placées avant elles, et leur ordre |
+| Une seule valeur manque | La commande, la clé et l'équation de cette ligne, puis ses bornes |
+| L'énergie restante affiche 0 | L'équation de `soe` doit donner des Wh, pas des kWh |
+| Les données temps réel suivent encore une équation que l'on a changée | Sauvegarder de nouveau, fermer l'application, la rouvrir et regarder l'équation dans l'éditeur. Cela peut ne pas suffire : [un autre utilisateur](https://abrp.featurebase.app/p/obd-pid-editor-custom-soc-equation-not-applied-during-live) l'a fait, le test montrait la nouvelle équation, et les données temps réel gardaient l'ancienne. Ce signalement n'avait pas de solution en décembre 2026 |
+
+Les deux premières lignes suivent les réponses de l'équipe d'ABRP et [son aide](https://abrp.featurebase.app/en/help/articles/8256644-i-cannot-seem-to-link-my-vehicle-via-obd-what). L'énergie à zéro a été vue sur la voiture étudiée. La dernière ligne suit le signalement vers lequel elle renvoie, et n'a pas été vue sur la voiture étudiée. Les autres lignes se déduisent du fonctionnement de la liste.
 
 ## Ce que propose l'éditeur
 
 - La version du protocole OBD (`7`), une commande de maintien, des commandes d'initialisation envoyées une fois à l'adaptateur ELM327, et des commandes de données envoyées en boucle, dans l'ordre.
-- Chaque commande de données a une clé de télémétrie, une équation et un type. Un `Number` a aussi un minimum et un maximum ; un `Boolean` n'a ni l'un ni l'autre, et son équation est une condition comme `A==1`. Aucun champ ne désigne le calculateur.
-- Un bouton d'essai et un bouton « soumettre la configuration ».
+- Chaque commande de données a une clé de télémétrie, une équation et un type. Un `Number` a aussi un minimum et un maximum ; un `Boolean` n'a ni l'un ni l'autre, et son équation est une condition comme `A==1`. Aucun champ ne désigne le calculateur. Les « associations » remplacent certains résultats de l'équation par une autre valeur ; cette configuration n'en utilise aucune.
+- Un bouton d'essai, un bouton « soumettre la configuration » et un bouton « réinitialiser la configuration ». Le bouton pour sauvegarder est sur l'écran de test.
 
 ### Clés de télémétrie
 
@@ -155,5 +230,7 @@ Chaque grandeur a ensuite été comparée sur le superviseur, sur le calculateur
 ## Sources
 
 - Aide d'ABRP, « OBD PID editor » : https://abrp.featurebase.app/en/help/articles/2478825-obd-pid-editor
+- Aide d'ABRP, « Link your vehicle via an OBD device » : https://abrp.featurebase.app/en/help/articles/8378485-link-your-vehicle-via-an-obd-device
+- Aide d'ABRP, « I cannot seem to link my vehicle via OBD » : https://abrp.featurebase.app/en/help/articles/8256644-i-cannot-seem-to-link-my-vehicle-via-obd-what
 - Listes de PIDs d'ABRP, `renault/zoe2.json` comme modèle : https://github.com/iternio/ev-obd-pids
 - API Telemetry d'ABRP : https://documenter.getpostman.com/view/7396339/SWTK5a8w

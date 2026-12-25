@@ -37,7 +37,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 
 - You want to see how the ECUs are organised: [the diagrams](docs/en/10-architecture.md).
 - You want the battery, speed or charging values for an app: [findings](docs/en/04-findings.md), then the sheet of the ECU in [docs/en/pids/](docs/en/pids/).
-- You use A Better Routeplanner: [the configuration](docs/en/07-abrp.md).
+- You use A Better Routeplanner: [the configuration, step by step](docs/en/07-abrp.md#step-by-step).
 - You use Car Scanner: [the sensor files](docs/en/09-car-scanner.md).
 - You want to continue the work on your own car: [method](docs/en/01-method.md), [test protocol](docs/en/05-test-protocol.md), [tools](docs/en/06-tools.md), [open questions](docs/en/08-open-questions.md).
 
@@ -51,13 +51,14 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 | [docs/en/04-findings.md](docs/en/04-findings.md) | What is understood, ECU by ECU |
 | [docs/en/05-test-protocol.md](docs/en/05-test-protocol.md) | Standstill, charging and road tests |
 | [docs/en/06-tools.md](docs/en/06-tools.md) | Pelican, Car Scanner, scripts: formats and traps |
-| [docs/en/07-abrp.md](docs/en/07-abrp.md) | A Better Routeplanner configuration |
+| [docs/en/07-abrp.md](docs/en/07-abrp.md) | A Better Routeplanner: step-by-step setup with screenshots, configuration, behaviour of the app |
 | [docs/en/08-open-questions.md](docs/en/08-open-questions.md) | What remains to be done |
 | [docs/en/09-car-scanner.md](docs/en/09-car-scanner.md) | Sensor files for Car Scanner: names, marks, ABRP roles, what was not checked |
 | [docs/en/10-architecture.md](docs/en/10-architecture.md) | The ECUs in drawings: by function, by question, around the supervisor, along the path of the energy |
 | [docs/en/history.md](docs/en/history.md) | Order of events |
 | [docs/en/pids/](docs/en/pids/) | One sheet per 29-bit ECU, generated from the CSV. No sheet for the 11-bit ECUs |
 | [docs/en/figures/](docs/en/figures/) | The figures of these pages, generated from the CSV files |
+| [docs/images/abrp/](docs/images/abrp/) | The screenshots of the ABRP page, the same for both languages |
 | [docs/fr/](docs/fr/) | The same documents in French |
 | [data/pids-29bit.csv](data/pids-29bit.csv) | The DID inventory of the eight 29-bit ECUs (nothing for the 11-bit ECUs), single source of truth for their statuses |
 | [data/ecus.csv](data/ecus.csv) | The ECU inventory |
