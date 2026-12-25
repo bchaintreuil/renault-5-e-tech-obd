@@ -85,4 +85,5 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - La lecture du fichier complet, comparée au balayage statique fait neuf jours plus tôt, confirme une trentaine de compteurs, d'horloges, de tensions et d'enregistrements d'étalonnage des pneus, la plupart sur des calculateurs peu lus. Elle retire deux suppositions sur l'onduleur, `FD21` et `1009`.
 - `DA` `01C2`, `033E`, `E10F` et `E138` peuvent se lire comme avec le contact mis quand la voiture a dormi et que le contact n'a pas été remis depuis ; pas après tous les sommeils. `02D3` et `E16A`, non.
 - `DA` `0196` avait une échelle devinée fausse. Avec la nouvelle, toutes les valeurs vues tombent sur un degré entier, et elle égale `DF` `7010` chaque fois que les deux ont été lues ensemble. Deux remarques sur le convertisseur 14 V (`DD` `3012` et `3013`) ne valaient que compresseur de climatisation arrêté.
+- La page ABRP reçoit une mise en place pas à pas avec des captures d'écran, voir [07-abrp.md](07-abrp.md).
 - Inventaire en fin de journée : 804 DIDs identifiés, 519 probables, 1 438 inconnus.

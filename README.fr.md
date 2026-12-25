@@ -37,7 +37,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 
 - Vous voulez voir comment les calculateurs s'organisent : [les schémas](docs/fr/10-architecture.md).
 - Vous voulez les valeurs de batterie, de vitesse ou de charge pour une application : les [résultats](docs/fr/04-findings.md), puis la fiche du calculateur dans [docs/fr/pids/](docs/fr/pids/).
-- Vous utilisez A Better Routeplanner : [la configuration](docs/fr/07-abrp.md).
+- Vous utilisez A Better Routeplanner : [la configuration, pas à pas](docs/fr/07-abrp.md#pas-à-pas).
 - Vous utilisez Car Scanner : [les fichiers de capteurs](docs/fr/09-car-scanner.md).
 - Vous voulez poursuivre le travail sur votre propre voiture : [méthode](docs/fr/01-method.md), [protocole d'essais](docs/fr/05-test-protocol.md), [outils](docs/fr/06-tools.md), [questions ouvertes](docs/fr/08-open-questions.md).
 
@@ -51,13 +51,14 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 | [docs/fr/04-findings.md](docs/fr/04-findings.md) | Ce qui est compris, calculateur par calculateur |
 | [docs/fr/05-test-protocol.md](docs/fr/05-test-protocol.md) | Essais à l'arrêt, en charge et sur route |
 | [docs/fr/06-tools.md](docs/fr/06-tools.md) | Pelican, Car Scanner, scripts : formats et pièges |
-| [docs/fr/07-abrp.md](docs/fr/07-abrp.md) | Configuration A Better Routeplanner |
+| [docs/fr/07-abrp.md](docs/fr/07-abrp.md) | A Better Routeplanner : mise en place pas à pas avec captures d'écran, configuration, comportement de l'application |
 | [docs/fr/08-open-questions.md](docs/fr/08-open-questions.md) | Ce qui reste à faire |
 | [docs/fr/09-car-scanner.md](docs/fr/09-car-scanner.md) | Fichiers de capteurs pour Car Scanner : noms, marques, rôles ABRP, ce qui n'a pas été contrôlé |
 | [docs/fr/10-architecture.md](docs/fr/10-architecture.md) | Les calculateurs en dessins : par fonction, selon la question, autour du superviseur, le long du chemin de l'énergie |
 | [docs/fr/history.md](docs/fr/history.md) | Ordre des évènements |
 | [docs/fr/pids/](docs/fr/pids/) | Une fiche par calculateur 29 bits, générée à partir du CSV. Aucune fiche pour les calculateurs 11 bits |
 | [docs/fr/figures/](docs/fr/figures/) | Les images de ces pages, générées à partir des fichiers CSV |
+| [docs/images/abrp/](docs/images/abrp/) | Les captures d'écran de la page ABRP, les mêmes pour les deux langues |
 | [docs/en/](docs/en/) | Les mêmes documents en anglais |
 | [data/pids-29bit.csv](data/pids-29bit.csv) | L'inventaire des DIDs des huit calculateurs 29 bits (rien pour les calculateurs 11 bits), seule source de leurs statuts |
 | [data/ecus.csv](data/ecus.csv) | L'inventaire des calculateurs |
