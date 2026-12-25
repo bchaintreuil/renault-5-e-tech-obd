@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Turn the values of Car Scanner recordings back into response bytes.
 
-Car Scanner logs the result of each sensor formula, not the bytes of the answer. The formulas of the
-sensor lists are, so far, all of one kind: the big-endian integer of a few consecutive bytes, signed or
-not, then scaled and shifted. Such a formula can be inverted exactly. For each formula the script works
+Car Scanner logs the result of each sensor formula, not the bytes of the answer. Most formulas
+of the sensor lists are of one kind: the big-endian integer of a few consecutive bytes, signed or not,
+then scaled and shifted. Such a formula can be inverted exactly. For each formula the script works
 out which bytes it reads, whether they are signed, the scale and the offset, by evaluating it on probe
-bytes; it refuses to guess for a formula of another kind (a bit test, a product of two fields) and
-reports it as not invertible. It then turns every reading back into the integer and its bytes, groups
+bytes; it refuses to guess for a formula of another kind (a bit test, a float, a product of two
+fields), as the named lists of data/carscanner/ hold some, and reports it as not invertible. It then turns every reading back into the integer and its bytes, groups
 the sensors that read the same request, and says which bytes and which bits were seen to change.
 
 Two habits of the application are handled here, because they distort counts and periods:

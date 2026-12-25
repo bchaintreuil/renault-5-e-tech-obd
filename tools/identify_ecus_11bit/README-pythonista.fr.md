@@ -17,7 +17,7 @@ Au choix :
 3. Ouvrir le script dans Pythonista et appuyer sur ▶. À la première fois, accepter la demande d'accès au Bluetooth (sinon : Réglages, Pythonista, Bluetooth).
 4. Laisser Pythonista au premier plan, écran allumé, jusqu'à « Terminé ». Le script empêche la mise en veille, mais iOS coupe le Bluetooth d'une app passée en arrière-plan.
 
-Le script ne pose aucune question. Durée attendue : quatre à cinq minutes. Chaque adresse reçoit deux requêtes, `3E00` puis `22F1A0`, car un calculateur peut ignorer la première (l'airbag le fait). La progression s'affiche dans la console.
+Le script ne pose aucune question. Durée attendue : quatre à cinq minutes. Chaque adresse reçoit deux requêtes, `3E00` puis `22F1A0`, car un calculateur peut rester muet à la première (l'airbag l'a fait lors d'un passage). La progression s'affiche dans la console.
 
 ## Récupérer les résultats
 
@@ -31,7 +31,7 @@ Si la feuille de partage ne s'ouvre pas, les fichiers sont dans le dossier `resu
 - `…-mode01.csv` : les PIDs normalisés (OBD-II, Mode 01), avec le calculateur qui répond et les octets bruts ;
 - `…-journal-elm.log` : tous les échanges bruts avec l'adaptateur, utile si quelque chose se passe mal.
 
-Le VIN (F190) et le numéro de série (F18C) sont masqués dans tous ces fichiers, journal compris. Le fichier Mode 01 et le journal contiennent en revanche des valeurs lues sur la voiture (vitesse, kilométrage…) : ne pas les publier.
+Le VIN (F190) et le numéro de série (F18C) sont masqués dans tous ces fichiers, journal compris. Le résumé, le fichier Mode 01 et le journal contiennent en revanche des valeurs lues sur la voiture (vitesse, kilométrage…) : ne publier aucun des trois.
 
 ## Réglages
 
@@ -54,4 +54,4 @@ Ils sont en haut du script, à modifier directement :
 
 - « Adaptateur introuvable » : une autre app le tient, le Bluetooth est coupé, ou Pythonista n'a pas l'autorisation. Le message liste les appareils Bluetooth vus, ce qui aide à repérer un nom différent de « IOS-Vlink ».
 - « Le bus CAN ne répond pas » : contact coupé ou adaptateur mal enfoncé.
-- Tout autre arrêt : les résultats partiels et le journal sont quand même écrits. Envoyer le zip, le journal dit où ça a bloqué.
+- Tout autre arrêt : les résultats partiels et le journal sont quand même écrits. Le journal dit où ça a bloqué. Ne pas publier le zip : décrire le message d'erreur avec des mots.

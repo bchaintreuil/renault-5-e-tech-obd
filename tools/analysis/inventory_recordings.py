@@ -47,14 +47,16 @@ RAW_FORMULAS = {
     "A*16777216+B*65536+C*256+D": 4,
 }
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+BYTE_NAMES = list(LETTERS) + [a + b for a in LETTERS for b in LETTERS]  # the bytes of a response: A to Z, then AA, AB...
+FUNCTIONS = r"\{[^}]*\}|SIGNED|FLOAT"  # sensor calls and functions, whose letters are no bytes
 
 
 def formula_bytes(formula):
     """Return the 1-based index of the last data byte a formula uses."""
-    used = set(re.findall(r"\b([A-Z])\b", formula.replace("SIGNED", "")))
+    used = set(re.findall(r"\b([A-Z]{1,2})\b", re.sub(FUNCTIONS, "", formula)))
     if not used:
         return 0
-    return max(LETTERS.index(c) for c in used) + 1
+    return max(BYTE_NAMES.index(c) for c in used) + 1
 
 
 def describe_request(hdr, cmd):
@@ -77,7 +79,7 @@ def load_lists(dirs):
     for d in dirs:
         for path in sorted(pathlib.Path(d).glob("*.csp")):
             sensors = {}
-            for item in json.loads(path.read_text(encoding="utf-8")):
+            for item in json.loads(path.read_text(encoding="utf-8-sig")):  # the application writes a byte order mark
                 bus, target, service, ident = describe_request(
                     item.get("HDR", ""), item.get("CMD", "")
                 )
@@ -314,7 +316,7 @@ def self_test():
             {"NM": "T1 two [2222]", "HDR": "DADBF1", "CMD": "222222", "FR": "(A)/2", "SkipCycles": 3},
             {"NM": "T1 never [3333]", "HDR": "DADAF1", "CMD": "223333", "FR": "E*256+F", "SkipCycles": 0},
         ]
-        (tmp / "lists" / "test.csp").write_text(json.dumps(sensors), encoding="utf-8")
+        (tmp / "lists" / "test.csp").write_text(json.dumps(sensors), encoding="utf-8-sig")
         lines = ['"SECONDS";"PID";"VALUE";"UNITS";"LATITUDE";"LONGTITUDE";']
         for i in range(10):
             lines.append('"%d.5";"T1 one [1111]";"%d";"";"0";"0";' % (1000 + 2 * i, 40 + i % 2))
@@ -333,6 +335,8 @@ def self_test():
         assert one["median_period_s"] == "2.00" and one["target"] == "DA", one
         assert formula_bytes("0-(SIGNED(A)*16777216+B*65536+C*256+D)/1000") == 4
         assert formula_bytes("I*256+J") == 10
+        assert formula_bytes("AK*16777216+AL*65536+AM*256+AN") == 40
+        assert formula_bytes("FLOAT(A*16777216+B*65536+C*256+D)-{CEL A [DB 9007]}") == 4
         assert len(cover) == 2, cover
         text = (tmp / "out" / "sensors.csv").read_text(encoding="utf-8")
         assert "2.5" not in text.replace("12.5", ""), "position leaked"

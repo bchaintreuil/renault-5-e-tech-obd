@@ -17,10 +17,10 @@ What they do:
 
 They only send `3E 00`, `22` and OBD-II Mode `01`. No write, no session, no routine, no fault clearing.
 
-Output: a readable summary, one CSV line per ECU and DID, the list of pairs found, the Mode 01 PIDs with the ECU that answers, and the raw ELM log. **The VIN (`F190`) and the serial number (`F18C`) are masked by default in all files.** The Mode 01 file holds values read on the car (speed, odometer and so on): keep it private as well. The option that shows the VIN and serial numbers (`--montrer-prives`, or `MONTRER_PRIVES` in the Pythonista version) is for private use: do not publish those files.
+Output: a readable summary, one CSV line per ECU and DID, the list of pairs found, the Mode 01 PIDs with the ECU that answers, and the raw ELM log. **The VIN (`F190`) and the serial number (`F18C`) are masked by default in all files.** The summary, the Mode 01 file and the raw log hold values read on the car (speed, odometer and so on): keep all three private as well. The option that shows the VIN and serial numbers (`--montrer-prives`, or `MONTRER_PRIVES` in the Pythonista version) is for private use: do not publish those files.
 
 Try without a car: `python3 identifier_ecus_11bits.py --simulation` (fictitious ECUs, no Bluetooth).
 
-The messages, option names and detailed notices are in French: [README.fr.md](README.fr.md) (desktop) and [README-pythonista.fr.md](README-pythonista.fr.md) (iPhone). Main desktop options: `--passes N`, `--debut HEX --fin HEX` (range), `--nom TEXT` (Bluetooth name fragment), `--sortie DIR` (output folder), `--forcer` (continue even if the adapter seems busy), `--aide` (help).
+The messages, option names and detailed notices are in French: [README.fr.md](README.fr.md) (desktop) and [README-pythonista.fr.md](README-pythonista.fr.md) (iPhone). Before a run, switch the ignition on and close Car Scanner and Pelican completely: an adapter already connected does not announce itself. Allow four to five minutes. If a run stops early, the partial results are still written and the log says where it stopped: describe the error message in words, do not post the files. Main desktop options: `--passes N`, `--debut HEX --fin HEX` (range), `--nom TEXT` (Bluetooth name fragment), `--sortie DIR` (output folder), `--forcer` (continue even if the adapter seems busy), `--aide` (help).
 
 Licence: MIT.

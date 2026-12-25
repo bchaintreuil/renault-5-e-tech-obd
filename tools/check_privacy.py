@@ -6,9 +6,9 @@ The script reads files, staged changes or commits and reports what looks
 like private data. It has two layers:
 
 1. Built-in detectors, which need no private data: VIN-shaped words (plain,
-   or as ASCII bytes written in hex), answers to the identifiers that
-   return the VIN, a serial number or an identification number of the
-   battery, French registration plates, coordinates and e-mail addresses.
+   or as ASCII bytes written in hex), answers to the identifiers
+   listed in PRIVATE_IDS (VIN, serial numbers, identification numbers of
+   the battery, mileages, usage history), French registration plates, coordinates and e-mail addresses.
    Fault-code-shaped words and binary files are reported for review.
 2. Private patterns, read from files kept OUTSIDE the repository
    (`--patterns`, or the environment variable R5_PRIVACY_PATTERNS): the
@@ -61,7 +61,7 @@ import sys
 import tempfile
 
 # Addresses that are published on purpose.
-PUBLIC_EMAILS = ("obdb@clutch.engineering", "noreply@anthropic.com", "@users.noreply.github.com")
+PUBLIC_EMAILS = ("support@clutch.engineering", "noreply@anthropic.com", "@users.noreply.github.com")
 # Identifiers known to return the VIN, a serial number or another number that
 # belongs to one car or one part on this platform. `901B` to `9282` are read
 # on the battery management system (identification and traceability numbers
@@ -71,23 +71,35 @@ PUBLIC_EMAILS = ("obdb@clutch.engineering", "noreply@anthropic.com", "@users.nor
 # definitions published for the Zoe. On most of the ECUs swept, some of
 # `FD00` to `FD04` return 256 bytes that look random (keys, signatures or
 # certificates?): private until someone shows they are the same on every
-# car. The list applies to every ECU on purpose: masking too much is the
-# safe side. Keep it in step with tools/analysis/pelican_dids.py.
+# car. The gateway keeps mileages of the car in `0112` and `F1F0`, a recorded
+# network frame in `0901`, a number of unknown nature in `F1F3`, and more
+# opaque blocks (`1215` to `1240`, `FD10` to `FD20`). `91D1` to `9278` on the
+# battery management system and `4BA0` to `4BA3` on the brake ECU hold the
+# usage history of the car; `5070` to `5075` on the charger may be specific to
+# it. The charge history tables of the supervisor are not in the list, because
+# they are what an owner wants to read: do not publish them either.
+# The list applies to every ECU on purpose: masking too much is the safe side. Keep it in step with tools/analysis/pelican_dids.py.
 PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE08", "FE0A", "901B", "901C", "901D", "925E", "9282",
-               "4B3A", "FD00", "FD01", "FD02", "FD03", "FD04"}
+               "4B3A", "FD00", "FD01", "FD02", "FD03", "FD04",
+               "0112", "F1F0", "0901", "F1F3", "1215", "1220", "1230", "1235", "1240",
+               "FD10", "FD11", "FD12", "FD13", "FD14", "FD15", "FD16", "FD20",
+               "91D1", "91D2", "91FF", "926E", "926F", "9270", "9271", "9272", "9273", "9274", "9275", "9276",
+               "9277", "9278", "4BA0", "4BA1", "4BA2", "4BA3", "5070", "5071", "5072", "5073", "5074", "5075"}
 
-VIN_WORD = re.compile(r"(?<![A-Za-z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Za-z0-9])")
+VIN_WORD = re.compile(r"(?<![A-Za-z0-9])(?:[A-HJ-NPR-Z0-9]{17}|[a-hj-npr-z0-9]{17})(?![A-Za-z0-9])")
 VIN_ANY = re.compile(r"[A-HJ-NPR-Z0-9]{17}")
-PLATE = re.compile(r"(?<![A-Za-z0-9])[A-HJ-NP-TV-Z]{2}([- ]?)\d{3}\1[A-HJ-NP-TV-Z]{2}(?![A-Za-z0-9])")
+PLATE = re.compile(r"(?<![A-Za-z0-9])[A-HJ-NP-TV-Z]{2}([- ]?)\d{3}\1[A-HJ-NP-TV-Z]{2}(?![A-Za-z0-9])"
+                   r"|(?<![A-Za-z0-9-])[a-hj-np-tv-z]{2}-\d{3}-[a-hj-np-tv-z]{2}(?![A-Za-z0-9-])")  # lower case: hyphens only
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 COORD_KEY = re.compile(r"(?i)(?<![a-z])(?:lat|latitude|lon|lng|longitude|longtitude)(?![a-z])"
                        r"[^\d\n+-]{0,6}[-+]?\d{1,3}[.,]\d{3,}")
-COORD_PAIR = re.compile(r"(?<![\w.,])[-+]?[1-9]\d?\.\d{4,}\s*[,;/ ]\s*[-+]?\d{1,3}\.\d{4,}(?!\w)")
+COORD_PAIR = re.compile(r"(?<![\w.,])[-+]?[1-9]\d?\.\d{4,}\s*[,;/ ]\s*[-+]?\d{1,3}\.\d{4,}(?!\w)"
+                        r"|(?<![\w.,])[-+]?[1-9]\d?,\d{4,}\s*[;/ ]\s*[-+]?\d{1,3},\d{4,}(?!\w)")  # decimal comma
 FAULT_CODE = re.compile(r"(?<![A-Za-z0-9])[PCBU][0-3][0-9A-F]{3}(?:-[0-9A-F]{2})?(?![A-Za-z0-9])")
 HEX_TOKEN = r"(?<![0-9A-Za-z])(?:0[xX])?[0-9A-Fa-f]{2,}(?![0-9A-Za-z])"
 HEX_RUN = re.compile(HEX_TOKEN + r"(?:[ \t]+" + HEX_TOKEN + r")*")
 # Answers to these identifiers, recognised without knowing their value.
-PRIVATE_ANSWER = re.compile(r"(?:62F190|62F802|62F18C|490201|62901B|62901C|62901D|629282|62FE08|62FE0A|624B3A|62FD0[0-4])[0-9A-F]{8}"
+PRIVATE_ANSWER = re.compile(r"(?:490201|62(?:" + "|".join(sorted(PRIVATE_IDS - {"925E"})) + r"))[0-9A-F]{8}"
                             r"|62925E[0-9A-F]{6}")
 NUMBER = re.compile(r"(?<![\w.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:([.,])(\d+))?")
 FIELD = re.compile(r"[-+]?(\d+)(?:\.(\d+))?")
@@ -280,7 +292,7 @@ def builtin(line, runs):
         yield "fault-code-shaped word", "dtc", match.group(0), True
     for run in runs:
         for match in PRIVATE_ANSWER.finditer(run):
-            yield "answer to a VIN, serial or battery identifier", "answer", match.group(0), False
+            yield "answer to a private identifier", "answer", match.group(0), False
         for offset in (0, 1):
             pairs = run[offset:len(run) - (len(run) - offset) % 2]
             decoded = bytes.fromhex(pairs).decode("latin-1")
@@ -517,6 +529,9 @@ def self_test():
         f"VIN {vin} read": "vin", f"bytes 62 F1 90 {vin.encode().hex()}": "answer",
         "battery 62 90 1B " + "00 11 22 33": "answer", "62925E" + "0A1B3D": "answer",
         "thermal 62 FE 08 " + "00 11 22 33": "answer", "62FD02" + "A0B1C2D3": "answer",
+        "gateway 62 F1 F0 " + "00 11 22 33": "answer", "620112" + "0A1B3D4E": "answer", "62F010" + "0A1B3D4E": "answer",
+        f"vin {vin.lower()} read": "vin", f"plate {plate.lower()} ": "plate",
+        f"at {north} ; {east} today".replace(".", ","): "position",
         f"plate {plate}": "plate", f"write to {mail}": "email",
         f"lat {north}, lon {east}": "position", f"at {north}, {east} today": "position",
         "code " + "P0" + "A1F stored": "dtc", "owner: M. DUPONT": "name", "serial s12345678": "serial",
@@ -529,7 +544,7 @@ def self_test():
         found = {f.label for f in scan_lines("notes.md", [(1, line)], patterns)}
         assert label in found, (line, found)
     clean = ["raw x 0.0009765625 [V], example 0x0E10 -> 360 V", "`DB` `9005`, part 296054290R, 18DADBF1",
-             "contact obdb@clutch.engineering", "pack at 361.5 V after 12 345 km", "see 7F 22 78 and v5.2.2",
+             "contact support@clutch.engineering", "21,3456, 87,1654 and 1,2345 ; 6", "to 100 km, de 200 ms, ab 123 cd", "pack at 361.5 V after 12 345 km", "see 7F 22 78 and v5.2.2",
              "Dupontel is not Dupont" + "s", "92 cells, 52 kWh, 4294967295, 2 761 identifiers",
              '"CMD":"12345' + '6C", 0x12345' + "6E"]
     for line in clean:
