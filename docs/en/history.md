@@ -66,3 +66,11 @@ A short log of what was done and in which order. It shows how the understanding 
 - Four sensor files for Car Scanner are published with the script that builds them (see [09-car-scanner.md](09-car-scanner.md)). They have not been tried in the app yet.
 - The user state of charge becomes the recommended value everywhere. The law of the displayed one, adjusted on a single car, is now presented as experimental (see [04-findings.md](04-findings.md)); its revision waits for a recording close to full.
 - Inventory at the end of the day: 802 DIDs identified, 523 probable, 1 436 unknown.
+
+## 25 December 2026: full proofreading
+
+- The whole repository was read again, line by line, against the logs, the static scan and the open sources, and each finding was checked a second time before being corrected. No scale changes.
+- `DA` `0181` is no longer presented as a marker of AC charging: another AC charge contradicts it.
+- The clock of the charge history is the one of `DA` `F0D3` and `015A`: each of the last ten charges can be dated.
+- A public manual names the OBD InfoTypes `17` and `1C` with the lengths and the words found here: `DA` `F817` and `F81C` become identified.
+- Inventory at the end of the day: 804 DIDs identified, 521 probable, 1 436 unknown.

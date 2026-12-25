@@ -3,7 +3,7 @@ DA 0106|7 coupé, 0 mis|7 off, 0 on
 DA 012C|0 endormie, 1 éveillée, 3 prête|0 asleep, 1 awake, 3 ready
 DA 012F|4 presque toujours, 0 parfois endormi|4 almost always, 0 at times asleep
 DA 0265|1 le plus souvent, 0 surtout endormie|1 most of the time, 0 mostly asleep
-DA 0181|1 oui|1 yes
+DA 0181|1 vu pendant une charge alternative|1 seen during an AC charge
 DA 0186|6 oui, 1 non|6 yes, 1 no
 DA 018F|6 ou 7 oui, 1 non, 2 de passage|6 or 7 yes, 1 no, 2 in passing
 DA 0193|4 oui, 0 non|4 yes, 0 no

@@ -13,7 +13,7 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 5. Que pilote `70C`, et quel est son fournisseur (`A701`, nom réseau `N1PANA0540`) ? Les noms publiés pour la Zoe ne se transposent pas.
 6. Quels fournisseurs se cachent derrière `A427` (`98`), `D807` (`74D`) et `U2F` (`73F`) ? Les noms réseau font penser à Denso, Lear et Aptiv.
 7. Où sont la caméra de recul, la caméra de surveillance du conducteur, les radars arrière, le sélecteur de marche et les commodos ?
-8. Les autres finitions, la batterie de 40 kWh et les voitures qui partagent le même plan d'adresses (Alpine A290, Renault 4) exposent-elles les mêmes calculateurs, DIDs et références de logiciel ?
+8. Les autres finitions, la batterie de 40 kWh, celle de 36,5 kWh à cellules LFP et les voitures qui partagent le même plan d'adresses (Alpine A290, Renault 4) exposent-elles les mêmes calculateurs, DIDs et références de logiciel ?
 
 ## Lecture
 
@@ -39,7 +39,7 @@ Les contributions sont bienvenues sur chacun de ces points. Merci de suivre les 
 22. **Préconditionnement de la batterie :** vu une fois, en route vers une borne rapide choisie dans la navigation de la voiture. `DA` `3073` est peut-être le chauffage du liquide. Qu'est-ce qui le déclenche, et à quelle distance et quelle température ?
 23. **États de charge peu ou jamais relevés :** la fin d'une charge rapide, prise encore branchée (`DA` `305B` = 1, `501A` = 9, `E187` et `3055` à 100 %), a été relevée sur deux charges. Trappe ouverte et prise pas encore vue, `30A2` a lu 6 une fois dans chacun de deux relevés (une prise rapide, une alternative), et `501A` a lu brièvement 2 autour du branchement (une prise rapide) : l'état de la trappe ouverte, ou une phase de détection ? Une charge alternative qui atteint sa limite (`30A2` = 2 alors que `3050` reste à 1) n'est connue que par le balayage statique. Une charge programmée qui démarre seule n'a jamais été relevée. Les codes de `308D`, la cause de la fin, reposent sur quelques cas connus.
 24. **`DA` `5003`, dix derniers évènements de la prise alternative :** les branchements et les départs programmés en font partie. Quoi d'autre ajoute une entrée : l'ouverture de la trappe, la fin d'une charge, le débranchement, le préconditionnement depuis l'application ? Le lire avant et après chaque geste.
-25. **Températures de l'électronique de puissance** (`DD` `3022`, `3036`, recopiées dans `DA` `0259`) : l'échelle est établie, pas l'emplacement de la sonde.
+25. **Températures de l'électronique de puissance** (`DD` `3022`, `3036`, suivies par `DA` `0259`) : l'échelle est établie, pas l'emplacement de la sonde.
 26. Chauffage : l'échelle de la puissance du compresseur `DA` `31B3` n'a été contrôlée qu'à puissance modérée, et l'énergie du chauffage de l'habitacle `31D5` est une supposition. Relever les deux chauffage au maximum, à l'arrêt, avec la tension et le courant de la batterie.
 
 ## Batterie

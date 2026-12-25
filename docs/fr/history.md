@@ -66,3 +66,11 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - Quatre fichiers de capteurs pour Car Scanner sont publiés avec le script qui les fabrique (voir [09-car-scanner.md](09-car-scanner.md)). Ils n'ont pas encore été essayés dans l'application.
 - La charge utilisateur devient partout la valeur recommandée. La loi de la charge affichée, ajustée sur une seule voiture, est maintenant présentée comme expérimentale (voir [04-findings.md](04-findings.md)) ; sa révision attend un relevé près du plein.
 - Inventaire en fin de journée : 802 DIDs identifiés, 523 probables, 1 436 inconnus.
+
+## 25 décembre 2026 : relecture complète
+
+- Tout le dépôt a été relu ligne à ligne, face aux relevés, au balayage statique et aux sources ouvertes, et chaque constat a été contrôlé une seconde fois avant d'être corrigé. Aucune échelle ne change.
+- `DA` `0181` n'est plus présenté comme un indicateur de charge alternative : une autre charge alternative le contredit.
+- L'horloge de l'historique des charges est celle de `DA` `F0D3` et `015A` : chacune des dix dernières charges peut être datée.
+- Un manuel public nomme les InfoTypes OBD `17` et `1C` avec les longueurs et les mots trouvés ici : `DA` `F817` et `F81C` deviennent identifiés.
+- Inventaire en fin de journée : 804 DIDs identifiés, 521 probables, 1 436 inconnus.

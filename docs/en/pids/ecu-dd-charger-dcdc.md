@@ -17,16 +17,16 @@ French version: [ecu-dd-charger-dcdc.md](../../fr/pids/ecu-dd-charger-dcdc.md)
 | 3005 | 2 | 5/5 | measured | Output current of the 14 V converter (A) | raw/20 [A] | 0x00C8 -> 10 A | times 223004, gives the power 223013 ; equal to the 14 V current of the supervisor (DADA 22013C) in three logs ; the earlier scale raw/10 is withdrawn |
 | 3010 | 2 | 5/5 | measured | 12 V network voltage, second measurement (V) | raw/1000 [V] | 0x34BC -> 13.5 V | follows 223004 about 0.1 V below, almost whatever the current ; another point of the network or another measuring channel |
 | 3013 | 2 | 5/5 | measured | Power through the 14 V converter (W) | raw [W] |  | equals its output voltage times its output current (223004, 223005) in three logs and, at standstill without a charge, what the battery delivers according to the BMS |
-| 3022 | 2 | 5/5 | measured | Temperature of a power electronics stage (°C) | raw/10-52 [°C] |  | copied by the supervisor (DADA 220259), whose offset was checked against the battery and the inlet probes, everything cold ; offset known within 1 °C ; which stage it belongs to is not established ; the earlier offset of 40 read 12 °C too high |
+| 3022 | 2 | 5/5 | measured | Temperature of a power electronics stage (°C) | raw/10-52 [°C] |  | followed by the supervisor (DADA 220259) within about 1 °C ; the offset of that byte was checked against the battery and the inlet probes, everything cold ; offset known within 1 °C ; which stage it belongs to is not established ; the earlier offset of 40 read 12 °C too high |
 | 3023 | 2 | 5/5 | measured | 12 V network voltage, third measurement (V) | raw/1000 [V] | 0x34BC -> 13.5 V | follows 223004 about 0.3 V below, almost whatever the current ; another point of the network, or a channel with a slightly lower gain |
 | 3032 | 2 | 5/5 | measured | HV voltage, battery side of the contactors (V) | raw/10 [V] | 0x0E10 -> 360 V | within 2 V of the pack voltage of the BMS (DADB 229005) in two logs ; keeps it when the contactors open, unlike 223002 and 225008 |
-| 3036 | 2 | 5/5 | measured | Temperature of a power electronics stage, second measurement (°C) | raw/10-52 [°C] |  | about 1 °C above 223022, same offset: the same stage or its neighbour ; copied by the supervisor (DADA 220259) |
+| 3036 | 2 | 5/5 | measured | Temperature of a power electronics stage, second measurement (°C) | raw/10-52 [°C] |  | about 1 °C above 223022, same offset: the same stage or its neighbour ; followed by the supervisor (DADA 220259) within about 1 °C: which of the two it copies is not established |
 | 5000 | 2 | 5/5 | measured | AC mains voltage (V) | raw/10 [V] | 0x0E10 -> 360 V | zero without the mains ; equal to the mains voltage of the supervisor (DADA 22304E) in two logs |
 | 5002 | 2 | 5/5 | measured | AC mains voltage, measurement no. 2 (V) | raw/10 [V] | 0x0E10 -> 360 V | zero without the mains, plugged in or not ; within 1.5 V of 225000 in two logs |
 | 5005 | 2 | 5/5 | measured | Current drawn from the mains, first measurement (A) | (raw-32768)/50 [A] |  | times the mains voltage 225000, gives the power 225011, in two logs ; its whole part is the mains current of the supervisor (DADA 223052) ; zero outside an AC charge |
 | 5008 | 2 | 5/5 | measured | HV network voltage, downstream of the contactors, second reading (V) | raw/10 [V] | 0x0E10 -> 360 V | within 2 V of the pack voltage of the BMS (DADB 229005) in three logs, contactors closed ; falls close to zero when they open, like 223002 |
 | 5009 | 2 | 5/5 | measured | High-voltage output current of the charger (A) | raw/100 [A] |  | in AC charge, equals the current entering the battery plus what the 14 V converter takes ; outside an AC charge it is not zero when the climate compressor runs, reads too high at low power and saturates near 2 A: do not use it to measure the compressor |
-| 5011 | 2 | 5/5 | measured | Power drawn from the mains by the on-board charger (W) | raw-30000 [W] |  | equals the mains voltage times the mains current (225000, 225005) in two logs, and the power of the supervisor (DADA 22502C) ; more than what enters the battery, by the losses of the charger and the 14 V network ; zero outside an AC charge, DC fast charge included |
+| 5011 | 2 | 5/5 | measured | Power drawn from the mains by the on-board charger (W) | raw-30000 [W] |  | equals the mains voltage times the mains current (225000, 225005) in two logs, and the power of the supervisor (DADA 22502C) ; more than what enters the battery: the difference is the losses of the charger and what the 14 V network takes ; zero outside an AC charge, DC fast charge included |
 | 5036 | 2 | 5/5 | measured | HV voltage, battery side of the contactors, second reading (V) | raw/10 [V] | 0x0E10 -> 360 V | within 2 V of the pack voltage of the BMS (DADB 229005) in two logs ; keeps it when the contactors open, unlike 223002 and 225008 |
 | DF01 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x01xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
 | DF03 | 32 | 5/5 | source | Bitmap of the readable DIDs of block 0x03xx |  |  | verified: the bitmap announces exactly the DIDs that answered the scan |
@@ -42,9 +42,9 @@ French version: [ecu-dd-charger-dcdc.md](../../fr/pids/ecu-dd-charger-dcdc.md)
 | F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (part number) | 296054290R |  | ISO 14229 standard DID |
 | F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber | 296E27502R |  | ISO 14229 standard DID |
 | F18A | 10 | 5/5 | source | systemSupplierIdentifier (supplier) | EVTECH |  | ISO 14229 standard DID |
-| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID ; serial number: do not publish it |
 | F18E | 10 | 5/5 | source | vehicleManufacturerKitAssemblyPartNumber |  |  | ISO 14229 standard DID |
-| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID |
+| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID ; identifies the car: never publish its content |
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 296052212R |  | ISO 14229 standard DID |
 | F194 | 10 | 5/5 | source | systemSupplierECUSoftwareNumber | D200 |  | ISO 14229 standard DID |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | 3077 |  | ISO 14229 standard DID |
@@ -67,7 +67,7 @@ French version: [ecu-dd-charger-dcdc.md](../../fr/pids/ecu-dd-charger-dcdc.md)
 | 5020 | 1 | 4/5 | measured | Mains present, second reading | 1 with the mains present (AC charge), 0 otherwise, DC fast charge included |  | agrees with the mains voltage 225000 in five logs ; for a charge in progress, see 223020 |
 | 5030 | 1 | 4/5 | measured | Mains present, other coding | 1 with the mains present (AC charge), 4 otherwise |  | agrees with the mains voltage 225000 in three logs, DC fast charge included ; not a charge in progress |
 | 5032 | 2 | 4/5 | measured | Maximum current announced by the pilot signal (A) | raw/10 [A] ; 0 without an AC plug | 0x0064 -> 10 A | given back by the pilot duty cycle of the supervisor (DADA 22E187 x 0.6 A) ; equal to the rating of the wallbox during the charge, slightly above it when plugged in and waiting, for a reason not established ; one wallbox rating seen only |
-| F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) ; may hold part of a serial number: do not publish its content |
 | F011 | 10 | 4/5 | source | IndexSrvData (name of the ECU diagnostic database) | RZJEVDCDC2 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F012 | 10 | 4/5 | source | Manufacturer software number (Ref C) | 296E27502R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion | 11 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
@@ -90,7 +90,7 @@ French version: [ecu-dd-charger-dcdc.md](../../fr/pids/ecu-dd-charger-dcdc.md)
 | 5022 | 2 | 2/5 | hypothesis | Temperature of a part of the charger? (°C) | raw/10-52 [°C]? |  | rises slowly during an AC charge ; scale and offset borrowed from 223022, plausible with the car cold ; the earlier offset of 40 read 12 °C too high |
 | 5025 | 1 | 2/5 | hypothesis | Nominal mains voltage (V)? | raw [V] |  | constant in live logging, even when unplugged: nominal value, not a measurement |
 | EC01 | 32 | 2/5 | hypothesis | DID bitmap of block 0x01xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| EC03 | 32 | 2/5 | source | DID bitmap of block 0x03xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| EC03 | 32 | 2/5 | source | DID bitmap of block 0x03xx, other attribute (write, I/O control?) |  |  | same structure as DFxx ; announces exactly the DIDs of block 03xx that answered ; the attribute is not established |
 | ECDF | 32 | 2/5 | hypothesis | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
 | ECF0 | 32 | 2/5 | hypothesis | DID bitmap of block 0xF0xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
 | ECF1 | 32 | 2/5 | hypothesis | DID bitmap of block 0xF1xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
@@ -101,10 +101,10 @@ French version: [ecu-dd-charger-dcdc.md](../../fr/pids/ecu-dd-charger-dcdc.md)
 | F0A0 | 1 | 2/5 | hypothesis | FOTA Status |  |  | same DID named in CanZE (LBC2), with another length ; constant in every log: not testable |
 | F0A1 | 10 | 2/5 | hypothesis | FOTA_Resume flag and Address |  |  | same DID named in CanZE (S-GW3), with another length ; constant in every log: not testable |
 | F0A5 | 1 | 2/5 | hypothesis | FOTA cancel counter |  |  | same DID named in CanZE (LBC2) ; constant in every log: not testable |
-| 3007 | 1 | 1/5 | hypothesis | State reset on plug-in | steady values in normal operation |  | go through other values for a few seconds when the cable is plugged back |
-| 3030 | 1 | 1/5 | hypothesis | State reset on plug-in | steady values in normal operation |  | go through other values for a few seconds when the cable is plugged back |
-| 3033 | 1 | 1/5 | hypothesis | State reset on plug-in | steady values in normal operation |  | go through other values for a few seconds when the cable is plugged back |
-| 3034 | 1 | 1/5 | hypothesis | State reset on plug-in | steady values in normal operation |  | go through other values for a few seconds when the cable is plugged back |
+| 3007 | 1 | 1/5 | hypothesis | State reset on plug-in | a steady value in normal operation |  | goes through other values for a few seconds when the cable is plugged back in ; same behaviour on 223030, 223033 and 223034 |
+| 3030 | 1 | 1/5 | hypothesis | State reset on plug-in | a steady value in normal operation |  | goes through other values for a few seconds when the cable is plugged back in ; same behaviour on 223007, 223033 and 223034 |
+| 3033 | 1 | 1/5 | hypothesis | State reset on plug-in | a steady value in normal operation |  | goes through other values for a few seconds when the cable is plugged back in ; same behaviour on 223007, 223030 and 223034 |
+| 3034 | 1 | 1/5 | hypothesis | State reset on plug-in | a steady value in normal operation |  | goes through other values for a few seconds when the cable is plugged back in ; same behaviour on 223007, 223030 and 223033 |
 | 5003 | 2 | 1/5 | hypothesis | Charger quantity active in AC charge only (nature not established) | raw |  | a few tens during an AC charge, proportional to the battery voltage ; a few units otherwise ; seen in two charges |
 | 5004 | 2 | 1/5 | hypothesis | Charger quantity active in AC charge only (nature not established) | raw |  | a few tens during an AC charge, noisy ; a few units otherwise ; no relation found with the other readings |
 | 5023 | 2 | 1/5 | hypothesis | Temperature of a part of the charger? (°C) | raw/10-52 [°C]? |  | rises slowly during an AC charge ; scale and offset borrowed from 223022, but it reads several degrees above the other probes with the car cold |

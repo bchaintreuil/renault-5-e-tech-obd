@@ -8,7 +8,7 @@ Le protocole a été écrit avant tout essai en direct. La partie réellement me
 
 ## 1. Règles de sécurité
 
-- Lecture seule : `22` et `3E 00`, rien d'autre. Aucune écriture, aucun effacement de défaut, aucune commande d'actionneur, aucune ouverture de session.
+- Lecture seule : `22`, `3E 00` et les modes OBD-II normalisés `01` et `09`, rien d'autre. Aucune écriture, aucun effacement de défaut, aucune commande d'actionneur, aucune ouverture de session.
 - Aucune manipulation du téléphone en roulant. Soit un passager s'en occupe, soit tout est lancé à l'arrêt avant de partir et arrêté à l'arrêt ensuite.
 - Les manœuvres (accélération franche, lever de pied, freinage appuyé) se font sur route dégagée et sèche, sans personne derrière, dans les limites de vitesse. Un essai qui ne peut pas se faire proprement est reporté, pas forcé.
 - Les aides à la conduite restent actives. Aucun essai ne demande de les couper.
@@ -34,7 +34,7 @@ Conséquences :
 
 - On ne peut pas tout suivre vite. Suivre 20 identifiants donne une valeur toutes les 1 à 2 s pour chacun ; en suivre 1 000 donne une valeur par minute.
 - Les états doivent donc être stables et tenus assez longtemps pour que chaque identifiant soit lu au moins deux fois. Les essais routiers sont construits en paliers pour cette raison.
-- Regrouper les lectures par calculateur : chaque bascule entre deux calculateurs coûte 3 ou 4 lectures.
+- Regrouper les lectures par calculateur : chaque bascule entre deux calculateurs coûte 3 ou 4 lectures dans Pelican, environ une dans Car Scanner.
 - Une seule application à la fois sur l'adaptateur.
 
 ## 3. Trois méthodes de relevé
@@ -107,7 +107,7 @@ Les relevés OBD ne valent que par ce à quoi on les compare.
 - Pour chaque relevé : les références logicielles des calculateurs lus (`F188`, `F194`, `F195`, `F1A0`). Une mise à jour logicielle peut changer ce que renvoie un DID, donc un décodage est lié au niveau de logiciel sur lequel il a été observé. Garder les références à côté du relevé ; elles décrivent le niveau de logiciel, pas la voiture.
 - À l'arrêt, pour chaque état : heure à la seconde (horloge du téléphone qui enregistre), état de charge et autonomie affichés, kilométrage, température extérieure, état précis (branchée ou non, prête ou non, sélecteur, mode de conduite, niveau de régénération, consommateurs allumés), et en charge la puissance affichée par la borne ou la voiture.
 - Sur route, ne rien écrire. Annoncer chaque manœuvre à voix haute (« palier 90 », « lever de pied niveau 2 ») dans un dictaphone ou une vidéo du tableau de bord ; la bande son sert de carnet.
-- Synchronisation : à l'arrêt, avant de partir, donner trois appuis francs sur la pédale de frein à une seconde d'intervalle. Ils se retrouvent dans les DIDs de frein et dans l'enregistrement, et donnent le décalage entre les annonces et l'horloge des données.
+- Synchronisation : à l'arrêt, voiture prête à rouler, avant de partir, appuyer franchement trois fois sur la pédale de frein. Lire un DID de frein à chaque cycle, et tenir chaque appui, et chaque pause, plus longtemps que le plus long intervalle entre deux lectures de ce DID (plusieurs secondes quand un groupe lent passe). Les appuis se retrouvent dans l'enregistrement et donnent le décalage entre les annonces et l'horloge des données.
 
 ## 6. Phase 0 : répétition à l'arrêt
 
@@ -148,7 +148,7 @@ Chauffage au maximum ; climatisation au plus froid ; réglage Eco de la climatis
 |---|---|---|
 | S20 | Trappe ouverte, câble non branché | État de la trappe |
 | S21 | Branchée, charge terminée ou limite atteinte | Point de comparaison le jour même |
-| S22 | En charge depuis cinq minutes à pleine puissance, deux fois à cinq minutes d'écart | Courant et puissance AC, état de charge en cours, signe du courant de la batterie |
+| S22 | En charge depuis cinq minutes à pleine puissance, deux fois à cinq minutes d'écart | Courant et puissance AC, état de la recharge, signe du courant de la batterie |
 | S23 | Limite de charge changée pendant la charge | La consigne de fin de charge doit suivre |
 | S24 | Charge programmée, branchée et en attente | État d'attente |
 | S25 | Dans les deux minutes qui suivent la fin de la charge | Changements d'état, nouvelle ligne dans l'historique des charges |
@@ -198,7 +198,7 @@ Si le temps manque, trois relevés portent l'essentiel : S3 (débranchée, prêt
 - Manœuvres : le signe (traction ou régénération, marche avant ou arrière) et le temps de réponse départagent les candidats restants.
 - Charges : comparaison aux valeurs de la borne et à l'historique des charges du superviseur.
 
-Un identifiant n'est promu que s'il a été vu dans au moins deux situations indépendantes et qu'il correspond à une valeur affichée ou calculée.
+Les statuts et l'indice de certitude suivent la [méthode](01-method.md) : une valeur mesurée gagne à être vue dans au moins deux situations indépendantes et comparée à une valeur affichée ou calculée.
 
 Les fichiers bruts restent hors de tout dépôt public : les journaux Pelican contiennent le VIN, certains identifiants renvoient des numéros de série, et les enregistrements des applications peuvent contenir des positions.
 

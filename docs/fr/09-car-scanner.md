@@ -4,7 +4,7 @@ Version anglaise : [../en/09-car-scanner.md](../en/09-car-scanner.md)
 
 Quatre fichiers de capteurs pour l'application [Car Scanner](https://www.carscanner.info/), fabriqués à partir des décodages de ce dépôt. Lecture seule : chaque capteur envoie une requête UDS `22`, et rien avant ni après.
 
-Les décodages viennent d'une seule voiture : année-modèle 2026, construite avant la mise à jour d'autonomie annoncée en août 2026, avec la batterie de 52 kWh à 92 cellules. Avec la batterie de 40 kWh ou sur une voiture d'une autre année, certains capteurs peuvent rester vides ou montrer des valeurs fausses.
+Les décodages viennent d'une seule voiture : année-modèle 2026, construite avant la mise à jour de gamme annoncée fin août 2026, avec la batterie de 52 kWh à 92 cellules. Avec une autre batterie (40 kWh, ou 36,5 kWh à cellules LFP) ou sur une voiture d'une autre année, certains capteurs peuvent rester vides ou montrer des valeurs fausses.
 
 **Ces fichiers n'ont pas encore été essayés dans l'application** (24 décembre 2026). Ils viennent de l'inventaire et n'ont été contrôlés que par script, voir « Ce qui a été contrôlé, et ce qui ne l'a pas été ». Si vous les essayez sur votre voiture, dites-nous avec des mots ce que vous voyez, sans aucune valeur lue sur elle. Les fichiers montrent l'odomètre, les dernières charges et des compteurs de défauts, et un enregistrement de l'application peut aussi contenir des positions : ne publiez ni enregistrement, ni capture d'écran qui montre de telles données (voir [CONTRIBUTING.fr.md](../../CONTRIBUTING.fr.md)).
 
@@ -27,7 +27,7 @@ Les listes plus anciennes `r5-da-raw.csp` et `r5-dd-raw.csp` donnent des valeurs
 5. Désactiver le profil de la voiture pour obtenir les rythmes donnés plus bas : dans nos relevés, l'application continuait de le lire aussi, et il prenait l'essentiel de chaque cycle.
 6. Filtrer la liste sur un préfixe (`BAT`, `CHG`...) pour ne lire qu'une partie des capteurs. Dans nos relevés, l'application lisait tous les capteurs qui passaient le filtre, affichés à l'écran ou non. Le filtre peut aussi garder des noms qui contiennent les mêmes lettres ailleurs, comme « batterie » pour `BAT`.
 
-Ne pas renommer ni supprimer `CEL Tension de la cellule la plus haute` : le capteur de l'écart entre cellules l'appelle par son nom exact.
+Ne pas renommer ni supprimer `CEL Tension de la cellule la plus haute` (`CEL Tension de la cellule la plus haute [DB 9007]` dans le fichier complet) : le capteur de l'écart entre cellules l'appelle par son nom exact.
 
 Pour remplacer un fichier par une version plus récente, supprimer d'abord les capteurs de l'ancien, sinon ils sont en double. La corbeille de l'écran des capteurs personnalisés les supprime tous, dit-on, les vôtres compris.
 
@@ -50,9 +50,9 @@ Pour remplacer un fichier par une version plus récente, supprimer d'abord les c
 | `CPT` | Odomètres, compteurs d'énergie et de temps |
 | `DIA` | Diagnostic et configuration |
 
-- **Sans marque :** la valeur a été suivie en direct sur la voiture et se comporte comme son nom le dit (197 capteurs du fichier essentiel, 566 du complet).
+- **Sans marque :** la valeur a été suivie en direct sur la voiture et se comporte comme son nom le dit (197 capteurs du fichier essentiel, 565 du complet).
 - **`(source)` :** connue par un projet ouvert ou une norme, jamais vérifiée ici (3 et 268 capteurs). Pour cinq capteurs du fichier complet (`DF` `015A`, `015B`, `F0D0`, `F0D3` et `D4` `C001`), la source n'est qu'une comparaison avec un autre calculateur dans un seul scan.
-- **`?` :** le sens est supposé, même quand la valeur elle-même a été suivie (1 et 106 capteurs).
+- **`?` :** le sens est supposé, même quand la valeur elle-même a été suivie (1 et 107 capteurs).
 - **Une unité entre parenthèses,** comme `(kW)` : nous ne connaissons pas le code de cette unité dans l'application, donc le nom la porte. Codes que nous connaissons : km/h, km, tr/min, degrés, V, A, Nm, %, °C, s, min et bar.
 - **Des nombres entre parenthèses,** comme `(2 R, 3 N, 4 D)` : les états de la valeur. « 0 = aucun, sinon somme des octets » veut dire qu'un nombre autre que 0 ne dit pas quel élément est concerné.
 
@@ -63,7 +63,7 @@ Les marques résument l'inventaire. Le statut et les remarques de chaque DID son
 - **État de charge.** La charge utilisateur (`DB` `9002`) est la valeur recommandée. Ce n'est pas le pourcentage du tableau de bord, qu'aucun DID ne donne. Sur la voiture étudiée, elle est plus haute que le tableau de bord quand la batterie est basse, d'environ trois points près du vide : se fier au tableau de bord en fin de trajet. Les fichiers ne calculent pas le pourcentage du tableau de bord, car la loi décrite dans [04-findings.md](04-findings.md) vient d'une seule voiture.
 - **Les limites réglées par le conducteur** (charge, V2L) portent `(affichée)` : elles sont à l'échelle du tableau de bord.
 - **La puissance de la batterie** vient d'une seule lecture du superviseur (`DA` `F49A`), un peu moins d'une seconde derrière le BMS : juste sur les paliers, fausse de plusieurs kW dans les à-coups. L'énergie d'un trajet calculée avec elle était juste dans un relevé et trop basse d'un quart dans un autre. Tension fois courant du BMS est meilleur, mais demande deux lectures.
-- **Laissés de côté :** 481 DIDs connus. La plupart sont des masques de disponibilité, des références de pièces ou de logiciels, des tableaux et des listes de bits, que l'application ne peut pas afficher comme un seul nombre. Les autres sont des identifiants privés, des emplacements que cette batterie n'emploie pas, comme les cellules 93 à 96, et quelques compteurs du superviseur dont les réponses contiennent plusieurs nombres (`DA` `F816` à `F81D`, `F896`).
+- **Laissés de côté :** 481 DIDs connus. La plupart sont des masques de disponibilité, des références de pièces ou de logiciels, des tableaux et des listes de bits, que l'application ne peut pas afficher comme un seul nombre. Les autres sont des identifiants privés, des emplacements que cette batterie n'emploie pas, comme les cellules 93 à 96, et quelques compteurs du superviseur dont les réponses contiennent plusieurs nombres (`DA` `F816` à `F81D`, `F88B`, `F896`).
 
 ## Rythme de lecture
 
@@ -73,14 +73,14 @@ Les marques résument l'inventaire. Le statut et les remarques de chaque DID son
 |---|---|---|---|
 | 1/1 | 11 | 119 | Ce qui bouge en roulant : vitesse, courant, tension, puissance, couple, pédales |
 | 1/4 | 36 | 36 | Charge utilisateur, cellules la plus haute et la plus basse, états de la charge, limites, réseau 12 V, vitesses des roues |
-| 1/10 | 20 | 166 | Températures, énergie restante, états plus lents |
+| 1/10 | 20 | 165 | Températures, énergie restante, états plus lents |
 | 1/25 | 19 | 19 | Températures des modules, résistance interne, compteurs d'énergie |
-| 1/50 | 7 | 492 | Réglages, odomètre. Dans le fichier complet, aussi tout ce qui n'a pas été suivi en direct, l'historique, les compteurs et le diagnostic |
+| 1/50 | 7 | 493 | Réglages, odomètre. Dans le fichier complet, aussi tout ce qui n'a pas été suivi en direct, l'historique, les compteurs et le diagnostic |
 | 1/100 | 108 | 108 | Les 92 cellules, l'état de santé, la dernière charge |
 
-L'application lit tous les capteurs d'une même priorité dans le même cycle. Au rythme mesuré dans nos relevés, les cellules prennent environ quatre secondes, pendant lesquelles rien d'autre n'est lu.
+L'application lit tous les capteurs d'une même priorité dans le même cycle. À 14 à 22 lectures par seconde, le rythme mesuré dans nos relevés, les 108 capteurs de la dernière priorité, cellules comprises, prennent 5 à 8 secondes, pendant lesquelles rien d'autre n'est lu.
 
-À 14 à 22 lectures par seconde, un cycle du fichier essentiel devrait prendre 1 à 2 secondes, et les cellules devraient revenir toutes les 2 à 3 minutes. Avec le fichier complet entier, un cycle devrait prendre 7 à 10 secondes, vitesse et courant compris : le filtrer, ou prendre le fichier essentiel en roulant et pour alimenter ABRP. Ces durées sont calculées, pas mesurées avec ces fichiers.
+À ce rythme, un cycle du fichier essentiel devrait prendre 1 à 2 secondes, et les cellules devraient revenir toutes les 2 à 3 minutes. Avec le fichier complet entier, un cycle devrait prendre 7 à 11 secondes, vitesse et courant compris : le filtrer, ou prendre le fichier essentiel en roulant et pour alimenter ABRP. Ces durées sont calculées, pas mesurées avec ces fichiers.
 
 ## Rôles ABRP
 
@@ -99,7 +99,7 @@ Dix capteurs portent un « ABRP role override », pour ceux qui envoient les don
 | `speed` | 18 | `DA` `01F0` | km/h |
 | `odometer` | 13 | `DA` `F4A6` | km |
 
-- **Les codes sont en partie déduits.** Un code est le rang du rôle dans le menu de l'application. Les codes 0 (aucun) et 12 (`location`) ont été lus dans un export ; ceux au-dessus de 12 ne reposent que sur l'ordre du menu. Avant d'activer l'intégration, ouvrir le capteur `BAT Courant du pack (+ sort de la batterie)` et vérifier que son rôle indique `current`. S'il indique autre chose, les autres codes sont faux aussi : laisser l'intégration coupée.
+- **Les codes sont en partie déduits.** Un code est le rang du rôle dans le menu de l'application. Les codes 0 (aucun) et 12 (`location`) ont été lus dans un export ; ceux au-dessus de 12 ne reposent que sur l'ordre du menu. Avant d'activer l'intégration, ouvrir le capteur `BAT Courant du pack (+ sort de la batterie)` (suivi de `[DB 9284]` dans le fichier complet) et vérifier que son rôle indique `current`. S'il indique autre chose, les autres codes sont faux aussi : laisser l'intégration coupée.
 - **Unités et signes** suivent la [documentation de l'API de télémétrie d'ABRP](https://documenter.getpostman.com/view/7396339/SWTK5a8w). Ce que Car Scanner envoie pour chaque rôle n'est pas documenté : comparer avec les données en direct qu'ABRP affiche, `soe` et `power` d'abord. Dans l'éditeur de PIDs d'ABRP, `soe` affichait zéro en kWh et a dû être donné en Wh (voir [07-abrp.md](07-abrp.md)). S'il affiche zéro ici aussi, remettre le rôle de ce capteur sur `None`.
 - **État de charge envoyé.** ABRP préfère le pourcentage du tableau de bord et reçoit la charge utilisateur, plus haute d'environ trois points près du vide : garder cette marge en tête pour la charge prévue à l'arrivée.
 - **Sans rôle, exprès :** `batteryCapacity`, car ABRP y attend la capacité utilisable, aucun capteur ne la donne de façon sûre (`DA` `0324` change avec la température de la batterie), et une valeur fausse gênerait ses planifications ; les rôles qui disent si une charge est en cours (`chargingState` et ses variantes), car les valeurs qu'ils attendent ne sont pas documentées (`DA` `3050` et `3088` sont des candidats) ; l'énergie ajoutée par une charge, car rien ne dit si un total ou l'énergie de la session est attendu.

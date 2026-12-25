@@ -23,7 +23,7 @@ French version: [ecu-d4-gateway.md](../../fr/pids/ecu-d4-gateway.md)
 | F18A | 4 | 5/5 | source | systemSupplierIdentifier (supplier) | B408 |  | ISO 14229 standard DID |
 | F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; serial number: do not publish it |
 | F18E | 10 | 5/5 | source | vehicleManufacturerKitAssemblyPartNumber |  |  | ISO 14229 standard DID |
-| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID |
+| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID ; identifies the car: never publish its content |
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J94784R |  | ISO 14229 standard DID |
 | F194 | 32 | 5/5 | source | systemSupplierECUSoftwareNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; the part read holds spaces only |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber |  |  | ISO 14229 standard DID ; truncated in the scan: start and end read, middle missing ; text padded with spaces |
@@ -32,13 +32,13 @@ French version: [ecu-d4-gateway.md](../../fr/pids/ecu-d4-gateway.md)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
-| F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| C001 | 3 | 4/5 | source | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer in the full scan (DADA 22F0D0) ; never followed live |
+| F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) ; may hold part of a serial number: do not publish its content |
 | F011 | 10 | 4/5 | source | IndexSrvData (name of the ECU diagnostic database) | RBOSCSGW02 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F012 | 10 | 4/5 | source | Manufacturer software number (Ref C) | 284Z38733R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion | 0C |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A1 | 10 | 4/5 | source | Part number (Nissan variant) | 284Z10857R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A2 | 10 | 4/5 | source | Configuration file reference |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| C001 | 3 | 3/5 | source | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer in the full scan (DADA 22F0D0) ; never followed live |
 | 0112 | 48 | 2/5 | hypothesis | Table of 16 odometer readings at the gateway resets? (km) | 16 x 3 bytes, raw [km]? |  | CanZE Zoe Ph2 (S-GW), same length ; the start of the response equals the odometer ; truncated in the scan: start and end read, middle missing ; mileages of the car: do not publish its content |
 | DF02 | 32 | 2/5 | hypothesis | DID bitmap of block 0x02xx |  |  | same structure as the verified DFxx bitmaps ; announces one DID more than the scan found, 0x02FF |
 | EE02 | 32 | 2/5 | hypothesis | DID bitmap of block 0x02xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |

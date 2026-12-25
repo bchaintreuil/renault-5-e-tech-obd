@@ -72,7 +72,7 @@ ATSH 701
 ...
 ```
 
-Any positive response or any refusal reveals an ECU, and the identifier of the received frame is its response address. 256 requests cover `700`-`7FF` in two to three minutes. The script in [`tools/identify_ecus_11bit/`](../../tools/identify_ecus_11bit/) does this, then reads the identification DIDs of each pair found (`F011`, `F18A`, `F187`, `F188`, `F191`, `F194`, `F195`, `F197`, `F1A0`), masking the VIN and serial numbers by default.
+Any positive response or any refusal reveals an ECU, and the identifier of the received frame is its response address. 256 requests cover `700`-`7FF` in two to three minutes. The script in [`tools/identify_ecus_11bit/`](../../tools/identify_ecus_11bit/) does this, then reads the identification DIDs of each pair found (`F011`, `F18A`, `F187`, `F188`, `F191`, `F194`, `F195`, `F197`, `F1A0`, and `F190` and `F18C`, the VIN and the serial number, masked by default).
 
 ### Result of the first run (ignition on, at standstill, not charging, one pass, `3E 00` only)
 
@@ -114,7 +114,7 @@ According to the public lists written for the Zoe, some 11-bit ECUs serve person
 - the telematics unit `7CA`: identifiers of the unit and of its SIM card, phone number, codes, position;
 - the wireless charger `7AA`, in one DID (`0106`): identifier of the phone placed on it.
 
-None of this was read on the R5, and we advise against checking it. Do not sweep `745`, `799` and `7CA`, and never share a log that contains their answers. The radar `723` also returns alignment values that belong to one car.
+Apart from the identification DIDs, which include the VIN and the serial number, none of this was asked of the R5, and we advise against checking it. Do not sweep `745`, `799` and `7CA`, do not read `0106` on `7AA`, and never share a log that contains their answers. The radar `723` also returns alignment values that belong to one car.
 
 ## Limits
 
@@ -125,7 +125,7 @@ None of this was read on the R5, and we advise against checking it. Do not sweep
 ## Pelican settings for an 11-bit sweep
 
 - 500 kbit/s, service `22` only (service `21` is refused everywhere).
-- For discovery, a short range is enough: `F180` to `F1A0`. Run a full sweep only on addresses that answer, and never on `745`, `799` or `7CA` (see above).
+- For discovery, a short range is enough: `F180` to `F1A0`. Run a full sweep only on addresses that answer, never on `745`, `799` or `7CA`, and leave `0106` out on `7AA` (see above).
 - Default timeout, except `7CA`, which first answers `7F 22 78` (response pending) and needed 125 ms.
 - `configuration.json` stores addresses in decimal, in a `generic11bit` section: `selectedECUs` lists the request addresses, and `addressing` alternates each request address with `{"receiveAddress": <response>, "flowControl": {}}`.
 

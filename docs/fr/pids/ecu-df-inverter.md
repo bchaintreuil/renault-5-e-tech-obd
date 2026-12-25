@@ -12,144 +12,144 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
-| 0100 | 4 | 5/5 | source | Masque des DIDs supportés 0101 à 0120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0120 | 4 | 5/5 | source | Masque des DIDs supportés 0121 à 0140 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0140 | 4 | 5/5 | source | Masque des DIDs supportés 0141 à 0160 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0160 | 4 | 5/5 | source | Masque des DIDs supportés 0161 à 0180 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0180 | 4 | 5/5 | source | Masque des DIDs supportés 0181 à 01A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 01A0 | 4 | 5/5 | source | Masque des DIDs supportés 01A1 à 01C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 01C0 | 4 | 5/5 | source | Masque des DIDs supportés 01C1 à 01E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 01E0 | 4 | 5/5 | source | Masque des DIDs supportés 01E1 à 0200 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0200 | 4 | 5/5 | source | Masque des DIDs supportés 0201 à 0220 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0220 | 4 | 5/5 | source | Masque des DIDs supportés 0221 à 0240 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0240 | 4 | 5/5 | source | Masque des DIDs supportés 0241 à 0260 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0260 | 4 | 5/5 | source | Masque des DIDs supportés 0261 à 0280 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0280 | 4 | 5/5 | source | Masque des DIDs supportés 0281 à 02A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 02A0 | 4 | 5/5 | source | Masque des DIDs supportés 02A1 à 02C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 02C0 | 4 | 5/5 | source | Masque des DIDs supportés 02C1 à 02E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 02E0 | 4 | 5/5 | source | Masque des DIDs supportés 02E1 à 0300 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0300 | 4 | 5/5 | source | Masque des DIDs supportés 0301 à 0320 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0320 | 4 | 5/5 | source | Masque des DIDs supportés 0321 à 0340 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0340 | 4 | 5/5 | source | Masque des DIDs supportés 0341 à 0360 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0360 | 4 | 5/5 | source | Masque des DIDs supportés 0361 à 0380 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0380 | 4 | 5/5 | source | Masque des DIDs supportés 0381 à 03A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 03A0 | 4 | 5/5 | source | Masque des DIDs supportés 03A1 à 03C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 03C0 | 4 | 5/5 | source | Masque des DIDs supportés 03C1 à 03E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 03E0 | 4 | 5/5 | source | Masque des DIDs supportés 03E1 à 0400 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0400 | 4 | 5/5 | source | Masque des DIDs supportés 0401 à 0420 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0420 | 4 | 5/5 | source | Masque des DIDs supportés 0421 à 0440 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 0440 | 4 | 5/5 | source | Masque des DIDs supportés 0441 à 0460 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1000 | 4 | 5/5 | source | Masque des DIDs supportés 1001 à 1020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1020 | 4 | 5/5 | source | Masque des DIDs supportés 1021 à 1040 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1040 | 4 | 5/5 | source | Masque des DIDs supportés 1041 à 1060 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1060 | 4 | 5/5 | source | Masque des DIDs supportés 1061 à 1080 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1080 | 4 | 5/5 | source | Masque des DIDs supportés 1081 à 10A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 10A0 | 4 | 5/5 | source | Masque des DIDs supportés 10A1 à 10C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 10C0 | 4 | 5/5 | source | Masque des DIDs supportés 10C1 à 10E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 10E0 | 4 | 5/5 | source | Masque des DIDs supportés 10E1 à 1100 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1100 | 4 | 5/5 | source | Masque des DIDs supportés 1101 à 1120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1120 | 4 | 5/5 | source | Masque des DIDs supportés 1121 à 1140 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1140 | 4 | 5/5 | source | Masque des DIDs supportés 1141 à 1160 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1160 | 4 | 5/5 | source | Masque des DIDs supportés 1161 à 1180 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1180 | 4 | 5/5 | source | Masque des DIDs supportés 1181 à 11A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 11A0 | 4 | 5/5 | source | Masque des DIDs supportés 11A1 à 11C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 11C0 | 4 | 5/5 | source | Masque des DIDs supportés 11C1 à 11E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 11E0 | 4 | 5/5 | source | Masque des DIDs supportés 11E1 à 1200 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1200 | 4 | 5/5 | source | Masque des DIDs supportés 1201 à 1220 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 1220 | 4 | 5/5 | source | Masque des DIDs supportés 1221 à 1240 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2000 | 4 | 5/5 | source | Masque des DIDs supportés 2001 à 2020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2020 | 4 | 5/5 | source | Masque des DIDs supportés 2021 à 2040 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2040 | 4 | 5/5 | source | Masque des DIDs supportés 2041 à 2060 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2060 | 4 | 5/5 | source | Masque des DIDs supportés 2061 à 2080 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2080 | 4 | 5/5 | source | Masque des DIDs supportés 2081 à 20A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 20A0 | 4 | 5/5 | source | Masque des DIDs supportés 20A1 à 20C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 20C0 | 4 | 5/5 | source | Masque des DIDs supportés 20C1 à 20E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 20E0 | 4 | 5/5 | source | Masque des DIDs supportés 20E1 à 2100 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2100 | 4 | 5/5 | source | Masque des DIDs supportés 2101 à 2120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2120 | 4 | 5/5 | source | Masque des DIDs supportés 2121 à 2140 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2140 | 4 | 5/5 | source | Masque des DIDs supportés 2141 à 2160 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 2160 | 4 | 5/5 | source | Masque des DIDs supportés 2161 à 2180 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3000 | 4 | 5/5 | source | Masque des DIDs supportés 3001 à 3020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3020 | 4 | 5/5 | source | Masque des DIDs supportés 3021 à 3040 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3040 | 4 | 5/5 | source | Masque des DIDs supportés 3041 à 3060 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3060 | 4 | 5/5 | source | Masque des DIDs supportés 3061 à 3080 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3080 | 4 | 5/5 | source | Masque des DIDs supportés 3081 à 30A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 30A0 | 4 | 5/5 | source | Masque des DIDs supportés 30A1 à 30C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 30C0 | 4 | 5/5 | source | Masque des DIDs supportés 30C1 à 30E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 30E0 | 4 | 5/5 | source | Masque des DIDs supportés 30E1 à 3100 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3100 | 4 | 5/5 | source | Masque des DIDs supportés 3101 à 3120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3120 | 4 | 5/5 | source | Masque des DIDs supportés 3121 à 3140 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3140 | 4 | 5/5 | source | Masque des DIDs supportés 3141 à 3160 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3160 | 4 | 5/5 | source | Masque des DIDs supportés 3161 à 3180 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3180 | 4 | 5/5 | source | Masque des DIDs supportés 3181 à 31A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 31A0 | 4 | 5/5 | source | Masque des DIDs supportés 31A1 à 31C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 31C0 | 4 | 5/5 | source | Masque des DIDs supportés 31C1 à 31E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 31E0 | 4 | 5/5 | source | Masque des DIDs supportés 31E1 à 3200 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 3480 | 4 | 5/5 | source | Masque des DIDs supportés 3481 à 34A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4000 | 4 | 5/5 | source | Masque des DIDs supportés 4001 à 4020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4020 | 4 | 5/5 | source | Masque des DIDs supportés 4021 à 4040 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4040 | 4 | 5/5 | source | Masque des DIDs supportés 4041 à 4060 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4060 | 4 | 5/5 | source | Masque des DIDs supportés 4061 à 4080 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4080 | 4 | 5/5 | source | Masque des DIDs supportés 4081 à 40A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 40A0 | 4 | 5/5 | source | Masque des DIDs supportés 40A1 à 40C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 40C0 | 4 | 5/5 | source | Masque des DIDs supportés 40C1 à 40E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 40E0 | 4 | 5/5 | source | Masque des DIDs supportés 40E1 à 4100 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4100 | 4 | 5/5 | source | Masque des DIDs supportés 4101 à 4120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4120 | 4 | 5/5 | source | Masque des DIDs supportés 4121 à 4140 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4140 | 4 | 5/5 | source | Masque des DIDs supportés 4141 à 4160 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4160 | 4 | 5/5 | source | Masque des DIDs supportés 4161 à 4180 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4180 | 4 | 5/5 | source | Masque des DIDs supportés 4181 à 41A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 41A0 | 4 | 5/5 | source | Masque des DIDs supportés 41A1 à 41C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 41C0 | 4 | 5/5 | source | Masque des DIDs supportés 41C1 à 41E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 41E0 | 4 | 5/5 | source | Masque des DIDs supportés 41E1 à 4200 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 4200 | 4 | 5/5 | source | Masque des DIDs supportés 4201 à 4220 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 5000 | 4 | 5/5 | source | Masque des DIDs supportés 5001 à 5020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 5020 | 4 | 5/5 | source | Masque des DIDs supportés 5021 à 5040 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 6000 | 4 | 5/5 | source | Masque des DIDs supportés 6001 à 6020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 6020 | 4 | 5/5 | source | Masque des DIDs supportés 6021 à 6040 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 6040 | 4 | 5/5 | source | Masque des DIDs supportés 6041 à 6060 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 6060 | 4 | 5/5 | source | Masque des DIDs supportés 6061 à 6080 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 6080 | 4 | 5/5 | source | Masque des DIDs supportés 6081 à 60A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 7000 | 4 | 5/5 | source | Masque des DIDs supportés 7001 à 7020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 7020 | 4 | 5/5 | source | Masque des DIDs supportés 7021 à 7040 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 7040 | 4 | 5/5 | source | Masque des DIDs supportés 7041 à 7060 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 7060 | 4 | 5/5 | source | Masque des DIDs supportés 7061 à 7080 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 7080 | 4 | 5/5 | source | Masque des DIDs supportés 7081 à 70A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 7100 | 4 | 5/5 | source | Masque des DIDs supportés 7101 à 7120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8000 | 4 | 5/5 | source | Masque des DIDs supportés 8001 à 8020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8020 | 4 | 5/5 | source | Masque des DIDs supportés 8021 à 8040 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8040 | 4 | 5/5 | source | Masque des DIDs supportés 8041 à 8060 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8060 | 4 | 5/5 | source | Masque des DIDs supportés 8061 à 8080 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8080 | 4 | 5/5 | source | Masque des DIDs supportés 8081 à 80A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 80A0 | 4 | 5/5 | source | Masque des DIDs supportés 80A1 à 80C0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 80C0 | 4 | 5/5 | source | Masque des DIDs supportés 80C1 à 80E0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 80E0 | 4 | 5/5 | source | Masque des DIDs supportés 80E1 à 8100 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8100 | 4 | 5/5 | source | Masque des DIDs supportés 8101 à 8120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8120 | 4 | 5/5 | source | Masque des DIDs supportés 8121 à 8140 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8140 | 4 | 5/5 | source | Masque des DIDs supportés 8141 à 8160 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| 8160 | 4 | 5/5 | source | Masque des DIDs supportés 8161 à 8180 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| A0E0 | 4 | 5/5 | source | Masque des DIDs supportés A0E1 à A100 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| A100 | 4 | 5/5 | source | Masque des DIDs supportés A101 à A120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| E000 | 4 | 5/5 | source | Masque des DIDs supportés E001 à E020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| E100 | 4 | 5/5 | source | Masque des DIDs supportés E101 à E120 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| E120 | 4 | 5/5 | source | Masque des DIDs supportés E121 à E140 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| E140 | 4 | 5/5 | source | Masque des DIDs supportés E141 à E160 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| E160 | 4 | 5/5 | source | Masque des DIDs supportés E161 à E180 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| E180 | 4 | 5/5 | source | Masque des DIDs supportés E181 à E1A0 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| EB00 | 4 | 5/5 | source | Masque des DIDs supportés EB01 à EB20 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| EBE0 | 4 | 5/5 | source | Masque des DIDs supportés EBE1 à EC00 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| F000 | 4 | 5/5 | source | Masque des DIDs supportés F001 à F020 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| F040 | 4 | 5/5 | source | Masque des DIDs supportés F041 à F060 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
-| F060 | 4 | 5/5 | source | Masque des DIDs supportés F061 à F080 |  |  | vérifié : les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0100 | 4 | 5/5 | source | Masque des DIDs supportés 0101 à 0120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0120 | 4 | 5/5 | source | Masque des DIDs supportés 0121 à 0140 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0140 | 4 | 5/5 | source | Masque des DIDs supportés 0141 à 0160 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0160 | 4 | 5/5 | source | Masque des DIDs supportés 0161 à 0180 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0180 | 4 | 5/5 | source | Masque des DIDs supportés 0181 à 01A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 01A0 | 4 | 5/5 | source | Masque des DIDs supportés 01A1 à 01C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 01C0 | 4 | 5/5 | source | Masque des DIDs supportés 01C1 à 01E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 01E0 | 4 | 5/5 | source | Masque des DIDs supportés 01E1 à 0200 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0200 | 4 | 5/5 | source | Masque des DIDs supportés 0201 à 0220 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0220 | 4 | 5/5 | source | Masque des DIDs supportés 0221 à 0240 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0240 | 4 | 5/5 | source | Masque des DIDs supportés 0241 à 0260 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0260 | 4 | 5/5 | source | Masque des DIDs supportés 0261 à 0280 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0280 | 4 | 5/5 | source | Masque des DIDs supportés 0281 à 02A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 02A0 | 4 | 5/5 | source | Masque des DIDs supportés 02A1 à 02C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 02C0 | 4 | 5/5 | source | Masque des DIDs supportés 02C1 à 02E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 02E0 | 4 | 5/5 | source | Masque des DIDs supportés 02E1 à 0300 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0300 | 4 | 5/5 | source | Masque des DIDs supportés 0301 à 0320 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0320 | 4 | 5/5 | source | Masque des DIDs supportés 0321 à 0340 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0340 | 4 | 5/5 | source | Masque des DIDs supportés 0341 à 0360 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0360 | 4 | 5/5 | source | Masque des DIDs supportés 0361 à 0380 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0380 | 4 | 5/5 | source | Masque des DIDs supportés 0381 à 03A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 03A0 | 4 | 5/5 | source | Masque des DIDs supportés 03A1 à 03C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 03C0 | 4 | 5/5 | source | Masque des DIDs supportés 03C1 à 03E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 03E0 | 4 | 5/5 | source | Masque des DIDs supportés 03E1 à 0400 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0400 | 4 | 5/5 | source | Masque des DIDs supportés 0401 à 0420 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0420 | 4 | 5/5 | source | Masque des DIDs supportés 0421 à 0440 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 0440 | 4 | 5/5 | source | Masque des DIDs supportés 0441 à 0460 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1000 | 4 | 5/5 | source | Masque des DIDs supportés 1001 à 1020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1020 | 4 | 5/5 | source | Masque des DIDs supportés 1021 à 1040 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1040 | 4 | 5/5 | source | Masque des DIDs supportés 1041 à 1060 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1060 | 4 | 5/5 | source | Masque des DIDs supportés 1061 à 1080 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1080 | 4 | 5/5 | source | Masque des DIDs supportés 1081 à 10A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 10A0 | 4 | 5/5 | source | Masque des DIDs supportés 10A1 à 10C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 10C0 | 4 | 5/5 | source | Masque des DIDs supportés 10C1 à 10E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 10E0 | 4 | 5/5 | source | Masque des DIDs supportés 10E1 à 1100 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1100 | 4 | 5/5 | source | Masque des DIDs supportés 1101 à 1120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1120 | 4 | 5/5 | source | Masque des DIDs supportés 1121 à 1140 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1140 | 4 | 5/5 | source | Masque des DIDs supportés 1141 à 1160 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1160 | 4 | 5/5 | source | Masque des DIDs supportés 1161 à 1180 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1180 | 4 | 5/5 | source | Masque des DIDs supportés 1181 à 11A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 11A0 | 4 | 5/5 | source | Masque des DIDs supportés 11A1 à 11C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 11C0 | 4 | 5/5 | source | Masque des DIDs supportés 11C1 à 11E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 11E0 | 4 | 5/5 | source | Masque des DIDs supportés 11E1 à 1200 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1200 | 4 | 5/5 | source | Masque des DIDs supportés 1201 à 1220 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 1220 | 4 | 5/5 | source | Masque des DIDs supportés 1221 à 1240 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2000 | 4 | 5/5 | source | Masque des DIDs supportés 2001 à 2020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2020 | 4 | 5/5 | source | Masque des DIDs supportés 2021 à 2040 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2040 | 4 | 5/5 | source | Masque des DIDs supportés 2041 à 2060 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2060 | 4 | 5/5 | source | Masque des DIDs supportés 2061 à 2080 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2080 | 4 | 5/5 | source | Masque des DIDs supportés 2081 à 20A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 20A0 | 4 | 5/5 | source | Masque des DIDs supportés 20A1 à 20C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 20C0 | 4 | 5/5 | source | Masque des DIDs supportés 20C1 à 20E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 20E0 | 4 | 5/5 | source | Masque des DIDs supportés 20E1 à 2100 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2100 | 4 | 5/5 | source | Masque des DIDs supportés 2101 à 2120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2120 | 4 | 5/5 | source | Masque des DIDs supportés 2121 à 2140 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2140 | 4 | 5/5 | source | Masque des DIDs supportés 2141 à 2160 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 2160 | 4 | 5/5 | source | Masque des DIDs supportés 2161 à 2180 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3000 | 4 | 5/5 | source | Masque des DIDs supportés 3001 à 3020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3020 | 4 | 5/5 | source | Masque des DIDs supportés 3021 à 3040 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3040 | 4 | 5/5 | source | Masque des DIDs supportés 3041 à 3060 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3060 | 4 | 5/5 | source | Masque des DIDs supportés 3061 à 3080 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3080 | 4 | 5/5 | source | Masque des DIDs supportés 3081 à 30A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 30A0 | 4 | 5/5 | source | Masque des DIDs supportés 30A1 à 30C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 30C0 | 4 | 5/5 | source | Masque des DIDs supportés 30C1 à 30E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 30E0 | 4 | 5/5 | source | Masque des DIDs supportés 30E1 à 3100 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3100 | 4 | 5/5 | source | Masque des DIDs supportés 3101 à 3120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3120 | 4 | 5/5 | source | Masque des DIDs supportés 3121 à 3140 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3140 | 4 | 5/5 | source | Masque des DIDs supportés 3141 à 3160 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3160 | 4 | 5/5 | source | Masque des DIDs supportés 3161 à 3180 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3180 | 4 | 5/5 | source | Masque des DIDs supportés 3181 à 31A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 31A0 | 4 | 5/5 | source | Masque des DIDs supportés 31A1 à 31C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 31C0 | 4 | 5/5 | source | Masque des DIDs supportés 31C1 à 31E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 31E0 | 4 | 5/5 | source | Masque des DIDs supportés 31E1 à 3200 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 3480 | 4 | 5/5 | source | Masque des DIDs supportés 3481 à 34A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4000 | 4 | 5/5 | source | Masque des DIDs supportés 4001 à 4020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4020 | 4 | 5/5 | source | Masque des DIDs supportés 4021 à 4040 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4040 | 4 | 5/5 | source | Masque des DIDs supportés 4041 à 4060 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4060 | 4 | 5/5 | source | Masque des DIDs supportés 4061 à 4080 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4080 | 4 | 5/5 | source | Masque des DIDs supportés 4081 à 40A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 40A0 | 4 | 5/5 | source | Masque des DIDs supportés 40A1 à 40C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 40C0 | 4 | 5/5 | source | Masque des DIDs supportés 40C1 à 40E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 40E0 | 4 | 5/5 | source | Masque des DIDs supportés 40E1 à 4100 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4100 | 4 | 5/5 | source | Masque des DIDs supportés 4101 à 4120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4120 | 4 | 5/5 | source | Masque des DIDs supportés 4121 à 4140 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4140 | 4 | 5/5 | source | Masque des DIDs supportés 4141 à 4160 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4160 | 4 | 5/5 | source | Masque des DIDs supportés 4161 à 4180 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4180 | 4 | 5/5 | source | Masque des DIDs supportés 4181 à 41A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 41A0 | 4 | 5/5 | source | Masque des DIDs supportés 41A1 à 41C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 41C0 | 4 | 5/5 | source | Masque des DIDs supportés 41C1 à 41E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 41E0 | 4 | 5/5 | source | Masque des DIDs supportés 41E1 à 4200 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 4200 | 4 | 5/5 | source | Masque des DIDs supportés 4201 à 4220 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 5000 | 4 | 5/5 | source | Masque des DIDs supportés 5001 à 5020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 5020 | 4 | 5/5 | source | Masque des DIDs supportés 5021 à 5040 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 6000 | 4 | 5/5 | source | Masque des DIDs supportés 6001 à 6020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 6020 | 4 | 5/5 | source | Masque des DIDs supportés 6021 à 6040 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 6040 | 4 | 5/5 | source | Masque des DIDs supportés 6041 à 6060 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 6060 | 4 | 5/5 | source | Masque des DIDs supportés 6061 à 6080 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 6080 | 4 | 5/5 | source | Masque des DIDs supportés 6081 à 60A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 7000 | 4 | 5/5 | source | Masque des DIDs supportés 7001 à 7020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 7020 | 4 | 5/5 | source | Masque des DIDs supportés 7021 à 7040 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 7040 | 4 | 5/5 | source | Masque des DIDs supportés 7041 à 7060 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 7060 | 4 | 5/5 | source | Masque des DIDs supportés 7061 à 7080 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 7080 | 4 | 5/5 | source | Masque des DIDs supportés 7081 à 70A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 7100 | 4 | 5/5 | source | Masque des DIDs supportés 7101 à 7120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8000 | 4 | 5/5 | source | Masque des DIDs supportés 8001 à 8020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8020 | 4 | 5/5 | source | Masque des DIDs supportés 8021 à 8040 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8040 | 4 | 5/5 | source | Masque des DIDs supportés 8041 à 8060 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8060 | 4 | 5/5 | source | Masque des DIDs supportés 8061 à 8080 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8080 | 4 | 5/5 | source | Masque des DIDs supportés 8081 à 80A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 80A0 | 4 | 5/5 | source | Masque des DIDs supportés 80A1 à 80C0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 80C0 | 4 | 5/5 | source | Masque des DIDs supportés 80C1 à 80E0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 80E0 | 4 | 5/5 | source | Masque des DIDs supportés 80E1 à 8100 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8100 | 4 | 5/5 | source | Masque des DIDs supportés 8101 à 8120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8120 | 4 | 5/5 | source | Masque des DIDs supportés 8121 à 8140 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8140 | 4 | 5/5 | source | Masque des DIDs supportés 8141 à 8160 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| 8160 | 4 | 5/5 | source | Masque des DIDs supportés 8161 à 8180 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| A0E0 | 4 | 5/5 | source | Masque des DIDs supportés A0E1 à A100 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| A100 | 4 | 5/5 | source | Masque des DIDs supportés A101 à A120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| E000 | 4 | 5/5 | source | Masque des DIDs supportés E001 à E020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| E100 | 4 | 5/5 | source | Masque des DIDs supportés E101 à E120 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| E120 | 4 | 5/5 | source | Masque des DIDs supportés E121 à E140 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| E140 | 4 | 5/5 | source | Masque des DIDs supportés E141 à E160 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| E160 | 4 | 5/5 | source | Masque des DIDs supportés E161 à E180 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| E180 | 4 | 5/5 | source | Masque des DIDs supportés E181 à E1A0 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| EB00 | 4 | 5/5 | source | Masque des DIDs supportés EB01 à EB20 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| EBE0 | 4 | 5/5 | source | Masque des DIDs supportés EBE1 à EC00 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| F000 | 4 | 5/5 | source | Masque des DIDs supportés F001 à F020 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| F040 | 4 | 5/5 | source | Masque des DIDs supportés F041 à F060 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
+| F060 | 4 | 5/5 | source | Masque des DIDs supportés F061 à F080 |  |  | vérifié : dans les plages qu'ils couvrent, les 138 masques de ce calculateur annoncent exactement les DIDs qui ont répondu |
 | F180 | 32 | 5/5 | source | bootSoftwareIdentification | .VitescoBoot-FS_REH00_0L0_725 |  | DID normalisé ISO 14229 |
 | F182 | 10 | 5/5 | source | applicationDataIdentification |  |  | DID normalisé ISO 14229 |
 | F186 | 1 | 5/5 | source | activeDiagnosticSession |  |  | DID normalisé ISO 14229 |
 | F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (référence pièce) | 291A51801R |  | DID normalisé ISO 14229 |
 | F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber | 291D71598R |  | DID normalisé ISO 14229 |
 | F18A | 10 | 5/5 | source | systemSupplierIdentifier (fournisseur) | Vitesco_ES |  | DID normalisé ISO 14229 |
-| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | DID normalisé ISO 14229 |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | DID normalisé ISO 14229 ; numéro de série : ne pas le publier |
 | F18E | 10 | 5/5 | source | vehicleManufacturerKitAssemblyPartNumber |  |  | DID normalisé ISO 14229 |
-| F190 | 17 | 5/5 | source | VIN |  |  | DID normalisé ISO 14229 |
+| F190 | 17 | 5/5 | source | VIN |  |  | DID normalisé ISO 14229 ; identifie la voiture : ne jamais publier son contenu |
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 291A53019R |  | DID normalisé ISO 14229 |
 | F194 | 10 | 5/5 | source | systemSupplierECUSoftwareNumber | E001 |  | DID normalisé ISO 14229 |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | 7500 |  | DID normalisé ISO 14229 |
@@ -179,11 +179,11 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | F4A6 | 4 | 4/5 | source | PID OBD $A6 : Odomètre (km, raw/10) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; norme seule, non mesuré |
 | F4C0 | 4 | 4/5 | source | PID OBD $C0 : PIDs supportés C1-E0 |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F800 | 4 | 4/5 | source | InfoType OBD $00 : InfoTypes supportés |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
-| F802 | 18 | 4/5 | source | InfoType OBD $02 : VIN |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
+| F802 | 18 | 4/5 | source | InfoType OBD $02 : VIN |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) ; identifie la voiture : ne jamais publier son contenu |
 | F804 | 81 | 4/5 | source | InfoType OBD $04 : Identifiants de calibration (CALID) | 291D71598R |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 | F806 | 21 | 4/5 | source | InfoType OBD $06 : Numéros de vérification de calibration (CVN) |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 | F80A | 21 | 4/5 | source | InfoType OBD $0A : Nom du calculateur | DMCM-DriveMotorCtrl |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
-| F80F | 18 | 4/5 | source | InfoType OBD $0F : Numéro d'homologation |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
+| F80F | 18 | 4/5 | source | InfoType OBD $0F : Numéro d'homologation |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) ; nom donné par le manuel d'un simulateur OBD, non vérifié dans la norme elle-même |
 | F880 | 4 | 4/5 | source | InfoType OBD $80 : InfoTypes supportés 81-A0 |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) ; annonce exactement les InfoTypes qui ont répondu (22F88D et 22F896) |
 
 ## Probables (42)
@@ -192,11 +192,11 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 |---|---|---|---|---|---|---|---|
 | 015A | 4 | 4/5 | source | Temps absolu depuis la 1re mise sous tension (min) | raw-0xFF800000 [min] |  | même DID sur le HEVC ; écart égal au temps écoulé entre les deux scans ; concorde avec 22015B, en secondes, et avec 22F0D3 ; jamais suivi en direct |
 | 015B | 4 | 4/5 | source | Temps absolu depuis la 1re mise sous tension (s) | raw-0x80000000 [s] |  | même DID sur le HEVC ; écart égal au temps écoulé entre les deux scans ; concorde avec 22015A, en minutes ; jamais suivi en direct |
-| F010 | 16 | 4/5 | source | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F010 | 16 | 4/5 | source | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) ; peut contenir une partie d'un numéro de série : ne pas publier son contenu |
 | F011 | 10 | 4/5 | source | IndexSrvData (nom de la base diag du calculateur) | RVITESPEB2 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F012 | 10 | 4/5 | source | Numéro de logiciel constructeur (Ref C) | 291D71598R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F0D0 | 3 | 4/5 | source | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre dans le balayage complet (DADA 22F0D0) ; jamais suivi en direct |
-| F0D1 | 1 | 4/5 | source | Nombre de cycles (compteur lié aux défauts) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F0D1 | 1 | 4/5 | source | Nombre de cycles (compteur lié aux défauts) |  |  | DID commun aux calculateurs Renault (nom CanZE Zoe Ph2) ; un compteur, pas une donnée d'identification ; source seule, non mesuré |
 | F0D3 | 3 | 4/5 | source | Temps absolu depuis la 1re mise sous tension (min) | raw [min] |  | même compteur que 22015A et que DADA 22F0D3 : les écarts entre leurs lectures dans le balayage complet sont les temps écoulés ; le nom « Display_Temperature », pris à un autre calculateur, est retiré ; jamais suivi en direct |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion (version de diagnostic) | 20 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A1 | 10 | 4/5 | source | Référence pièce (variante Nissan) | 291A51801R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
@@ -211,27 +211,27 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | 7092 | 2 | 2/5 | hypothèse | Tension haute tension, seconde mesure, côté non établi (V) | raw/10 [V] | 0x0E10 -> 360 V | proche de 227091 dans le balayage complet ; jamais suivi en direct |
 | E136 | 4 | 2/5 | hypothèse | Tension haute tension en flottant IEEE 754 sur 32 bits, côté non établi (V) | float32 gros-boutiste [V] |  | proche de 227091 et 227092 dans le balayage complet ; varie entre deux lectures ; les flottants de ce calculateur sont tous dans le bloc E1xx, où 32 des 56 réponses de 4 octets se lisent ainsi ; jamais suivi en direct |
 | E137 | 4 | 2/5 | hypothèse | Tension haute tension en flottant IEEE 754 sur 32 bits, seconde lecture, côté non établi (V) | float32 gros-boutiste [V] |  | proche de 22E136 dans le balayage complet ; jamais suivi en direct |
-| E166 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
-| E16E | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
+| E166 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
+| E16E | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
 | F0A5 | 1 | 2/5 | hypothèse | FOTA cancel counter |  |  | même DID nommé dans CanZE (LBC2) ; jamais suivi en direct : non vérifiable |
 | F816 | 17 | 2/5 | source | InfoType OBD $16 (contenu non décodé) |  |  | plage F8xx miroir des InfoTypes OBD ; le superviseur tient un compteur des mises en route sous ce numéro (DADA 22F816), non contrôlé ici ; aucune source lue ne nomme cet InfoType |
 | F88D | 16 | 2/5 | source | InfoType OBD $8D (contenu non décodé) |  |  | plage F8xx miroir des InfoTypes OBD ; aucune source lue ne nomme celui-ci |
 | F896 | 8 | 2/5 | source | InfoType OBD $96 (contenu non décodé) |  |  | plage F8xx miroir des InfoTypes OBD ; le superviseur tient un compteur des mises en route sous ce numéro (DADA 22F896), non contrôlé ici ; aucune source lue ne nomme cet InfoType |
-| FD21 | 2 | 2/5 | hypothèse | SOC utilisateur (%) | raw/100 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures |
-| FD45 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
-| FD55 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
-| FD76 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
-| FD7F | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
-| FDA1 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
-| FDA3 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
-| 1009 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 7006 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| FD21 | 2 | 2/5 | hypothèse | SOC utilisateur (%) | raw/100 [%] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures |
+| FD45 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
+| FD55 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
+| FD76 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
+| FD7F | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
+| FDA1 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
+| FDA3 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
+| 1009 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 7006 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 7010 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | dans la plage des températures lues ailleurs |
-| 7011 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C |  |
+| 7011 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | dans la plage des températures lues ailleurs, sans autre preuve ; jamais suivi en direct |
 | 707A | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
 | 707F | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
 | 7083 | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
-| 7085 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 7085 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 
 ## Inconnus (448)
 

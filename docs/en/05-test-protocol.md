@@ -8,7 +8,7 @@ The protocol was written before any live test. The part that was actually carrie
 
 ## 1. Safety rules
 
-- Read only: `22` and `3E 00`, nothing else. No write, no fault clearing, no actuator command, no session opening.
+- Read only: `22`, `3E 00` and the standard OBD-II modes `01` and `09`, nothing else. No write, no fault clearing, no actuator command, no session opening.
 - No handling of the phone while driving. Either a passenger does it, or everything is started at standstill before leaving and stopped at standstill afterwards.
 - Manoeuvres (firm acceleration, lift-off, hard braking) are done on a clear, dry road, with nobody behind, within speed limits. A test that cannot be done cleanly is postponed, not forced.
 - Driver aids stay on. No test requires switching them off.
@@ -34,7 +34,7 @@ Consequences:
 
 - You cannot follow everything fast. Following 20 identifiers gives one value every 1 to 2 s each; following 1 000 gives one value per minute.
 - States must therefore be stable and held long enough for each identifier to be read at least twice. Road tests are built as plateaus for that reason.
-- Group reads by ECU: each switch between two ECUs costs 3 or 4 reads.
+- Group reads by ECU: each switch between two ECUs costs 3 or 4 reads in Pelican, about one in Car Scanner.
 - One application at a time on the adapter.
 
 ## 3. Three recording methods
@@ -107,7 +107,7 @@ OBD recordings are only worth what they are compared with.
 - For every recording: the software references of the ECUs it reads (`F188`, `F194`, `F195`, `F1A0`). A software update can change what a DID returns, so a decoding is tied to the software level it was observed on. Keep the references next to the recording; they describe the software level, not the car.
 - At standstill, for each state: time to the second (clock of the phone that records), displayed state of charge and range, odometer, outside temperature, exact state (plugged or not, ready or not, selector, drive mode, regeneration level, consumers on), and while charging the power shown by the station or the car.
 - On the road, write nothing. Announce each manoeuvre aloud ("plateau 90", "lift-off level 2") into a voice recorder or a dashboard video; the sound track is the notebook.
-- Synchronisation: at standstill, before leaving, give three firm presses on the brake pedal one second apart. They are found in the brake DIDs and in the recording, and give the offset between the announcements and the data clock.
+- Synchronisation: at standstill, car ready to drive, before leaving, press the brake pedal firmly three times. Read a brake DID at every cycle, and hold each press, and each pause, longer than the longest gap between two reads of that DID (several seconds when a slow group comes up). The presses are found in the recording and give the offset between the announcements and the data clock.
 
 ## 6. Phase 0: rehearsal at standstill
 
@@ -198,7 +198,7 @@ If time is short, three recordings carry most of the value: S3 (unplugged, ready
 - Manoeuvres: the sign (traction or regeneration, forward or reverse) and the response time separate the remaining candidates.
 - Charges: comparison with the station's values and with the supervisor's charge history.
 
-An identifier is promoted only if it was seen in at least two independent situations and matches a displayed or computed value.
+Statuses and the confidence index follow the [method](01-method.md): a measured value is best seen in at least two independent situations and compared with a displayed or computed value.
 
 Raw files stay out of any public repository: Pelican logs contain the VIN, some identifiers return serial numbers, and app recordings may contain positions.
 

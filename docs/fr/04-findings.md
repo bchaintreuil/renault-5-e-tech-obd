@@ -12,15 +12,15 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 307 | 32 | 89 | oui, sept relevés, deux sessions Pelican, et un sondage répété de 146 DIDs à l'arrêt |
 | `DC` | BMS, seconde entité | 93 | 53 | 15 | 25 | non |
-| `DA` | Superviseur (HEVC) | 1 040 | 180 | 202 | 658 | oui, dix-neuf relevés et deux sessions Pelican, tous les DIDs lisibles sans risque |
+| `DA` | Superviseur (HEVC) | 1 040 | 182 | 200 | 658 | oui, dix-neuf relevés et deux sessions Pelican, tous les DIDs lisibles sans risque |
 | `DD` | Chargeur et DC/DC | 133 | 39 | 52 | 42 | oui, sept relevés et une session Pelican |
 | `DF` | Onduleur | 663 | 173 | 42 | 448 | la vitesse, et quelques lectures de la haute tension |
 | `2D` | Système de freinage | 204 | 20 | 144 | 40 | quinze DIDs |
 | `98` | Second calculateur thermique | 82 | 15 | 23 | 44 | un DID, quelques lectures |
 | `D4` | Passerelle | 118 | 15 | 13 | 90 | non |
-| Total, bus 29 bits | | 2 761 | 802 | 523 | 1 436 | |
+| Total, bus 29 bits | | 2 761 | 804 | 521 | 1 436 | |
 
-« Identifié » ne veut pas dire « mesuré ». Après l'analyse croisée de décembre 2026 et les relevés du 24 décembre, 503 DIDs ont été suivis en direct avec un comportement qui convient au sens donné : 308 sur le superviseur, 141 sur le BMS, 36 sur le chargeur, quinze sur le calculateur de frein, deux sur l'onduleur et un sur le second calculateur thermique. Les autres DIDs identifiés sont des données d'identification, des listes de DIDs servis, des miroirs normalisés, ou des grandeurs nommées par une source ouverte pour la même famille de calculateur. Les notes de ces dernières disent « source seule, non mesuré » ou « norme seule, non mesuré ».
+« Identifié » ne veut pas dire « mesuré ». Après l'analyse croisée de décembre 2026 et les relevés du 24 décembre, 502 DIDs ont été suivis en direct ou dans un sondage répété avec un comportement qui convient au sens donné : 307 sur le superviseur, 141 sur le BMS, 36 sur le chargeur, quinze sur le calculateur de frein, deux sur l'onduleur et un sur le second calculateur thermique. Les autres DIDs identifiés sont des données d'identification, des listes de DIDs servis, des miroirs normalisés, ou des grandeurs nommées par une source ouverte pour la même famille de calculateur. Les notes de ces dernières disent « source seule, non mesuré » ou « norme seule, non mesuré ».
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/coverage-dark.svg">
@@ -31,9 +31,9 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici. Les preuves sont 
 
 - **`F4xx` utilise le codage du Mode 01, mais n'en est pas une copie.** Sur le superviseur, le DID `F4nn` porte la grandeur du PID SAE J1979 `nn` avec le codage normalisé. Contrôlé en direct pour la vitesse (`F40D`), l'odomètre (`F4A6`), la pédale (`F449`, `F44A`), l'état de charge (`F45B`), la tension 12 V (`F442`), la température extérieure (`F446`), la tension et le courant du pack (`F49A`) et les températures de la batterie (`F4B7`). La valeur peut pourtant différer de celle que rend le Mode 01 : `F45B` est arrondi là où le PID `5B`, auquel répond le BMS, est tronqué. Deux miroirs existent mais ne sont pas alimentés : le couple demandé (`F461`) et le rapport engagé (`F4A4`) restent constants dans toutes les situations. La plupart des miroirs de valeur du superviseur ne sont pas annoncés par ses propres masques (`F400`, `F420`...) : les masques ne listent donc pas tout ce qui se lit.
 - **Trois calculateurs répondent au Mode 01**, chacun pour ses propres PIDs : le chargeur `DD` (vitesse `0D`, pédale `49`, compteurs `21`, `30`, `31` et quelques autres), le BMS `DB` (`5B`, `9A`, `B2`, `BE`) et le superviseur `DA` (`51`, `9A`). L'onduleur `DF` contient des miroirs `F4xx` mais ne répond pas au Mode 01. La température extérieure, l'odomètre et la tension 12 V ne sont pas disponibles en Mode 01, même si le chargeur annonce le PID `42` : les lire sur le superviseur par le service `22`.
-- **`F8xx` reprend le Mode 09** (InfoTypes). `F802` est le VIN : ne pas le publier. Les InfoTypes au-delà de `0B` n'ont pas de nom dans les sources que nous avons pu lire : ceux du superviseur sont décrits d'après leur comportement.
+- **`F8xx` reprend le Mode 09** (InfoTypes). `F802` est le VIN : ne pas le publier. CanZE nomme `0F` (numéro d'homologation) et `10` (identification du protocole). Le [manuel d'un simulateur OBD](https://www.auelectronics.com/downloads/usermanual_simobd2can.pdf) (tableaux 2-7 et 4-13) les nomme aussi, ainsi que `17` (distance et carburant consommé) et `1C` (énergie du réseau), avec les longueurs et les mots trouvés ici. Nous n'avons trouvé aucun nom pour `16`, `19`, `1D`, `8B` et `96` : sur le superviseur, ils sont décrits d'après leur comportement ou leur contenu. Les autres ne sont pas décodés.
 - **Les noms de la Zoe Ph2 se transposent sur le BMS, et avec prudence sur le frein.** Parmi les numéros de DID que `DB`, `DC` et `2D` partagent avec la Zoe Ph2, plus de neuf sur dix ont la même longueur. Sur `2D`, deux formules ont dû être écartées et plusieurs échelles, signes ou zéros corrigés. Sur le BMS, les échelles publiées de `9130`, `9268` et `9269` donnent des valeurs impossibles ou invraisemblables : les remarques le disent. `DA`, `DF` et `DD` réutilisent des numéros de DID de la Zoe avec d'autres contenus : chaque nom de grandeur ou d'état publié pour la Zoe ou le Captur a été essayé sur le superviseur, et aucun n'a été confirmé.
-- **Listes de DIDs.** Plusieurs calculateurs contiennent des champs de bits qui listent les DIDs qu'ils servent, un bit par DID. Sur l'onduleur, 138 masques annoncent exactement les DIDs qui ont répondu au balayage.
+- **Listes de DIDs.** Plusieurs calculateurs contiennent des champs de bits qui listent les DIDs qu'ils servent, un bit par DID. Sur l'onduleur, 138 masques annoncent exactement les DIDs qui ont répondu au balayage dans les plages qu'ils couvrent ; 165 autres DIDs, dont tout le bloc `FDxx`, ne sont dans aucun masque.
 - **Décalages.** Plusieurs compteurs de 32 bits portent un décalage de `0x80000000` (ou `0xFF800000` pour des minutes). Beaucoup de grandeurs signées sont envoyées non signées, avec un décalage (`32768`, `20000`, `30000`).
 - **Le pack compte 92 cellules en série.** Le BMS expose 96 emplacements de tension de cellule ; les quatre derniers lisent zéro.
 - **Un superviseur endormi répond encore.** Quand `012C` vaut 0, certains états sont périmés ou faux : la pédale de frein se lit « appuyée » sans appui. Lire d'abord `012C`.
@@ -76,7 +76,7 @@ La meilleure source pour la batterie : les valeurs les plus fines, sans retard. 
 | `9003` | État de santé | u16 / 100, % | identifié 4, source seule | Constant dans les relevés, comme attendu sur quelques jours |
 | `9005` | Tension du pack | u16 / 10, V | identifié 5 | Égale à la somme des tensions de cellules. Le signalset d'origine utilisait / 100, ce qui est faux pour ce pack |
 | `9006` | Somme des tensions de cellules | u32 / 1024, V | identifié 5 | Égale à la somme des 92 cellules. Le signalset d'origine l'appelait une moyenne, avec un autre diviseur |
-| `9007`, `9009` | Tension de la cellule la plus haute, la plus basse | u16 / 1024, V | identifié 5 | Égales aux extrêmes des 92 cellules lues dans le même cycle |
+| `9007`, `9009` | Tension de la cellule la plus haute, la plus basse | u16 / 1024, V | identifié 5 | `9007` égale la plus haute des 92 cellules lues dans le même cycle ; `9009` suit la plus basse, quelques pas au-dessus |
 | `9284` | Courant du pack | s32 / 1000, A, positif en charge à l'état brut | identifié 5 | Signe et échelle établis par les compteurs d'énergie, en roulant et dans les deux types de charge |
 | `9012` | Température moyenne du pack | u16 / 16 - 40, °C | identifié 5 | Égale à la moyenne des 12 sondes (`9131` à `913C`) |
 | `9013`, `9014` | Sonde la plus froide, la plus chaude | u16 / 16 - 40, °C | identifié 5 | Égales au minimum et au maximum des 12 sondes |
@@ -145,7 +145,7 @@ Le calculateur le plus utile et le plus gros : 1 040 DIDs. Il coordonne la tract
 |---|---|---|---|
 | `012C` | État d'éveil | 0 superviseur endormi, 1 éveillée, 3 prête à rouler | identifié 4 |
 | `0193` ; `01BA`, `0219` ; `0349` | Prête à rouler | 4 ; 1 ; 2, sinon 0 | identifié 4 |
-| `0319` | Prête à rouler, ou charge active | 1, sinon 0 | identifié 4 |
+| `0319` | Prête à rouler, ou charge active (en alternatif, reste à 1 à la limite de la batterie, comme `3050`) | 1, sinon 0 | identifié 4 |
 | `01C2` ; `02D3` | État d'alimentation : prête, contact mis, éteinte | 1, 0, 2 ; 6, 3, 2 | identifié 4 |
 | `01E8`, `E16A`, `31A7` | Contact mis | 1, sinon 0 | identifié 4 |
 | `020D` ; `020F` | Sélecteur R, N, D | 2, 3, 4 ; 1, 2, 3 | identifié 4 |
@@ -166,7 +166,7 @@ Le calculateur le plus utile et le plus gros : 1 040 DIDs. Il coordonne la tract
 | `3058`, `E147` | Trappe de charge ouverte | 1 ; 10000, sinon 0 | probable 4 |
 | `305A` | Prise branchée, et son type | 0 aucune, 1 alternative, 2 rapide | identifié 5 |
 | `304B`, `3076` | Charge demandée, attente du programmateur comprise | 1, sinon 0 | probable 4 |
-| `3050` | Charge active, alternative ou rapide ; reste à 1 quand la batterie a atteint sa limite et que la prise est encore branchée | 1, sinon 0 | identifié 5 |
+| `3050` | Charge active, alternative ou rapide ; en alternatif, encore à 1 quand la batterie a atteint sa limite et que la prise est branchée (balayage statique seul) ; retour à 0 à la fin d'une charge rapide | 1, sinon 0 | identifié 5 |
 | `3088` | Charge rapide active | 1, sinon 0 | identifié 5 |
 | `3087` | Charge alternative active | 1, sinon 0 | probable 4 |
 | `E187` ; `3055` | Rapport cyclique du signal pilote. En alternatif, le courant annoncé par la borne est le rapport cyclique x 0,6 A (IEC 61851-1) ; environ 5 % en charge rapide | brut / 100, % ; % entier | identifié 5, un seul calibre de borne vu |
@@ -194,7 +194,7 @@ Aucun DID lu à ce jour ne donne le temps restant : `5009` garde seulement la du
 
 Le superviseur garde dix charges, la plus récente en premier. Chaque DID rend une liste de dix valeurs, une par charge. Pendant une charge, la première valeur des listes écrites au début (`01C5`, `01C7`, `01CE`, `01D0`, `01D5`, `01DB`, `5009`) est celle de cette charge, et la première valeur des listes écrites à la fin celle de la précédente.
 
-- **Quand :** début `3063`, fin `3070` (minutes depuis une origine propre à chaque voiture), durée `3064`, odomètre `306E` ; odomètre au début `01DB`, plus fin, mais certaines entrées lisent zéro ou une valeur proche.
+- **Quand :** début `3063`, fin `3070` (minutes de l'horloge de la voiture, lue en direct en `F0D3` et `015A` : `F0D3` moins la valeur donne l'ancienneté de la charge), durée `3064`, odomètre `306E` ; odomètre au début `01DB`, plus fin, mais certaines entrées lisent zéro ou une valeur proche.
 - **Combien :** charge utilisateur au début `3065` et à la fin `306D`, type de prise `30C4` (1 alternative, 2 rapide, 0 quand la voiture alimente un appareil, V2L).
 - **À quelle puissance :** disponible au maximum `306B` et en moyenne `306C` ; fournie `5005` et admise par la batterie `5006`, en moyenne.
 - **Dans quelles conditions :** sonde la plus chaude de la batterie au début `3068`, point le plus chaud de la prise `3069`, durée estimée au départ `5009`.
@@ -262,11 +262,11 @@ Une même grandeur se lit souvent à trois endroits. Plusieurs relevés les ont 
 | | | `DA` `03DB` | la même valeur à l'arrêt et en charge, résolution 0,06 A | non mesuré sur route |
 | Vitesse du véhicule | `2D` `4B04` | `DA` `01F0` | la même valeur, sans biais, résolution 0,01 km/h | aucun |
 | | | `DA` `F40D` ; Mode 01 `0D` | km/h entiers, tronqués : un demi-km/h trop bas en moyenne | aucun |
-| Odomètre | `DB` `925F` | `DA` `F4A6` | la même valeur, à 0,1 km | |
+| Odomètre | `DB` `925F` | `DA` `F4A6` | la même valeur, à 0,2 km près (résolution 0,1 km) | |
 | Températures de la batterie | `DB` `9012`, `9013`, `9014` | `DA` `3093`, `30B4`, `30B3`, `F4B7` | degré entier contre 1/16 de degré | |
 | Liquide de la batterie | `DB` `91CD` | `DA` `30B6`, `3145` | degré entier | |
 | Puissance de charge admise par la batterie | `DB` `9018` | `DA` `30A5` | kW entiers, arrondis | |
-| Énergie chargée, total | `DB` `9243` | `DA` `3061` | kWh entiers contre 1 Wh | |
+| Énergie chargée, total | `DB` `9243` | `DA` `3061` | kWh entiers contre 1 Wh ; les deux montent ensemble, mais leurs totaux diffèrent d'une constante inexpliquée | |
 | État de santé | `DB` `9003` | `DA` `F4B2`, Mode 01 `B2` | pas de 0,4 % contre 0,01 % | |
 | Pédale d'accélérateur | `DA` `F449` | Mode 01 `49` | la même valeur | aucun |
 | Frein de parking | `DA` `0296` | `2D` `4D11`, `4D12` | le même état ; le calculateur de frein répond mal pendant les charges | |
@@ -299,14 +299,14 @@ Des sens publiés ici avant l'analyse croisée de décembre 2026, ou repris d'un
 | `DA` `0324` | température | énergie utilisable à 100 % |
 | `DA` `306B`, `306C` | puissance reçue pendant une charge | puissance disponible |
 | `DA` `5029`, `502D` | courants de la charge rapide | puissances, par pas de 50 W ; `5029`, une limite, reste une hypothèse |
-| `DA` `10D4`, `308C`, `30BC`, `E10D` | seuil lié au roulage | paliers du circuit thermique |
+| `DA` `10D4`, `308C`, `30BC`, `E10D` | seuil lié au roulage | grandeurs à paliers, sans doute du circuit thermique (rôle non établi) |
 | `DA` `3042` | courant du pack, dans des listes pour d'autres modèles Renault | autre chose |
 | `DA` `E179`, `E17C`, `E17E`, `0196`, `015D` | tension 12 V | aucun ne suit le réseau 12 V |
 | `DA` `E14D`, `E150` | véhicule immobile | arrêt et petite vitesse, avec hystérésis |
 | `DA` `032F` | frein et sélecteur | champ de bits : neutre, pédale de frein, régulateur ou limiteur sélectionné |
 | `DA` `0116` | état simple de la chaîne de traction | charge active dans le premier octet, champ de bits dans le second |
 | `DA` `30D3` | nombre de cellules | charges de plus de cinq minutes |
-| `DA` et `DF` `F0D3` | « Display_Temperature » dans une autre base | compteur de minutes |
+| `DA` et `DF` `F0D3` | « Display_Temperature » dans une autre base | compteur de minutes, le temps absolu de `015A` |
 | `DA` `012F`, `0265`, `032D`, `032E`, `03E2` à `03E4`, `03E7`, `03FA`, `0408` | propres à la charge alternative | huit d'entre eux disent que le superviseur est endormi ; `0265` ne suit sa veille qu'en partie ; `012F` n'a pas bougé pendant la charge rapide |
 | `DB` `9215` | nombre de charges partielles | compteur lié aux charges, règle non établie |
 | `DD` `3005` | 0,1 A par unité | 0,05 A par unité |
@@ -358,10 +358,10 @@ Seule la vitesse du véhicule (`F40D`) a été suivie sans interruption. Quelque
 
 - 138 DIDs sont des masques qui listent les DIDs servis.
 - Parmi les 135 numéros de DID qu'il partage avec la Zoe Ph2, plus de la moitié ont une autre longueur : les noms de la Zoe ne se transposent pas.
-- Les réponses de 4 octets du bloc `E1xx` se lisent souvent comme des flottants IEEE 754 gros-boutistes. `E136` et `E137` décodés ainsi, comme `7091` et `7092` en dixièmes de volt, égalent la haute tension lue ailleurs au même moment. Si cela se confirme, le bloc est déjà en unités physiques.
+- Les réponses de 4 octets du bloc `E1xx` se lisent souvent comme des flottants IEEE 754 gros-boutistes. `E136` et `E137` décodés ainsi, comme `7091` et `7092` en dixièmes de volt, sont proches de la haute tension lue ailleurs dans le balayage complet ; de quel côté de l'onduleur n'est pas établi. Si cela se confirme, le bloc est déjà en unités physiques.
 - `7091` (brut / 10, V) reste un peu en dessous de la tension du pack à deux niveaux de charge éloignés : sans doute la haute tension vue par l'onduleur. `7079`, `707E` et `7082` ont baissé dans les minutes qui ont suivi l'arrêt, comme des températures (vu une fois).
 - `015A`, `015B` et `F0D3` contiennent le même temps absolu que sur le superviseur.
-- Les meilleurs candidats pour un premier relevé en roulant sont les DIDs qui bougeaient déjà entre deux lectures à l'arrêt : des entiers signés de 4 octets qui oscillent autour de zéro, de `7038` à `703E` (courants de phase, couple ou régime). Pour la planification de trajet, le superviseur donne déjà le couple, le régime et la puissance mécanique.
+- Les meilleurs candidats pour un premier relevé en roulant sont les DIDs qui bougeaient déjà entre deux lectures à l'arrêt : des entiers signés de 4 octets qui oscillent autour de zéro, en `7038`, `7039`, `703C` à `703E`, `7049`, `7054` et `7087` à `7089` (courants de phase, couple ou régime). Pour la planification de trajet, le superviseur donne déjà le couple, le régime et la puissance mécanique.
 
 ## Système de freinage `2D`
 
@@ -381,11 +381,11 @@ Ce calculateur ne répond qu'à une partie des demandes pendant les charges, jus
 
 ## Réponses tronquées
 
-Quatre-vingt-dix réponses longues ont été coupées par l'adaptateur pendant le balayage : 66 sur `D4`, 20 sur `DA`, 2 sur `DF`, 2 sur `98`. Pour presque toutes, le début et la fin ont pu être réunis à partir des journaux bruts ; le milieu manque toujours. Le CSV donne la longueur annoncée. Ce qui a pu être lu ne contient rien d'utile à la planification de trajet : la plupart sont presque vides, et les blocs de 256 octets d'aspect aléatoire n'ont pas été regardés.
+Quatre-vingt-dix réponses longues ont été coupées par l'adaptateur pendant le balayage : 66 sur `D4`, 20 sur `DA`, 2 sur `DF`, 2 sur `98`. Pour presque toutes, le début et la fin ont pu être réunis à partir des journaux bruts ; le milieu manque toujours. Le CSV donne la longueur annoncée. Ce qui a pu être lu ne contient rien d'utile à la planification de trajet : la plupart sont presque vides, et le contenu des blocs de 256 octets d'aspect aléatoire n'a pas été examiné.
 
 ## Calculateurs 11 bits
 
-L'identification a été lue sur chaque calculateur. Deux ont été balayés, l'un en entier et l'autre en partie, et rien n'a été suivi en direct. Voir [02-ecus.md](02-ecus.md) et [03-11-bit-bus.md](03-11-bit-bus.md).
+L'identification a été lue sur chaque calculateur. Deux ont été balayés, l'un en entier et l'autre en partie, quinze DIDs connus ont été essayés sur un troisième, et rien n'a été suivi en direct. Voir [02-ecus.md](02-ecus.md) et [03-11-bit-bus.md](03-11-bit-bus.md).
 
 ## Ce que valent les sources ouvertes sur cette voiture
 

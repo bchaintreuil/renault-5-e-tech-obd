@@ -16,7 +16,7 @@ Le but est d'aider les propriétaires et les développeurs à comprendre la voit
 | Batterie et moteur | autonomie confort 52 kWh - 150 ch (110 kW) |
 | Marché | France |
 
-La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech electric techno comfort range 52 kWh - 150 hp »). Le niveau de logiciel de chaque calculateur est donné par les références de l'[inventaire des calculateurs](docs/fr/02-ecus.md). La mise à jour de la mi-2026 a apporté plus d'autonomie, que Renault attribue en partie à une optimisation de l'électronique de la batterie : les voitures produites après elle peuvent porter d'autres références de logiciel et répondre différemment. Les autres finitions, la batterie autonomie urbaine 40 kWh, les autres marchés et les autres niveaux de logiciel peuvent différer aussi.
+La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech electric techno comfort range 52 kWh - 150 hp »). Le niveau de logiciel de chaque calculateur est donné par les références de l'[inventaire des calculateurs](docs/fr/02-ecus.md). La mise à jour de la mi-2026 a apporté plus d'autonomie, que Renault attribue en partie à une optimisation de l'électronique de la batterie : les voitures produites après elle peuvent porter d'autres références de logiciel et répondre différemment. Les autres finitions, les batteries plus petites (autonomie urbaine 40 kWh, et celle de 36,5 kWh à cellules LFP arrivée avec cette mise à jour), les autres marchés et les autres niveaux de logiciel peuvent différer aussi.
 
 ## Ce qu'on trouve ici
 
@@ -24,7 +24,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 |---|---|
 | **24 calculateurs** | 8 sur le bus 29 bits, 16 sur le bus 11 bits, avec fonction, fournisseur, références de pièce et de logiciel. Une dix-septième adresse 11 bits répond sans se nommer |
 | **2 761 identifiants lisibles, bus 29 bits seulement** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits. Les 16 calculateurs du bus 11 bits sont identifiés, mais aucun inventaire de PIDs n'est publié pour eux : un a été balayé en entier et un autre en partie, à l'arrêt seulement |
-| **802 identifiés, 523 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 436 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 503 DIDs ont été suivis en direct et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
+| **804 identifiés, 521 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 436 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 502 DIDs ont été suivis en direct ou dans un sondage répété et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
 | **Une méthode** | Comment trouver les calculateurs, balayer les identifiants, et confirmer leur signification par des relevés en roulant et en charge |
 | **Des fichiers prêts à l'emploi** | Fichiers de capteurs Car Scanner (pas encore essayés dans l'application), une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
 
@@ -89,7 +89,7 @@ La méthode n'envoie que des requêtes de lecture (UDS `22`, `3E 00`, modes OBD-
 
 Ce travail s'appuie sur des projets ouverts :
 
-- [OBDb](https://github.com/OBDb), en particulier le signalset Renault R 5 E-Tech, et l'application Pelican de Clutch Engineering. Si vous construisez une application, un outil ou un service à partir de données OBDb, OBDb vous demande de prendre contact avant de publier (obdb@clutch.engineering, ou le Discord de Pelican).
+- [OBDb](https://github.com/OBDb), en particulier le signalset Renault R 5 E-Tech, et l'application Pelican de Clutch Engineering. Si vous construisez une application, un outil ou un service à partir de données OBDb, OBDb vous demande de prendre contact avant de publier (par courriel à support@clutch.engineering et sur le Discord de Pelican).
 - [CanZE](https://github.com/fesch/CanZE), pour les définitions de la Zoe Ph2.
 - [ddt4all](https://github.com/cedricp/ddt4all), pour la table d'adressage Renault.
 - Les [listes de PIDs d'ABRP](https://github.com/iternio/ev-obd-pids).
@@ -102,4 +102,4 @@ Documentation et données : [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Scripts : 
 
 ## Contribuer
 
-Les corrections, les confirmations sur d'autres voitures (autres finitions, batterie de 40 kWh, autres niveaux de logiciel) et les nouveaux décodages sont bienvenus par des issues et des pull requests. Lisez d'abord [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) : il explique la règle de confidentialité, les preuves attendues et la façon de modifier l'inventaire.
+Les corrections, les confirmations sur d'autres voitures (autres finitions, batteries de 40 et 36,5 kWh, autres niveaux de logiciel) et les nouveaux décodages sont bienvenus par des issues et des pull requests. Lisez d'abord [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) : il explique la règle de confidentialité, les preuves attendues et la façon de modifier l'inventaire.

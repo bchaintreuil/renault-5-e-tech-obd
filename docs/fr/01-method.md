@@ -5,21 +5,21 @@ English version: [../en/01-method.md](../en/01-method.md)
 ## Périmètre et règles
 
 - Lecture seule. Les balayages, le script de sondage et les relevés en direct n'envoient que l'UDS `22` (ReadDataByIdentifier), `3E 00` (TesterPresent) et les modes OBD-II normalisés `01` et `09`. Aucune écriture, aucun test d'actionneur, aucun accès sécurisé, aucune session étendue.
-- Une exception à connaître : le scan de calculateurs intégré à Car Scanner, utilisé une fois pour le premier inventaire, essaie aussi des demandes de session (`10 C0`, `10 81`) et des services de lecture de défauts sur chaque adresse, et l'application efface les codes défaut quand on le lui demande. C'est le comportement propre de l'application, pas une partie de la méthode.
+- Une exception à connaître : le scan de calculateurs intégré à Car Scanner, utilisé une fois pour le premier inventaire, essaie aussi des demandes de session (`10 C0`, `10 81`) sur les adresses 11 bits et envoie des services de lecture de défauts, et l'application efface les codes défaut quand on le lui demande. C'est le comportement propre de l'application, pas une partie de la méthode.
 - Tout passe par la prise OBD, avec un adaptateur Bluetooth compatible ELM327 et des applications grand public sur téléphone.
-- Une seule voiture a été étudiée : une Renault 5 E-Tech électrique, année-modèle 2026 d'avant la mise à jour de gamme de la mi-2026 (« 26a »), finition techno, autonomie confort 52 kWh - 150 ch (110 kW), vendue en France. Les autres finitions, batteries (autonomie urbaine 40 kWh), marchés ou niveaux de logiciel peuvent différer.
+- Une seule voiture a été étudiée : une Renault 5 E-Tech électrique, année-modèle 2026 d'avant la mise à jour de gamme de la mi-2026 (« 26a »), finition techno, autonomie confort 52 kWh - 150 ch (110 kW), vendue en France. Les autres finitions, batteries (autonomie urbaine 40 kWh, 36,5 kWh à cellules LFP), marchés ou niveaux de logiciel peuvent différer.
 - Aucune valeur lue sur cette voiture n'est publiée ici. Le VIN, les numéros de série, les positions, les kilométrages, les compteurs et les échantillons de mesure ont été retirés. Quand un exemple aide, il utilise des valeurs inventées et le dit. Les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs sont conservés, parce qu'ils décrivent le modèle et son niveau de logiciel.
 
 ## Quatre étapes
 
 1. **Trouver les calculateurs** qui répondent sur les deux bus de diagnostic (identifiants 29 bits et 11 bits). Voir [02-ecus.md](02-ecus.md) et [03-11-bit-bus.md](03-11-bit-bus.md).
-2. **Lister les identifiants lisibles** de chaque calculateur en balayant le service `22` de `0000` à `FFFF`. Fait sur les huit calculateurs 29 bits (2 761 DIDs). Sur le bus 11 bits, un calculateur a été balayé en entier et un autre en partie ; seuls les DIDs d'identification ont été lus sur les autres, et aucun inventaire n'est publié pour eux.
+2. **Lister les identifiants lisibles** de chaque calculateur en balayant le service `22` de `0000` à `FFFF`. Fait sur les huit calculateurs 29 bits (2 761 DIDs). Sur le bus 11 bits, un calculateur a été balayé en entier et un autre en partie, et quinze DIDs connus ont été essayés sur un troisième ; seuls les DIDs d'identification ont été lus sur les autres, et aucun inventaire n'est publié pour eux.
 3. **Formuler une hypothèse** pour chaque identifiant à partir de sources ouvertes (signalsets OBDb, CanZE, OVMS, WiCAN, listes d'ABRP, ddt4all, ISO 14229 et SAE J1979), avec un indice de certitude. Les noms écrits pour un autre modèle sont essayés un par un sur les réponses de cette voiture.
 4. **Confirmer ou rejeter** l'hypothèse par des relevés en direct pendant que la voiture roule, charge ou est manipulée à l'arrêt, une action à la fois, comparés à ce que la voiture affiche et à des lectures indépendantes. Relire ensuite tous les relevés ensemble : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures, constantes et résultats négatifs compris.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/method-dark.svg">
-  <img alt="Les quatre étapes : 24 calculateurs trouvés, dont 8 en 29 bits, 2 761 identifiants listés, 1 325 avec un sens, 503 mesurés." src="figures/method-light.svg" width="400">
+  <img alt="Les quatre étapes : 24 calculateurs trouvés, dont 8 en 29 bits, 2 761 identifiants listés, 1 325 avec un sens, 502 mesurés." src="figures/method-light.svg" width="400">
 </picture>
 
 ## Statuts et indice de certitude
@@ -38,7 +38,7 @@ Chaque DID des calculateurs 29 bits a exactement un statut, tenu dans [`data/pid
 | 3 | La valeur décodée égale une mesure connue au même moment, ou suit des actions annoncées sur un ou deux relevés. |
 | 2 ou 1 | La valeur tombe dans la plage plausible d'une grandeur, sans autre preuve. Une piste, pas un résultat. |
 
-Un statut dit à quel point le sens est sûr, pas si une valeur a été mesurée. Quand le sens vient seulement d'une source ouverte ou d'une norme et qu'aucun relevé en direct n'a contrôlé la valeur, la remarque se termine par « source seule, non mesuré » ou « norme seule, non mesuré ». Les données d'identification et les listes de DIDs n'ont pas cette mention : elles ne contiennent aucune grandeur à mesurer. La colonne `evidence` du CSV le résume en un mot : `measured` (suivi en direct ou dans un sondage répété, et se comporte comme son sens le dit), `source` (le sens vient d'une source ouverte, d'une norme ou de la structure de la réponse) ou `hypothesis` (une piste, expliquée dans la remarque).
+Un statut dit à quel point le sens est sûr, pas si une valeur a été mesurée. Quand le sens vient seulement d'une source ouverte ou d'une norme et qu'aucun relevé en direct n'a contrôlé la valeur, la remarque se termine par « source seule, non mesuré » ou « norme seule, non mesuré ». Les données d'identification et les listes de DIDs n'ont pas cette mention : elles ne contiennent aucune grandeur à mesurer. La colonne `evidence` du CSV le résume en un mot : `measured` (suivi en direct ou dans un sondage répété, et se comporte comme son sens le dit), `source` (le sens vient d'une source ouverte, d'une norme, de la structure de la réponse, ou de l'égalité avec un autre DID, souvent d'un autre calculateur, dans le seul balayage complet) ou `hypothesis` (une piste, expliquée dans la remarque).
 
 Dans les séances de relevés en direct, trois niveaux de preuve ont été utilisés avant de changer un statut :
 
