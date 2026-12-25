@@ -93,4 +93,5 @@ A short log of what was done and in which order. It shows how the understanding 
 - The scale of the atmospheric pressure (`DA` `038E`) is settled: one unit is 1 hPa, with no offset. At nine stops over two days, the average of each stop fits weather data brought to the GPS altitude. The former note, a fall slower than expected, came from comparisons made on the road, where the value reads low.
 - Five proposals drawn from this inventory were merged into the OBDb repository for this model (see question 34 of [08-open-questions.md](08-open-questions.md)).
 - A guide for contributors shows the method step by step on one example, see [11-contributor-guide.md](11-contributor-guide.md).
+- A figure compares the real, user and displayed states of charge, in [04-findings.md](04-findings.md).
 - Inventory at the end of the day: 805 DIDs identified, 518 probable, 1 438 unknown.

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Regenerate the figures (docs/en/figures, docs/fr/figures) from the CSV files.
 
-Five drawings, each in two languages and two themes (light, dark), as SVG:
+Six drawings, each in two languages and two themes (light, dark), as SVG:
 
     car        the parts of the car and the ECUs related to them
     coverage   identified, probable and unknown DIDs of each 29-bit ECU
     request    one UDS request and its answer, with a made-up value
     method     the four steps of the method, with their totals
     charging   five states of the supervisor in five charging situations
+    levels     the real, user and displayed states of charge at the same moment
 
 Totals, statuses and addresses come from data/pids-29bit.csv and data/ecus.csv, and
 the script stops when one of them no longer fits a figure. The names of the ECUs and
@@ -452,18 +453,93 @@ def charging(_):
     return f
 
 
+def levels(_):
+    law = "> displayed = (user - 3.45) / 0.94, rounded"
+    assert law in (ROOT / "docs" / "en" / "04-findings.md").read_text(encoding="utf-8"), "figure levels: the law has changed"
+    f = Figure(_("One battery, three percentages", "Une batterie, trois pourcentages"),
+               _("Two gauges side by side, user and displayed, with example values on the same line. On the left, the gap of the real one.",
+                 "Deux jauges côte à côte, utilisateur et affichée, avec des valeurs d'exemple sur une même ligne. À gauche, l'écart de la réelle."))
+    y = f.head(_("Three states of charge. Computed examples: on one line, the same moment.",
+                 "Trois niveaux de charge. Exemples calculés : sur une même ligne, le même instant."))
+    real, user, shown = 75, 180, 281   # centres of the columns
+    y += 10
+    for x, name, scope in ((real, _("Real", "Réelle"), _("whole battery", "toute la batterie")),
+                           (user, _("User", "Utilisateur"), _("part you can use", "part utilisable")),
+                           (shown, _("Displayed", "Affichée"), _("dashboard", "tableau de bord"))):
+        f.text(x, y, name, 13.5, bold=True, anchor="middle")
+        f.text(x, y + 15, scope, 11, "ink2", anchor="middle")
+    for x, did in ((real, "9001"), (user, "9002")):
+        f.text(f.chip(x - 28, y + 22, "DB") + 1, y + 34, did, 12, "ink2", mono=True)
+    f.text(real, y + 53, _("gap from the user", "écart avec l'utilisateur"), 11, "ink2", anchor="middle")
+    f.rect(shown - 40, y + 22, 80, 16, None, "ink2", 8)
+    f.text(shown, y + 34, _("experimental", "expérimental"), 11, "ink2", anchor="middle")
+    top, unit, half = y + 65, 2.8, 17
+
+    def at(percent):
+        return top + (100 - percent) * unit
+
+    def hollow(x, y, w, h, fill, stroke):   # computed, never logged
+        f.path(f"M{whole(x)} {whole(y)}h{whole(w)}v{whole(h)}h-{whole(w)}z", fill, stroke)
+        f.items[-1] = f.items[-1].replace("/>", ' stroke-dasharray="3 2"/>')
+
+    # user gauge, with the two ends that the dashboard does not show
+    low, high = 3, 97
+    f.rect(user - half, at(100), 2 * half, at(50) - at(100), "hv", r=5)
+    f.rect(user - half, at(high), 2 * half, at(low) - at(high), "on")
+    hollow(user - half, at(low), 2 * half, at(0) - at(low), "hvsoft", "hv")
+    # displayed gauge: read from 4 to 100 %, extended below
+    read = 4 * 0.94 + 3.45
+    f.rect(shown - half, at(high), 2 * half, at(read) - at(high), "ink2", r=5)
+    f.rect(shown - half, at(read) - 6, 2 * half, 6, "ink2")
+    hollow(shown - half, at(read), 2 * half, at(low) - at(read), "soft", "ink2")
+    for percent in (97, 75, 57, 30, 10, 3):
+        figure = min(100, max(0, int((percent - 3.45) / 0.94 + 0.5)))
+        known, line = percent > read, at(percent)
+        for x, value in ((user, percent), (shown, figure)):
+            f.text(x + half + 6, line + 4.5, f"{value}{NBSP}%", 13, "ink" if known else "ink2", bold=known)
+        f.path(f"M{user + half + 42} {whole(line)}H{shown - half - 4}", stroke="line")
+    # real: no fixed scale, only a gap with the user one
+    for start, end, lines in ((100, 88, (_("1 to 2 points", "1 à 2 points"), _("lower", "de moins"))),
+                              (88, 80, (_("sign change: 80-88 %?", "inversion : 80-88 % ?"),)),
+                              (80, read, (_("0 to 5 points", "0 à 5 points"), _("higher", "de plus"))),
+                              (read, 0, (_("not logged", "non relevé"),))):
+        a, b, seen = at(start) + 1.5, at(end) - 1.5, len(lines) > 1
+        f.path(f"M{user - half - 14} {whole(a)}h6V{whole(b)}h-6", stroke="ink" if seen else "line")
+        for i, text in enumerate(lines):
+            f.text(user - half - 20, (a + b) / 2 + 4 + (i - (len(lines) - 1) / 2) * 15, text, 12 if seen else 11,
+                   "ink" if seen else "ink2", bold=seen and not i, anchor="end")
+    y = at(0) + 24
+    f.rect(16, y - 9, 10, 10, "hv", r=2)
+    y = f.paragraph(32, y, _("Margin of about 3 points that the dashboard does not show. Charging went on after 100 % displayed (one charge logged).",
+                             "Marge d'environ 3 points que le tableau de bord ne montre pas. La recharge a continué après 100 % affichés (une charge relevée)."), WIDTH - 48, 12, leading=16)
+    hollow(16, y - 6, 10, 10, "soft", "ink2")
+    y = f.paragraph(32, y + 3, _("Dashes, below 4 % displayed: computed, never logged.",
+                                 "Tirets, sous 4 % affichés : calculé, jamais relevé."), WIDTH - 48, 12, leading=16) + 2
+    f.rect(16, y, WIDTH - 32, 104, "soft", "edge", 6)
+    f.text(26, y + 18, _("Which one to read?", "Laquelle lire ?"), 12.5, bold=True)
+    row = f.paragraph(26, y + 35, _("The user one: read directly, in very fine steps. This is the recommended value.",
+                                    "La charge utilisateur : lue directement, par pas très fins. C'est la valeur recommandée."), WIDTH - 52, 12, leading=15)
+    f.text(26, row + 5, _("On the car studied, the displayed one is computed:", "Sur la voiture étudiée, l'affichée se calcule :"), 12)
+    f.text(26, row + 22, _("(user - 3.45) / 0.94, rounded, 100 at most", "(utilisateur - 3,45) / 0,94, arrondie, 100 au plus"), 12, bold=True)
+    f.foot(y + 118, [_("Experimental law, fitted and checked on a single car. Do not use it on another one without checking it.",
+                       "Loi expérimentale, ajustée et contrôlée sur une seule voiture. Ne pas l'employer sur une autre sans la contrôler."),
+                     _("The gap between real and user depends on the level, and probably on the temperature. Close to full: a single charge logged.",
+                       "L'écart entre réelle et utilisateur dépend du niveau et sans doute de la température. Près du plein : une seule charge relevée.")])
+    return f
+
+
 def main():
     files = {}   # drawn first, written last: a failed check leaves the folders as they were
     for n, language in enumerate(("en", "fr")):
         folder = ROOT / "docs" / language / "figures"
-        for draw in (car, coverage, request, method, charging):
+        for draw in (car, coverage, request, method, charging, levels):
             figure = draw(lambda *texts: texts[n])
             for name, theme in THEMES.items():
                 files[folder / f"{draw.__name__}-{name}.svg"] = figure.svg(theme)
     for path, text in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
-    print("10 figures written, each in a light and a dark version")
+    print("12 figures written, each in a light and a dark version")
 
 
 if __name__ == "__main__":

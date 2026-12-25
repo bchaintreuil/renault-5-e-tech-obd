@@ -103,7 +103,7 @@ Notes from writing them:
 
 ## Figure generator
 
-[`tools/build_figures.py`](../../tools/build_figures.py) writes the SVG figures of `docs/en/figures/` and `docs/fr/figures/`, in a light and a dark version, from `data/pids-29bit.csv` and `data/ecus.csv`. Standard library only. Run it after any change of these two files. It stops when an address, a total or the example of the request no longer matches them. The names of the ECUs and the grid on charging are written in the script: check them by hand against the CSV files.
+[`tools/build_figures.py`](../../tools/build_figures.py) writes the SVG figures of `docs/en/figures/` and `docs/fr/figures/`, in a light and a dark version, from `data/pids-29bit.csv` and `data/ecus.csv`. Standard library only. Run it after any change of these two files, or of the section on the states of charge of [04-findings.md](04-findings.md). It stops when an address, a total or the example of the request no longer matches them, or when the law of the displayed state of charge changes in that section. The names of the ECUs, the grid on charging and, for the states of charge, the gap between real and user, its zones and the margins are written in the script: check them by hand.
 
 ## Privacy check
 
