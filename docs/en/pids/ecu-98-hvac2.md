@@ -22,8 +22,8 @@ French version: [ecu-98-hvac2.md](../../fr/pids/ecu-98-hvac2.md)
 | F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (part number) | 285259091R |  | ISO 14229 standard DID |
 | F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber |  |  | ISO 14229 standard DID |
 | F18A | 10 | 5/5 | source | systemSupplierIdentifier (supplier) | A427 |  | ISO 14229 standard DID |
-| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID |
-| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID ; serial number: do not publish it |
+| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID ; identifies the car: never publish its content |
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J94992R |  | ISO 14229 standard DID |
 | F194 | 32 | 5/5 | source | systemSupplierECUSoftwareNumber | 275315893R |  | ISO 14229 standard DID |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | 81 |  | ISO 14229 standard DID |
@@ -34,27 +34,27 @@ French version: [ecu-98-hvac2.md](../../fr/pids/ecu-98-hvac2.md)
 |---|---|---|---|---|---|---|---|
 | F011 | 10 | 4/5 | source | IndexSrvData (name of the ECU diagnostic database) | RDENSHVAC2 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F012 | 10 | 4/5 | source | Manufacturer software number (Ref C) | 285259091R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F0D1 | 1 | 4/5 | source | Cycle count (fault-related counter) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F0D1 | 1 | 4/5 | source | Cycle count (fault-related counter) |  |  | DID common to Renault ECUs (CanZE Zoe Ph2 name) ; a counter, not identification data ; source only, not measured |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion | 04 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A1 | 10 | 4/5 | source | Part number (Nissan variant) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A2 | 10 | 4/5 | source | Configuration file reference |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| FE08 | 129 | 4/5 | source | 129-byte record containing the VIN |  |  | VIN readable in the response: never publish its content |
+| FE09 | 129 | 4/5 | source | 129-byte record containing the odometer (bytes 7 to 10, /100) |  |  | same value as the BMS (DADB 22925F) and the brake ECU (DA2D 224B06) in the full scan ; also holds three temperatures twice: bytes 65 to 67 = T + 40, then words 68 to 73 = T x 100, which supports the raw-40 coding of the 30xx block ; never followed live |
 | 301B | 1 | 3/5 | measured | Battery coolant temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | equals the coolant temperature of the BMS (DADB 2291CD) within one degree in one log, and fits it in the full scan ; other temperatures of the battery were close at those moments ; narrow range of temperatures |
-| 3006 | 1 | 2/5 | hypothesis | Temperature (°C) | raw-40 |  | falls while DADA 22E176 rises, seen once: perhaps the same hot circuit ; offset of 40 not checked |
+| 3006 | 1 | 2/5 | hypothesis | Temperature (°C) | raw-40 [°C] |  | falls while DADA 22E176 rises, seen once: perhaps the same hot circuit ; offset of 40 not checked |
 | DFEC | 32 | 2/5 | hypothesis | DID bitmap of block 0xECxx |  |  | same structure as the verified DFxx bitmaps ; announces fewer DIDs than the scan found |
 | DFED | 32 | 2/5 | hypothesis | DID bitmap of block 0xEDxx |  |  | same structure as the verified DFxx bitmaps ; announces fewer DIDs than the scan found |
 | ECDF | 32 | 2/5 | hypothesis | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
 | ECF0 | 32 | 2/5 | hypothesis | DID bitmap of block 0xF0xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
 | ECF1 | 32 | 2/5 | hypothesis | DID bitmap of block 0xF1xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| ED06 | 32 | 2/5 | source | DID bitmap of block 0x06xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
+| ED06 | 32 | 2/5 | source | DID bitmap of block 0x06xx, other attribute (write, I/O control?) |  |  | same structure as DFxx ; announces exactly the DIDs of block 06xx that answered ; the attribute is not established |
 | ED30 | 32 | 2/5 | hypothesis | DID bitmap of block 0x30xx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
 | EDDF | 32 | 2/5 | hypothesis | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
 | EEDF | 32 | 2/5 | hypothesis | DID bitmap of block 0xDFxx, other attribute (write, I/O control?) |  |  | same structure as DFxx |
-| FE08 | 129 | 2/5 | source | 129-byte record containing the VIN |  |  | VIN readable in the response: never publish its content |
-| FE09 | 129 | 2/5 | source | 129-byte record containing the odometer (bytes 7 to 10, /100) |  |  | same value as the BMS (DADB 22925F) and the brake ECU (DA2D 224B06) in the full scan ; also holds three temperatures twice: bytes 65 to 67 = T + 40, then words 68 to 73 = T x 100, which supports the raw-40 coding of the 30xx block ; never followed live |
 | 3008 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
 | 3009 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
 | 300A | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A and 301B sit together in the range of the temperatures read elsewhere |
-| 3026 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence ; same value at two dates while its neighbours vary: perhaps a setpoint (hypothesis) |
+| 3026 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] |  | value within the plausible range for this quantity during the scan, no other evidence ; same value at two dates while its neighbours vary: perhaps a setpoint (hypothesis) |
 
 ## Unknown (44)
 

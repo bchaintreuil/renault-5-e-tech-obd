@@ -7,6 +7,7 @@ The CSV is the single source of truth for statuses: edit the CSV, then run
 
 Standard library only.
 """
+import argparse
 import csv
 import pathlib
 
@@ -98,6 +99,7 @@ def build(lang, rows):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args()
     with open(CSV_PATH, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     for lang in ("en", "fr"):

@@ -62,14 +62,14 @@ ERR_CONNEXION = 3        # connexion BLE ou dialogue ELM impossible
 ERR_BUS = 4              # bus CAN muet (contact coupé ?)
 ERR_INTERROMPU = 5       # arrêt demandé (Ctrl-C) : résultats partiels écrits
 
-# Initialisation de l'ELM327 (séquence du fichier sondage-3E00.txt).
+# Initialisation de l'ELM327 (séquence décrite dans docs/fr/03-11-bit-bus.md).
 # ATAT0 est ajouté pour que le délai ATST soit toujours respecté en entier,
 # ce qui laisse le temps à plusieurs calculateurs de répondre à la même requête.
 INIT = ["ATE0", "ATL0", "ATS1", "ATH1", "ATSP6", "ATCAF1", "ATAT0"]
 INIT_INDISPENSABLES = {"ATH1", "ATSP6"}
 
-# Requêtes de sondage envoyées à chaque adresse. Un calculateur peut ignorer
-# 3E 00 (l'airbag 752 le fait) : la lecture 22 F1A0 (VDIAG, réponse courte)
+# Requêtes de sondage envoyées à chaque adresse. Un calculateur peut rester
+# muet à 3E 00 (l'airbag 752 l'a fait lors d'un passage) : la lecture 22 F1A0 (VDIAG, réponse courte)
 # rattrape ceux-là. Lecture seule dans les deux cas.
 SONDES = ["3E00", "22F1A0"]
 
@@ -93,9 +93,10 @@ DIDS = [
 ]
 DIDS_PRIVES = {"F190", "F18C"}
 
-# Les 13 calculateurs 11 bits déjà connus (docs/investigation/adresses-11-bits.md).
+# Les calculateurs 11 bits déjà connus (docs/fr/02-ecus.md).
 CONNUS = {
     (0x70C, 0x700): "IDM-CDM, dynamique intégrée",
+    (0x714, 0x734): "MIU, multimédia",
     (0x723, 0x735): "FRRAD, radar avant",
     (0x73F, 0x761): "VSP, bruiteur piétons",
     (0x742, 0x762): "EPS, direction assistée",
@@ -106,16 +107,18 @@ CONNUS = {
     (0x74E, 0x76E): "Sonar de stationnement",
     (0x752, 0x772): "Airbag-SRS",
     (0x799, 0x7B9): "HFM, accès mains libres",
+    (0x7AA, 0x7AD): "WCGS, chargeur à induction",
     (0x7CA, 0x7DA): "DCM, boîtier télématique",
+    (0x7D8, 0x7C8): "PLC-PLGW, modem CPL de charge",
     (0x7DC, 0x7DD): "FCAM, caméra frontale",
+    (0x7F1, 0x7F9): "répondeur non identifié",
 }
 
 # Sigles de la table d'adressage Renault (ddt4all) pour les paires jamais vues :
 # simple indice affiché si l'une d'elles répond.
 CANDIDATS = {
     (0x7C5, 0x7C4): "e-shifter", (0x786, 0x7A6): "DMS, modes de conduite",
-    (0x7D8, 0x7C8): "PLC-PLGW, modem CPL de charge", (0x746, 0x726): "SCCM, colonne de direction",
-    (0x7AA, 0x7AD): "WCGS, chargeur à induction", (0x714, 0x734): "MIU, multimédia",
+    (0x746, 0x726): "SCCM, colonne de direction",
     (0x708, 0x728): "DIU-MID, afficheur", (0x756, 0x776): "Superviseur-DCDC",
     (0x719, 0x739): "VCCU, contrôleur de charge", (0x75A, 0x77E): "PEB, électronique de puissance",
     (0x785, 0x7A5): "INSULATOR, passerelle CAN", (0x78A, 0x7D7): "CSHV, sécurité haute tension",
@@ -611,6 +614,8 @@ def ecrire_sorties(etat, journal, dossier, horodatage, montrer_prives):
         r.append("ATTENTION : identification interrompue, résultats partiels.")
     if not montrer_prives:
         r.append("VIN (F190) et numéro de série (F18C) masqués.")
+        if etat["mode01"]["lignes"]:
+            r.append("Les valeurs du Mode 01 (kilométrage...) ne le sont pas : ne pas publier ce fichier.")
     else:
         r.append("ATTENTION : ce fichier contient le VIN et les numéros de série. Ne pas le publier.")
     paires = sorted(etat["sondage"])
@@ -623,7 +628,7 @@ def ecrire_sorties(etat, journal, dossier, horodatage, montrer_prives):
             r.append("Calculateurs connus restés muets : "
                      + ", ".join("%03X/%03X (%s)" % (a, b, CONNUS[(a, b)]) for a, b in absents))
         else:
-            r.append("Les 13 calculateurs connus ont tous répondu.")
+            r.append("Les %d adresses connues ont toutes répondu." % len(CONNUS))
     multi = {}
     for req, rep in paires:
         multi.setdefault(req, []).append(rep)

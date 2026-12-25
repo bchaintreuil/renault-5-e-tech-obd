@@ -72,7 +72,7 @@ ATSH 701
 ...
 ```
 
-Toute réponse positive ou tout refus révèle un calculateur, et l'identifiant de la trame reçue est son adresse de réponse. 256 requêtes couvrent `700`-`7FF` en deux à trois minutes. Le script de [`tools/identify_ecus_11bit/`](../../tools/identify_ecus_11bit/) fait cela, puis lit les DIDs d'identification de chaque paire trouvée (`F011`, `F18A`, `F187`, `F188`, `F191`, `F194`, `F195`, `F197`, `F1A0`), en masquant par défaut le VIN et les numéros de série.
+Toute réponse positive ou tout refus révèle un calculateur, et l'identifiant de la trame reçue est son adresse de réponse. 256 requêtes couvrent `700`-`7FF` en deux à trois minutes. Le script de [`tools/identify_ecus_11bit/`](../../tools/identify_ecus_11bit/) fait cela, puis lit les DIDs d'identification de chaque paire trouvée (`F011`, `F18A`, `F187`, `F188`, `F191`, `F194`, `F195`, `F197`, `F1A0`, ainsi que `F190` et `F18C`, le VIN et le numéro de série, masqués par défaut).
 
 ### Résultat du premier passage (contact mis, à l'arrêt, hors charge, une passe, `3E 00` seul)
 
@@ -114,7 +114,7 @@ D'après les listes publiques écrites pour la Zoe, certains calculateurs 11 bit
 - le boîtier télématique `7CA` : identifiants du boîtier et de sa carte SIM, numéro de téléphone, codes, position ;
 - le chargeur à induction `7AA`, dans un DID (`0106`) : identifiant du téléphone posé dessus.
 
-Rien de cela n'a été lu sur la R5, et nous déconseillons de le vérifier. Ne pas balayer `745`, `799` et `7CA`, et ne jamais partager un journal qui contient leurs réponses. Le radar `723` rend aussi des valeurs d'alignement propres à une voiture.
+À part les DIDs d'identification, dont le VIN et le numéro de série font partie, rien de cela n'a été demandé à la R5, et nous déconseillons de le vérifier. Ne pas balayer `745`, `799` et `7CA`, ne pas lire `0106` sur `7AA`, et ne jamais partager un journal qui contient leurs réponses. Le radar `723` rend aussi des valeurs d'alignement propres à une voiture.
 
 ## Limites
 
@@ -125,7 +125,7 @@ Rien de cela n'a été lu sur la R5, et nous déconseillons de le vérifier. Ne 
 ## Réglages Pelican pour un balayage 11 bits
 
 - 500 kbit/s, service `22` seul (le service `21` est refusé partout).
-- Pour la découverte, une plage courte suffit : `F180` à `F1A0`. Ne lancer un balayage complet que sur les adresses qui répondent, et jamais sur `745`, `799` ni `7CA` (voir plus haut).
+- Pour la découverte, une plage courte suffit : `F180` à `F1A0`. Ne lancer un balayage complet que sur les adresses qui répondent, jamais sur `745`, `799` ni `7CA`, et laisser `0106` de côté sur `7AA` (voir plus haut).
 - Délai par défaut, sauf `7CA`, qui répond d'abord `7F 22 78` (réponse en attente) et a eu besoin de 125 ms.
 - `configuration.json` stocke les adresses en décimal, dans une section `generic11bit` : `selectedECUs` liste les adresses de requête, et `addressing` alterne chaque adresse de requête avec `{"receiveAddress": <réponse>, "flowControl": {}}`.
 

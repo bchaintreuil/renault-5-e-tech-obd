@@ -22,8 +22,8 @@ Version anglaise : [ecu-98-hvac2.md](../../en/pids/ecu-98-hvac2.md)
 | F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (référence pièce) | 285259091R |  | DID normalisé ISO 14229 |
 | F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber |  |  | DID normalisé ISO 14229 |
 | F18A | 10 | 5/5 | source | systemSupplierIdentifier (fournisseur) | A427 |  | DID normalisé ISO 14229 |
-| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | DID normalisé ISO 14229 |
-| F190 | 17 | 5/5 | source | VIN |  |  | DID normalisé ISO 14229 |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | DID normalisé ISO 14229 ; numéro de série : ne pas le publier |
+| F190 | 17 | 5/5 | source | VIN |  |  | DID normalisé ISO 14229 ; identifie la voiture : ne jamais publier son contenu |
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J94992R |  | DID normalisé ISO 14229 |
 | F194 | 32 | 5/5 | source | systemSupplierECUSoftwareNumber | 275315893R |  | DID normalisé ISO 14229 |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | 81 |  | DID normalisé ISO 14229 |
@@ -34,27 +34,27 @@ Version anglaise : [ecu-98-hvac2.md](../../en/pids/ecu-98-hvac2.md)
 |---|---|---|---|---|---|---|---|
 | F011 | 10 | 4/5 | source | IndexSrvData (nom de la base diag du calculateur) | RDENSHVAC2 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F012 | 10 | 4/5 | source | Numéro de logiciel constructeur (Ref C) | 285259091R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F0D1 | 1 | 4/5 | source | Nombre de cycles (compteur lié aux défauts) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| F0D1 | 1 | 4/5 | source | Nombre de cycles (compteur lié aux défauts) |  |  | DID commun aux calculateurs Renault (nom CanZE Zoe Ph2) ; un compteur, pas une donnée d'identification ; source seule, non mesuré |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion (version de diagnostic) | 04 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A1 | 10 | 4/5 | source | Référence pièce (variante Nissan) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A2 | 10 | 4/5 | source | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| FE08 | 129 | 4/5 | source | Enregistrement de 129 octets contenant le VIN |  |  | VIN lisible dans la trame : ne jamais publier son contenu |
+| FE09 | 129 | 4/5 | source | Enregistrement de 129 octets contenant le kilométrage (octets 7 à 10, /100) |  |  | même valeur que le BMS (DADB 22925F) et le calculateur de frein (DA2D 224B06) dans le balayage complet ; contient aussi trois températures en double : octets 65 à 67 = T + 40, puis mots 68 à 73 = T x 100, ce qui appuie le codage raw-40 du bloc 30xx ; jamais suivi en direct |
 | 301B | 1 | 3/5 | mesuré | Température du liquide de la batterie (°C) | raw-40 [°C] | 0x3C -> 20 °C | égale la température du liquide lue par le BMS (DADB 2291CD) à moins d'un degré dans un relevé, et s'accorde avec elle dans le balayage complet ; d'autres températures de la batterie étaient proches à ces moments ; plage de températures étroite |
-| 3006 | 1 | 2/5 | hypothèse | Température (°C) | raw-40 |  | baisse pendant que DADA 22E176 monte, vu une fois : peut-être le même circuit chaud ; décalage de 40 non vérifié |
+| 3006 | 1 | 2/5 | hypothèse | Température (°C) | raw-40 [°C] |  | baisse pendant que DADA 22E176 monte, vu une fois : peut-être le même circuit chaud ; décalage de 40 non vérifié |
 | DFEC | 32 | 2/5 | hypothèse | Bitmap des DIDs du bloc 0xECxx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce moins de DIDs que le balayage n'en a trouvé |
 | DFED | 32 | 2/5 | hypothèse | Bitmap des DIDs du bloc 0xEDxx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce moins de DIDs que le balayage n'en a trouvé |
 | ECDF | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
 | ECF0 | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xF0xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
 | ECF1 | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xF1xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| ED06 | 32 | 2/5 | source | Bitmap de DIDs du bloc 0x06xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
+| ED06 | 32 | 2/5 | source | Bitmap de DIDs du bloc 0x06xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx ; annonce exactement les DIDs du bloc 06xx qui ont répondu ; attribut non établi |
 | ED30 | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0x30xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
 | EDDF | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
 | EEDF | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0xDFxx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |
-| FE08 | 129 | 2/5 | source | Enregistrement de 129 octets contenant le VIN |  |  | VIN lisible dans la trame : ne jamais publier son contenu |
-| FE09 | 129 | 2/5 | source | Enregistrement de 129 octets contenant le kilométrage (octets 7 à 10, /100) |  |  | même valeur que le BMS (DADB 22925F) et le calculateur de frein (DA2D 224B06) dans le balayage complet ; contient aussi trois températures en double : octets 65 à 67 = T + 40, puis mots 68 à 73 = T x 100, ce qui appuie le codage raw-40 du bloc 30xx ; jamais suivi en direct |
 | 3008 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
 | 3009 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
 | 300A | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | 3008, 3009, 300A et 301B sont groupés dans la plage des températures lues ailleurs |
-| 3026 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; même valeur à deux dates alors que ses voisins varient : peut-être une consigne (hypothèse) |
+| 3026 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; même valeur à deux dates alors que ses voisins varient : peut-être une consigne (hypothèse) |
 
 ## Inconnus (44)
 

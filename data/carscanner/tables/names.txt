@@ -431,7 +431,7 @@ DA F4B7/2|BAT|Température la plus haute, PID B7|Highest temperature, PID B7|C-4
 DA F4B7/3|BAT|Température moyenne, PID B7|Average temperature, PID B7|D-40|°C
 DA F4BE/1|BAT|Santé du système, PID BE|System health, PID BE|B*0.4|%
 DA F4BE/2|BAT|Santé du pack A, PID BE|Pack A health, PID BE|C*0.4|%
-DA 5004|HIS|Dernier branchement, minutes depuis une origine inconnue|Last plug-in, minutes from an unknown origin|A*16777216+B*65536+C*256+D|min
+DA 5004|HIS|Dernier branchement, minutes de l'horloge F0D3|Last plug-in, minutes on the F0D3 clock|A*16777216+B*65536+C*256+D|min
 DA 10D4|THM|Grandeur à paliers 10D4, nature inconnue|Stepped value 10D4, nature unknown
 DA E10D|THM|Grandeur à paliers 10D4, seconde lecture, nature inconnue|Stepped value 10D4, second reading, nature unknown
 DA E111|THM|Grandeur à paliers E111, nature inconnue|Stepped value E111, nature unknown
@@ -518,7 +518,7 @@ DA 0433|CNT|Vitesse moyenne depuis une remise à zéro ancienne ou depuis l'orig
 DA 017D|CNT|Distance par pas de 10 m, compteur brut|Distance in 10 m steps, raw counter
 DA 30A4|DRV|Portes verrouillées il y a peu|Doors locked recently
 DA F0D0|CNT|Odomètre, km entiers, superviseur|Odometer, whole km, supervisor
-DA F0D3|CNT|Compteur de temps F0D3|Time counter F0D3||min
+DA F0D3|CNT|Temps depuis la première mise sous tension, F0D3|Time since first power-up, F0D3||min
 DF F0D0|CNT|Odomètre, km entiers, onduleur|Odometer, whole km, inverter
 DF F0D3|CNT|Temps depuis la première mise sous tension, onduleur, F0D3|Time since first power-up, inverter, F0D3
 DA 019D|MOT|Régime moteur, seconde lecture|Motor speed, second reading||rpm

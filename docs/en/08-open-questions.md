@@ -13,7 +13,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 5. What does `70C` drive, and what is its supplier (`A701`, network name `N1PANA0540`)? The names published for the Zoe do not carry over.
 6. Who are the suppliers behind `A427` (`98`), `D807` (`74D`) and `U2F` (`73F`)? The network names suggest Denso, Lear and Aptiv.
 7. Where are the reversing camera, the driver monitoring camera, the rear radars, the gear selector and stalks?
-8. Do other trims, the 40 kWh battery and the cars that share the same address plan (Alpine A290, Renault 4) expose the same ECUs, DIDs and software references?
+8. Do other trims, the 40 kWh battery, the 36.5 kWh one with LFP cells and the cars that share the same address plan (Alpine A290, Renault 4) expose the same ECUs, DIDs and software references?
 
 ## Reading
 
@@ -39,7 +39,7 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 22. **Battery preconditioning:** seen once, on the way to a DC station set in the navigation of the car. `DA` `3073` may be the heating of the coolant. What starts it, and at which distance and temperature?
 23. **Charge states seldom or never logged:** the end of a DC fast charge with the plug still in (`DA` `305B` = 1, `501A` = 9, `E187` and `3055` at 100 %) was logged on two charges. With the flap open and no plug seen yet, `30A2` read 6 once in each of two logs (one DC plug, one AC plug), and `501A` briefly read 2 around the moment of plugging in (one DC plug): the state of the open flap, or a detection phase? An AC charge that reaches its limit (`30A2` = 2 while `3050` stays at 1) is known from the static scan alone. A scheduled charge that starts by itself was never logged. The codes of `308D`, the cause of the end, rest on a few known cases.
 24. **`DA` `5003`, last ten events of the AC inlet:** plug-ins and scheduled starts are among them. What else adds an entry: opening the flap, the end of a charge, unplugging, preconditioning from the app? Read it before and after each action.
-25. **Temperatures of the power electronics** (`DD` `3022`, `3036`, copied to `DA` `0259`): the scale is established, not the place of the probe.
+25. **Temperatures of the power electronics** (`DD` `3022`, `3036`, followed by `DA` `0259`): the scale is established, not the place of the probe.
 26. Heating: the scale of the compressor power `DA` `31B3` was checked at moderate power only, and the energy of the cabin heating `31D5` is a guess. Log both with the heating at maximum, at standstill, next to the voltage and current of the battery.
 
 ## Battery

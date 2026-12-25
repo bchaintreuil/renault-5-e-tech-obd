@@ -9,9 +9,9 @@
 <text x="16" y="69" font-size="12" fill="#9198a1">2 761 numéros de lecture (DIDs) répondent. 1 325 ont</text>
 <text x="16" y="86" font-size="12" fill="#9198a1">un sens identifié ou probable.</text>
 <rect x="16" y="105" width="10" height="10" rx="2" fill="#84b9f3"/>
-<text x="30" y="114" font-size="11.5" fill="#f0f6fc">identifiés 802</text>
+<text x="30" y="114" font-size="11.5" fill="#f0f6fc">identifiés 804</text>
 <rect x="112" y="105" width="10" height="10" rx="2" fill="#2370cd"/>
-<text x="126" y="114" font-size="11.5" fill="#f0f6fc">probables 523</text>
+<text x="126" y="114" font-size="11.5" fill="#f0f6fc">probables 521</text>
 <rect x="213" y="105" width="10" height="10" rx="2" fill="#30363d"/>
 <text x="227" y="114" font-size="11.5" fill="#f0f6fc">inconnus 1 436</text>
 <rect x="16" y="127" width="22" height="16" rx="4" fill="#1f6feb"/>
@@ -19,7 +19,7 @@
 <text x="44" y="139" font-size="12.5" fill="#f0f6fc" font-weight="600">Superviseur</text>
 <text x="344" y="139" font-size="12" fill="#9198a1" text-anchor="end">382 sur 1 040</text>
 <clipPath id="cDA"><path d="M16 147h324a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-324z"/></clipPath><g clip-path="url(#cDA)">
-<rect x="16" y="147" width="55" height="12" rx="0" fill="#84b9f3"/>
+<rect x="16" y="147" width="56" height="12" rx="0" fill="#84b9f3"/>
 <rect x="73" y="147" width="62" height="12" rx="0" fill="#2370cd"/>
 <rect x="136" y="147" width="208" height="12" rx="0" fill="#30363d"/>
 </g>

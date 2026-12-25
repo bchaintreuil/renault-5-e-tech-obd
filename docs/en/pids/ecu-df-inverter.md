@@ -12,144 +12,144 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
-| 0100 | 4 | 5/5 | source | Mask of supported DIDs 0101 to 0120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0120 | 4 | 5/5 | source | Mask of supported DIDs 0121 to 0140 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0140 | 4 | 5/5 | source | Mask of supported DIDs 0141 to 0160 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0160 | 4 | 5/5 | source | Mask of supported DIDs 0161 to 0180 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0180 | 4 | 5/5 | source | Mask of supported DIDs 0181 to 01A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 01A0 | 4 | 5/5 | source | Mask of supported DIDs 01A1 to 01C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 01C0 | 4 | 5/5 | source | Mask of supported DIDs 01C1 to 01E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 01E0 | 4 | 5/5 | source | Mask of supported DIDs 01E1 to 0200 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0200 | 4 | 5/5 | source | Mask of supported DIDs 0201 to 0220 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0220 | 4 | 5/5 | source | Mask of supported DIDs 0221 to 0240 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0240 | 4 | 5/5 | source | Mask of supported DIDs 0241 to 0260 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0260 | 4 | 5/5 | source | Mask of supported DIDs 0261 to 0280 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0280 | 4 | 5/5 | source | Mask of supported DIDs 0281 to 02A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 02A0 | 4 | 5/5 | source | Mask of supported DIDs 02A1 to 02C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 02C0 | 4 | 5/5 | source | Mask of supported DIDs 02C1 to 02E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 02E0 | 4 | 5/5 | source | Mask of supported DIDs 02E1 to 0300 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0300 | 4 | 5/5 | source | Mask of supported DIDs 0301 to 0320 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0320 | 4 | 5/5 | source | Mask of supported DIDs 0321 to 0340 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0340 | 4 | 5/5 | source | Mask of supported DIDs 0341 to 0360 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0360 | 4 | 5/5 | source | Mask of supported DIDs 0361 to 0380 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0380 | 4 | 5/5 | source | Mask of supported DIDs 0381 to 03A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 03A0 | 4 | 5/5 | source | Mask of supported DIDs 03A1 to 03C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 03C0 | 4 | 5/5 | source | Mask of supported DIDs 03C1 to 03E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 03E0 | 4 | 5/5 | source | Mask of supported DIDs 03E1 to 0400 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0400 | 4 | 5/5 | source | Mask of supported DIDs 0401 to 0420 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0420 | 4 | 5/5 | source | Mask of supported DIDs 0421 to 0440 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 0440 | 4 | 5/5 | source | Mask of supported DIDs 0441 to 0460 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1000 | 4 | 5/5 | source | Mask of supported DIDs 1001 to 1020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1020 | 4 | 5/5 | source | Mask of supported DIDs 1021 to 1040 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1040 | 4 | 5/5 | source | Mask of supported DIDs 1041 to 1060 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1060 | 4 | 5/5 | source | Mask of supported DIDs 1061 to 1080 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1080 | 4 | 5/5 | source | Mask of supported DIDs 1081 to 10A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 10A0 | 4 | 5/5 | source | Mask of supported DIDs 10A1 to 10C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 10C0 | 4 | 5/5 | source | Mask of supported DIDs 10C1 to 10E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 10E0 | 4 | 5/5 | source | Mask of supported DIDs 10E1 to 1100 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1100 | 4 | 5/5 | source | Mask of supported DIDs 1101 to 1120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1120 | 4 | 5/5 | source | Mask of supported DIDs 1121 to 1140 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1140 | 4 | 5/5 | source | Mask of supported DIDs 1141 to 1160 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1160 | 4 | 5/5 | source | Mask of supported DIDs 1161 to 1180 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1180 | 4 | 5/5 | source | Mask of supported DIDs 1181 to 11A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 11A0 | 4 | 5/5 | source | Mask of supported DIDs 11A1 to 11C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 11C0 | 4 | 5/5 | source | Mask of supported DIDs 11C1 to 11E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 11E0 | 4 | 5/5 | source | Mask of supported DIDs 11E1 to 1200 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1200 | 4 | 5/5 | source | Mask of supported DIDs 1201 to 1220 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 1220 | 4 | 5/5 | source | Mask of supported DIDs 1221 to 1240 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2000 | 4 | 5/5 | source | Mask of supported DIDs 2001 to 2020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2020 | 4 | 5/5 | source | Mask of supported DIDs 2021 to 2040 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2040 | 4 | 5/5 | source | Mask of supported DIDs 2041 to 2060 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2060 | 4 | 5/5 | source | Mask of supported DIDs 2061 to 2080 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2080 | 4 | 5/5 | source | Mask of supported DIDs 2081 to 20A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 20A0 | 4 | 5/5 | source | Mask of supported DIDs 20A1 to 20C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 20C0 | 4 | 5/5 | source | Mask of supported DIDs 20C1 to 20E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 20E0 | 4 | 5/5 | source | Mask of supported DIDs 20E1 to 2100 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2100 | 4 | 5/5 | source | Mask of supported DIDs 2101 to 2120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2120 | 4 | 5/5 | source | Mask of supported DIDs 2121 to 2140 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2140 | 4 | 5/5 | source | Mask of supported DIDs 2141 to 2160 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 2160 | 4 | 5/5 | source | Mask of supported DIDs 2161 to 2180 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3000 | 4 | 5/5 | source | Mask of supported DIDs 3001 to 3020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3020 | 4 | 5/5 | source | Mask of supported DIDs 3021 to 3040 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3040 | 4 | 5/5 | source | Mask of supported DIDs 3041 to 3060 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3060 | 4 | 5/5 | source | Mask of supported DIDs 3061 to 3080 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3080 | 4 | 5/5 | source | Mask of supported DIDs 3081 to 30A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 30A0 | 4 | 5/5 | source | Mask of supported DIDs 30A1 to 30C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 30C0 | 4 | 5/5 | source | Mask of supported DIDs 30C1 to 30E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 30E0 | 4 | 5/5 | source | Mask of supported DIDs 30E1 to 3100 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3100 | 4 | 5/5 | source | Mask of supported DIDs 3101 to 3120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3120 | 4 | 5/5 | source | Mask of supported DIDs 3121 to 3140 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3140 | 4 | 5/5 | source | Mask of supported DIDs 3141 to 3160 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3160 | 4 | 5/5 | source | Mask of supported DIDs 3161 to 3180 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3180 | 4 | 5/5 | source | Mask of supported DIDs 3181 to 31A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 31A0 | 4 | 5/5 | source | Mask of supported DIDs 31A1 to 31C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 31C0 | 4 | 5/5 | source | Mask of supported DIDs 31C1 to 31E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 31E0 | 4 | 5/5 | source | Mask of supported DIDs 31E1 to 3200 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 3480 | 4 | 5/5 | source | Mask of supported DIDs 3481 to 34A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4000 | 4 | 5/5 | source | Mask of supported DIDs 4001 to 4020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4020 | 4 | 5/5 | source | Mask of supported DIDs 4021 to 4040 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4040 | 4 | 5/5 | source | Mask of supported DIDs 4041 to 4060 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4060 | 4 | 5/5 | source | Mask of supported DIDs 4061 to 4080 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4080 | 4 | 5/5 | source | Mask of supported DIDs 4081 to 40A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 40A0 | 4 | 5/5 | source | Mask of supported DIDs 40A1 to 40C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 40C0 | 4 | 5/5 | source | Mask of supported DIDs 40C1 to 40E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 40E0 | 4 | 5/5 | source | Mask of supported DIDs 40E1 to 4100 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4100 | 4 | 5/5 | source | Mask of supported DIDs 4101 to 4120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4120 | 4 | 5/5 | source | Mask of supported DIDs 4121 to 4140 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4140 | 4 | 5/5 | source | Mask of supported DIDs 4141 to 4160 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4160 | 4 | 5/5 | source | Mask of supported DIDs 4161 to 4180 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4180 | 4 | 5/5 | source | Mask of supported DIDs 4181 to 41A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 41A0 | 4 | 5/5 | source | Mask of supported DIDs 41A1 to 41C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 41C0 | 4 | 5/5 | source | Mask of supported DIDs 41C1 to 41E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 41E0 | 4 | 5/5 | source | Mask of supported DIDs 41E1 to 4200 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 4200 | 4 | 5/5 | source | Mask of supported DIDs 4201 to 4220 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 5000 | 4 | 5/5 | source | Mask of supported DIDs 5001 to 5020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 5020 | 4 | 5/5 | source | Mask of supported DIDs 5021 to 5040 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 6000 | 4 | 5/5 | source | Mask of supported DIDs 6001 to 6020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 6020 | 4 | 5/5 | source | Mask of supported DIDs 6021 to 6040 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 6040 | 4 | 5/5 | source | Mask of supported DIDs 6041 to 6060 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 6060 | 4 | 5/5 | source | Mask of supported DIDs 6061 to 6080 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 6080 | 4 | 5/5 | source | Mask of supported DIDs 6081 to 60A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 7000 | 4 | 5/5 | source | Mask of supported DIDs 7001 to 7020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 7020 | 4 | 5/5 | source | Mask of supported DIDs 7021 to 7040 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 7040 | 4 | 5/5 | source | Mask of supported DIDs 7041 to 7060 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 7060 | 4 | 5/5 | source | Mask of supported DIDs 7061 to 7080 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 7080 | 4 | 5/5 | source | Mask of supported DIDs 7081 to 70A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 7100 | 4 | 5/5 | source | Mask of supported DIDs 7101 to 7120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8000 | 4 | 5/5 | source | Mask of supported DIDs 8001 to 8020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8020 | 4 | 5/5 | source | Mask of supported DIDs 8021 to 8040 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8040 | 4 | 5/5 | source | Mask of supported DIDs 8041 to 8060 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8060 | 4 | 5/5 | source | Mask of supported DIDs 8061 to 8080 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8080 | 4 | 5/5 | source | Mask of supported DIDs 8081 to 80A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 80A0 | 4 | 5/5 | source | Mask of supported DIDs 80A1 to 80C0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 80C0 | 4 | 5/5 | source | Mask of supported DIDs 80C1 to 80E0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 80E0 | 4 | 5/5 | source | Mask of supported DIDs 80E1 to 8100 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8100 | 4 | 5/5 | source | Mask of supported DIDs 8101 to 8120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8120 | 4 | 5/5 | source | Mask of supported DIDs 8121 to 8140 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8140 | 4 | 5/5 | source | Mask of supported DIDs 8141 to 8160 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| 8160 | 4 | 5/5 | source | Mask of supported DIDs 8161 to 8180 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| A0E0 | 4 | 5/5 | source | Mask of supported DIDs A0E1 to A100 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| A100 | 4 | 5/5 | source | Mask of supported DIDs A101 to A120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| E000 | 4 | 5/5 | source | Mask of supported DIDs E001 to E020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| E100 | 4 | 5/5 | source | Mask of supported DIDs E101 to E120 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| E120 | 4 | 5/5 | source | Mask of supported DIDs E121 to E140 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| E140 | 4 | 5/5 | source | Mask of supported DIDs E141 to E160 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| E160 | 4 | 5/5 | source | Mask of supported DIDs E161 to E180 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| E180 | 4 | 5/5 | source | Mask of supported DIDs E181 to E1A0 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| EB00 | 4 | 5/5 | source | Mask of supported DIDs EB01 to EB20 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| EBE0 | 4 | 5/5 | source | Mask of supported DIDs EBE1 to EC00 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| F000 | 4 | 5/5 | source | Mask of supported DIDs F001 to F020 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| F040 | 4 | 5/5 | source | Mask of supported DIDs F041 to F060 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
-| F060 | 4 | 5/5 | source | Mask of supported DIDs F061 to F080 |  |  | verified: the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0100 | 4 | 5/5 | source | Mask of supported DIDs 0101 to 0120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0120 | 4 | 5/5 | source | Mask of supported DIDs 0121 to 0140 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0140 | 4 | 5/5 | source | Mask of supported DIDs 0141 to 0160 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0160 | 4 | 5/5 | source | Mask of supported DIDs 0161 to 0180 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0180 | 4 | 5/5 | source | Mask of supported DIDs 0181 to 01A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 01A0 | 4 | 5/5 | source | Mask of supported DIDs 01A1 to 01C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 01C0 | 4 | 5/5 | source | Mask of supported DIDs 01C1 to 01E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 01E0 | 4 | 5/5 | source | Mask of supported DIDs 01E1 to 0200 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0200 | 4 | 5/5 | source | Mask of supported DIDs 0201 to 0220 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0220 | 4 | 5/5 | source | Mask of supported DIDs 0221 to 0240 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0240 | 4 | 5/5 | source | Mask of supported DIDs 0241 to 0260 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0260 | 4 | 5/5 | source | Mask of supported DIDs 0261 to 0280 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0280 | 4 | 5/5 | source | Mask of supported DIDs 0281 to 02A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 02A0 | 4 | 5/5 | source | Mask of supported DIDs 02A1 to 02C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 02C0 | 4 | 5/5 | source | Mask of supported DIDs 02C1 to 02E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 02E0 | 4 | 5/5 | source | Mask of supported DIDs 02E1 to 0300 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0300 | 4 | 5/5 | source | Mask of supported DIDs 0301 to 0320 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0320 | 4 | 5/5 | source | Mask of supported DIDs 0321 to 0340 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0340 | 4 | 5/5 | source | Mask of supported DIDs 0341 to 0360 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0360 | 4 | 5/5 | source | Mask of supported DIDs 0361 to 0380 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0380 | 4 | 5/5 | source | Mask of supported DIDs 0381 to 03A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 03A0 | 4 | 5/5 | source | Mask of supported DIDs 03A1 to 03C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 03C0 | 4 | 5/5 | source | Mask of supported DIDs 03C1 to 03E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 03E0 | 4 | 5/5 | source | Mask of supported DIDs 03E1 to 0400 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0400 | 4 | 5/5 | source | Mask of supported DIDs 0401 to 0420 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0420 | 4 | 5/5 | source | Mask of supported DIDs 0421 to 0440 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 0440 | 4 | 5/5 | source | Mask of supported DIDs 0441 to 0460 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1000 | 4 | 5/5 | source | Mask of supported DIDs 1001 to 1020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1020 | 4 | 5/5 | source | Mask of supported DIDs 1021 to 1040 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1040 | 4 | 5/5 | source | Mask of supported DIDs 1041 to 1060 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1060 | 4 | 5/5 | source | Mask of supported DIDs 1061 to 1080 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1080 | 4 | 5/5 | source | Mask of supported DIDs 1081 to 10A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 10A0 | 4 | 5/5 | source | Mask of supported DIDs 10A1 to 10C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 10C0 | 4 | 5/5 | source | Mask of supported DIDs 10C1 to 10E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 10E0 | 4 | 5/5 | source | Mask of supported DIDs 10E1 to 1100 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1100 | 4 | 5/5 | source | Mask of supported DIDs 1101 to 1120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1120 | 4 | 5/5 | source | Mask of supported DIDs 1121 to 1140 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1140 | 4 | 5/5 | source | Mask of supported DIDs 1141 to 1160 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1160 | 4 | 5/5 | source | Mask of supported DIDs 1161 to 1180 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1180 | 4 | 5/5 | source | Mask of supported DIDs 1181 to 11A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 11A0 | 4 | 5/5 | source | Mask of supported DIDs 11A1 to 11C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 11C0 | 4 | 5/5 | source | Mask of supported DIDs 11C1 to 11E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 11E0 | 4 | 5/5 | source | Mask of supported DIDs 11E1 to 1200 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1200 | 4 | 5/5 | source | Mask of supported DIDs 1201 to 1220 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 1220 | 4 | 5/5 | source | Mask of supported DIDs 1221 to 1240 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2000 | 4 | 5/5 | source | Mask of supported DIDs 2001 to 2020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2020 | 4 | 5/5 | source | Mask of supported DIDs 2021 to 2040 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2040 | 4 | 5/5 | source | Mask of supported DIDs 2041 to 2060 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2060 | 4 | 5/5 | source | Mask of supported DIDs 2061 to 2080 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2080 | 4 | 5/5 | source | Mask of supported DIDs 2081 to 20A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 20A0 | 4 | 5/5 | source | Mask of supported DIDs 20A1 to 20C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 20C0 | 4 | 5/5 | source | Mask of supported DIDs 20C1 to 20E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 20E0 | 4 | 5/5 | source | Mask of supported DIDs 20E1 to 2100 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2100 | 4 | 5/5 | source | Mask of supported DIDs 2101 to 2120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2120 | 4 | 5/5 | source | Mask of supported DIDs 2121 to 2140 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2140 | 4 | 5/5 | source | Mask of supported DIDs 2141 to 2160 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 2160 | 4 | 5/5 | source | Mask of supported DIDs 2161 to 2180 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3000 | 4 | 5/5 | source | Mask of supported DIDs 3001 to 3020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3020 | 4 | 5/5 | source | Mask of supported DIDs 3021 to 3040 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3040 | 4 | 5/5 | source | Mask of supported DIDs 3041 to 3060 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3060 | 4 | 5/5 | source | Mask of supported DIDs 3061 to 3080 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3080 | 4 | 5/5 | source | Mask of supported DIDs 3081 to 30A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 30A0 | 4 | 5/5 | source | Mask of supported DIDs 30A1 to 30C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 30C0 | 4 | 5/5 | source | Mask of supported DIDs 30C1 to 30E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 30E0 | 4 | 5/5 | source | Mask of supported DIDs 30E1 to 3100 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3100 | 4 | 5/5 | source | Mask of supported DIDs 3101 to 3120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3120 | 4 | 5/5 | source | Mask of supported DIDs 3121 to 3140 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3140 | 4 | 5/5 | source | Mask of supported DIDs 3141 to 3160 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3160 | 4 | 5/5 | source | Mask of supported DIDs 3161 to 3180 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3180 | 4 | 5/5 | source | Mask of supported DIDs 3181 to 31A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 31A0 | 4 | 5/5 | source | Mask of supported DIDs 31A1 to 31C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 31C0 | 4 | 5/5 | source | Mask of supported DIDs 31C1 to 31E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 31E0 | 4 | 5/5 | source | Mask of supported DIDs 31E1 to 3200 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 3480 | 4 | 5/5 | source | Mask of supported DIDs 3481 to 34A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4000 | 4 | 5/5 | source | Mask of supported DIDs 4001 to 4020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4020 | 4 | 5/5 | source | Mask of supported DIDs 4021 to 4040 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4040 | 4 | 5/5 | source | Mask of supported DIDs 4041 to 4060 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4060 | 4 | 5/5 | source | Mask of supported DIDs 4061 to 4080 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4080 | 4 | 5/5 | source | Mask of supported DIDs 4081 to 40A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 40A0 | 4 | 5/5 | source | Mask of supported DIDs 40A1 to 40C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 40C0 | 4 | 5/5 | source | Mask of supported DIDs 40C1 to 40E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 40E0 | 4 | 5/5 | source | Mask of supported DIDs 40E1 to 4100 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4100 | 4 | 5/5 | source | Mask of supported DIDs 4101 to 4120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4120 | 4 | 5/5 | source | Mask of supported DIDs 4121 to 4140 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4140 | 4 | 5/5 | source | Mask of supported DIDs 4141 to 4160 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4160 | 4 | 5/5 | source | Mask of supported DIDs 4161 to 4180 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4180 | 4 | 5/5 | source | Mask of supported DIDs 4181 to 41A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 41A0 | 4 | 5/5 | source | Mask of supported DIDs 41A1 to 41C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 41C0 | 4 | 5/5 | source | Mask of supported DIDs 41C1 to 41E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 41E0 | 4 | 5/5 | source | Mask of supported DIDs 41E1 to 4200 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 4200 | 4 | 5/5 | source | Mask of supported DIDs 4201 to 4220 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 5000 | 4 | 5/5 | source | Mask of supported DIDs 5001 to 5020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 5020 | 4 | 5/5 | source | Mask of supported DIDs 5021 to 5040 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 6000 | 4 | 5/5 | source | Mask of supported DIDs 6001 to 6020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 6020 | 4 | 5/5 | source | Mask of supported DIDs 6021 to 6040 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 6040 | 4 | 5/5 | source | Mask of supported DIDs 6041 to 6060 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 6060 | 4 | 5/5 | source | Mask of supported DIDs 6061 to 6080 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 6080 | 4 | 5/5 | source | Mask of supported DIDs 6081 to 60A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 7000 | 4 | 5/5 | source | Mask of supported DIDs 7001 to 7020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 7020 | 4 | 5/5 | source | Mask of supported DIDs 7021 to 7040 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 7040 | 4 | 5/5 | source | Mask of supported DIDs 7041 to 7060 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 7060 | 4 | 5/5 | source | Mask of supported DIDs 7061 to 7080 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 7080 | 4 | 5/5 | source | Mask of supported DIDs 7081 to 70A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 7100 | 4 | 5/5 | source | Mask of supported DIDs 7101 to 7120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8000 | 4 | 5/5 | source | Mask of supported DIDs 8001 to 8020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8020 | 4 | 5/5 | source | Mask of supported DIDs 8021 to 8040 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8040 | 4 | 5/5 | source | Mask of supported DIDs 8041 to 8060 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8060 | 4 | 5/5 | source | Mask of supported DIDs 8061 to 8080 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8080 | 4 | 5/5 | source | Mask of supported DIDs 8081 to 80A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 80A0 | 4 | 5/5 | source | Mask of supported DIDs 80A1 to 80C0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 80C0 | 4 | 5/5 | source | Mask of supported DIDs 80C1 to 80E0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 80E0 | 4 | 5/5 | source | Mask of supported DIDs 80E1 to 8100 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8100 | 4 | 5/5 | source | Mask of supported DIDs 8101 to 8120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8120 | 4 | 5/5 | source | Mask of supported DIDs 8121 to 8140 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8140 | 4 | 5/5 | source | Mask of supported DIDs 8141 to 8160 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| 8160 | 4 | 5/5 | source | Mask of supported DIDs 8161 to 8180 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| A0E0 | 4 | 5/5 | source | Mask of supported DIDs A0E1 to A100 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| A100 | 4 | 5/5 | source | Mask of supported DIDs A101 to A120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| E000 | 4 | 5/5 | source | Mask of supported DIDs E001 to E020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| E100 | 4 | 5/5 | source | Mask of supported DIDs E101 to E120 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| E120 | 4 | 5/5 | source | Mask of supported DIDs E121 to E140 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| E140 | 4 | 5/5 | source | Mask of supported DIDs E141 to E160 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| E160 | 4 | 5/5 | source | Mask of supported DIDs E161 to E180 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| E180 | 4 | 5/5 | source | Mask of supported DIDs E181 to E1A0 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| EB00 | 4 | 5/5 | source | Mask of supported DIDs EB01 to EB20 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| EBE0 | 4 | 5/5 | source | Mask of supported DIDs EBE1 to EC00 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| F000 | 4 | 5/5 | source | Mask of supported DIDs F001 to F020 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| F040 | 4 | 5/5 | source | Mask of supported DIDs F041 to F060 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
+| F060 | 4 | 5/5 | source | Mask of supported DIDs F061 to F080 |  |  | verified: within the ranges they cover, the 138 masks of this ECU announce exactly the DIDs that answered |
 | F180 | 32 | 5/5 | source | bootSoftwareIdentification | .VitescoBoot-FS_REH00_0L0_725 |  | ISO 14229 standard DID |
 | F182 | 10 | 5/5 | source | applicationDataIdentification |  |  | ISO 14229 standard DID |
 | F186 | 1 | 5/5 | source | activeDiagnosticSession |  |  | ISO 14229 standard DID |
 | F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (part number) | 291A51801R |  | ISO 14229 standard DID |
 | F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber | 291D71598R |  | ISO 14229 standard DID |
 | F18A | 10 | 5/5 | source | systemSupplierIdentifier (supplier) | Vitesco_ES |  | ISO 14229 standard DID |
-| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID |
+| F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | ISO 14229 standard DID ; serial number: do not publish it |
 | F18E | 10 | 5/5 | source | vehicleManufacturerKitAssemblyPartNumber |  |  | ISO 14229 standard DID |
-| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID |
+| F190 | 17 | 5/5 | source | VIN |  |  | ISO 14229 standard DID ; identifies the car: never publish its content |
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 291A53019R |  | ISO 14229 standard DID |
 | F194 | 10 | 5/5 | source | systemSupplierECUSoftwareNumber | E001 |  | ISO 14229 standard DID |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | 7500 |  | ISO 14229 standard DID |
@@ -179,11 +179,11 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 | F4A6 | 4 | 4/5 | source | OBD PID $A6: odometer (km, raw/10) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs ; standard only, not measured |
 | F4C0 | 4 | 4/5 | source | OBD PID $C0: supported PIDs C1-E0 |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs |
 | F800 | 4 | 4/5 | source | OBD InfoType $00: supported InfoTypes |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
-| F802 | 18 | 4/5 | source | OBD InfoType $02: VIN |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
+| F802 | 18 | 4/5 | source | OBD InfoType $02: VIN |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) ; identifies the car: never publish its content |
 | F804 | 81 | 4/5 | source | OBD InfoType $04: calibration identifiers (CALID) | 291D71598R |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
 | F806 | 21 | 4/5 | source | OBD InfoType $06: calibration verification numbers (CVN) |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
 | F80A | 21 | 4/5 | source | OBD InfoType $0A: ECU name | DMCM-DriveMotorCtrl |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
-| F80F | 18 | 4/5 | source | OBD InfoType $0F: type approval number |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
+| F80F | 18 | 4/5 | source | OBD InfoType $0F: type approval number |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) ; name given by the manual of an OBD simulator, not checked in the standard itself |
 | F880 | 4 | 4/5 | source | OBD InfoType $80: supported InfoTypes 81-A0 |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) ; announces exactly the InfoTypes that answered (22F88D and 22F896) |
 
 ## Probable (42)
@@ -192,11 +192,11 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 |---|---|---|---|---|---|---|---|
 | 015A | 4 | 4/5 | source | Absolute time since first power-up (min) | raw-0xFF800000 [min] |  | same DID on the HEVC ; offset equal to the time elapsed between the two scans ; agrees with 22015B, in seconds, and with 22F0D3 ; never followed live |
 | 015B | 4 | 4/5 | source | Absolute time since first power-up (s) | raw-0x80000000 [s] |  | same DID on the HEVC ; offset equal to the time elapsed between the two scans ; agrees with 22015A, in minutes ; never followed live |
-| F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) ; may hold part of a serial number: do not publish its content |
 | F011 | 10 | 4/5 | source | IndexSrvData (name of the ECU diagnostic database) | RVITESPEB2 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F012 | 10 | 4/5 | source | Manufacturer software number (Ref C) | 291D71598R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F0D0 | 3 | 4/5 | source | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer in the full scan (DADA 22F0D0) ; never followed live |
-| F0D1 | 1 | 4/5 | source | Cycle count (fault-related counter) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
+| F0D1 | 1 | 4/5 | source | Cycle count (fault-related counter) |  |  | DID common to Renault ECUs (CanZE Zoe Ph2 name) ; a counter, not identification data ; source only, not measured |
 | F0D3 | 3 | 4/5 | source | Absolute time since first power-up (min) | raw [min] |  | same counter as 22015A and as DADA 22F0D3: the gaps between their reads in the full scan are the times elapsed ; the name 'Display_Temperature', taken from another ECU, is withdrawn ; never followed live |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion | 20 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A1 | 10 | 4/5 | source | Part number (Nissan variant) | 291A51801R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
@@ -211,27 +211,27 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 | 7092 | 2 | 2/5 | hypothesis | HV voltage, second measurement, side not established (V) | raw/10 [V] | 0x0E10 -> 360 V | close to 227091 in the full scan ; never followed live |
 | E136 | 4 | 2/5 | hypothesis | HV voltage as an IEEE 754 float32, side not established (V) | float32 big-endian [V] |  | close to 227091 and 227092 in the full scan ; changes between two reads ; the floats of this ECU are all in the E1xx block, where 32 of the 56 answers of 4 bytes read as one ; never followed live |
 | E137 | 4 | 2/5 | hypothesis | HV voltage as an IEEE 754 float32, second reading, side not established (V) | float32 big-endian [V] |  | close to 22E136 in the full scan ; never followed live |
-| E166 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
-| E16E | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| E166 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| E16E | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | F0A5 | 1 | 2/5 | hypothesis | FOTA cancel counter |  |  | same DID named in CanZE (LBC2) ; never followed live: not testable |
 | F816 | 17 | 2/5 | source | OBD InfoType $16 (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; the supervisor keeps a counter of ready-to-drive starts under this number (DADA 22F816), not checked here ; no source read names this InfoType |
 | F88D | 16 | 2/5 | source | OBD InfoType $8D (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; no source read names this one |
 | F896 | 8 | 2/5 | source | OBD InfoType $96 (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; the supervisor keeps a counter of ready-to-drive starts under this number (DADA 22F896), not checked here ; no source read names this InfoType |
-| FD21 | 2 | 2/5 | hypothesis | User SOC (%) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads |
-| FD45 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
-| FD55 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
-| FD76 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
-| FD7F | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
-| FDA1 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
-| FDA3 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
-| 1009 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
-| 7006 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
+| FD21 | 2 | 2/5 | hypothesis | User SOC (%) | raw/100 [%] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads |
+| FD45 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FD55 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FD76 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FD7F | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FDA1 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| FDA3 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
+| 1009 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] |  | value within the plausible range for this quantity during the scan, no other evidence |
+| 7006 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 7010 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | within the range of the temperatures read elsewhere |
-| 7011 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C |  |
+| 7011 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | within the range of the temperatures read elsewhere, no other evidence ; never followed live |
 | 707A | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
 | 707F | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
 | 7083 | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
-| 7085 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 |  | value within the plausible range for this quantity during the scan, no other evidence |
+| 7085 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] |  | value within the plausible range for this quantity during the scan, no other evidence |
 
 ## Unknown (448)
 

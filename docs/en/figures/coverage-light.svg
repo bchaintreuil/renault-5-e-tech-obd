@@ -9,9 +9,9 @@
 <text x="16" y="69" font-size="12" fill="#59636e">2 761 identifiers (DIDs) answer. 1 325 have an identified</text>
 <text x="16" y="86" font-size="12" fill="#59636e">or probable meaning.</text>
 <rect x="16" y="105" width="10" height="10" rx="2" fill="#1757ac"/>
-<text x="30" y="114" font-size="11.5" fill="#1f2328">identified 802</text>
+<text x="30" y="114" font-size="11.5" fill="#1f2328">identified 804</text>
 <rect x="112" y="105" width="10" height="10" rx="2" fill="#6aabf1"/>
-<text x="126" y="114" font-size="11.5" fill="#1f2328">probable 523</text>
+<text x="126" y="114" font-size="11.5" fill="#1f2328">probable 521</text>
 <rect x="208" y="105" width="10" height="10" rx="2" fill="#d8dee4"/>
 <text x="222" y="114" font-size="11.5" fill="#1f2328">unknown 1 436</text>
 <rect x="16" y="127" width="22" height="16" rx="4" fill="#1f6feb"/>
@@ -19,7 +19,7 @@
 <text x="44" y="139" font-size="12.5" fill="#1f2328" font-weight="600">Supervisor</text>
 <text x="344" y="139" font-size="12" fill="#59636e" text-anchor="end">382 of 1 040</text>
 <clipPath id="cDA"><path d="M16 147h324a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-324z"/></clipPath><g clip-path="url(#cDA)">
-<rect x="16" y="147" width="55" height="12" rx="0" fill="#1757ac"/>
+<rect x="16" y="147" width="56" height="12" rx="0" fill="#1757ac"/>
 <rect x="73" y="147" width="62" height="12" rx="0" fill="#6aabf1"/>
 <rect x="136" y="147" width="208" height="12" rx="0" fill="#d8dee4"/>
 </g>

@@ -11,12 +11,12 @@ The aim is to help owners and developers understand the car and to give them an 
 | | |
 |---|---|
 | Model | Renault 5 E-Tech electric (AmpR Small platform) |
-| Model year | 2026, before the range update announced at the end of August 2026 (called "26a" here) |
+| Model year | 2026, before the update of the model range announced at the end of August 2026 (called "26a" here) |
 | Trim | techno |
 | Battery and motor | comfort range 52 kWh - 150 hp (110 kW) |
 | Market | France |
 
-The designation follows Renault's own naming (in French: « Renault 5 E-Tech électrique techno autonomie confort 52 kWh - 150 ch »). The software level of each ECU is given by the references in the [ECU inventory](docs/en/02-ecus.md). The mid-2026 update brought more range, which Renault attributes in part to an optimisation of the battery electronics: cars built after it may carry other software references and may answer differently. Other trims, the urban range 40 kWh battery, other markets and other software levels may differ too.
+The designation follows Renault's own naming (in French: « Renault 5 E-Tech électrique techno autonomie confort 52 kWh - 150 ch »). The software level of each ECU is given by the references in the [ECU inventory](docs/en/02-ecus.md). The mid-2026 update brought more range, which Renault attributes in part to an optimisation of the battery electronics: cars built after it may carry other software references and may answer differently. Other trims, the smaller batteries (urban range 40 kWh, and the 36.5 kWh one with LFP cells that came with that update), other markets and other software levels may differ too.
 
 ## What is in here
 
@@ -24,7 +24,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 |---|---|
 | **24 ECUs** | 8 on the 29-bit bus, 16 on the 11-bit bus, with function, supplier, part and software references. A seventeenth 11-bit address answers without naming itself |
 | **2 761 readable identifiers, 29-bit bus only** | Every DID that answers UDS service `22` on the eight 29-bit ECUs. The 16 ECUs of the 11-bit bus are identified, but no PID inventory is published for them: one was swept in full and one in part, at standstill only |
-| **802 identified, 523 probable** | Each with its decoding, a confidence index and the evidence. 1 436 are still unknown. "Identified" does not mean "measured": 503 DIDs were followed in live logs and behave as their meaning says, and the notes tell when a meaning rests on a source or a standard alone |
+| **804 identified, 521 probable** | Each with its decoding, a confidence index and the evidence. 1 436 are still unknown. "Identified" does not mean "measured": 502 DIDs were followed in live logs or in a repeated survey and behave as their meaning says, and the notes tell when a meaning rests on a source or a standard alone |
 | **A method** | How to find ECUs, sweep identifiers, and confirm their meaning by logging while driving and charging |
 | **Ready-to-use files** | Car Scanner sensor files (not tried in the app yet), an A Better Routeplanner configuration, a probe script for the 11-bit bus |
 
@@ -89,7 +89,7 @@ The method sends only read requests (UDS `22`, `3E 00`, OBD-II modes `01` and `0
 
 This work stands on open projects:
 
-- [OBDb](https://github.com/OBDb), in particular the Renault R 5 E-Tech signalset, and the Pelican app by Clutch Engineering. If you build an app, a tool or a service from OBDb data, OBDb asks you to get in touch before shipping (obdb@clutch.engineering, or the Pelican Discord).
+- [OBDb](https://github.com/OBDb), in particular the Renault R 5 E-Tech signalset, and the Pelican app by Clutch Engineering. If you build an app, a tool or a service from OBDb data, OBDb asks you to get in touch before shipping (by email at support@clutch.engineering and in the Pelican Discord).
 - [CanZE](https://github.com/fesch/CanZE), for the Zoe Ph2 definitions.
 - [ddt4all](https://github.com/cedricp/ddt4all), for the Renault addressing table.
 - [ABRP PID lists](https://github.com/iternio/ev-obd-pids).
@@ -102,4 +102,4 @@ Documentation and data: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Scripts: [MIT]
 
 ## Contributing
 
-Corrections, confirmations on other cars (other trims, the 40 kWh battery, other software levels) and new decodings are welcome through issues and pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it explains the privacy rule, the evidence expected and how to edit the inventory.
+Corrections, confirmations on other cars (other trims, the 40 and 36.5 kWh batteries, other software levels) and new decodings are welcome through issues and pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it explains the privacy rule, the evidence expected and how to edit the inventory.

@@ -66,10 +66,20 @@ import tempfile
 # definitions published for the Zoe. On most of the ECUs swept, some of
 # `FD00` to `FD04` return 256 bytes that look random (keys, signatures or
 # certificates?): private until someone shows they are the same on every
-# car. The list applies to every ECU on purpose: masking too much is the
-# safe side. Keep it in step with tools/check_privacy.py.
+# car. The gateway keeps mileages of the car in `0112` and `F1F0`, a recorded
+# network frame in `0901`, a number of unknown nature in `F1F3`, and more
+# opaque blocks (`1215` to `1240`, `FD10` to `FD20`). `91D1` to `9278` on the
+# battery management system and `4BA0` to `4BA3` on the brake ECU hold the
+# usage history of the car; `5070` to `5075` on the charger may be specific to
+# it. The charge history tables of the supervisor are not in the list, because
+# they are what an owner wants to read: do not publish them either.
+# The list applies to every ECU on purpose: masking too much is the safe side. Keep it in step with tools/check_privacy.py.
 PRIVATE_IDS = {"F190", "F802", "F18C", "F010", "FE08", "FE0A", "901B", "901C", "901D", "925E", "9282",
-               "4B3A", "FD00", "FD01", "FD02", "FD03", "FD04"}
+               "4B3A", "FD00", "FD01", "FD02", "FD03", "FD04",
+               "0112", "F1F0", "0901", "F1F3", "1215", "1220", "1230", "1235", "1240",
+               "FD10", "FD11", "FD12", "FD13", "FD14", "FD15", "FD16", "FD20",
+               "91D1", "91D2", "91FF", "926E", "926F", "9270", "9271", "9272", "9273", "9274", "9275", "9276",
+               "9277", "9278", "4BA0", "4BA1", "4BA2", "4BA3", "5070", "5071", "5072", "5073", "5074", "5075"}
 PRIVATE_COMMANDS = {"0902"}
 EPOCH = datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)
 FRAME = re.compile(r"^(18DAF1[0-9A-F]{2}|18DB33F1|[0-7][0-9A-F]{2})([0-9A-F]{2,16})$")

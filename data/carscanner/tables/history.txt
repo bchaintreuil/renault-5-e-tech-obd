@@ -1,8 +1,8 @@
 # Tables of the last ten charges (01 = the latest). During a charge, entry 01 of the tables written at its start (01C5, 01C7, 01CE, 01D0,
 # 01D5, 01DB, 5009) is the charge under way, and that of the other tables the previous one.
 # did | bytes per entry | entries written | French name | English name | formula on w (unsigned number of the entry) or s (signed) | unit
-3063|4|10|Début, minutes depuis une origine inconnue|Start, minutes from an unknown origin|w|min
-3070|4|1|Fin, minutes depuis une origine inconnue|End, minutes from an unknown origin|w|min
+3063|4|10|Début, minutes de l'horloge F0D3|Start, minutes on the F0D3 clock|w|min
+3070|4|1|Fin, minutes de l'horloge F0D3|End, minutes on the F0D3 clock|w|min
 3064|2|10|Durée|Duration|w|min
 5009|2|1|Durée estimée au départ|Duration estimated at the start|w|min
 3065|1|10|Charge utilisateur au début|User state of charge at the start|w|%
@@ -23,7 +23,7 @@
 308D|1|1|Cause de la fin (1 limite, 2 inexpliqué, 3 conducteur, 8 interruption ou débranchement)|Cause of the end (1 limit, 2 unexplained, 3 driver, 8 interruption or unplugging)|w
 5007|2|1|Puissance maximale du chargeur embarqué (7 mono, 11 tri, 0 DC)|Maximum power of the on-board charger (7 single-phase, 11 three-phase, 0 DC)|w|
 5008|1|1|Arrêt voulu par le conducteur (1 oui)|Stop wanted by the driver (1 yes)|w|
-5003|4|1|Dernier évènement de la prise alternative, minutes depuis une origine inconnue|Last event of the AC inlet, minutes from an unknown origin|w|min
+5003|4|1|Dernier évènement de la prise alternative, minutes de l'horloge F0D3|Last event of the AC inlet, minutes on the F0D3 clock|w|min
 01D0|2|1|Traction depuis la charge précédente|Traction since the previous charge|(w-5100)/20|kWh
 01CE|2|1|Récupération au freinage depuis la charge précédente|Energy recovered by braking since the previous charge|(5100-w)/20|kWh
 01C5|2|1|Auxiliaires depuis la charge précédente|Auxiliaries since the previous charge|w-15000|kWh

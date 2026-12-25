@@ -23,7 +23,7 @@ Version anglaise : [ecu-d4-gateway.md](../../en/pids/ecu-d4-gateway.md)
 | F18A | 4 | 5/5 | source | systemSupplierIdentifier (fournisseur) | B408 |  | DID normalisé ISO 14229 |
 | F18C | 20 | 5/5 | source | ECUSerialNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; numéro de série : ne pas le publier |
 | F18E | 10 | 5/5 | source | vehicleManufacturerKitAssemblyPartNumber |  |  | DID normalisé ISO 14229 |
-| F190 | 17 | 5/5 | source | VIN |  |  | DID normalisé ISO 14229 |
+| F190 | 17 | 5/5 | source | VIN |  |  | DID normalisé ISO 14229 ; identifie la voiture : ne jamais publier son contenu |
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J94784R |  | DID normalisé ISO 14229 |
 | F194 | 32 | 5/5 | source | systemSupplierECUSoftwareNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; la part lue ne contient que des espaces |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber |  |  | DID normalisé ISO 14229 ; tronquée au balayage : début et fin lus, milieu manquant ; texte complété par des espaces |
@@ -32,13 +32,13 @@ Version anglaise : [ecu-d4-gateway.md](../../en/pids/ecu-d4-gateway.md)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
-| F010 | 16 | 4/5 | source | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
+| C001 | 3 | 4/5 | source | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre dans le balayage complet (DADA 22F0D0) ; jamais suivi en direct |
+| F010 | 16 | 4/5 | source | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) ; peut contenir une partie d'un numéro de série : ne pas publier son contenu |
 | F011 | 10 | 4/5 | source | IndexSrvData (nom de la base diag du calculateur) | RBOSCSGW02 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F012 | 10 | 4/5 | source | Numéro de logiciel constructeur (Ref C) | 284Z38733R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion (version de diagnostic) | 0C |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A1 | 10 | 4/5 | source | Référence pièce (variante Nissan) | 284Z10857R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A2 | 10 | 4/5 | source | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| C001 | 3 | 3/5 | source | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre dans le balayage complet (DADA 22F0D0) ; jamais suivi en direct |
 | 0112 | 48 | 2/5 | hypothèse | Table de 16 kilométrages aux redémarrages de la passerelle ? (km) | 16 x 3 octets, raw [km] ? |  | CanZE Zoe Ph2 (S-GW), longueur identique ; début de trame égal à l'odomètre ; tronquée au balayage : début et fin lus, milieu manquant ; kilométrages de la voiture : ne pas publier son contenu |
 | DF02 | 32 | 2/5 | hypothèse | Bitmap des DIDs du bloc 0x02xx |  |  | même structure que les bitmaps DFxx vérifiées ; annonce un DID de plus que le balayage n'en a trouvé, 0x02FF |
 | EE02 | 32 | 2/5 | hypothèse | Bitmap de DIDs du bloc 0x02xx, autre attribut (écriture, contrôle d'E/S ?) |  |  | même structure que DFxx |

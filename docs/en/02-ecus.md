@@ -63,7 +63,7 @@ Identification read on each ECU:
 | `2D` | | `476609701R` | `476609701R` | `285J95274R` | `MKC2E` / `NC2CG002261 - MLC7015` | `478551391V` | `07` |
 | `98` | | `285259091R` | | `285J94992R` | `275315893R` / `81` | `285259091R` | `04` |
 | `D4` | | `284Z10857R` | `284Z10857R` | `285J94784R` | | `284Z38733R` | `0C` |
-| `DA` | `PCM -PowertrainCtrl`, `HPCM-HybridPtCtrl`, `HEVC` | `237D40976R` | `237D52288R` | `237D40975R` | `A211` / `9811` | `237D32290R` | `21` |
+| `DA` | `PCM-PowertrainCtrl`, `HPCM-HybridPtCtrl`, `HEVC` | `237D40976R` | `237D52288R` | `237D40975R` | `A211` / `9811` | `237D32290R` | `21` |
 | `DB` | `BECM-B+EnergyCtrl` | `293A00375R` | `293867558R` | `293A03395R` | `CL01` / `9130` | `293867558R` | `06` |
 | `DC` | | `293A08154R` | `293868428R` | `293A04450R` | `CL01` / `9010` | `293868428R` | `06` |
 | `DD` | `BCCM-B+ChargerCtrl` | `296054290R` | `296E27502R` | `296052212R` | `D200` / `3077` | `296E27502R` | `11` |
@@ -72,7 +72,7 @@ Identification read on each ECU:
 Notes:
 
 - `2D`: MK C2 is Continental's decoupled brake system (ABS, ESC and electric booster in one unit). DIDs cluster in `4Axx` to `4Dxx`. The wheel speeds, the vehicle speed and the state of the electric parking brake were confirmed in live logs. The split between regenerative and friction braking and the auto hold were not looked for.
-- `98`: the car already has a cabin climate ECU on the 11-bit bus (`744`, BHTC), so this is a second thermal ECU. Hypothesis: heat pump and battery cooling circuit. The DDT table only says "air conditioning", and no open source describes this ECU. Its exact role is open.
+- `98`: the car already has a cabin climate ECU on the 11-bit bus (`744`, BHTC), so this is a second thermal ECU. Hypothesis: heat pump and battery cooling circuit. One of its readings, `301B`, equals the battery coolant temperature of the BMS within one degree in one log: a clue for the second part, not a proof. The DDT table only says "air conditioning", and no open source describes this ECU. Its exact role is open.
 - `D4`: a secure gateway, probably between the OBD socket and the internal networks; its place in the wiring was not checked. Reading with `22` passes without authentication. 66 of its 118 responses were truncated; their start and their end are known, and nothing in them calls for a second read. It is related to the secure gateway of the Zoe, which sits at address `D2`, with other lengths.
 - `DA`: the equivalent of the Zoe's EVC, the conductor of traction, charging and energy management. It copies many quantities of the other ECUs, which makes it the widest source for trip planners; the battery values are finer on `DB`. The OBDb signalset had three commands for this ECU (`2003`, `20FE`, `21CC`); none answers on the 2026 car.
 - `DB`: the ECU already covered by the OBDb signalset (about 150 commands in `22 9xxx`), same family as the Zoe Ph2 LBC. The 52 kWh pack has 92 cells in series; the BMS exposes 96 voltage slots, the last four read zero. The supplier code `e2cad` reads E2-CAD, a French electronics engineering firm in which Ampere (Renault group) took a 40 % stake in 2024 and which has worked with Renault since the Zoe. The link with the BMS rests on the ECU's own supplier field; the press does not state it.
