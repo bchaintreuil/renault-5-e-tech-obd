@@ -84,4 +84,5 @@ A short log of what was done and in which order. It shows how the understanding 
 - The Car Scanner files were tried in the car: every sensor answered. The codes of the units of the app were read on its screen, so the sensors now show their unit (see [06-tools.md](06-tools.md)).
 - The reading of the full file, compared with the static scan of nine days earlier, confirms some thirty counters, clocks, voltages and tyre calibration records, most of them on ECUs seldom read. It withdraws two guesses on the inverter, `FD21` and `1009`.
 - `DA` `01C2`, `033E`, `E10F` and `E138` may read as with the ignition on when the car has slept and has not been switched on since; not after every sleep. `02D3` and `E16A` do not.
+- `DA` `0196` had a wrong guessed scale. With the new one, every value seen falls on a whole degree, and it equals `DF` `7010` each time both were read together. Two notes on the 14 V converter (`DD` `3012` and `3013`) held only with the climate compressor off.
 - Inventory at the end of the day: 804 DIDs identified, 519 probable, 1 438 unknown.
