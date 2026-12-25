@@ -2,7 +2,7 @@
 
 Requête `18DADFF1`, réponse `18DAF1DF`, service UDS `22`. Nom réseau (`F011`) : `RVITESPEB2`.
 
-663 DIDs répondent : 173 identifiés, 42 probables, 448 inconnus. Preuve des deux premiers : 2 mesurés, 187 connus par une source ou une norme seule, 26 hypothèses.
+663 DIDs répondent : 173 identifiés, 40 probables, 450 inconnus. Preuve des deux premiers : 10 mesurés, 182 connus par une source ou une norme seule, 21 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
@@ -156,6 +156,7 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | F196 | 10 | 5/5 | source | exhaustRegulationOrTypeApprovalNumber | HMLGT5462R |  | DID normalisé ISO 14229 |
 | F197 | 32 | 5/5 | source | systemNameOrEngineType | DMCM-DriveMotorCtrl |  | DID normalisé ISO 14229 |
 | F40D | 1 | 5/5 | mesuré | PID OBD $0D : Vitesse véhicule (km/h) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; km/h entiers ; suit la vitesse de roue (DA2D 224B00) et le PID $0D du Mode 01 sur deux relevés de route |
+| F4A6 | 4 | 5/5 | mesuré | PID OBD $A6 : Odomètre (km, raw/10) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; égal à l'odomètre du superviseur (DADA 22F4A6) dans le balayage complet et dans un second sondage, plusieurs jours et trajets plus tard ; deux sondages seulement |
 | F400 | 4 | 4/5 | source | PID OBD $00 : PIDs supportés 01-20 |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F401 | 4 | 4/5 | source | PID OBD $01 : État des moniteurs depuis effacement des DTC |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; norme seule, non mesuré |
 | F402 | 2 | 4/5 | source | PID OBD $02 : DTC ayant figé la trame |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; norme seule, non mesuré |
@@ -176,7 +177,6 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | F480 | 4 | 4/5 | source | PID OBD $80 : PIDs supportés 81-A0 |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F491 | 5 | 4/5 | source | PID OBD $91 : PID $91 (J1979DA, non décodé) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; norme seule, non mesuré |
 | F4A0 | 4 | 4/5 | source | PID OBD $A0 : PIDs supportés A1-C0 |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F4A6 | 4 | 4/5 | source | PID OBD $A6 : Odomètre (km, raw/10) |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; norme seule, non mesuré |
 | F4C0 | 4 | 4/5 | source | PID OBD $C0 : PIDs supportés C1-E0 |  |  | miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F800 | 4 | 4/5 | source | InfoType OBD $00 : InfoTypes supportés |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 | F802 | 18 | 4/5 | source | InfoType OBD $02 : VIN |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) ; identifie la voiture : ne jamais publier son contenu |
@@ -186,54 +186,52 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | F80F | 18 | 4/5 | source | InfoType OBD $0F : Numéro d'homologation |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) ; nom donné par le manuel d'un simulateur OBD, non vérifié dans la norme elle-même |
 | F880 | 4 | 4/5 | source | InfoType OBD $80 : InfoTypes supportés 81-A0 |  |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) ; annonce exactement les InfoTypes qui ont répondu (22F88D et 22F896) |
 
-## Probables (42)
+## Probables (40)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
-| 015A | 4 | 4/5 | source | Temps absolu depuis la 1re mise sous tension (min) | raw-0xFF800000 [min] |  | même DID sur le HEVC ; écart égal au temps écoulé entre les deux scans ; concorde avec 22015B, en secondes, et avec 22F0D3 ; jamais suivi en direct |
-| 015B | 4 | 4/5 | source | Temps absolu depuis la 1re mise sous tension (s) | raw-0x80000000 [s] |  | même DID sur le HEVC ; écart égal au temps écoulé entre les deux scans ; concorde avec 22015A, en minutes ; jamais suivi en direct |
+| 015A | 4 | 4/5 | mesuré | Temps absolu depuis la 1re mise sous tension (min) | raw-0xFF800000 [min] |  | même DID sur le HEVC ; écart égal au temps écoulé entre les deux scans ; concorde avec 22015B, en secondes, et avec 22F0D3 ; toujours égal à l'horloge du superviseur (DADA 22F0D3) dans un second sondage, plusieurs jours plus tard ; deux sondages seulement |
+| 015B | 4 | 4/5 | mesuré | Temps absolu depuis la 1re mise sous tension (s) | raw-0x80000000 [s] |  | même DID sur le HEVC ; écart égal au temps écoulé entre les deux scans ; concorde avec 22015A, en minutes ; toujours à deux minutes près environ de l'horloge du superviseur (DADA 22F0D3) dans un second sondage, plusieurs jours plus tard ; les valeurs lues sont toutes des multiples de 128 s ; deux sondages seulement |
 | F010 | 16 | 4/5 | source | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) ; peut contenir une partie d'un numéro de série : ne pas publier son contenu |
 | F011 | 10 | 4/5 | source | IndexSrvData (nom de la base diag du calculateur) | RVITESPEB2 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F012 | 10 | 4/5 | source | Numéro de logiciel constructeur (Ref C) | 291D71598R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F0D0 | 3 | 4/5 | source | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre dans le balayage complet (DADA 22F0D0) ; jamais suivi en direct |
+| F0D0 | 3 | 4/5 | mesuré | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre du superviseur (DADA 22F0D0) dans le balayage complet et dans un second sondage, plusieurs jours et trajets plus tard ; deux sondages seulement |
 | F0D1 | 1 | 4/5 | source | Nombre de cycles (compteur lié aux défauts) |  |  | DID commun aux calculateurs Renault (nom CanZE Zoe Ph2) ; un compteur, pas une donnée d'identification ; source seule, non mesuré |
-| F0D3 | 3 | 4/5 | source | Temps absolu depuis la 1re mise sous tension (min) | raw [min] |  | même compteur que 22015A et que DADA 22F0D3 : les écarts entre leurs lectures dans le balayage complet sont les temps écoulés ; le nom « Display_Temperature », pris à un autre calculateur, est retiré ; jamais suivi en direct |
+| F0D3 | 3 | 4/5 | mesuré | Temps absolu depuis la 1re mise sous tension (min) | raw [min] |  | même compteur que 22015A et que DADA 22F0D3 : les écarts entre leurs lectures dans le balayage complet sont les temps écoulés ; le nom « Display_Temperature », pris à un autre calculateur, est retiré ; toujours égal à l'horloge du superviseur (DADA 22F0D3) dans un second sondage, plusieurs jours plus tard ; deux sondages seulement |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion (version de diagnostic) | 20 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A1 | 10 | 4/5 | source | Référence pièce (variante Nissan) | 291A51801R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A2 | 10 | 4/5 | source | Référence du fichier de configuration |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| 7091 | 2 | 3/5 | mesuré | Tension haute tension vue par l'onduleur (V) | raw/10 [V] | 0x0E10 -> 360 V | reste un peu en dessous de la tension du pack à deux niveaux de charge éloignés, dans le balayage complet et dans un relevé ; trois moments seulement ; 227092, 22E136 et 22E137 en sont proches dans le balayage complet, pas relus depuis |
+| 7091 | 2 | 3/5 | mesuré | Tension haute tension vue par l'onduleur (V) | raw/10 [V] | 0x0E10 -> 360 V | reste un peu en dessous de la tension du pack à trois niveaux de charge éloignés, jusqu'à la batterie pleine ; quatre moments seulement ; 227092, 22E136 et 22E137 la suivent à un ou deux volts près |
+| 7092 | 2 | 3/5 | mesuré | Tension haute tension, seconde mesure, côté non établi (V) | raw/10 [V] | 0x0E10 -> 360 V | proche de 227091 dans le balayage complet, à mi-charge, et batterie pleine ; deux sondages seulement |
+| E136 | 4 | 3/5 | mesuré | Tension haute tension en flottant IEEE 754 sur 32 bits, côté non établi (V) | float32 gros-boutiste [V] |  | proche de 227091 et 227092 dans le balayage complet, à mi-charge, et batterie pleine ; varie entre deux lectures ; les flottants de ce calculateur sont tous dans le bloc E1xx, où 32 des 56 réponses de 4 octets se lisent ainsi ; deux sondages seulement |
+| E137 | 4 | 3/5 | mesuré | Tension haute tension en flottant IEEE 754 sur 32 bits, seconde lecture, côté non établi (V) | float32 gros-boutiste [V] |  | proche de 22E136 dans le balayage complet, à mi-charge, et batterie pleine ; deux sondages seulement |
 | F013 | 10 | 3/5 | source | Secondary Operational Reference |  |  | même DID nommé dans CanZE (ABS-VDC) |
 | 0129 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 [V] | 0x0546 -> 13.5 V | même DID sur le HEVC ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes dans le même balayage : points de mesure différents, ou grandeurs différentes ; jamais suivi en direct |
 | 0159 | 2 | 2/5 | hypothèse | Tension du réseau 12 V, seconde mesure ? (V) | raw/100 [V] | 0x0546 -> 13.5 V | même DID sur le HEVC ; varie entre deux lectures ; même groupe que 220129 ; jamais suivi en direct |
 | 7079 | 1 | 2/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083, dans une plage de température plausible ; baisse de plusieurs degrés dans les minutes qui suivent l'arrêt, comme une température, vu une fois ; décalage de 40 non vérifié |
 | 707E | 1 | 2/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 ; baisse de plusieurs degrés dans les minutes qui suivent l'arrêt, comme une température, vu une fois ; décalage de 40 non vérifié |
 | 7082 | 1 | 2/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 ; baisse de plusieurs degrés dans les minutes qui suivent l'arrêt, comme une température, vu une fois ; décalage de 40 non vérifié |
-| 7092 | 2 | 2/5 | hypothèse | Tension haute tension, seconde mesure, côté non établi (V) | raw/10 [V] | 0x0E10 -> 360 V | proche de 227091 dans le balayage complet ; jamais suivi en direct |
-| E136 | 4 | 2/5 | hypothèse | Tension haute tension en flottant IEEE 754 sur 32 bits, côté non établi (V) | float32 gros-boutiste [V] |  | proche de 227091 et 227092 dans le balayage complet ; varie entre deux lectures ; les flottants de ce calculateur sont tous dans le bloc E1xx, où 32 des 56 réponses de 4 octets se lisent ainsi ; jamais suivi en direct |
-| E137 | 4 | 2/5 | hypothèse | Tension haute tension en flottant IEEE 754 sur 32 bits, seconde lecture, côté non établi (V) | float32 gros-boutiste [V] |  | proche de 22E136 dans le balayage complet ; jamais suivi en direct |
 | E166 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
 | E16E | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
 | F0A5 | 1 | 2/5 | hypothèse | FOTA cancel counter |  |  | même DID nommé dans CanZE (LBC2) ; jamais suivi en direct : non vérifiable |
 | F816 | 17 | 2/5 | source | InfoType OBD $16 (contenu non décodé) |  |  | plage F8xx miroir des InfoTypes OBD ; le superviseur tient un compteur des mises en route sous ce numéro (DADA 22F816), non contrôlé ici ; aucune source lue ne nomme cet InfoType |
 | F88D | 16 | 2/5 | source | InfoType OBD $8D (contenu non décodé) |  |  | plage F8xx miroir des InfoTypes OBD ; aucune source lue ne nomme celui-ci |
 | F896 | 8 | 2/5 | source | InfoType OBD $96 (contenu non décodé) |  |  | plage F8xx miroir des InfoTypes OBD ; le superviseur tient un compteur des mises en route sous ce numéro (DADA 22F896), non contrôlé ici ; aucune source lue ne nomme cet InfoType |
-| FD21 | 2 | 2/5 | hypothèse | SOC utilisateur (%) | raw/100 [%] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures |
 | FD45 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
 | FD55 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
 | FD76 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
 | FD7F | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
 | FDA1 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/1000 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
 | FDA3 | 2 | 2/5 | hypothèse | Tension du réseau 12 V ? (V) | raw/100 [V] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; les lectures « 12 V » de ce calculateur forment trois groupes, voir 220129 ; jamais suivi en direct |
-| 1009 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 7006 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 7010 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | dans la plage des températures lues ailleurs |
-| 7011 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | dans la plage des températures lues ailleurs, sans autre preuve ; jamais suivi en direct |
+| 7010 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | dans la plage des températures lues ailleurs ; après une charge, prise débranchée et contact coupé, lit plus froid que l'air extérieur ; pendant une charge alternative contact coupé, lisait encore exactement la même valeur que voiture prête, alors que les températures voisines avaient baissé : une valeur par défaut, ou pas une température |
+| 7011 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] | 0x3C -> 20 °C | dans la plage des températures lues ailleurs, sans autre preuve ; contact coupé, lit plus froid que l'air extérieur : une valeur par défaut, ou pas une température |
 | 707A | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
 | 707F | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
 | 7083 | 1 | 1/5 | hypothèse | Température électronique (°C) | raw-40 [°C] | 0x3C -> 20 °C | groupe 7079 à 7083 |
 | 7085 | 1 | 1/5 | hypothèse | Température (°C) | raw-40 [°C] |  | valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 
-## Inconnus (448)
+## Inconnus (450)
 
 | DID | Octets | Remarques |
 |---|---|---|
@@ -264,6 +262,7 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | 1006 | 1 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |
 | 1007 | 1 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |
 | 1008 | 1 | jamais suivi en direct |
+| 1009 | 1 | ancienne lecture comme une température retirée : voiture froide et contact coupé, elle lit bien au-dessus de toutes les autres températures de ce calculateur |
 | 100A | 1 | jamais suivi en direct |
 | 11C8 | 2 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |
 | 11CD | 1 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |
@@ -599,6 +598,7 @@ Version anglaise : [ecu-df-inverter.md](../../en/pids/ecu-df-inverter.md)
 | FD1C | 2 | varie entre deux lectures ; jamais suivi en direct |
 | FD1E | 2 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |
 | FD1F | 2 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |
+| FD21 | 2 | ancienne lecture comme la charge utilisateur retirée : batterie pleine, elle lit bien au-dessus de 100 % ; varie entre deux lectures |
 | FD22 | 2 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |
 | FD23 | 2 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |
 | FD24 | 2 | tout à zéro au scan à l'arrêt ; jamais suivi en direct |

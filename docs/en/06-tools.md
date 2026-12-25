@@ -49,7 +49,7 @@ The app imports and exports custom sensors as a `.csp` file, a JSON array with o
 | `HDR` | Header: `DADAF1` addresses the supervisor in 29-bit (priority byte `18` implied) |
 | `CMD` | Command, for example `22F449` |
 | `FR` | Formula on the data bytes `A`, `B`, `C`, `D`... |
-| `UN` | Unit code: `0` none, `1` km/h, `3` km, `6` rpm, `7` °, `10` V, `13` Nm, `14` %, `15` °C, `17` s, `18` min, `48` bar, `59` A. The codes of the other units (kW, kWh, W, Hz, mV, mΩ, kΩ, h, hPa, m/s²...) are not known |
+| `UN` | Unit code, from `0` (none) to `72`, read on the screen of the app with one sensor per code: `1` km/h, `3` km, `6` rpm, `7` °, `10` V, `13` Nm, `14` %, `15` °C, `17` s, `18` min, `19` mA, `20` m, `26` Ω, `27` kΩ, `28` MΩ, `30` Hz, `36` mm, `42` g (acceleration), `43` m/s² (shown in g), `44` ms, `46` kW, `48` bar, `49` mV, `53` W, `54` h, `57` days, `59` A, `60` kWh, `61` Wh, `62` Ah, `69` hPa, `71` °/s. The other codes are mostly units of fuel engines, imperial units and duplicates. There is none for mΩ, N or J |
 | `MIN`, `MAX` | Display bounds |
 | `SkipCycles` | N - 1 for the priority 1/N shown in the editor |
 | `Id` | Identifier; the import renumbers them |
@@ -59,7 +59,7 @@ The other fields were copied unchanged from a sensor exported by the app.
 
 Behaviour observed:
 
-- 29-bit headers work. All imported sensors are read, not only those visible on screen, at 14 to 22 reads per second.
+- 29-bit headers work. All imported sensors are read, not only those visible on screen, at 14 to 22 reads per second in our first logs, and at about 12 on average with the named files, the profile of the car being active.
 - The base profile of the vehicle keeps being read alongside unless it is disabled; it took most of each cycle.
 - Priorities: our lists used 1/1, 1/4, 1/10, 1/15, 1/25, 1/50, 1/75 and 1/100.
 - The recording is a CSV with one line per read; the time column is in seconds since local midnight. The clock runs ahead of the true time by an amount fixed within a log, from zero to about a minute.
@@ -69,7 +69,7 @@ Behaviour observed:
 - `OBD Module Voltage` is measured by the adapter at the socket. It is not an answer of the car.
 - Recordings may include latitude and longitude, sometimes in lines written long after the last OBD reading. Strip them before sharing.
 
-Files with named sensors, in real units, are described in [09-car-scanner.md](09-car-scanner.md). They have not been tried in the app yet.
+Files with named sensors, in real units, are described in [09-car-scanner.md](09-car-scanner.md). They were tried in the app on 25 December 2026, at standstill.
 
 Two lists of raw values, for decoding work, are also provided in [`data/carscanner/`](../../data/carscanner/): `r5-da-raw.csp` (1 028 supervisor DIDs, plus three brake references) and `r5-dd-raw.csp` (127 charger DIDs). Both return raw unsigned values, of the first four bytes at most: in a longer answer, a change further on does not appear (see question 12 of [08-open-questions.md](08-open-questions.md)). They leave out the VIN (`F190`, `F802`), the serial number (`F18C`), the programming fingerprint (`F010`, which holds part of a serial number on the charger) and the opaque blocks `FD00` to `FD04`. The supervisor list also lacks the speed `F40D`, the outside temperature `F446` and the odometer `F4A6`, which are in the full named file. Sensor names are `ECUDA <DID>` and `ECUDD <DID>`.
 

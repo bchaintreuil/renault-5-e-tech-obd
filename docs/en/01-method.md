@@ -8,7 +8,7 @@ French version: [../fr/01-method.md](../fr/01-method.md)
 - One exception to know about: the built-in ECU scan of Car Scanner, used once for the first inventory, also tries session requests (`10 C0`, `10 81`) on the 11-bit addresses and sends fault-reading services, and the app clears fault codes when asked to. This is the app's own behaviour, not part of the method.
 - Everything goes through the OBD socket, with an ELM327-compatible Bluetooth adapter and off-the-shelf phone apps.
 - One car was studied: a Renault 5 E-Tech electric, model year 2026 before the update of the model range of mid-2026 ("26a"), techno trim, comfort range 52 kWh - 150 hp (110 kW), as sold in France. Other trims, batteries (urban range 40 kWh, 36.5 kWh with LFP cells), markets or software levels may differ.
-- No value read on that car is published here. The VIN, serial numbers, positions, odometer readings, counters and measurement samples have been removed. Where an example helps, it uses made-up values and says so. Part numbers, software references, supplier codes and network names of the ECUs are kept, because they describe the model and its software level.
+- No value read on that car is published here, except the highest voltage of its pack, rounded, because it describes the battery of the model. The VIN, serial numbers, positions, odometer readings, counters and measurement samples have been removed. Where an example helps, it uses made-up values and says so. Part numbers, software references, supplier codes and network names of the ECUs are kept, because they describe the model and its software level.
 
 ## Four steps
 
@@ -19,7 +19,7 @@ French version: [../fr/01-method.md](../fr/01-method.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/method-dark.svg">
-  <img alt="The four steps: 24 ECUs found, of which 8 on 29 bits, 2 761 identifiers listed, 1 325 with a meaning, 502 measured." src="figures/method-light.svg" width="400">
+  <img alt="The four steps: 24 ECUs found, of which 8 on 29 bits, 2 761 identifiers listed, 1 323 with a meaning, 532 measured." src="figures/method-light.svg" width="400">
 </picture>
 
 ## Statuses and confidence

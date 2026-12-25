@@ -2,7 +2,7 @@
 
 Requête `18DADCF1`, réponse `18DAF1DC`, service UDS `22`. Nom réseau (`F011`) : `RE2CADBMS3`.
 
-93 DIDs répondent : 53 identifiés, 15 probables, 25 inconnus. Preuve des deux premiers : 0 mesurés, 66 connus par une source ou une norme seule, 2 hypothèses.
+93 DIDs répondent : 53 identifiés, 15 probables, 25 inconnus. Preuve des deux premiers : 4 mesurés, 62 connus par une source ou une norme seule, 2 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
@@ -12,6 +12,9 @@ Version anglaise : [ecu-dc-bms2.md](../../en/pids/ecu-dc-bms2.md)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
+| 9007 | 2 | 5/5 | mesuré | Maximum cell voltage (Wxx_avg_high_voltage) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; à un ou deux pas de DADB 229007 batterie pleine, et lecture compatible dans le balayage complet, à mi-charge ; deux sondages seulement |
+| 9009 | 2 | 5/5 | mesuré | Minimum cell voltage (Wxx_avg_low_voltage) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; à un ou deux pas de DADB 229009 batterie pleine, et lecture compatible dans le balayage complet, à mi-charge ; deux sondages seulement |
+| 9261 | 3 | 5/5 | mesuré | Temps absolu du véhicule (min) (CanZE : Abs time since first ignition) | raw [min] |  | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; même compteur que DADB 229261 : l'écart entre les deux lectures du balayage complet est le temps écoulé ; de nouveau égal dans un second sondage, plusieurs jours plus tard ; deux sondages seulement |
 | F182 | 2 | 5/5 | source | applicationDataIdentification |  |  | DID normalisé ISO 14229 |
 | F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (référence pièce) | 293A08154R |  | DID normalisé ISO 14229 |
 | F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber | 293868428R |  | DID normalisé ISO 14229 |
@@ -23,9 +26,7 @@ Version anglaise : [ecu-dc-bms2.md](../../en/pids/ecu-dc-bms2.md)
 | F196 | 10 | 5/5 | source | exhaustRegulationOrTypeApprovalNumber | HMLGT8554R |  | DID normalisé ISO 14229 |
 | F197 | 32 | 5/5 | source | systemNameOrEngineType |  |  | DID normalisé ISO 14229 |
 | 9000 | 4 | 4/5 | source | Masque des DIDs supportés (hérité, n'annonce pas exactement les DIDs qui répondent) |  |  | CanZE Zoe Ph2 |
-| 9007 | 2 | 4/5 | source | Maximum cell voltage (Wxx_avg_high_voltage) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; même grandeur que DADB 229007, et lecture compatible dans le balayage complet ; source seule, non mesuré |
 | 9008 | 1 | 4/5 | source | Number of Maximum Cell Voltage (Wxx_id_avg_high_voltage) | raw, compté à partir de 0 comme sur DADB 229008 : numéro de cellule = raw + 1 |  | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; même grandeur que DADB 229008, et lecture compatible dans le balayage complet ; source seule, non mesuré |
-| 9009 | 2 | 4/5 | source | Minimum cell voltage (Wxx_avg_low_voltage) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; même grandeur que DADB 229009, et lecture compatible dans le balayage complet ; source seule, non mesuré |
 | 900A | 1 | 4/5 | source | Number of Minimum Cell Voltage (Wxx_id_avg_low_voltage) | raw, compté à partir de 0 comme sur DADB 22900A : numéro de cellule = raw + 1 |  | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; même grandeur que DADB 22900A, et lecture compatible dans le balayage complet ; source seule, non mesuré |
 | 9013 | 2 | 4/5 | source | Minimum Temperature (Wxx_avg_low_temp) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; même grandeur que DADB 229013, et lecture compatible dans le balayage complet ; source seule, non mesuré |
 | 9014 | 2 | 4/5 | source | Maximum Temperature (Wxx_avg_high_temp) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; même grandeur que DADB 229014, et lecture compatible dans le balayage complet ; source seule, non mesuré |
@@ -60,8 +61,7 @@ Version anglaise : [ecu-dc-bms2.md](../../en/pids/ecu-dc-bms2.md)
 | 925D | 2 | 4/5 | source | ASIC internal failure identifier(Wxx_assp1_tron_id).16 ; ASIC internal failure identifier(Wxx_assp1_tron_id).15 ; ASIC internal failure identifier(Wxx_assp1_tron_id).14 (+13 signaux) |  |  | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; source seule, non mesuré |
 | 925E | 2 | 4/5 | source | CPU2 reset context(Wxx_rst_chk_sum_id).15 ; CPU2 reset context(Wxx_rst_chk_sum_id).14 ; CPU2 reset context(Wxx_rst_chk_sum_id).13 (+13 signaux) |  |  | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; source seule, non mesuré |
 | 9260 | 4 | 4/5 | source | Masque des DIDs supportés (hérité, n'annonce pas exactement les DIDs qui répondent) |  |  | CanZE Zoe Ph2 |
-| 9261 | 3 | 4/5 | source | Temps absolu du véhicule (min) (CanZE : Abs time since first ignition) | raw [min] |  | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; même compteur que DADB 229261 : l'écart entre les deux lectures du balayage complet est le temps écoulé ; source seule, non mesuré |
-| 9262 | 4 | 4/5 | source | Kilométrage véhicule (km) | (raw-0x80000000)/100 [km] |  | CanZE Zoe Ph2 (LBC2) « Vehicle distance totalizer » ; il faut retrancher 0x80000000 pour retrouver l'odomètre ; lu un peu au-dessus de DADB 22925F dans le balayage complet, pour une raison non établie ; source seule, non mesuré |
+| 9262 | 4 | 4/5 | mesuré | Kilométrage véhicule (km) | (raw-0x80000000)/100 [km] |  | CanZE Zoe Ph2 (LBC2) « Vehicle distance totalizer » ; il faut retrancher 0x80000000 pour retrouver l'odomètre ; lu un peu au-dessus de DADB 22925F, du même écart dans le balayage complet et dans un second sondage, plusieurs jours et trajets plus tard, pour une raison non établie ; deux sondages seulement |
 | 9280 | 4 | 4/5 | source | Masque des DIDs supportés (hérité, n'annonce pas exactement les DIDs qui répondent) |  |  | CanZE Zoe Ph2 |
 | 9281 | 1 | 4/5 | source | Sleep condition force | raw [bits 7-7] |  | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; source seule, non mesuré |
 | 9282 | 31 | 4/5 | source | PCB traceability.01 ; PCB traceability.02 ; PCB traceability.03 (+28 signaux) |  |  | CanZE Zoe Ph2 (LBC2), même famille de calculateur, longueur identique ; traçabilité de la carte électronique : ne jamais publier son contenu ; source seule, non mesuré |

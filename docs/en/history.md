@@ -73,4 +73,15 @@ A short log of what was done and in which order. It shows how the understanding 
 - `DA` `0181` is no longer presented as a marker of AC charging: another AC charge contradicts it.
 - The clock of the charge history is the one of `DA` `F0D3` and `015A`: each of the last ten charges can be dated.
 - A public manual names the OBD InfoTypes `17` and `1C` with the lengths and the words found here: `DA` `F817` and `F81C` become identified.
-- Inventory at the end of the day: 804 DIDs identified, 521 probable, 1 436 unknown.
+- Figures of the car, of the inventory and of the charge states, and a page of diagrams, [10-architecture.md](10-architecture.md).
+- Inventory after this proofreading: 804 DIDs identified, 521 probable, 1 436 unknown.
+
+## 25 December 2026: end of a full charge, sensor files tried in the car
+
+- First log of a charge up to a full battery. The displayed percentage follows a new law, adjusted on the readings of 24 December near empty and checked at the passage to 100 % (see [04-findings.md](04-findings.md)). It replaces (user - 2.9) / 0.95.
+- Close to full, the real state of charge reads below the user one, not above. The current goes on for some forty minutes after the dashboard shows 100 %, and no sign of cell balancing was seen. The highest pack voltage read is about 396 V.
+- `DA` `3050`, `0116`, `0256` and `0319` go back to 0 as soon as the current stops, plug still in. The notes, drawn from one static scan that read them as active with the battery at its limit, were too general.
+- The Car Scanner files were tried in the car: every sensor answered. The codes of the units of the app were read on its screen, so the sensors now show their unit (see [06-tools.md](06-tools.md)).
+- The reading of the full file, compared with the static scan of nine days earlier, confirms some thirty counters, clocks, voltages and tyre calibration records, most of them on ECUs seldom read. It withdraws two guesses on the inverter, `FD21` and `1009`.
+- `DA` `01C2`, `033E`, `E10F` and `E138` may read as with the ignition on when the car has slept and has not been switched on since; not after every sleep. `02D3` and `E16A` do not.
+- Inventory at the end of the day: 804 DIDs identified, 519 probable, 1 438 unknown.

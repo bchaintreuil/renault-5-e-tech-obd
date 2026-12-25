@@ -8,7 +8,7 @@ DA 0186|6 oui, 1 non|6 yes, 1 no
 DA 018F|6 ou 7 oui, 1 non, 2 de passage|6 or 7 yes, 1 no, 2 in passing
 DA 0193|4 oui, 0 non|4 yes, 0 no
 DA 01BA|1 oui|1 yes
-DA 01C2|0 contact mis, 1 prête, 2 coupée|0 ignition on, 1 ready, 2 off
+DA 01C2|0 contact mis ou non remis après un sommeil, 1 prête, 2 coupée|0 ignition on or not yet on after a sleep, 1 ready, 2 off
 DA 01E8|1 oui|1 yes
 DA 01EF|3 oui, 0 non|3 yes, 0 no
 DA 01F3|1 oui, ou superviseur endormi|1 yes, or supervisor asleep
@@ -37,7 +37,7 @@ DA 032C|2 oui, 0 non|2 yes, 0 no
 DA 032D|4 oui, 0 non|4 yes, 0 no
 DA 032E|8 oui, 0 non|8 yes, 0 no
 DA 0338|0 aucun, 3 sélectionné, 4 suspendu, 6 actif, 8 de passage|0 off, 3 selected, 4 suspended, 6 regulating, 8 in passing
-DA 033E|0 contact mis, 1 coupé, 2 ou 3 endormi|0 ignition on, 1 off, 2 or 3 asleep
+DA 033E|0 contact mis ou non remis après un sommeil, 1 coupé, 2 ou 3 endormi|0 ignition on or not yet on after a sleep, 1 off, 2 or 3 asleep
 DA 0349|2 oui, 0 non|2 yes, 0 no
 DA 034C|1 oui|1 yes
 DA 0355|1 oui|1 yes
@@ -98,8 +98,8 @@ DA 501B|2 oui, 1 non|2 yes, 1 no
 DA 501D|0 aucune, 1 préparation, 6 active|0 none, 1 preparing, 6 active
 DA 5024|412 prise rapide branchée, 0 sinon|412 DC plug in, 0 otherwise
 DA E10B|1 oui, ou superviseur endormi|1 yes, or supervisor asleep
-DA E10F|16 mis, 18 coupé|16 on, 18 off|B
-DA E138|5 mis, 6 coupé|5 on, 6 off
+DA E10F|16 mis ou non remis après un sommeil, 18 coupé|16 on or not yet on after a sleep, 18 off|B
+DA E138|5 mis ou non remis après un sommeil, 6 coupé|5 on or not yet on after a sleep, 6 off
 DA E141|78 oui, 0 non|78 yes, 0 no|C
 DA E142|13 ou 14 aucune, 48 en attente ou à la limite, 54 AC, 53 DC|13 or 14 none, 48 waiting or at the limit, 54 AC, 53 DC|A
 DA E145|45 ou 46 sans courant, 51 ou 52 AC, 26 DC|45 or 46 no current, 51 or 52 AC, 26 DC|A
@@ -180,7 +180,7 @@ DA 31D2|2 au repos, 1 action|2 at rest, 1 action
 2D 4B0D|0 relâché, 1 appuyé|0 released, 1 pressed
 2D 4B14|0 éteints, 1 allumés|0 off, 1 on
 2D 4B15|0 éteints, 1 allumés|0 off, 1 on
-2D 4B1A|0 endormi, 2 coupure en attente, 5 contact mis, 6 démarrage, 7 en marche|0 asleep, 2 cut-off pending, 5 ignition on, 6 starting, 7 powertrain running
+2D 4B1A|0 endormi, 2 coupure en attente, 3 accessoires, 5 contact mis, 6 démarrage, 7 en marche|0 asleep, 2 cut-off pending, 3 accessory, 5 ignition on, 6 starting, 7 powertrain running
 2D 4B23|0 thermique, 51 hybride complet, 68 électrique|0 ICE, 51 full hybrid, 68 EV
 2D 4B26|1 manuelle, 2 automatique, 3 CVT, 4 DCT|1 manual, 2 automatic, 3 CVT, 4 DCT
 2D 4B27|1 manuel, 2 assisté, 3 tambour électrique, 4 étrier électrique|1 manual, 2 assisted, 3 electric drum, 4 electric caliper

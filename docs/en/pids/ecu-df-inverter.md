@@ -2,7 +2,7 @@
 
 Request `18DADFF1`, response `18DAF1DF`, UDS service `22`. Network name (`F011`): `RVITESPEB2`.
 
-663 DIDs answer: 173 identified, 42 probable, 448 unknown. Evidence for the first two: 2 measured, 187 from a source or a standard alone, 26 hypotheses.
+663 DIDs answer: 173 identified, 40 probable, 450 unknown. Evidence for the first two: 10 measured, 182 from a source or a standard alone, 21 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
@@ -156,6 +156,7 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 | F196 | 10 | 5/5 | source | exhaustRegulationOrTypeApprovalNumber | HMLGT5462R |  | ISO 14229 standard DID |
 | F197 | 32 | 5/5 | source | systemNameOrEngineType | DMCM-DriveMotorCtrl |  | ISO 14229 standard DID |
 | F40D | 1 | 5/5 | measured | OBD PID $0D: vehicle speed (km/h) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; whole km/h ; follows the wheel speed (DA2D 224B00) and the Mode 01 PID $0D on two road logs |
+| F4A6 | 4 | 5/5 | measured | OBD PID $A6: odometer (km, raw/10) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; equals the odometer of the supervisor (DADA 22F4A6) in the full scan and in a second survey several days and drives later ; two surveys only |
 | F400 | 4 | 4/5 | source | OBD PID $00: supported PIDs 01-20 |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs |
 | F401 | 4 | 4/5 | source | OBD PID $01: monitor status since DTCs cleared |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; standard only, not measured |
 | F402 | 2 | 4/5 | source | OBD PID $02: DTC that caused the freeze frame |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; standard only, not measured |
@@ -176,7 +177,6 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 | F480 | 4 | 4/5 | source | OBD PID $80: supported PIDs 81-A0 |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs |
 | F491 | 5 | 4/5 | source | OBD PID $91: PID $91 (J1979DA, not decoded) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; standard only, not measured |
 | F4A0 | 4 | 4/5 | source | OBD PID $A0: supported PIDs A1-C0 |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs |
-| F4A6 | 4 | 4/5 | source | OBD PID $A6: odometer (km, raw/10) |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs ; value consistent with the other ECUs ; standard only, not measured |
 | F4C0 | 4 | 4/5 | source | OBD PID $C0: supported PIDs C1-E0 |  |  | UDS mirror (22 F4xx) of the SAE J1979 PIDs |
 | F800 | 4 | 4/5 | source | OBD InfoType $00: supported InfoTypes |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) |
 | F802 | 18 | 4/5 | source | OBD InfoType $02: VIN |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) ; identifies the car: never publish its content |
@@ -186,54 +186,52 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 | F80F | 18 | 4/5 | source | OBD InfoType $0F: type approval number |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) ; name given by the manual of an OBD simulator, not checked in the standard itself |
 | F880 | 4 | 4/5 | source | OBD InfoType $80: supported InfoTypes 81-A0 |  |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) ; announces exactly the InfoTypes that answered (22F88D and 22F896) |
 
-## Probable (42)
+## Probable (40)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
-| 015A | 4 | 4/5 | source | Absolute time since first power-up (min) | raw-0xFF800000 [min] |  | same DID on the HEVC ; offset equal to the time elapsed between the two scans ; agrees with 22015B, in seconds, and with 22F0D3 ; never followed live |
-| 015B | 4 | 4/5 | source | Absolute time since first power-up (s) | raw-0x80000000 [s] |  | same DID on the HEVC ; offset equal to the time elapsed between the two scans ; agrees with 22015A, in minutes ; never followed live |
+| 015A | 4 | 4/5 | measured | Absolute time since first power-up (min) | raw-0xFF800000 [min] |  | same DID on the HEVC ; offset equal to the time elapsed between the two scans ; agrees with 22015B, in seconds, and with 22F0D3 ; still equal to the clock of the supervisor (DADA 22F0D3) in a second survey several days later ; two surveys only |
+| 015B | 4 | 4/5 | measured | Absolute time since first power-up (s) | raw-0x80000000 [s] |  | same DID on the HEVC ; offset equal to the time elapsed between the two scans ; agrees with 22015A, in minutes ; still within about two minutes of the clock of the supervisor (DADA 22F0D3) in a second survey several days later ; the values read are all multiples of 128 s ; two surveys only |
 | F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) ; may hold part of a serial number: do not publish its content |
 | F011 | 10 | 4/5 | source | IndexSrvData (name of the ECU diagnostic database) | RVITESPEB2 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F012 | 10 | 4/5 | source | Manufacturer software number (Ref C) | 291D71598R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| F0D0 | 3 | 4/5 | source | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer in the full scan (DADA 22F0D0) ; never followed live |
+| F0D0 | 3 | 4/5 | measured | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer of the supervisor (DADA 22F0D0) in the full scan and in a second survey several days and drives later ; two surveys only |
 | F0D1 | 1 | 4/5 | source | Cycle count (fault-related counter) |  |  | DID common to Renault ECUs (CanZE Zoe Ph2 name) ; a counter, not identification data ; source only, not measured |
-| F0D3 | 3 | 4/5 | source | Absolute time since first power-up (min) | raw [min] |  | same counter as 22015A and as DADA 22F0D3: the gaps between their reads in the full scan are the times elapsed ; the name 'Display_Temperature', taken from another ECU, is withdrawn ; never followed live |
+| F0D3 | 3 | 4/5 | measured | Absolute time since first power-up (min) | raw [min] |  | same counter as 22015A and as DADA 22F0D3: the gaps between their reads in the full scan are the times elapsed ; the name 'Display_Temperature', taken from another ECU, is withdrawn ; still equal to the clock of the supervisor (DADA 22F0D3) in a second survey several days later ; two surveys only |
 | F1A0 | 1 | 4/5 | source | diagnosticVersion | 20 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A1 | 10 | 4/5 | source | Part number (Nissan variant) | 291A51801R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F1A2 | 10 | 4/5 | source | Configuration file reference |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
-| 7091 | 2 | 3/5 | measured | High voltage seen by the inverter (V) | raw/10 [V] | 0x0E10 -> 360 V | stays slightly below the pack voltage at two distant charge levels, in the full scan and in one log ; three moments only ; 227092, 22E136 and 22E137 close to it in the full scan, not read since |
+| 7091 | 2 | 3/5 | measured | High voltage seen by the inverter (V) | raw/10 [V] | 0x0E10 -> 360 V | stays slightly below the pack voltage at three distant charge levels, up to a full battery ; four moments only ; 227092, 22E136 and 22E137 follow it within a volt or two |
+| 7092 | 2 | 3/5 | measured | HV voltage, second measurement, side not established (V) | raw/10 [V] | 0x0E10 -> 360 V | close to 227091 in the full scan, at mid charge, and with a full battery ; two surveys only |
+| E136 | 4 | 3/5 | measured | HV voltage as an IEEE 754 float32, side not established (V) | float32 big-endian [V] |  | close to 227091 and 227092 in the full scan, at mid charge, and with a full battery ; changes between two reads ; the floats of this ECU are all in the E1xx block, where 32 of the 56 answers of 4 bytes read as one ; two surveys only |
+| E137 | 4 | 3/5 | measured | HV voltage as an IEEE 754 float32, second reading, side not established (V) | float32 big-endian [V] |  | close to 22E136 in the full scan, at mid charge, and with a full battery ; two surveys only |
 | F013 | 10 | 3/5 | source | Secondary Operational Reference |  |  | same DID named in CanZE (ABS-VDC) |
 | 0129 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 [V] | 0x0546 -> 13.5 V | same DID on the HEVC ; changes between two reads ; the '12 V' readings of this ECU form three groups in the same scan: different measuring points, or different quantities ; never followed live |
 | 0159 | 2 | 2/5 | hypothesis | 12 V network voltage, second measurement? (V) | raw/100 [V] | 0x0546 -> 13.5 V | same DID on the HEVC ; changes between two reads ; same group as 220129 ; never followed live |
 | 7079 | 1 | 2/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083, in a plausible temperature range ; drops by several degrees within minutes after the car stops, as a temperature would, seen once ; offset of 40 not checked |
 | 707E | 1 | 2/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 ; drops by several degrees within minutes after the car stops, as a temperature would, seen once ; offset of 40 not checked |
 | 7082 | 1 | 2/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 ; drops by several degrees within minutes after the car stops, as a temperature would, seen once ; offset of 40 not checked |
-| 7092 | 2 | 2/5 | hypothesis | HV voltage, second measurement, side not established (V) | raw/10 [V] | 0x0E10 -> 360 V | close to 227091 in the full scan ; never followed live |
-| E136 | 4 | 2/5 | hypothesis | HV voltage as an IEEE 754 float32, side not established (V) | float32 big-endian [V] |  | close to 227091 and 227092 in the full scan ; changes between two reads ; the floats of this ECU are all in the E1xx block, where 32 of the 56 answers of 4 bytes read as one ; never followed live |
-| E137 | 4 | 2/5 | hypothesis | HV voltage as an IEEE 754 float32, second reading, side not established (V) | float32 big-endian [V] |  | close to 22E136 in the full scan ; never followed live |
 | E166 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | E16E | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | F0A5 | 1 | 2/5 | hypothesis | FOTA cancel counter |  |  | same DID named in CanZE (LBC2) ; never followed live: not testable |
 | F816 | 17 | 2/5 | source | OBD InfoType $16 (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; the supervisor keeps a counter of ready-to-drive starts under this number (DADA 22F816), not checked here ; no source read names this InfoType |
 | F88D | 16 | 2/5 | source | OBD InfoType $8D (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; no source read names this one |
 | F896 | 8 | 2/5 | source | OBD InfoType $96 (content not decoded) |  |  | F8xx range mirrors the OBD InfoTypes ; the supervisor keeps a counter of ready-to-drive starts under this number (DADA 22F896), not checked here ; no source read names this InfoType |
-| FD21 | 2 | 2/5 | hypothesis | User SOC (%) | raw/100 [%] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads |
 | FD45 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | FD55 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | FD76 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | FD7F | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | FDA1 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/1000 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; changes between two reads ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
 | FDA3 | 2 | 2/5 | hypothesis | 12 V network voltage? (V) | raw/100 [V] |  | value within the plausible range for this quantity during the scan, no other evidence ; the '12 V' readings of this ECU form three groups, see 220129 ; never followed live |
-| 1009 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] |  | value within the plausible range for this quantity during the scan, no other evidence |
 | 7006 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] |  | value within the plausible range for this quantity during the scan, no other evidence |
-| 7010 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | within the range of the temperatures read elsewhere |
-| 7011 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | within the range of the temperatures read elsewhere, no other evidence ; never followed live |
+| 7010 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | within the range of the temperatures read elsewhere ; after a charge, unplugged and with the ignition off, reads colder than the outside air ; during an AC charge with the ignition off, it still read exactly the same as while the car was ready, when the neighbouring temperatures had fallen: a default value, or not a temperature |
+| 7011 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | within the range of the temperatures read elsewhere, no other evidence ; with the ignition off, reads colder than the outside air: a default value, or not a temperature |
 | 707A | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
 | 707F | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
 | 7083 | 1 | 1/5 | hypothesis | Electronics temperature (°C) | raw-40 [°C] | 0x3C -> 20 °C | group 7079 to 7083 |
 | 7085 | 1 | 1/5 | hypothesis | Temperature (°C) | raw-40 [°C] |  | value within the plausible range for this quantity during the scan, no other evidence |
 
-## Unknown (448)
+## Unknown (450)
 
 | DID | Bytes | Remarks |
 |---|---|---|
@@ -264,6 +262,7 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 | 1006 | 1 | all zero in the standstill scan ; never followed live |
 | 1007 | 1 | all zero in the standstill scan ; never followed live |
 | 1008 | 1 | never followed live |
+| 1009 | 1 | earlier reading as a temperature withdrawn: with the car cold and the ignition off, it reads far above all the other temperatures of this ECU |
 | 100A | 1 | never followed live |
 | 11C8 | 2 | all zero in the standstill scan ; never followed live |
 | 11CD | 1 | all zero in the standstill scan ; never followed live |
@@ -599,6 +598,7 @@ French version: [ecu-df-inverter.md](../../fr/pids/ecu-df-inverter.md)
 | FD1C | 2 | changes between two reads ; never followed live |
 | FD1E | 2 | all zero in the standstill scan ; never followed live |
 | FD1F | 2 | all zero in the standstill scan ; never followed live |
+| FD21 | 2 | earlier reading as the user state of charge withdrawn: with a full battery it reads far above 100 % ; changes between two reads |
 | FD22 | 2 | all zero in the standstill scan ; never followed live |
 | FD23 | 2 | all zero in the standstill scan ; never followed live |
 | FD24 | 2 | all zero in the standstill scan ; never followed live |

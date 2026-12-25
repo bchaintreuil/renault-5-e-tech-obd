@@ -28,7 +28,7 @@ Débit mesuré avec un adaptateur vLinker (ELM327 v2.3) sur cette voiture :
 | Balayage PID Detector, réponse sur plusieurs trames | environ 90 ms |
 | Suivi normal de Pelican (session de scan) | 75 à 110 ms par requête, environ 10 lectures par seconde |
 | Changement de calculateur pendant le suivi | 0,25 à 0,4 s (3 à 6 commandes de l'adaptateur) |
-| Capteurs personnalisés de Car Scanner | 14 à 22 lectures par seconde |
+| Capteurs personnalisés de Car Scanner | 14 à 22 lectures par seconde, 12 environ avec les fichiers nommés |
 
 Conséquences :
 
@@ -220,6 +220,8 @@ Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 12. **Relevé de charge alternative à départ programmé.** Même liste sur un boîtier de charge mobile monophasé : trappe ouverte, câble branché pendant que le programmateur retenait la charge, charge forcée, limite de charge baissée puis remontée, câble débranché en charge, rebranché en attente, débranché. Relevés du boîtier pris en captures de son application.
 13. **Analyse croisée.** Tous les relevés, le balayage statique et les sources ouvertes relus ensemble par script (voir [`tools/analysis/`](../../tools/analysis/)) : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures, les horloges des relevés remises à l'heure. Un échantillon des conclusions a ensuite été rejugé sans les connaître. Plusieurs lectures publiées ont été retirées : elles sont listées dans [04-findings.md](04-findings.md).
 14. **Relevés courts après l'analyse croisée.** Avec la méthode M3, la limite de décharge du V2L changée deux fois à l'arrêt, chaque changement annoncé, puis le début d'une charge alternative, BMS et chargeur lus ensemble. Avec la méthode M2, deux sessions Pelican sur de courts trajets, la seconde poursuivie juste après le branchement : elles ont donné les premières lectures en direct de DIDs de `DF`, `98` et `2D` qu'aucune liste Car Scanner ne contenait.
+15. **Près du vide et près du plein.** Avec la méthode M3, le tableau de bord surveillé pendant la lecture de la charge utilisateur, batterie basse, puis à la fin d'une charge alternative lente jusqu'à la batterie pleine : le pourcentage affiché était annoncé ou photographié à quelques moments ; dans le second relevé, seulement au départ et au passage à 100 %. Le premier relevé a donné la loi actuelle du pourcentage affiché, le second l'a contrôlée en haut de l'échelle. Dans ce second relevé, la charge était d'abord arrêtée à la limite du conducteur, elle est repartie quand la limite a été relevée, elle a fini d'elle-même, et le câble est resté branché quelques minutes de plus.
+16. **Sondage avec le fichier de capteurs complet.** Le fichier complet de [09-car-scanner.md](09-car-scanner.md) lu deux fois à l'arrêt, à quelques minutes d'intervalle, entre vingt et trente minutes après le débranchement, contact coupé et voiture éveillée, puis comparé au balayage statique : ce qui ne doit pas bouger, ce qui doit avoir grandi, et ce qui suit une lecture indépendante.
 
 Enseignements :
 

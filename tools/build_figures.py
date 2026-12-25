@@ -436,7 +436,7 @@ def charging(_):
     f.rect(16, y, WIDTH - 32, 106, "soft", "edge", 6)
     f.text(26, y + 18, _("Which one to read?", "Lequel lire ?"), 12.5, bold=True)
     row = y + 36
-    for did, advice in (("3050", _("Charge in progress. Can stay at 1 at the end of an AC charge.", "Charge en cours. Peut rester à 1 en fin de charge AC.")),
+    for did, advice in (("3050", _("Charge in progress, AC or DC. Back to 0 when the current stops.", "Charge en cours, AC ou rapide. Retour à 0 quand le courant s'arrête.")),
                         ("305A", _("Plug type: 1 AC, 2 DC.", "Type de prise : 1 AC, 2 rapide.")),
                         ("304B", _("Best avoided: goes to 1 before the charge.", "À éviter : passe à 1 avant la charge."))):
         f.text(26, row, did, 12, bold=True, mono=True)
@@ -445,8 +445,8 @@ def charging(_):
     probable = [did for did, _name, _values in grid if status[did] == "probable"]
     assert len(probable) > 1, "figure charging: rewrite the last note"
     listed = ", ".join(probable[:-1]) + _(" and ", " et ") + probable[-1]
-    f.foot(y + 120, [_("AC charge at its limit: 3050 still read 1 in the static scan alone, with no live log.",
-                       "Charge AC à sa limite : 3050 valait encore 1 dans le seul balayage à l'arrêt, sans relevé en direct."),
+    f.foot(y + 120, [_("AC charge over, plug still in (one log): 304B stays at 1, 3050 reads 0. One static scan read 3050 at 1.",
+                       "Charge AC finie, prise branchée (un relevé) : 304B reste à 1, 3050 lit 0. Un balayage a lu 3050 à 1."),
                      _(f"First column read twice, meaning of the 6 uncertain. {listed} are still classed as probable. One car.",
                        f"Première colonne lue deux fois, sens du 6 incertain. {listed} restent classés probables. Une seule voiture.")])
     return f

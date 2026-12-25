@@ -8,7 +8,7 @@ English version: [../en/01-method.md](../en/01-method.md)
 - Une exception à connaître : le scan de calculateurs intégré à Car Scanner, utilisé une fois pour le premier inventaire, essaie aussi des demandes de session (`10 C0`, `10 81`) sur les adresses 11 bits et envoie des services de lecture de défauts, et l'application efface les codes défaut quand on le lui demande. C'est le comportement propre de l'application, pas une partie de la méthode.
 - Tout passe par la prise OBD, avec un adaptateur Bluetooth compatible ELM327 et des applications grand public sur téléphone.
 - Une seule voiture a été étudiée : une Renault 5 E-Tech électrique, année-modèle 2026 d'avant la mise à jour de gamme de la mi-2026 (« 26a »), finition techno, autonomie confort 52 kWh - 150 ch (110 kW), vendue en France. Les autres finitions, batteries (autonomie urbaine 40 kWh, 36,5 kWh à cellules LFP), marchés ou niveaux de logiciel peuvent différer.
-- Aucune valeur lue sur cette voiture n'est publiée ici. Le VIN, les numéros de série, les positions, les kilométrages, les compteurs et les échantillons de mesure ont été retirés. Quand un exemple aide, il utilise des valeurs inventées et le dit. Les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs sont conservés, parce qu'ils décrivent le modèle et son niveau de logiciel.
+- Aucune valeur lue sur cette voiture n'est publiée ici, sauf la plus haute tension de son pack, arrondie, parce qu'elle décrit la batterie du modèle. Le VIN, les numéros de série, les positions, les kilométrages, les compteurs et les échantillons de mesure ont été retirés. Quand un exemple aide, il utilise des valeurs inventées et le dit. Les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs sont conservés, parce qu'ils décrivent le modèle et son niveau de logiciel.
 
 ## Quatre étapes
 
@@ -19,7 +19,7 @@ English version: [../en/01-method.md](../en/01-method.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/method-dark.svg">
-  <img alt="Les quatre étapes : 24 calculateurs trouvés, dont 8 en 29 bits, 2 761 identifiants listés, 1 325 avec un sens, 502 mesurés." src="figures/method-light.svg" width="400">
+  <img alt="Les quatre étapes : 24 calculateurs trouvés, dont 8 en 29 bits, 2 761 identifiants listés, 1 323 avec un sens, 532 mesurés." src="figures/method-light.svg" width="400">
 </picture>
 
 ## Statuts et indice de certitude

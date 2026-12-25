@@ -49,7 +49,7 @@ L'application importe et exporte les capteurs personnalisés dans un fichier `.c
 | `HDR` | En-tête : `DADAF1` adresse le superviseur en 29 bits (octet de priorité `18` implicite) |
 | `CMD` | Commande, par exemple `22F449` |
 | `FR` | Formule sur les octets de données `A`, `B`, `C`, `D`... |
-| `UN` | Code d'unité : `0` aucune, `1` km/h, `3` km, `6` tr/min, `7` °, `10` V, `13` Nm, `14` %, `15` °C, `17` s, `18` min, `48` bar, `59` A. Les codes des autres unités (kW, kWh, W, Hz, mV, mΩ, kΩ, h, hPa, m/s²...) ne sont pas connus |
+| `UN` | Code d'unité, de `0` (aucune) à `72`, lu sur l'écran de l'application avec un capteur par code : `1` km/h, `3` km, `6` tr/min, `7` °, `10` V, `13` Nm, `14` %, `15` °C, `17` s, `18` min, `19` mA, `20` m, `26` Ω, `27` kΩ, `28` MΩ, `30` Hz, `36` mm, `42` g (accélération), `43` m/s² (affiché en g), `44` ms, `46` kW, `48` bar, `49` mV, `53` W, `54` h, `57` jours, `59` A, `60` kWh, `61` Wh, `62` Ah, `69` hPa, `71` °/s. Les autres codes sont surtout des unités de moteurs thermiques, des unités impériales et des doublons. Il n'y en a pas pour mΩ, N ni J |
 | `MIN`, `MAX` | Bornes d'affichage |
 | `SkipCycles` | N - 1 pour la priorité 1/N affichée dans l'éditeur |
 | `Id` | Identifiant ; l'import les renumérote |
@@ -59,7 +59,7 @@ Les autres champs ont été recopiés tels quels depuis un capteur exporté par 
 
 Comportement observé :
 
-- Les en-têtes 29 bits fonctionnent. Tous les capteurs importés sont lus, pas seulement ceux visibles à l'écran, à 14 à 22 lectures par seconde.
+- Les en-têtes 29 bits fonctionnent. Tous les capteurs importés sont lus, pas seulement ceux visibles à l'écran, à 14 à 22 lectures par seconde dans nos premiers relevés, et à 12 environ en moyenne avec les fichiers nommés, le profil de la voiture étant actif.
 - Le profil de base du véhicule continue d'être lu en parallèle tant qu'il n'est pas désactivé ; il prenait l'essentiel de chaque cycle.
 - Priorités : nos listes ont utilisé 1/1, 1/4, 1/10, 1/15, 1/25, 1/50, 1/75 et 1/100.
 - L'enregistrement est un CSV avec une ligne par lecture ; la colonne de temps est en secondes depuis minuit, heure locale. L'horloge avance sur l'heure vraie d'un écart fixe dans un relevé, de zéro à une minute environ.
@@ -69,7 +69,7 @@ Comportement observé :
 - `OBD Module Voltage` est mesuré par l'adaptateur à la prise. Ce n'est pas une réponse de la voiture.
 - Les enregistrements peuvent inclure la latitude et la longitude, parfois dans des lignes écrites longtemps après la dernière lecture OBD. Les retirer avant de partager.
 
-Des fichiers aux capteurs nommés, en unités réelles, sont décrits dans [09-car-scanner.md](09-car-scanner.md). Ils n'ont pas encore été essayés dans l'application.
+Des fichiers aux capteurs nommés, en unités réelles, sont décrits dans [09-car-scanner.md](09-car-scanner.md). Ils ont été essayés dans l'application le 25 décembre 2026, à l'arrêt.
 
 Deux listes de valeurs brutes, pour le travail de décodage, sont aussi fournies dans [`data/carscanner/`](../../data/carscanner/) : `r5-da-raw.csp` (1 028 DIDs du superviseur, plus trois repères du frein) et `r5-dd-raw.csp` (127 DIDs du chargeur). Toutes deux renvoient des valeurs brutes non signées, sur les quatre premiers octets au plus : dans une réponse plus longue, un changement plus loin ne se voit pas (voir la question 12 de [08-open-questions.md](08-open-questions.md)). Elles laissent de côté le VIN (`F190`, `F802`), le numéro de série (`F18C`), l'empreinte de programmation (`F010`, qui contient une partie d'un numéro de série sur le chargeur) et les blocs opaques `FD00` à `FD04`. Il manque aussi à la liste du superviseur la vitesse `F40D`, la température extérieure `F446` et l'odomètre `F4A6`, qui sont dans le fichier nommé complet. Les capteurs s'appellent `ECUDA <DID>` et `ECUDD <DID>`.
 

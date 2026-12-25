@@ -2,7 +2,7 @@
 
 Request `18DAD4F1`, response `18DAF1D4`, UDS service `22`. Network name (`F011`): `RBOSCSGW02`.
 
-118 DIDs answer: 15 identified, 13 probable, 90 unknown. Evidence for the first two: 0 measured, 22 from a source or a standard alone, 6 hypotheses.
+118 DIDs answer: 15 identified, 13 probable, 90 unknown. Evidence for the first two: 1 measured, 21 from a source or a standard alone, 6 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
@@ -32,7 +32,7 @@ French version: [ecu-d4-gateway.md](../../fr/pids/ecu-d4-gateway.md)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
-| C001 | 3 | 4/5 | source | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer in the full scan (DADA 22F0D0) ; never followed live |
+| C001 | 3 | 4/5 | measured | Vehicle odometer (km) | raw [km] | 0x003039 -> 12345 km | equals the odometer of the supervisor (DADA 22F0D0) in the full scan and in a second survey several days and drives later ; two surveys only |
 | F010 | 16 | 4/5 | source | Fingerprint (programming fingerprint) |  |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) ; may hold part of a serial number: do not publish its content |
 | F011 | 10 | 4/5 | source | IndexSrvData (name of the ECU diagnostic database) | RBOSCSGW02 |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |
 | F012 | 10 | 4/5 | source | Manufacturer software number (Ref C) | 284Z38733R |  | identification DID common to Renault ECUs (CanZE Zoe Ph2 name) |

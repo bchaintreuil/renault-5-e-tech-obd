@@ -73,4 +73,15 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - `DA` `0181` n'est plus présenté comme un indicateur de charge alternative : une autre charge alternative le contredit.
 - L'horloge de l'historique des charges est celle de `DA` `F0D3` et `015A` : chacune des dix dernières charges peut être datée.
 - Un manuel public nomme les InfoTypes OBD `17` et `1C` avec les longueurs et les mots trouvés ici : `DA` `F817` et `F81C` deviennent identifiés.
-- Inventaire en fin de journée : 804 DIDs identifiés, 521 probables, 1 436 inconnus.
+- Des images de la voiture, de l'inventaire et des états de la charge, et une page de schémas, [10-architecture.md](10-architecture.md).
+- Inventaire après cette relecture : 804 DIDs identifiés, 521 probables, 1 436 inconnus.
+
+## 25 décembre 2026 : fin d'une charge complète, fichiers de capteurs essayés dans la voiture
+
+- Premier relevé d'une charge jusqu'à la batterie pleine. Le pourcentage affiché suit une nouvelle loi, ajustée sur les lectures du 24 décembre près du vide et contrôlée au passage à 100 % (voir [04-findings.md](04-findings.md)). Elle remplace (utilisateur - 2,9) / 0,95.
+- Près du plein, la charge réelle est en dessous de la charge utilisateur, pas au-dessus. Le courant continue une quarantaine de minutes après que le tableau de bord affiche 100 %, et aucun signe d'équilibrage des cellules n'a été vu. La plus haute tension du pack lue est d'environ 396 V.
+- `DA` `3050`, `0116`, `0256` et `0319` retombent à 0 dès que le courant s'arrête, prise encore branchée. Les remarques, tirées d'un seul balayage statique qui les avait lus actifs, batterie à sa limite, étaient trop générales.
+- Les fichiers Car Scanner ont été essayés dans la voiture : tous les capteurs ont répondu. Les codes des unités de l'application ont été lus sur son écran, les capteurs affichent donc maintenant leur unité (voir [06-tools.md](06-tools.md)).
+- La lecture du fichier complet, comparée au balayage statique fait neuf jours plus tôt, confirme une trentaine de compteurs, d'horloges, de tensions et d'enregistrements d'étalonnage des pneus, la plupart sur des calculateurs peu lus. Elle retire deux suppositions sur l'onduleur, `FD21` et `1009`.
+- `DA` `01C2`, `033E`, `E10F` et `E138` peuvent se lire comme avec le contact mis quand la voiture a dormi et que le contact n'a pas été remis depuis ; pas après tous les sommeils. `02D3` et `E16A`, non.
+- Inventaire en fin de journée : 804 DIDs identifiés, 519 probables, 1 438 inconnus.

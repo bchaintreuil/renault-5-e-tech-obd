@@ -24,9 +24,9 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 |---|---|
 | **24 calculateurs** | 8 sur le bus 29 bits, 16 sur le bus 11 bits, avec fonction, fournisseur, références de pièce et de logiciel. Une dix-septième adresse 11 bits répond sans se nommer |
 | **2 761 identifiants lisibles, bus 29 bits seulement** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits. Les 16 calculateurs du bus 11 bits sont identifiés, mais aucun inventaire de PIDs n'est publié pour eux : un a été balayé en entier et un autre en partie, à l'arrêt seulement |
-| **804 identifiés, 521 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 436 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 502 DIDs ont été suivis en direct ou dans un sondage répété et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
+| **804 identifiés, 519 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 438 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 532 DIDs ont été suivis en direct ou dans un sondage répété et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
 | **Une méthode** | Comment trouver les calculateurs, balayer les identifiants, et confirmer leur signification par des relevés en roulant et en charge |
-| **Des fichiers prêts à l'emploi** | Fichiers de capteurs Car Scanner (pas encore essayés dans l'application), une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
+| **Des fichiers prêts à l'emploi** | Fichiers de capteurs Car Scanner (essayés sur la voiture étudiée, à l'arrêt), une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/fr/figures/car-dark.svg">
@@ -73,7 +73,7 @@ Après une modification du CSV, régénérer les fiches avec `python3 tools/buil
 
 ## Aucune donnée de la voiture
 
-Ce dépôt décrit un modèle, pas un véhicule. Rien de ce qui a été lu sur la voiture étudiée n'est publié :
+Ce dépôt décrit un modèle, pas un véhicule. Rien de ce qui a été lu sur la voiture étudiée n'est publié, sauf la plus haute tension de son pack, arrondie, qui décrit la batterie du modèle :
 
 - ni VIN, ni numéro de série, ni position, ni kilométrage, ni compteur, ni historique de charge, ni échantillon de mesure, ni code défaut ;
 - la colonne `example` et les exemples des documents utilisent des **valeurs inventées**, choisies seulement pour illustrer une formule ;

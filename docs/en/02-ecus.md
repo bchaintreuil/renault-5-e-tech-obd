@@ -78,7 +78,7 @@ Notes:
 - `DB`: the ECU already covered by the OBDb signalset (about 150 commands in `22 9xxx`), same family as the Zoe Ph2 LBC. The 52 kWh pack has 92 cells in series; the BMS exposes 96 voltage slots, the last four read zero. The supplier code `e2cad` reads E2-CAD, a French electronics engineering firm in which Ampere (Renault group) took a 40 % stake in 2024 and which has worked with Renault since the Zoe. The link with the BMS rests on the ECU's own supplier field; the press does not state it.
 - `DC`: same unit as `DB` seen under a second address, with distinct software. Same family as the Zoe Ph2 LBC2, with the high-voltage insulation impedance. Not followed in live logs.
 - `DD`: the OBD name says charger, the network name says DC/DC: the unit combines the on-board AC charger and the high-voltage to 12 V converter. A public teardown summary of the Renault 5 describes a bidirectional "OBC + DC/DC" unit made by EVTECH (Zhejiang EV-Tech), which matches the supplier field and the `ZJEV` of the network name. The DDT table calls this address "Supervisor-DCDC" and keeps another one, `DE`, for a charger: nothing answers there on this car, and `DD` carries both functions.
-- `DF`: PEB stands for Power Electronics Box. DIDs in `70xx`, `E1xx`, `FDxx`. Only the vehicle speed was followed without interruption in live logs; the high voltage `7091` was read a few times.
+- `DF`: PEB stands for Power Electronics Box. DIDs in `70xx`, `E1xx`, `FDxx`. Only the vehicle speed was followed without interruption in live logs; the high voltage (`7091`, `7092`, `E136`, `E137`), the clock and the odometer were read a few times.
 
 ## 11-bit bus
 
