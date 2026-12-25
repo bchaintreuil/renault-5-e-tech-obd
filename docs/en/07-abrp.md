@@ -52,7 +52,7 @@ Once everything is entered, the list reads as below (the two screenshots overlap
 ### Test, then save
 
 7. **"Identifiant du paramètre de test"** (literally "identifier of the test parameter", a clumsy translation of "test PIDs"), on the editor screen: tap it to open the test screen, "Tester les PID".
-8. **"Démarrer"** (start): the app connects to the adapter, sends the initialisation commands, then the data commands.
+8. **"Démarrer"** (start): the app connects to the adapter, sends the initialisation commands, then the data commands. If the connection fails, see [If something does not work](#if-something-does-not-work).
 9. **Read the result.** The initialisation and the data commands must read "Réussi" (succeeded). The keep-alive command reads "Inutile" (not needed), which is normal since it is empty. Then scroll through "Données TLM analysées" (parsed telemetry data): each of the sixteen keys of the table must have a value. The app adds `power` and `speed` itself. Compare `odometer`, `ext_temp` and `soc` with the dashboard; for `soc`, a gap of about 3 points is normal near empty and near full (see the notes of the configuration).
 10. **"Sauvegarder"** (save), once the test has succeeded.
 
@@ -72,12 +72,13 @@ Afterwards:
 |---|---|
 | "Adaptateur OBD" is not offered | The vehicle chosen in ABRP: without this line, ABRP does not support OBD for it. ABRP's team [announced](https://abrp.featurebase.app/p/obd-support-for-renault-5-e-tech) this support for the Renault 5 in July 2025, without naming the versions. On the studied car, OBD was used with a custom model, made from ABRP's Renault 5 E-Tech 52 kWh. The other way is Car Scanner, see [09-car-scanner.md](09-car-scanner.md) |
 | The adapter is not found, or the initialisation fails | The car is on, the adapter is a BLE one, the phone lets ABRP use Bluetooth, and no other app is connected to the adapter |
+| The test says that the adapter is not connected, although "Données temps réel" shows it connected, with its values | A bug of the app, seen with version 8.0.3 on an iPhone and [reported to ABRP](https://abrp.featurebase.app/en/p/obd-pid-editor-unable-to-test-and-save-custom-pids) (a post that other users could not see yet in December 2026). The app seems to keep reading the adapter in the background. Unplug the adapter from the OBD socket, plug it in again and tap "Démarrer" at once. Repeat if needed, until the test succeeds: the configuration can then be saved |
 | All the values of one ECU are missing | The three `AT` lines placed before them, and their order |
 | One value is missing | The command, the key and the equation of that line, then its bounds |
 | The remaining energy shows 0 | The equation of `soe` must give Wh, not kWh |
 | Live data still follow an equation that you have changed | Save again, close the app, open it and look at the equation in the editor. This may not be enough: [another user](https://abrp.featurebase.app/p/obd-pid-editor-custom-soc-equation-not-applied-during-live) did it, the test showed the new equation, and the live data kept the old one. That report had no solution in December 2026 |
 
-The first two rows follow the answers of ABRP's team and [its help](https://abrp.featurebase.app/en/help/articles/8256644-i-cannot-seem-to-link-my-vehicle-via-obd-what). The zero energy was seen on the studied car. The last row follows the report that it links to, and was not seen on the studied car. The other rows are deduced from the way the list works.
+The first two rows follow the answers of ABRP's team and [its help](https://abrp.featurebase.app/en/help/articles/8256644-i-cannot-seem-to-link-my-vehicle-via-obd-what). The connection failure, its workaround and the zero energy were seen on the studied car. The last row follows the report that it links to, and was not seen on the studied car. The other rows are deduced from the way the list works.
 
 ## What the editor offers
 

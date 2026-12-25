@@ -52,7 +52,7 @@ Une fois tout saisi, la liste se lit comme ci-dessous (les deux captures se reco
 ### Tester, puis sauvegarder
 
 7. **« Identifiant du paramètre de test »** (traduction maladroite de « test PIDs », tester les PIDs), sur l'écran de l'éditeur : le toucher pour ouvrir l'écran de test, « Tester les PID ».
-8. **« Démarrer » :** l'application se connecte à l'adaptateur, envoie les commandes d'initialisation, puis les commandes de données.
+8. **« Démarrer » :** l'application se connecte à l'adaptateur, envoie les commandes d'initialisation, puis les commandes de données. Si la connexion échoue, voir [Si quelque chose ne marche pas](#si-quelque-chose-ne-marche-pas).
 9. **Lire le résultat.** Les commandes d'initialisation et de récupération de données doivent indiquer « Réussi ». La commande de maintien indique « Inutile », ce qui est normal puisqu'elle est vide. Faire ensuite défiler « Données TLM analysées » : chacune des seize clés du tableau doit avoir une valeur. L'application ajoute elle-même `power` et `speed`. Comparer `odometer`, `ext_temp` et `soc` avec le tableau de bord ; pour `soc`, un écart d'environ 3 points est normal près du vide et près du plein (voir les notes de la configuration).
 10. **« Sauvegarder »,** une fois le test réussi.
 
@@ -72,12 +72,13 @@ Ensuite :
 |---|---|
 | « Adaptateur OBD » n'est pas proposé | Le véhicule choisi dans ABRP : sans cette ligne, ABRP ne prend pas en charge l'OBD pour lui. L'équipe d'ABRP a [annoncé](https://abrp.featurebase.app/p/obd-support-for-renault-5-e-tech) cette prise en charge pour la Renault 5 en juillet 2025, sans nommer les versions. Sur la voiture étudiée, l'OBD a servi avec un modèle personnalisé, tiré de la Renault 5 E-Tech 52 kWh d'ABRP. L'autre voie est Car Scanner, voir [09-car-scanner.md](09-car-scanner.md) |
 | L'adaptateur n'est pas trouvé, ou l'initialisation échoue | La voiture est allumée, l'adaptateur est un modèle BLE, le téléphone autorise ABRP à utiliser le Bluetooth, et aucune autre application n'est connectée à l'adaptateur |
+| Le test indique que l'adaptateur n'est pas connecté, alors que « Données temps réel » le montre connecté, avec ses valeurs | Un bug de l'application, vu avec la version 8.0.3 sur un iPhone et [signalé à ABRP](https://abrp.featurebase.app/en/p/obd-pid-editor-unable-to-test-and-save-custom-pids) (un message que les autres utilisateurs ne voyaient pas encore en décembre 2026). L'application semble continuer à lire l'adaptateur en arrière-plan. Débrancher l'adaptateur de la prise OBD, le rebrancher et toucher aussitôt « Démarrer ». Recommencer si nécessaire, jusqu'à ce que le test réussisse : la configuration peut alors être sauvegardée |
 | Toutes les valeurs d'un calculateur manquent | Les trois lignes `AT` placées avant elles, et leur ordre |
 | Une seule valeur manque | La commande, la clé et l'équation de cette ligne, puis ses bornes |
 | L'énergie restante affiche 0 | L'équation de `soe` doit donner des Wh, pas des kWh |
 | Les données temps réel suivent encore une équation que l'on a changée | Sauvegarder de nouveau, fermer l'application, la rouvrir et regarder l'équation dans l'éditeur. Cela peut ne pas suffire : [un autre utilisateur](https://abrp.featurebase.app/p/obd-pid-editor-custom-soc-equation-not-applied-during-live) l'a fait, le test montrait la nouvelle équation, et les données temps réel gardaient l'ancienne. Ce signalement n'avait pas de solution en décembre 2026 |
 
-Les deux premières lignes suivent les réponses de l'équipe d'ABRP et [son aide](https://abrp.featurebase.app/en/help/articles/8256644-i-cannot-seem-to-link-my-vehicle-via-obd-what). L'énergie à zéro a été vue sur la voiture étudiée. La dernière ligne suit le signalement vers lequel elle renvoie, et n'a pas été vue sur la voiture étudiée. Les autres lignes se déduisent du fonctionnement de la liste.
+Les deux premières lignes suivent les réponses de l'équipe d'ABRP et [son aide](https://abrp.featurebase.app/en/help/articles/8256644-i-cannot-seem-to-link-my-vehicle-via-obd-what). L'échec de connexion, son contournement et l'énergie à zéro ont été vus sur la voiture étudiée. La dernière ligne suit le signalement vers lequel elle renvoie, et n'a pas été vue sur la voiture étudiée. Les autres lignes se déduisent du fonctionnement de la liste.
 
 ## Ce que propose l'éditeur
 
