@@ -252,8 +252,8 @@ DB 927F|DIA|Puce principale (ASIC), défaut SCW (0 = aucun, sinon code brut)|Mai
 DB 9281|DIA|Temporisation avant sommeil active|Sleep delay enabled
 DB 9284|BAT|Courant du pack (+ sort de la batterie)|Pack current (+ out of the battery)
 DB 9286|BAT|Courant du pack, seconde lecture (+ sort de la batterie)|Pack current, second reading (+ out of the battery)
-DB 92A2|CEL|Tension de cellule, maximum ou seuil|Cell voltage, maximum or threshold
-DB 92C6|CNT|Temps absolu, variante|Absolute time, variant
+DB 92A2|CEL|Tension de cellule, on ignore laquelle|Cell voltage, which one not established
+DB 92C6|CNT|Temps absolu, seconde horloge|Absolute time, second clock
 DB 92CB|THM|Température, organe inconnu|Temperature, unknown part||°C
 DB 9363|BAT|Santé, variante 1|Health, variant 1
 DB 9364|BAT|Santé, variante 2|Health, variant 2
@@ -351,7 +351,6 @@ DF 0129|12V|Tension 12 V vue par l'onduleur|12 V voltage seen by the inverter
 DF 0159|12V|Tension 12 V vue par l'onduleur, seconde mesure|12 V voltage seen by the inverter, second reading
 DF 015A|CNT|Temps depuis la première mise sous tension, onduleur, minutes|Time since first power-up, inverter, minutes
 DF 015B|CNT|Temps depuis la première mise sous tension, onduleur, secondes|Time since first power-up, inverter, seconds
-DF 1009|THM|Onduleur, température 1009|Inverter, temperature 1009||°C
 DF 7006|THM|Onduleur, température 7006|Inverter, temperature 7006||°C
 DF 7010|THM|Onduleur, température 7010|Inverter, temperature 7010
 DF 7011|THM|Onduleur, température 7011|Inverter, temperature 7011
@@ -368,7 +367,6 @@ DF E136|MOT|Onduleur, haute tension, nombre flottant|Inverter, high voltage, flo
 DF E137|MOT|Onduleur, haute tension, nombre flottant, seconde lecture|Inverter, high voltage, floating point, second reading
 DF E166|12V|Onduleur, tension 12 V E166|Inverter, 12 V voltage E166||V
 DF E16E|12V|Onduleur, tension 12 V E16E|Inverter, 12 V voltage E16E||V
-DF FD21|BAT|Charge utilisateur vue par l'onduleur|User state of charge seen by the inverter||%
 DF FD45|12V|Onduleur, tension 12 V FD45|Inverter, 12 V voltage FD45||V
 DF FD55|12V|Onduleur, tension 12 V FD55|Inverter, 12 V voltage FD55||V
 DF FD76|12V|Onduleur, tension 12 V FD76|Inverter, 12 V voltage FD76||V

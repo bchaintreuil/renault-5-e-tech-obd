@@ -2,7 +2,7 @@
 
 Request `18DA2DF1`, response `18DAF12D`, UDS service `22`. Network name (`F011`): `RCONTIEBA2`.
 
-204 DIDs answer: 20 identified, 144 probable, 40 unknown. Evidence for the first two: 15 measured, 134 from a source or a standard alone, 15 hypotheses.
+204 DIDs answer: 20 identified, 144 probable, 40 unknown. Evidence for the first two: 28 measured, 121 from a source or a standard alone, 15 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
@@ -31,13 +31,13 @@ French version: [ecu-2d-brake.md](../../fr/pids/ecu-2d-brake.md)
 | F191 | 10 | 5/5 | source | vehicleManufacturerECUHardwareNumber | 285J95274R |  | ISO 14229 standard DID |
 | F194 | 10 | 5/5 | source | systemSupplierECUSoftwareNumber | MKC2E |  | ISO 14229 standard DID |
 | F195 | 32 | 5/5 | source | systemSupplierECUSoftwareVersionNumber | NC2CG002261  -  MLC7015 |  | ISO 14229 standard DID |
-| 4C21 | 2 | 4/5 | measured | Distance since the last calibration of the tyre pressure monitoring (km) (CanZE: TPMS KmFromLastCalibration) | raw [km] | 0x3039 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; plus 224C08, gives the odometer 224B06 within 1 km in the full scan ; restarts from zero when the calibration is reset from the screen of the car: action confirmed, and its distance fits the odometer ; two surveys only |
+| 4C21 | 2 | 4/5 | measured | Distance since the last calibration of the tyre pressure monitoring (km) (CanZE: TPMS KmFromLastCalibration) | raw [km] | 0x3039 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; plus 224C08, gives the odometer 224B06 within 3 km in two surveys, less than the 5 km step of 224C08 ; restarts from zero when the calibration is reset from the screen of the car: action confirmed, and its distance fits the odometer |
 
 ## Probable (144)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
-| 4B06 | 4 | 5/5 | source | Internal odometer | raw [bits 4-31] x 0.01 [km] |  | CanZE Zoe Ph2 (ABS-VDC) ; same raw value as the odometer copied by the BMS (DADB 22925F) and as bytes 7 to 10 of DA98 22FE09 in the full scan ; never followed live |
+| 4B06 | 4 | 5/5 | measured | Internal odometer | raw [bits 4-31] x 0.01 [km] |  | CanZE Zoe Ph2 (ABS-VDC) ; same raw value as the odometer copied by the BMS (DADB 22925F) and as bytes 7 to 10 of DA98 22FE09 in the full scan ; still equal to DADB 22925F in a second survey several days and drives later ; two surveys only |
 | 0100 | 2 | 4/5 | source | Steering Wheel Angle ; Steering angle | (raw - 32767) x 0.1 [°] |  | OBDb Nissan-Qashqai, CanZE Zoe Ph2 (ABS-VDC), same length ; plausible at standstill in the full scan ; source only, not measured |
 | 4B07 | 1 | 4/5 | measured | Longitudinal acceleration (m/s²) | (raw - 127) x 0.1 [m/s²], zero to be checked |  | CanZE Zoe Ph2 (ABS-VDC), same length ; scale checked against the derivative of the speed 224B04 in seven logs ; the zero reads a few units below the 127 of the source, for a reason not established ; an accelerometer: it senses the slope of the ground at standstill |
 | 4B0B | 1 | 4/5 | source | Lateral acceleration | (raw - 127) x 0.02 [g] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
@@ -47,7 +47,7 @@ French version: [ecu-2d-brake.md](../../fr/pids/ecu-2d-brake.md)
 | 4B12 | 2 | 4/5 | source | Hydraulic valves and pump.outlet EV RR ; Hydraulic valves and pump.inlet EV RR ; Hydraulic valves and pump.outlet EV RL (+10 signals) |  |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
 | 4B14 | 1 | 4/5 | source | Hazard lights activation state | 0 off, 1 on (states of the source) |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
 | 4B15 | 1 | 4/5 | source | Brake lights activation state | 0 off, 1 on (states of the source) |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
-| 4B1A | 1 | 4/5 | source | Vehicle Status | 0 asleep, 2 cut-off pending, 3 AutoACC, 5 ignition on, 6 starting, 7 powertrain running, 8 AutoStart, 9 engine stopped by the system, 1 and 4 not used, 255 unavailable (states of the source) |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
+| 4B1A | 1 | 4/5 | source | Vehicle Status | 0 asleep, 2 cut-off pending, 3 AutoACC, 5 ignition on, 6 starting, 7 powertrain running, 8 AutoStart, 9 engine stopped by the system, 1 and 4 not used, 255 unavailable (states of the source) |  | CanZE Zoe Ph2 (ABS-VDC), same length ; read 5 with the ignition on and 3 with the ignition off and the car awake: agrees with the source, two readings, too few to call it measured |
 | 4B20 | 1 | 4/5 | source | AEB Ped function inhibtion state | 0 function active, 170 function deactivated, 255 not configured (states of the source) |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
 | 4B23 | 1 | 4/5 | source | Vehicule_Hybridation_level | 0 ICE, 17 and 34 micro hybrid, 51 full hybrid, 68 EV, 85, 102, 119, 136 and 153 configurations without a name, 255 not configured (states of the source) |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
 | 4B24 | 2 | 4/5 | source | Real Tires Circumference | raw |  | CanZE Zoe Ph2 (ABS-VDC), same length ; the value read looks like the 'not available' code of a field shorter than 16 bits, but would also fit a rolling circumference in millimetres: not settled ; source only, not measured |
@@ -89,30 +89,30 @@ French version: [ecu-2d-brake.md](../../fr/pids/ecu-2d-brake.md)
 | 4BF0 | 1 | 4/5 | source | TPMS Indirect function inhibition state | 0 function active, 170 function deactivated, 255 not configured (states of the source) |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
 | 4BFE | 1 | 4/5 | source | TPMS KmForAutomaticCalibDemand | raw x 50 [km] | 0xF7 -> 12350 km | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
 | 4BFF | 1 | 4/5 | source | TPMS DaysForAutomaticCalibDemand | raw x 2 [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
-| 4C08 | 2 | 4/5 | source | TPMS CalibrationKmHistory0 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; plus 224C21, gives the odometer 224B06 within 1 km in the full scan ; source only, not measured |
-| 4C09 | 2 | 4/5 | source | TPMS CalibrationKmHistory1 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
-| 4C0A | 2 | 4/5 | source | TPMS CalibrationKmHistory2 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
-| 4C0B | 2 | 4/5 | source | TPMS CalibrationKmHistory3 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
+| 4C08 | 2 | 4/5 | measured | TPMS CalibrationKmHistory0 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; plus 224C21, gives the odometer 224B06 within 3 km in two surveys, less than its own step of 5 km ; after a calibration, takes a new entry, and the former one goes down by one DID ; two surveys only |
+| 4C09 | 2 | 4/5 | measured | TPMS CalibrationKmHistory1 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes the former value of the DID before it ; two surveys only |
+| 4C0A | 2 | 4/5 | measured | TPMS CalibrationKmHistory2 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes the former value of the DID before it ; two surveys only |
+| 4C0B | 2 | 4/5 | measured | TPMS CalibrationKmHistory3 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes the former value of the DID before it ; two surveys only |
 | 4C0C | 2 | 4/5 | source | TPMS WarningKmHistory0 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; reads a filler value in the full scan, not a distance ; source only, not measured |
 | 4C0D | 2 | 4/5 | source | TPMS WarningKmHistory1 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; reads a filler value in the full scan, not a distance ; source only, not measured |
 | 4C0E | 2 | 4/5 | source | TPMS WarningKmHistory2 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; reads a filler value in the full scan, not a distance ; source only, not measured |
 | 4C0F | 2 | 4/5 | source | TPMS WarningKmHistory3 | raw x 5 [km] | 0x09A5 -> 12345 km | CanZE Zoe Ph2 (ABS-VDC), same length ; reads a filler value in the full scan, not a distance ; source only, not measured |
-| 4C10 | 1 | 4/5 | source | TPMS CalibrationTemperatureHistory0 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
-| 4C11 | 1 | 4/5 | source | TPMS CalibrationTemperatureHistory1 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
-| 4C12 | 1 | 4/5 | source | TPMS CalibrationTemperatureHistory2 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
-| 4C13 | 1 | 4/5 | source | TPMS CalibrationTemperatureHistory3 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
+| 4C10 | 1 | 4/5 | measured | TPMS CalibrationTemperatureHistory0 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes a new entry, and the former one goes down by one DID ; two surveys only |
+| 4C11 | 1 | 4/5 | measured | TPMS CalibrationTemperatureHistory1 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes the former value of the DID before it ; two surveys only |
+| 4C12 | 1 | 4/5 | measured | TPMS CalibrationTemperatureHistory2 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes the former value of the DID before it ; two surveys only |
+| 4C13 | 1 | 4/5 | measured | TPMS CalibrationTemperatureHistory3 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes the former value of the DID before it ; two surveys only |
 | 4C14 | 1 | 4/5 | source | TPMS WarningTemperatureHistory0 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; the four bits are all ones in the full scan, like 224C0C and 224C1C: a filler value, not a temperature ; source only, not measured |
 | 4C15 | 1 | 4/5 | source | TPMS WarningTemperatureHistory1 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; the four bits are all ones in the full scan, like 224C0C and 224C1C: a filler value, not a temperature ; source only, not measured |
 | 4C16 | 1 | 4/5 | source | TPMS WarningTemperatureHistory2 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; the four bits are all ones in the full scan, like 224C0C and 224C1C: a filler value, not a temperature ; source only, not measured |
 | 4C17 | 1 | 4/5 | source | TPMS WarningTemperatureHistory3 | (raw - 6) x 5 [bits 4-7] [°C] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; the four bits are all ones in the full scan, like 224C0C and 224C1C: a filler value, not a temperature ; source only, not measured |
-| 4C18 | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtCalibrationHistory0 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; plus 224C20, agrees with the absolute time of the inverter (DADF 22015A) in the full scan ; source only, not measured |
-| 4C19 | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtCalibrationHistory1 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
-| 4C1A | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtCalibrationHistory2 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
+| 4C18 | 2 | 4/5 | measured | TPMS DaysSince1stIgnitionAtCalibrationHistory0 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; plus 224C20, agrees with the absolute time of the inverter (DADF 22015A) within a few days in two surveys ; after a calibration, takes a new entry, and the former one goes down by one DID ; two surveys only |
+| 4C19 | 2 | 4/5 | measured | TPMS DaysSince1stIgnitionAtCalibrationHistory1 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes the former value of the DID before it ; two surveys only |
+| 4C1A | 2 | 4/5 | measured | TPMS DaysSince1stIgnitionAtCalibrationHistory2 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; after a calibration, takes the former value of the DID before it ; two surveys only |
 | 4C1C | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory0 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; reads a filler value in the full scan, not a duration ; source only, not measured |
 | 4C1D | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory1 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; reads a filler value in the full scan, not a duration ; source only, not measured |
 | 4C1E | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory2 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; reads a filler value in the full scan, not a duration ; source only, not measured |
 | 4C1F | 2 | 4/5 | source | TPMS DaysSince1stIgnitionAtWarningHistory3 | raw x 2 [bits 4-15] [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; reads a filler value in the full scan, not a duration ; source only, not measured |
-| 4C20 | 1 | 4/5 | source | TPMS TimeFromLastCalibration | raw x 2 [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; plus 224C18, agrees with the absolute time of the inverter (DADF 22015A) in the full scan ; source only, not measured |
+| 4C20 | 1 | 4/5 | measured | TPMS TimeFromLastCalibration | raw x 2 [d] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; plus 224C18, agrees with the absolute time of the inverter (DADF 22015A) within a few days in two surveys ; restarts from zero after a calibration, as 224C21 does ; two surveys only |
 | 4C22 | 2 | 4/5 | source | TPMS CalibStatusRollRadius.7 ; TPMS CalibStatusRollRadius.6 ; TPMS CalibStatusRollRadius.5 (+4 signals) | 7 fields of 2 bits, raw: .7 [bits 2-3], .6 [bits 4-5], and so on to .1 [bits 14-15] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
 | 4C23 | 2 | 4/5 | source | TPMS CalibStatusRollSpectrum_FL.8 ; TPMS CalibStatusRollSpectrum_FL.7 ; TPMS CalibStatusRollSpectrum_FL.6 (+5 signals) | 8 fields of 2 bits, raw: .8 [bits 0-1], .7 [bits 2-3], and so on to .1 [bits 14-15] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |
 | 4C24 | 2 | 4/5 | source | TPMS CalibStatusRollSpectrum_FR.8 ; TPMS CalibStatusRollSpectrum_FR.7 ; TPMS CalibStatusRollSpectrum_FR.6 (+5 signals) | 8 fields of 2 bits, raw: .8 [bits 0-1], .7 [bits 2-3], and so on to .1 [bits 14-15] |  | CanZE Zoe Ph2 (ABS-VDC), same length ; source only, not measured |

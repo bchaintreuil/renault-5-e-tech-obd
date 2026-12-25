@@ -35,9 +35,11 @@ ECU_ORDER = ["DA", "DB", "DC", "DD", "DF", "2D", "98", "D4"]
 THEMES = {"BAT": "BAT", "CEL": "CEL", "CHG": "CHG", "MOT": "MOT", "DRV": "CND", "BRK": "FRN", "THM": "THM",
           "12V": "12V", "TYR": "PNE", "HIS": "HIS", "CNT": "CPT", "DIA": "DIA"}
 
-# Unit codes read in lists exported by the app. The other units go in the name of the sensor.
-UNIT_CODES = {"km/h": 1, "km": 3, "rpm": 6, "°": 7, "V": 10, "Nm": 13, "%": 14, "°C": 15, "s": 17, "min": 18,
-              "bar": 48, "A": 59}
+# Unit codes, read on the screen of the app with one constant per code (25 December 2026). The units that the app does
+# not have (mΩ, N, J, %g) go in the name of the sensor. With 43, the app converts m/s² to g.
+UNIT_CODES = {"km/h": 1, "km": 3, "rpm": 6, "°": 7, "V": 10, "Nm": 13, "%": 14, "°C": 15, "s": 17, "min": 18, "Ω": 26,
+              "kΩ": 27, "Hz": 30, "g": 42, "m/s²": 43, "kW": 46, "bar": 48, "mV": 49, "W": 53, "h": 54, "d": 57,
+              "A": 59, "kWh": 60, "Wh": 61, "Ah": 62, "hPa": 69, "°/s": 71}
 UNIT_SPELLING = {"mOhm": "mΩ", "Ohm": "Ω", "N·m": "Nm", "m/s2": "m/s²"}
 UNITS_FR = {"rpm": "tr/min", "d": "j"}
 # Gauge bounds by unit, when no table gives closer ones.
@@ -52,8 +54,9 @@ DIVISORS = {"0.000976563": "/1024", "0.000976562": "/1024", "0.00195312": "/512"
             "0.001": "/1000", "0.01": "/100", "0.02": "/50", "0.05": "/20", "0.1": "/10", "0.2": "/5", "0.25": "/4",
             "0.5": "/2"}
 
-# ABRP roles in the order of the menu of the app: the code is the rank. 0 and 12 were read in an export, which settles
-# 1 to 11 if the menu follows the codes; 13 to 25 are only deduced.
+# ABRP roles in the order of the menu of the app: the code is the rank. 0 and 12 were read in an export, and a sensor
+# imported with 21 shows "current" in the app, which settles 1 to 20 if the menu follows the codes; 22 to 25 are only
+# deduced.
 ROLES = ("None batteryCapacity batteryTemperature cabinSetPoint cabinTemperature chargingState drivingState elevation "
          "estimatedBatteryRange externalTemperature hvacPower chargingEnergyAdded location odometer power soc soe soh "
          "speed voltage heading current UNDEFINED chargingState_AC chargingState_DC chargingState_Plugged_IN").split()
@@ -62,7 +65,7 @@ ROLE_UNITS = {"soc": "%", "soe": "kWh", "soh": "%", "voltage": "V", "current": "
               "batteryTemperature": "°C", "externalTemperature": "°C", "odometer": "km"}
 
 # Sensors whose evidence differs from that of their row in the CSV: 9130 is read at another scale than the one of the
-# source, and only the first band of 30BD was read live.
+# source, and only the first band of 30BD was followed on the road.
 EVIDENCE = {"DB 9130": "hypothesis", "DA 30BD/2": "hypothesis", "DA 30BD/3": "hypothesis", "DA 30BD/4": "hypothesis"}
 # The value was followed live but its meaning is an assumption, besides the meanings that end with "?" in the CSV.
 ASSUMED = {"DA 5028"}
@@ -243,10 +246,11 @@ class Builder:
                 high = min(high, {"s": 500000000, "min": 16777215}[unit])  # about fifteen years at least
         low, high = self.bounds.get(key, (low, high))
         # Reading pace, as the number of cycles skipped: what moves while driving at every cycle, the other measured
-        # values one cycle in ten, the rest (unchecked, history, counters, diagnosis) one in fifty.
+        # values one cycle in ten, the rest (unchecked, history, counters, diagnosis, tyre
+        # calibrations) one in fifty.
         if evidence == "measured" and theme in ("DRV", "MOT", "BRK"):
             skip = 0
-        elif evidence == "measured" and theme not in ("HIS", "CNT", "DIA"):
+        elif evidence == "measured" and theme not in ("HIS", "CNT", "DIA", "TYR"):
             skip = 9
         else:
             skip = 49

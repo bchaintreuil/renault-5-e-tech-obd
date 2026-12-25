@@ -27,7 +27,7 @@ DB 9210|Charges compl.|Full charges|0|1000|99
 DA 01F0|Vitesse|Speed|0|160|0
 DA 0394|Vitesse affichée|Displayed speed|0|160|3
 DA 020D|Sélecteur|Selector|0|5|3
-DA 01C2|Alimentation|Power state|0|2|3
+DA 02D3|Alimentation|Power state|0|6|3
 DA 0338|Régulateur|Cruise ctrl|0|8|9
 DA 031E|Ceinture|Seat belt|0|2|9
 DA 034C|Porte cond.|Driver door|0|1|9

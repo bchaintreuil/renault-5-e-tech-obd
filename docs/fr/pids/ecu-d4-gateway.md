@@ -2,7 +2,7 @@
 
 Requête `18DAD4F1`, réponse `18DAF1D4`, service UDS `22`. Nom réseau (`F011`) : `RBOSCSGW02`.
 
-118 DIDs répondent : 15 identifiés, 13 probables, 90 inconnus. Preuve des deux premiers : 0 mesurés, 22 connus par une source ou une norme seule, 6 hypothèses.
+118 DIDs répondent : 15 identifiés, 13 probables, 90 inconnus. Preuve des deux premiers : 1 mesurés, 21 connus par une source ou une norme seule, 6 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
@@ -32,7 +32,7 @@ Version anglaise : [ecu-d4-gateway.md](../../en/pids/ecu-d4-gateway.md)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
-| C001 | 3 | 4/5 | source | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre dans le balayage complet (DADA 22F0D0) ; jamais suivi en direct |
+| C001 | 3 | 4/5 | mesuré | Kilométrage véhicule (km) | raw [km] | 0x003039 -> 12345 km | égal à l'odomètre du superviseur (DADA 22F0D0) dans le balayage complet et dans un second sondage, plusieurs jours et trajets plus tard ; deux sondages seulement |
 | F010 | 16 | 4/5 | source | Fingerprint (empreinte de programmation) |  |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) ; peut contenir une partie d'un numéro de série : ne pas publier son contenu |
 | F011 | 10 | 4/5 | source | IndexSrvData (nom de la base diag du calculateur) | RBOSCSGW02 |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F012 | 10 | 4/5 | source | Numéro de logiciel constructeur (Ref C) | 284Z38733R |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |

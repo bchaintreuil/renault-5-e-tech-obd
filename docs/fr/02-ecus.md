@@ -78,7 +78,7 @@ Notes :
 - `DB` : le calculateur déjà couvert par le signalset OBDb (environ 150 commandes en `22 9xxx`), même famille que le LBC de la Zoe Ph2. Le pack 52 kWh compte 92 cellules en série ; le BMS expose 96 emplacements de tension, les quatre derniers lisent zéro. Le code fournisseur `e2cad` se lit E2-CAD, un bureau d'études français en électronique dont Ampere (groupe Renault) a pris 40 % en 2024 et qui travaille avec Renault depuis la Zoe. Le lien avec le BMS repose sur le champ fournisseur du calculateur lui-même ; la presse ne l'énonce pas.
 - `DC` : même boîtier que `DB` vu sous une seconde adresse, avec un logiciel distinct. Même famille que le LBC2 de la Zoe Ph2, avec l'impédance d'isolement haute tension. Non suivi en direct.
 - `DD` : le nom OBD dit chargeur, le nom réseau dit DC/DC : le boîtier réunit le chargeur AC embarqué et le convertisseur haute tension vers 12 V. Un résumé public de démontage de la Renault 5 décrit un boîtier bidirectionnel « OBC + DC/DC » fabriqué par EVTECH (Zhejiang EV-Tech), ce qui concorde avec le champ fournisseur et le `ZJEV` du nom réseau. La table DDT appelle cette adresse « Supervisor-DCDC » et en garde une autre, `DE`, pour un chargeur : rien n'y répond sur cette voiture, et `DD` porte les deux fonctions.
-- `DF` : PEB signifie Power Electronics Box. DIDs en `70xx`, `E1xx`, `FDxx`. Seule la vitesse du véhicule a été suivie sans interruption en direct ; la haute tension `7091` a été lue quelques fois.
+- `DF` : PEB signifie Power Electronics Box. DIDs en `70xx`, `E1xx`, `FDxx`. Seule la vitesse du véhicule a été suivie sans interruption en direct ; la haute tension (`7091`, `7092`, `E136`, `E137`), l'horloge et l'odomètre ont été lus quelques fois.
 
 ## Bus 11 bits
 

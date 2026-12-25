@@ -28,7 +28,7 @@ Throughput measured with a vLinker adapter (ELM327 v2.3) on this car:
 | PID Detector sweep, multi-frame response | about 90 ms |
 | Pelican normal monitoring (scan session) | 75 to 110 ms per request, about 10 reads per second |
 | Switching ECU during monitoring | 0.25 to 0.4 s (3 to 6 adapter commands) |
-| Car Scanner custom sensors | 14 to 22 reads per second |
+| Car Scanner custom sensors | 14 to 22 reads per second, about 12 with the named files |
 
 Consequences:
 
@@ -220,6 +220,8 @@ With method M3, on the supervisor `DA` then on the charger `DD`:
 12. **AC charge log with a scheduled start.** Same list on a single-phase portable charging unit: flap opened, cable plugged in while the scheduler held the charge, charge forced, charge limit lowered and raised, cable unplugged while charging, plugged back in waiting, unplugged. Readings of the charging unit taken as screenshots of its app.
 13. **Cross-analysis.** All the logs, the static sweep and the open sources read together by script (see [`tools/analysis/`](../../tools/analysis/)): each DID against every log that holds it, each quantity against its other readings, the clocks of the logs set right. A sample of the conclusions was then judged again without sight of them. Several published readings were withdrawn: they are listed in [04-findings.md](04-findings.md).
 14. **Short logs after the cross-analysis.** With method M3, the discharge limit of the V2L changed twice at standstill, each change announced, then the start of an AC charge with the BMS and the charger read together. With method M2, two Pelican sessions on short drives, the second one until just after the car was plugged in: they gave the first live readings of `DF`, `98` and `2D` DIDs that no Car Scanner list held.
+15. **Close to empty and close to full.** With method M3, the dashboard watched while the user state of charge was read, with a low battery, then at the end of a slow AC charge up to a full battery: the displayed percentage was announced or photographed at a few moments; in the second log, only at the start and at the passage to 100 %. The first log gave the present law of the displayed percentage, the second one checked it at the top of the scale. In that second log, the charge was first stopped at the limit of the driver, started again when the limit was raised, ended by itself, and the cable stayed in for a few more minutes.
+16. **Survey with the full sensor file.** The full file of [09-car-scanner.md](09-car-scanner.md) read twice at standstill, a few minutes apart, between twenty and thirty minutes after unplugging, ignition off and car awake, then compared with the static scan: what should not move, what should have grown, and what follows an independent reading.
 
 Lessons:
 

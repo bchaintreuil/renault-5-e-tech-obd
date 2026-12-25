@@ -2,7 +2,7 @@
 
 Request `18DADCF1`, response `18DAF1DC`, UDS service `22`. Network name (`F011`): `RE2CADBMS3`.
 
-93 DIDs answer: 53 identified, 15 probable, 25 unknown. Evidence for the first two: 0 measured, 66 from a source or a standard alone, 2 hypotheses.
+93 DIDs answer: 53 identified, 15 probable, 25 unknown. Evidence for the first two: 4 measured, 62 from a source or a standard alone, 2 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
@@ -12,6 +12,9 @@ French version: [ecu-dc-bms2.md](../../fr/pids/ecu-dc-bms2.md)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
+| 9007 | 2 | 5/5 | measured | Maximum cell voltage (Wxx_avg_high_voltage) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; within a step or two of DADB 229007 with a full battery, and a compatible reading in the full scan, at mid charge ; two surveys only |
+| 9009 | 2 | 5/5 | measured | Minimum cell voltage (Wxx_avg_low_voltage) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; within a step or two of DADB 229009 with a full battery, and a compatible reading in the full scan, at mid charge ; two surveys only |
+| 9261 | 3 | 5/5 | measured | Absolute time of the vehicle (min) (CanZE: Abs time since first ignition) | raw [min] |  | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; same counter as DADB 229261: the difference between the two reads of the full scan is the time elapsed ; equal again in a second survey several days later ; two surveys only |
 | F182 | 2 | 5/5 | source | applicationDataIdentification |  |  | ISO 14229 standard DID |
 | F187 | 10 | 5/5 | source | vehicleManufacturerSparePartNumber (part number) | 293A08154R |  | ISO 14229 standard DID |
 | F188 | 10 | 5/5 | source | vehicleManufacturerECUSoftwareNumber | 293868428R |  | ISO 14229 standard DID |
@@ -23,9 +26,7 @@ French version: [ecu-dc-bms2.md](../../fr/pids/ecu-dc-bms2.md)
 | F196 | 10 | 5/5 | source | exhaustRegulationOrTypeApprovalNumber | HMLGT8554R |  | ISO 14229 standard DID |
 | F197 | 32 | 5/5 | source | systemNameOrEngineType |  |  | ISO 14229 standard DID |
 | 9000 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
-| 9007 | 2 | 4/5 | source | Maximum cell voltage (Wxx_avg_high_voltage) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; same quantity as DADB 229007, and a compatible reading in the full scan ; source only, not measured |
 | 9008 | 1 | 4/5 | source | Number of Maximum Cell Voltage (Wxx_id_avg_high_voltage) | raw, counted from 0 as on DADB 229008: cell number = raw + 1 |  | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; same quantity as DADB 229008, and a compatible reading in the full scan ; source only, not measured |
-| 9009 | 2 | 4/5 | source | Minimum cell voltage (Wxx_avg_low_voltage) | raw x 0.000976563 [V] | 0x0F9A -> 3.9 V | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; same quantity as DADB 229009, and a compatible reading in the full scan ; source only, not measured |
 | 900A | 1 | 4/5 | source | Number of Minimum Cell Voltage (Wxx_id_avg_low_voltage) | raw, counted from 0 as on DADB 22900A: cell number = raw + 1 |  | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; same quantity as DADB 22900A, and a compatible reading in the full scan ; source only, not measured |
 | 9013 | 2 | 4/5 | source | Minimum Temperature (Wxx_avg_low_temp) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; same quantity as DADB 229013, and a compatible reading in the full scan ; source only, not measured |
 | 9014 | 2 | 4/5 | source | Maximum Temperature (Wxx_avg_high_temp) | (raw - 640) x 0.0625 [°C] | 0x03C0 -> 20 °C | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; same quantity as DADB 229014, and a compatible reading in the full scan ; source only, not measured |
@@ -60,8 +61,7 @@ French version: [ecu-dc-bms2.md](../../fr/pids/ecu-dc-bms2.md)
 | 925D | 2 | 4/5 | source | ASIC internal failure identifier(Wxx_assp1_tron_id).16 ; ASIC internal failure identifier(Wxx_assp1_tron_id).15 ; ASIC internal failure identifier(Wxx_assp1_tron_id).14 (+13 signals) |  |  | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; source only, not measured |
 | 925E | 2 | 4/5 | source | CPU2 reset context(Wxx_rst_chk_sum_id).15 ; CPU2 reset context(Wxx_rst_chk_sum_id).14 ; CPU2 reset context(Wxx_rst_chk_sum_id).13 (+13 signals) |  |  | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; source only, not measured |
 | 9260 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
-| 9261 | 3 | 4/5 | source | Absolute time of the vehicle (min) (CanZE: Abs time since first ignition) | raw [min] |  | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; same counter as DADB 229261: the difference between the two reads of the full scan is the time elapsed ; source only, not measured |
-| 9262 | 4 | 4/5 | source | Vehicle odometer (km) | (raw-0x80000000)/100 [km] |  | CanZE Zoe Ph2 (LBC2) 'Vehicle distance totalizer' ; 0x80000000 must be subtracted to get the odometer ; read slightly above DADB 22925F in the full scan, for a reason not established ; source only, not measured |
+| 9262 | 4 | 4/5 | measured | Vehicle odometer (km) | (raw-0x80000000)/100 [km] |  | CanZE Zoe Ph2 (LBC2) 'Vehicle distance totalizer' ; 0x80000000 must be subtracted to get the odometer ; read slightly above DADB 22925F, by the same amount in the full scan and in a second survey several days and drives later, for a reason not established ; two surveys only |
 | 9280 | 4 | 4/5 | source | Mask of supported DIDs (inherited, does not announce exactly the DIDs that answer) |  |  | CanZE Zoe Ph2 |
 | 9281 | 1 | 4/5 | source | Sleep condition force | raw [bits 7-7] |  | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; source only, not measured |
 | 9282 | 31 | 4/5 | source | PCB traceability.01 ; PCB traceability.02 ; PCB traceability.03 (+28 signals) |  |  | CanZE Zoe Ph2 (LBC2), same ECU family, same length ; traceability of the board: never publish its content ; source only, not measured |
