@@ -10,6 +10,8 @@ Merci de votre aide. Ce dépôt documente ce que la prise OBD de la Renault 5 E-
 - répondre à l'une des [questions ouvertes](docs/fr/08-open-questions.md) ;
 - corriger une erreur ou une phrase peu claire dans les documents.
 
+Vous débutez ? Le [guide du contributeur](docs/fr/11-contributor-guide.md) mène étape par étape d'une question à une lecture confirmée, avec Pelican et Car Scanner pour exemples, et dit par où commencer. Pour en parler d'abord, ouvrez une [Discussion](https://github.com/bchaintreuil/renault-5-e-tech-obd/discussions).
+
 ## Trois règles
 
 1. **Lecture seule.** Les contributions doivent venir de requêtes de lecture uniquement (UDS `22`, `3E 00`, modes OBD-II `01` et `09`). Rien de ce qui écrit dans un calculateur, efface des défauts, pilote un actionneur, ouvre une session ou contourne l'accès sécurisé ne sera accepté, ni comme résultat ni comme outil.

@@ -44,7 +44,7 @@ Conséquences :
 Lancer le PID Detector sur un seul calculateur et une plage de DIDs réduite. Le résultat est une photographie de tous les identifiants de la plage à un instant ; on compare les photographies de deux états.
 
 - Pour : aucune préparation, rien d'oublié, le double du débit du suivi.
-- Contre : un calculateur et une plage à la fois, relancés à la main ; il faut un passager sur route.
+- Contre : un calculateur et une plage à la fois, relancés à la main ; à l'arrêt seulement, car l'application interrompt le balayage quand la voiture bouge.
 - Réglages : stratégie 29 bits, service `22` seul, découverte des calculateurs désactivée.
 
 | Code | ECU | Plage | Requêtes | Durée estimée | Contenu |

@@ -39,7 +39,8 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 - You want the battery, speed or charging values for an app: [findings](docs/en/04-findings.md), then the sheet of the ECU in [docs/en/pids/](docs/en/pids/).
 - You use A Better Routeplanner: [the configuration, step by step](docs/en/07-abrp.md#step-by-step).
 - You use Car Scanner: [the sensor files](docs/en/09-car-scanner.md).
-- You want to continue the work on your own car: [method](docs/en/01-method.md), [test protocol](docs/en/05-test-protocol.md), [tools](docs/en/06-tools.md), [open questions](docs/en/08-open-questions.md).
+- You want to help, or to decode a reading on your own car: [the contributor guide, step by step](docs/en/11-contributor-guide.md).
+- You want to go further: [method](docs/en/01-method.md), [test protocol](docs/en/05-test-protocol.md), [tools](docs/en/06-tools.md), [open questions](docs/en/08-open-questions.md).
 
 ## Contents
 
@@ -55,6 +56,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 | [docs/en/08-open-questions.md](docs/en/08-open-questions.md) | What remains to be done |
 | [docs/en/09-car-scanner.md](docs/en/09-car-scanner.md) | Sensor files for Car Scanner: names, marks, ABRP roles, what was not checked |
 | [docs/en/10-architecture.md](docs/en/10-architecture.md) | The ECUs in drawings: by function, by question, around the supervisor, along the path of the energy |
+| [docs/en/11-contributor-guide.md](docs/en/11-contributor-guide.md) | How to find, record, decode and confirm a reading on your own car, and where to begin |
 | [docs/en/history.md](docs/en/history.md) | Order of events |
 | [docs/en/pids/](docs/en/pids/) | One sheet per 29-bit ECU, generated from the CSV. No sheet for the 11-bit ECUs |
 | [docs/en/figures/](docs/en/figures/) | The figures of these pages, generated from the CSV files |
@@ -90,7 +92,7 @@ The method sends only read requests (UDS `22`, `3E 00`, OBD-II modes `01` and `0
 
 This work stands on open projects:
 
-- [OBDb](https://github.com/OBDb), in particular the Renault R 5 E-Tech signalset, and the Pelican app by Clutch Engineering. If you build an app, a tool or a service from OBDb data, OBDb asks you to get in touch before shipping (by email at support@clutch.engineering and in the Pelican Discord).
+- [OBDb](https://github.com/OBDb), in particular the Renault R 5 E-Tech signalset, and the Pelican app by Clutch Engineering. If you build an app, a tool or a service from OBDb data, OBDb asks you to get in touch before shipping (by email at obdb@clutch.engineering and in the Pelican Discord).
 - [CanZE](https://github.com/fesch/CanZE), for the Zoe Ph2 definitions.
 - [ddt4all](https://github.com/cedricp/ddt4all), for the Renault addressing table.
 - [ABRP PID lists](https://github.com/iternio/ev-obd-pids).
@@ -103,4 +105,4 @@ Documentation and data: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Scripts: [MIT]
 
 ## Contributing
 
-Corrections, confirmations on other cars (other trims, the 40 and 36.5 kWh batteries, other software levels) and new decodings are welcome through issues and pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it explains the privacy rule, the evidence expected and how to edit the inventory.
+Corrections, confirmations on other cars (other trims, the 40 and 36.5 kWh batteries, other software levels) and new decodings are welcome through issues and pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it explains the privacy rule, the evidence expected and how to edit the inventory. The [contributor guide](docs/en/11-contributor-guide.md) then shows how to proceed, step by step.

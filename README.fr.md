@@ -39,7 +39,8 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 - Vous voulez les valeurs de batterie, de vitesse ou de charge pour une application : les [résultats](docs/fr/04-findings.md), puis la fiche du calculateur dans [docs/fr/pids/](docs/fr/pids/).
 - Vous utilisez A Better Routeplanner : [la configuration, pas à pas](docs/fr/07-abrp.md#pas-à-pas).
 - Vous utilisez Car Scanner : [les fichiers de capteurs](docs/fr/09-car-scanner.md).
-- Vous voulez poursuivre le travail sur votre propre voiture : [méthode](docs/fr/01-method.md), [protocole d'essais](docs/fr/05-test-protocol.md), [outils](docs/fr/06-tools.md), [questions ouvertes](docs/fr/08-open-questions.md).
+- Vous voulez aider, ou décoder une lecture sur votre propre voiture : [le guide du contributeur, étape par étape](docs/fr/11-contributor-guide.md).
+- Vous voulez aller plus loin : [méthode](docs/fr/01-method.md), [protocole d'essais](docs/fr/05-test-protocol.md), [outils](docs/fr/06-tools.md), [questions ouvertes](docs/fr/08-open-questions.md).
 
 ## Contenu
 
@@ -55,6 +56,7 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 | [docs/fr/08-open-questions.md](docs/fr/08-open-questions.md) | Ce qui reste à faire |
 | [docs/fr/09-car-scanner.md](docs/fr/09-car-scanner.md) | Fichiers de capteurs pour Car Scanner : noms, marques, rôles ABRP, ce qui n'a pas été contrôlé |
 | [docs/fr/10-architecture.md](docs/fr/10-architecture.md) | Les calculateurs en dessins : par fonction, selon la question, autour du superviseur, le long du chemin de l'énergie |
+| [docs/fr/11-contributor-guide.md](docs/fr/11-contributor-guide.md) | Comment trouver, enregistrer, décoder et confirmer une lecture sur votre propre voiture, et par où commencer |
 | [docs/fr/history.md](docs/fr/history.md) | Ordre des évènements |
 | [docs/fr/pids/](docs/fr/pids/) | Une fiche par calculateur 29 bits, générée à partir du CSV. Aucune fiche pour les calculateurs 11 bits |
 | [docs/fr/figures/](docs/fr/figures/) | Les images de ces pages, générées à partir des fichiers CSV |
@@ -90,7 +92,7 @@ La méthode n'envoie que des requêtes de lecture (UDS `22`, `3E 00`, modes OBD-
 
 Ce travail s'appuie sur des projets ouverts :
 
-- [OBDb](https://github.com/OBDb), en particulier le signalset Renault R 5 E-Tech, et l'application Pelican de Clutch Engineering. Si vous construisez une application, un outil ou un service à partir de données OBDb, OBDb vous demande de prendre contact avant de publier (par courriel à support@clutch.engineering et sur le Discord de Pelican).
+- [OBDb](https://github.com/OBDb), en particulier le signalset Renault R 5 E-Tech, et l'application Pelican de Clutch Engineering. Si vous construisez une application, un outil ou un service à partir de données OBDb, OBDb vous demande de prendre contact avant de publier (par courriel à obdb@clutch.engineering et sur le Discord de Pelican).
 - [CanZE](https://github.com/fesch/CanZE), pour les définitions de la Zoe Ph2.
 - [ddt4all](https://github.com/cedricp/ddt4all), pour la table d'adressage Renault.
 - Les [listes de PIDs d'ABRP](https://github.com/iternio/ev-obd-pids).
@@ -103,4 +105,4 @@ Documentation et données : [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Scripts : 
 
 ## Contribuer
 
-Les corrections, les confirmations sur d'autres voitures (autres finitions, batteries de 40 et 36,5 kWh, autres niveaux de logiciel) et les nouveaux décodages sont bienvenus par des issues et des pull requests. Lisez d'abord [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) : il explique la règle de confidentialité, les preuves attendues et la façon de modifier l'inventaire.
+Les corrections, les confirmations sur d'autres voitures (autres finitions, batteries de 40 et 36,5 kWh, autres niveaux de logiciel) et les nouveaux décodages sont bienvenus par des issues et des pull requests. Lisez d'abord [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) : il explique la règle de confidentialité, les preuves attendues et la façon de modifier l'inventaire. Le [guide du contributeur](docs/fr/11-contributor-guide.md) montre ensuite comment faire, étape par étape.

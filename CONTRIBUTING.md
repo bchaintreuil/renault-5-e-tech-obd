@@ -10,6 +10,8 @@ Thank you for helping. This repository documents what the OBD socket of the Rena
 - answering one of the [open questions](docs/en/08-open-questions.md);
 - fixing an error or an unclear sentence in the documents.
 
+New to this? The [contributor guide](docs/en/11-contributor-guide.md) goes step by step from a question to a confirmed reading, with Pelican and Car Scanner as examples, and says where to begin. To talk about it first, open a [Discussion](https://github.com/bchaintreuil/renault-5-e-tech-obd/discussions).
+
 ## Three rules
 
 1. **Read only.** Contributions must come from read requests only (UDS `22`, `3E 00`, OBD-II modes `01` and `09`). Nothing that writes to an ECU, clears faults, drives an actuator, opens a session or bypasses security access will be accepted, neither as a result nor as a tool.

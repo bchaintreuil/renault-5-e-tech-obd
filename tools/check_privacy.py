@@ -61,7 +61,7 @@ import sys
 import tempfile
 
 # Addresses that are published on purpose.
-PUBLIC_EMAILS = ("support@clutch.engineering", "noreply@anthropic.com", "@users.noreply.github.com")
+PUBLIC_EMAILS = ("obdb@clutch.engineering", "support@clutch.engineering", "noreply@anthropic.com", "@users.noreply.github.com")
 # Identifiers known to return the VIN, a serial number or another number that
 # belongs to one car or one part on this platform. `901B` to `9282` are read
 # on the battery management system (identification and traceability numbers
