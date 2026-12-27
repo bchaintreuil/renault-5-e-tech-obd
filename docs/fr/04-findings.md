@@ -12,13 +12,13 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici, sauf la plus haut
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 307 | 32 | 89 | oui, huit relevés, deux sessions Pelican, et un sondage répété de 146 DIDs à l'arrêt |
 | `DC` | BMS, seconde entité | 93 | 53 | 15 | 25 | non, mais quatre DIDs comparés dans deux sondages |
-| `DA` | Superviseur (HEVC) | 1 040 | 182 | 200 | 658 | oui, vingt relevés et deux sessions Pelican, tous les DIDs lisibles sans risque |
+| `DA` | Superviseur (HEVC) | 1 040 | 183 | 199 | 658 | oui, vingt relevés et deux sessions Pelican, tous les DIDs lisibles sans risque |
 | `DD` | Chargeur et DC/DC | 133 | 39 | 52 | 42 | oui, huit relevés et une session Pelican |
 | `DF` | Onduleur | 663 | 173 | 40 | 450 | la vitesse ; la haute tension, l'horloge et l'odomètre en quelques lectures |
 | `2D` | Système de freinage | 204 | 20 | 144 | 40 | quinze DIDs, plus treize comparés dans deux sondages |
 | `98` | Second calculateur thermique | 82 | 15 | 23 | 44 | un DID, quelques lectures |
 | `D4` | Passerelle | 118 | 15 | 13 | 90 | non, mais un DID comparé dans deux sondages |
-| Total, bus 29 bits | | 2 761 | 804 | 519 | 1 438 | |
+| Total, bus 29 bits | | 2 761 | 805 | 518 | 1 438 | |
 
 « Identifié » ne veut pas dire « mesuré ». Après l'analyse croisée de décembre 2026 et les relevés des 24 et 25 décembre, 532 DIDs ont été suivis en direct ou dans un sondage répété avec un comportement qui convient au sens donné : 307 sur le superviseur, 145 sur le BMS, 36 sur le chargeur, 28 sur le calculateur de frein, dix sur l'onduleur, quatre sur la seconde entité du BMS, un sur le second calculateur thermique et un sur la passerelle. Pour une trentaine d'entre eux, la plupart sur des calculateurs peu lus, la preuve n'est qu'une comparaison entre deux sondages : le balayage statique du 16 décembre, et la lecture du fichier Car Scanner complet le 25 décembre, plusieurs trajets et charges plus tard. Les autres DIDs identifiés sont des données d'identification, des listes de DIDs servis, des miroirs normalisés, ou des grandeurs nommées par une source ouverte pour la même famille de calculateur. Les notes de ces dernières disent « source seule, non mesuré » ou « norme seule, non mesuré ».
 
@@ -222,6 +222,7 @@ Hors des paires : `30CF` compte les charges rapides commencées, `30D3` les char
 | DIDs | Grandeur | Décodage | Statut |
 |---|---|---|---|
 | `F446` ; `02BD` | Température extérieure | brut - 40, °C ; brut x 265 / 65 535 - 60, °C | identifié 5 ; probable 4 |
+| `038E` | Pression atmosphérique | brut, hPa | identifié 5, contrôlé à l'arrêt, lit quelques hPa trop bas sur la route |
 | `31B3` | Puissance du compresseur de climatisation | brut x 10, W | identifié 5, contrôlé à puissance modérée |
 | `30B7` | Puissance du circuit thermique, compresseur et chauffage de la batterie | brut x 0,24, W | probable 4 |
 | `31D3` ; `31D6` ; `31D4` | Énergie du compresseur ; du chauffage de la batterie ; du convertisseur 14 V | brut - 0x80000000, J, zéro supposé | probable 4 ; probable 4 ; identifié 5 |

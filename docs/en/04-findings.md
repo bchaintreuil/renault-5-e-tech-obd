@@ -12,13 +12,13 @@ No reading from the studied car appears here, except the highest voltage of its 
 |---|---|---|---|---|---|---|
 | `DB` | BMS | 428 | 307 | 32 | 89 | yes, eight logs, two Pelican sessions, and a repeated survey of 146 DIDs at standstill |
 | `DC` | BMS, second entity | 93 | 53 | 15 | 25 | no, but four DIDs compared in two surveys |
-| `DA` | Supervisor (HEVC) | 1 040 | 182 | 200 | 658 | yes, twenty logs and two Pelican sessions, every DID that is safe to read |
+| `DA` | Supervisor (HEVC) | 1 040 | 183 | 199 | 658 | yes, twenty logs and two Pelican sessions, every DID that is safe to read |
 | `DD` | Charger and DC/DC | 133 | 39 | 52 | 42 | yes, eight logs and one Pelican session |
 | `DF` | Inverter | 663 | 173 | 40 | 450 | the speed; the high voltage, the clock and the odometer in a few readings |
 | `2D` | Brake system | 204 | 20 | 144 | 40 | fifteen DIDs, plus thirteen compared in two surveys |
 | `98` | Second thermal ECU | 82 | 15 | 23 | 44 | one DID, a few readings |
 | `D4` | Gateway | 118 | 15 | 13 | 90 | no, but one DID compared in two surveys |
-| Total, 29-bit bus | | 2 761 | 804 | 519 | 1 438 | |
+| Total, 29-bit bus | | 2 761 | 805 | 518 | 1 438 | |
 
 "Identified" does not mean "measured". After the cross-analysis of December 2026 and the logs of 24 and 25 December, 532 DIDs have been followed in the live logs or in a repeated survey with a behaviour that fits the meaning given: 307 on the supervisor, 145 on the BMS, 36 on the charger, 28 on the brake ECU, ten on the inverter, four on the second entity of the BMS, one on the second thermal ECU and one on the gateway. For some thirty of them, most on ECUs seldom read, the proof is a comparison between two surveys only: the static scan of 16 December, and the reading of the full Car Scanner file on 25 December, several drives and charges later. The other identified DIDs are identification data, maps of the DIDs served, standard mirrors, or quantities named by an open source for the same ECU family. The notes of these last ones say "source only, not measured" or "standard only, not measured".
 
@@ -222,6 +222,7 @@ Outside the pairs: `30CF` counts the DC fast charges started, `30D3` the charges
 | DIDs | Quantity | Decoding | Status |
 |---|---|---|---|
 | `F446` ; `02BD` | Outside temperature | raw - 40, °C ; raw x 265 / 65 535 - 60, °C | identified 5 ; probable 4 |
+| `038E` | Atmospheric pressure | raw, hPa | identified 5, checked at standstill, reads a few hPa low on the road |
 | `31B3` | Power of the climate compressor | raw x 10, W | identified 5, checked at moderate power |
 | `30B7` | Power of the thermal circuit, compressor and battery heating | raw x 0.24, W | probable 4 |
 | `31D3` ; `31D6` ; `31D4` | Energy of the compressor ; of the battery heating ; of the 14 V converter | raw - 0x80000000, J, zero assumed | probable 4 ; probable 4 ; identified 5 |

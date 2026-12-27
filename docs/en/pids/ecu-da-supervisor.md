@@ -2,13 +2,13 @@
 
 Request `18DADAF1`, response `18DAF1DA`, UDS service `22`. Network name (`F011`): `RBOSCHEVC3`.
 
-1040 DIDs answer: 182 identified, 200 probable, 658 unknown. Evidence for the first two: 307 measured, 41 from a source or a standard alone, 34 hypotheses.
+1040 DIDs answer: 183 identified, 199 probable, 658 unknown. Evidence for the first two: 307 measured, 41 from a source or a standard alone, 34 hypotheses.
 
 Generated from [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) by `tools/build_sheets.py`. Do not edit by hand. No value read on the car is published: the *Example* column holds made-up raw values that only illustrate the formula.
 
 French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 
-## Identified (182)
+## Identified (183)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
@@ -37,6 +37,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 02C1 | 2 | 5/5 | measured | HV battery voltage (V) | raw/10 [V] | 0x0E10 -> 360 V | copy of the BMS pack voltage (DADB 229005) with no measurable lag, driving and charging, in four logs ; stays at the pack voltage when the contactors are open, unlike 2201A1 |
 | 0324 | 1 | 5/5 | measured | Usable energy of the battery at 100 % user state of charge (kWh) | raw [kWh], mostly rounded up |  | matches the available energy of the BMS (DADB 2291C8) divided by the user state of charge (DADB 229002) in three logs ; grows with the battery temperature ; first published as a temperature, which is wrong |
 | 0326 | 2 | 5/5 | measured | Current of the 14 V converter on the high-voltage side (A) | raw/100 [A] |  | equals the converter power read on the charger (DADD 223013) divided by the pack voltage, in two logs |
+| 038E | 2 | 5/5 | measured | Atmospheric pressure (hPa) | raw [hPa] |  | at nine stops over two days, the average of each stop fits the sea-level pressure of weather data brought to the GPS altitude, within about 3 hPa and with no offset ; single readings drift by a few hPa ; reads low on the road, by up to about 6 hPa in one fast log (airflow around the sensor? hypothesis) ; 22015C is the raw voltage of the same sensor |
 | 0394 | 2 | 5/5 | measured | Speed shown on the dashboard (km/h) | raw/100 [km/h], floor at 20 km/h |  | about 1.02 x the actual speed + 2 km/h, in eight logs ; identified on two stretches of cruise control announced at the displayed speed ; not a motor speed |
 | 03DB | 2 | 5/5 | measured | HV battery current (A) | (raw - 32768)/16.384 [A], positive when charging, negative when discharging |  | equals the BMS current (DADB 229284) at standstill and during both charge types, in three logs ; strong discharges on the road not checked, for lack of fast readings |
 | 1153 | 2 | 5/5 | measured | High-voltage network voltage, after the contactors (V) | raw x 5000/65535 [V] |  | equals the pack voltage with the contactors closed ; close to 0 with the contactors open, car asleep or just before a charge, while the pack keeps its voltage (2202C1) |
@@ -195,7 +196,7 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | F810 | 1 | 4/5 | source | OBD InfoType $10: protocol identification | 1 OBD on UDS, 2 classic OBD, according to the manual of an OBD simulator |  | UDS mirror (22 F8xx) of the SAE J1979 InfoTypes (service 09) ; name given by CanZE Zoe Ph2 and by the manual of an OBD simulator, not checked in the standard itself |
 | F81C | 24 | 4/5 | source | OBD InfoType $1C: plug-in vehicle grid data, energy charged (kWh) | 6 words of 4 bytes: words 5 and 6 = recent and total energy charged, raw/10 [kWh] ; words 1 to 4, specific to plug-in hybrids, at zero |  | equal to 22305F and 223061 to the kilowatt-hour in the full scan, a single read ; named in the manual of an OBD simulator (Au Group Electronics, tables 2-7 and 4-13) with the same six words, the last two being the grid energy into the battery ; source only, not measured |
 
-## Probable (200)
+## Probable (199)
 
 | DID | Bytes | Confidence | Evidence | Meaning | Decoding | Example | Remarks |
 |---|---|---|---|---|---|---|---|
@@ -227,7 +228,6 @@ French version: [ecu-da-supervisor.md](../../fr/pids/ecu-da-supervisor.md)
 | 032A | 2 | 4/5 | measured | Traction current, estimated (A) | int16/10 [A], positive in traction, zero without torque |  | within a few percent of the battery current less the 14 V converter and the climate compressor, so part of the losses is left out ; a power in steps of about 35 W is not ruled out |
 | 032D | 1 | 4/5 | measured | Supervisor asleep | 4 asleep, 0 awake or ready |  | follows the wake state 22012C in ten logs, car off, charging or not ; the first reading "specific to AC charging" is withdrawn |
 | 032E | 1 | 4/5 | measured | Supervisor asleep | 8 asleep, 0 awake or ready |  | follows the wake state 22012C in ten logs, car off, charging or not ; the first reading "specific to AC charging" is withdrawn |
-| 038E | 2 | 4/5 | measured | Atmospheric pressure (hPa) | raw [hPa] |  | falls with the GPS altitude in four road logs, at 0.4 to 0.9 times the expected rate ; 22015C is the raw voltage of the same sensor |
 | 039F | 2 | 4/5 | measured | Counter of wake-ups after a complete sleep of the car, 2 bytes | raw |  | advances in the same intervals as 22016F, with one step more in one night ; not a charge counter |
 | 03E2 | 1 | 4/5 | measured | Supervisor asleep | 1 asleep, 0 awake or ready |  | follows the wake state 22012C in ten logs, car off, charging or not ; the first reading "specific to AC charging" is withdrawn |
 | 03E3 | 1 | 4/5 | measured | Supervisor asleep | 1 asleep, 0 awake or ready |  | follows the wake state 22012C in ten logs, car off, charging or not ; the first reading "specific to AC charging" is withdrawn |

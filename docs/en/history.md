@@ -87,3 +87,9 @@ A short log of what was done and in which order. It shows how the understanding 
 - `DA` `0196` had a wrong guessed scale. With the new one, every value seen falls on a whole degree, and it equals `DF` `7010` each time both were read together. Two notes on the 14 V converter (`DD` `3012` and `3013`) held only with the climate compressor off.
 - The ABRP page gains a step-by-step setup with screenshots, see [07-abrp.md](07-abrp.md).
 - Inventory at the end of the day: 804 DIDs identified, 519 probable, 1 438 unknown.
+
+## 27 December 2026: the pressure checked against the weather, signals merged into OBDb
+
+- The scale of the atmospheric pressure (`DA` `038E`) is settled: one unit is 1 hPa, with no offset. At nine stops over two days, the average of each stop fits weather data brought to the GPS altitude. The former note, a fall slower than expected, came from comparisons made on the road, where the value reads low.
+- Five proposals drawn from this inventory were merged into the OBDb repository for this model (see question 34 of [08-open-questions.md](08-open-questions.md)).
+- Inventory at the end of the day: 805 DIDs identified, 518 probable, 1 438 unknown.
