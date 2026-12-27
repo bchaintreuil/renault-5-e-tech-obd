@@ -87,3 +87,9 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - `DA` `0196` avait une échelle devinée fausse. Avec la nouvelle, toutes les valeurs vues tombent sur un degré entier, et elle égale `DF` `7010` chaque fois que les deux ont été lues ensemble. Deux remarques sur le convertisseur 14 V (`DD` `3012` et `3013`) ne valaient que compresseur de climatisation arrêté.
 - La page ABRP reçoit une mise en place pas à pas avec des captures d'écran, voir [07-abrp.md](07-abrp.md).
 - Inventaire en fin de journée : 804 DIDs identifiés, 519 probables, 1 438 inconnus.
+
+## 27 décembre 2026 : la pression contrôlée avec la météo, des signaux fusionnés chez OBDb
+
+- L'échelle de la pression atmosphérique (`DA` `038E`) est réglée : une unité vaut 1 hPa, sans décalage. À neuf arrêts sur deux jours, la moyenne de chaque arrêt correspond à des données météo ramenées à l'altitude GPS. L'ancienne remarque, une baisse plus lente que prévu, venait de comparaisons faites sur la route, où la valeur se lit trop bas.
+- Cinq propositions tirées de cet inventaire ont été fusionnées dans le dépôt OBDb de ce modèle (voir la question 34 de [08-open-questions.md](08-open-questions.md)).
+- Inventaire en fin de journée : 805 DIDs identifiés, 518 probables, 1 438 inconnus.

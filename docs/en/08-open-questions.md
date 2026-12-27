@@ -54,6 +54,6 @@ Contributions are welcome on any of these. Please follow the [rules](01-method.m
 
 ## Publication
 
-34. Propose the confirmed signals to the OBDb repository for this model (model-year filters for commands that do not answer in 2026, corrected formulas for `9005` and `9006`, missing cell number in `9256`).
+34. Many of these signals were merged into the OBDb repository for this model on 27 December 2026, with the corrected formulas for `9005` and `9006`. Still to do there: the sign and scale of the lateral acceleration (`2D` `4B0B`), to be read in a known turn; the reads left out until their meaning is known (`DA` `0196`, `10D4`, `5024`, `502A`, `E176`, `DB` `92A2`, `92CB`, `DD` `3006`, `3012`, `501F`); the missing cell number in `9256`. On a 2026 car, Pelican hides these reads until it has recorded such a car answering them.
 35. The list of [07-abrp.md](07-abrp.md), without `soc_bms`, whose role is unknown, has been proposed to ABRP's PID repository. Complete that proposal as the points listed under "Still to check" on that page are settled.
 36. Try the sensor files of [09-car-scanner.md](09-car-scanner.md) while driving, on Android and on another car, and see what Car Scanner sends to ABRP for each role. Both files work at standstill on an iPhone.

@@ -2,13 +2,13 @@
 
 Requête `18DADAF1`, réponse `18DAF1DA`, service UDS `22`. Nom réseau (`F011`) : `RBOSCHEVC3`.
 
-1040 DIDs répondent : 182 identifiés, 200 probables, 658 inconnus. Preuve des deux premiers : 307 mesurés, 41 connus par une source ou une norme seule, 34 hypothèses.
+1040 DIDs répondent : 183 identifiés, 199 probables, 658 inconnus. Preuve des deux premiers : 307 mesurés, 41 connus par une source ou une norme seule, 34 hypothèses.
 
 Généré depuis [`data/pids-29bit.csv`](../../../data/pids-29bit.csv) par `tools/build_sheets.py`. Ne pas modifier à la main. Aucune valeur relevée sur la voiture n'est publiée : la colonne *Exemple* contient des valeurs brutes inventées, qui illustrent seulement la formule.
 
 Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 
-## Identifiés (182)
+## Identifiés (183)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
@@ -37,6 +37,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 02C1 | 2 | 5/5 | mesuré | Tension HT batterie (V) | raw/10 [V] | 0x0E10 -> 360 V | copie de la tension du BMS (DADB 229005) sans retard mesurable, en roulage et en charge, dans quatre relevés ; reste à la tension du pack contacteurs ouverts, contrairement à 2201A1 |
 | 0324 | 1 | 5/5 | mesuré | Énergie utilisable de la batterie à 100 % de charge utilisateur (kWh) | raw [kWh], le plus souvent arrondi au-dessus |  | concorde avec l'énergie disponible du BMS (DADB 2291C8) divisée par la charge utilisateur (DADB 229002) dans trois relevés ; croît avec la température de la batterie ; publié d'abord comme une température, ce qui est faux |
 | 0326 | 2 | 5/5 | mesuré | Courant du convertisseur 14 V côté haute tension (A) | raw/100 [A] |  | égal à la puissance du convertisseur lue sur le chargeur (DADD 223013) divisée par la tension de la batterie, dans deux relevés |
+| 038E | 2 | 5/5 | mesuré | Pression atmosphérique (hPa) | raw [hPa] |  | à neuf arrêts sur deux jours, la moyenne de chaque arrêt correspond à la pression au niveau de la mer de données météo ramenée à l'altitude GPS, à 3 hPa près environ et sans décalage ; une lecture seule dérive de quelques hPa ; lit trop bas sur la route, jusqu'à 6 hPa environ dans un relevé rapide (air autour du capteur ? hypothèse) ; 22015C est la tension brute du même capteur |
 | 0394 | 2 | 5/5 | mesuré | Vitesse affichée au tableau de bord (km/h) | raw/100 [km/h], plancher à 20 km/h |  | environ 1,02 x la vitesse réelle + 2 km/h, dans huit relevés ; reconnue sur deux paliers de régulateur annoncés à la vitesse affichée ; ce n'est pas un régime |
 | 03DB | 2 | 5/5 | mesuré | Courant de la batterie haute tension (A) | (raw - 32768)/16,384 [A], positif en charge, négatif en décharge |  | égal au courant du BMS (DADB 229284) à l'arrêt et pendant les deux types de charge, dans trois relevés ; fortes décharges de la route non contrôlées, faute de lectures rapides |
 | 1153 | 2 | 5/5 | mesuré | Tension du réseau haute tension, après les contacteurs (V) | raw x 5000/65535 [V] |  | égale à la tension du pack contacteurs fermés ; proche de 0 contacteurs ouverts, voiture endormie ou juste avant une charge, alors que le pack garde sa tension (2202C1) |
@@ -195,7 +196,7 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | F810 | 1 | 4/5 | source | InfoType OBD $10 : Identification du protocole | 1 OBD sur UDS, 2 OBD classique, selon le manuel d'un simulateur OBD |  | miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) ; nom donné par CanZE Zoe Ph2 et par le manuel d'un simulateur OBD, non vérifié dans la norme elle-même |
 | F81C | 24 | 4/5 | source | InfoType OBD $1C : données de recharge au réseau, énergie chargée (kWh) | 6 mots de 4 octets : mots 5 et 6 = énergie chargée récente et totale, raw/10 [kWh] ; mots 1 à 4, propres aux hybrides rechargeables, à zéro |  | égaux à 22305F et 223061 au kilowattheure près dans le balayage complet, une seule lecture ; nommé dans le manuel d'un simulateur OBD (Au Group Electronics, tableaux 2-7 et 4-13) avec les mêmes six mots, les deux derniers étant l'énergie du réseau entrée dans la batterie ; source seule, non mesuré |
 
-## Probables (200)
+## Probables (199)
 
 | DID | Octets | Indice | Preuve | Signification | Décodage | Exemple | Remarques |
 |---|---|---|---|---|---|---|---|
@@ -227,7 +228,6 @@ Version anglaise : [ecu-da-supervisor.md](../../en/pids/ecu-da-supervisor.md)
 | 032A | 2 | 4/5 | mesuré | Courant de traction, estimé (A) | int16/10 [A], positif en traction, nul sans couple |  | à quelques pour cent du courant de la batterie moins le convertisseur 14 V et le compresseur de climatisation, donc une partie des pertes est laissée de côté ; une puissance par pas de 35 W environ n'est pas exclue |
 | 032D | 1 | 4/5 | mesuré | Superviseur endormi | 4 endormi, 0 éveillé ou prêt |  | suit l'état d'éveil 22012C dans dix relevés, voiture coupée, en charge ou non ; la première lecture « propre à la charge alternative » est retirée |
 | 032E | 1 | 4/5 | mesuré | Superviseur endormi | 8 endormi, 0 éveillé ou prêt |  | suit l'état d'éveil 22012C dans dix relevés, voiture coupée, en charge ou non ; la première lecture « propre à la charge alternative » est retirée |
-| 038E | 2 | 4/5 | mesuré | Pression atmosphérique (hPa) | raw [hPa] |  | baisse avec l'altitude GPS dans quatre relevés de route, de 0,4 à 0,9 fois le taux attendu ; 22015C est la tension brute du même capteur |
 | 039F | 2 | 4/5 | mesuré | Compteur des réveils après un sommeil complet de la voiture, 2 octets | raw |  | avance dans les mêmes intervalles que 22016F, avec un pas de plus dans une nuit ; ce n'est pas un compteur de charges |
 | 03E2 | 1 | 4/5 | mesuré | Superviseur endormi | 1 endormi, 0 éveillé ou prêt |  | suit l'état d'éveil 22012C dans dix relevés, voiture coupée, en charge ou non ; la première lecture « propre à la charge alternative » est retirée |
 | 03E3 | 1 | 4/5 | mesuré | Superviseur endormi | 1 endormi, 0 éveillé ou prêt |  | suit l'état d'éveil 22012C dans dix relevés, voiture coupée, en charge ou non ; la première lecture « propre à la charge alternative » est retirée |

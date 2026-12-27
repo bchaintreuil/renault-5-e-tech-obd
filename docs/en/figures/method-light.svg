@@ -40,6 +40,6 @@
 <text x="26" y="407" font-size="12.5" fill="#1f2328" font-weight="600">When a measurement contradicts the meaning</text>
 <text x="26" y="424" font-size="12" fill="#59636e">The meaning is withdrawn, and the reason is kept.</text>
 <path d="M16 449H344" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="16" y="466" font-size="11" fill="#59636e">207 of the 532 measured are still classed as probable.</text>
+<text x="16" y="466" font-size="11" fill="#59636e">206 of the 532 measured are still classed as probable.</text>
 <text x="16" y="484" font-size="11" fill="#59636e">Steps 2 to 4: 29-bit bus only. One car, one software level.</text>
 </svg>

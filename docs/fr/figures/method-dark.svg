@@ -41,7 +41,7 @@
 <text x="26" y="424" font-size="12.5" fill="#f0f6fc" font-weight="600">Quand la mesure contredit le sens</text>
 <text x="26" y="441" font-size="12" fill="#9198a1">Il est retiré, et la raison reste notée.</text>
 <path d="M16 466H344" fill="none" stroke="#30363d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="16" y="483" font-size="11" fill="#9198a1">207 des 532 mesurés restent classés probables.</text>
+<text x="16" y="483" font-size="11" fill="#9198a1">206 des 532 mesurés restent classés probables.</text>
 <text x="16" y="501" font-size="11" fill="#9198a1">Étapes 2 à 4 : bus 29 bits seul. Une seule voiture, un seul</text>
 <text x="16" y="516" font-size="11" fill="#9198a1">niveau de logiciel.</text>
 </svg>
