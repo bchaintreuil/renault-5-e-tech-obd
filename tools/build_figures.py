@@ -484,7 +484,7 @@ def levels(_):
 
     # user gauge, with the two ends that the dashboard does not show
     low, high = 3, 97
-    f.rect(user - half, at(100), 2 * half, at(50) - at(100), "hv", r=5)
+    f.path(f"M{user - half} {whole(at(high))}V{whole(at(100) + 5)}a5 5 0 0 1 5 -5h{2 * half - 10}a5 5 0 0 1 5 5V{whole(at(high))}z", "hv")
     f.rect(user - half, at(high), 2 * half, at(low) - at(high), "on")
     hollow(user - half, at(low), 2 * half, at(0) - at(low), "hvsoft", "hv")
     # displayed gauge: read from 4 to 100 %, extended below

@@ -22,7 +22,7 @@
 <text x="75" y="147" font-size="11" fill="#9198a1" text-anchor="middle">écart avec l'utilisateur</text>
 <rect x="241" y="116" width="80" height="16" rx="8" fill="none" stroke="#9198a1" stroke-width="1"/>
 <text x="281" y="128" font-size="11" fill="#9198a1" text-anchor="middle">expérimental</text>
-<rect x="163" y="159" width="34" height="140" rx="5" fill="#f0883e"/>
+<path d="M163 167V164a5 5 0 0 1 5 -5h24a5 5 0 0 1 5 5V167z" fill="#f0883e" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="163" y="167" width="34" height="263" rx="0" fill="#1f6feb"/>
 <path d="M163 430h34v8h-34z" fill="#3a2413" stroke="#f0883e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2"/>
 <rect x="264" y="167" width="34" height="251" rx="5" fill="#9198a1"/>
