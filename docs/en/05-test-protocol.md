@@ -44,7 +44,7 @@ Consequences:
 Run the PID Detector on one ECU and a reduced DID range. The result is a photograph of every identifier of the range at one moment; compare the photographs of two states.
 
 - For: no preparation, nothing forgotten, twice the throughput of monitoring.
-- Against: one ECU and one range at a time, restarted by hand; needs a passenger on the road.
+- Against: one ECU and one range at a time, restarted by hand; at standstill only, since the app stops the sweep when the car moves.
 - Settings: 29-bit strategy, service `22` only, ECU discovery off.
 
 | Code | ECU | Range | Requests | Estimated time | Content |
