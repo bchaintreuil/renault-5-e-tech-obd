@@ -103,7 +103,7 @@ Notes d'écriture :
 
 ## Générateur d'images
 
-[`tools/build_figures.py`](../../tools/build_figures.py) écrit les images SVG de `docs/en/figures/` et `docs/fr/figures/`, en version claire et sombre, à partir de `data/pids-29bit.csv` et de `data/ecus.csv`. Bibliothèque standard seulement. Le lancer après toute modification de ces deux fichiers. Il s'arrête quand une adresse, un total ou l'exemple de la question ne leur correspond plus. Les noms des calculateurs et la grille sur la recharge sont écrits dans le script : les contrôler à la main avec les fichiers CSV.
+[`tools/build_figures.py`](../../tools/build_figures.py) écrit les images SVG de `docs/en/figures/` et `docs/fr/figures/`, en version claire et sombre, à partir de `data/pids-29bit.csv` et de `data/ecus.csv`. Bibliothèque standard seulement. Le lancer après toute modification de ces deux fichiers, ou de la section sur les trois charges de [04-findings.md](04-findings.md). Il s'arrête quand une adresse, un total ou l'exemple de la question ne leur correspond plus, ou quand la loi de la charge affichée change dans cette section (version anglaise). Les noms des calculateurs, la grille sur la recharge et, pour les trois charges, l'écart entre réelle et utilisateur, ses zones et les marges sont écrits dans le script : les contrôler à la main.
 
 ## Contrôle de confidentialité
 

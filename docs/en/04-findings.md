@@ -48,6 +48,11 @@ No reading from the studied car appears here, except the highest voltage of its 
 
 The user state of charge (`DB` `9002`) is the recommended value: it is read directly, with the finest step. It is not the figure of the dashboard, which is lower when the battery is low and higher when it is nearly full.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/levels-dark.svg">
+  <img alt="Two gauges, values computed with the experimental law: 97 % user is 100 % displayed, 57 % is 57 %, 10 % is 7 %. The real one reads 0 to 5 points above the user one, then 1 to 2 below close to full." src="figures/levels-light.svg" width="400">
+</picture>
+
 ### Displayed state of charge (experimental)
 
 **This law was adjusted on a single car.** Whether it depends on the health of the battery, on its temperature or on the software is not known: do not use it on another car without checking it. It replaces the first version, (user - 2.9) / 0.95 rounded, which read about half a point too high near empty and reached 100 % slightly too late.

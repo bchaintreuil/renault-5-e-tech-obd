@@ -93,4 +93,5 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - L'échelle de la pression atmosphérique (`DA` `038E`) est réglée : une unité vaut 1 hPa, sans décalage. À neuf arrêts sur deux jours, la moyenne de chaque arrêt correspond à des données météo ramenées à l'altitude GPS. L'ancienne remarque, une baisse plus lente que prévu, venait de comparaisons faites sur la route, où la valeur se lit trop bas.
 - Cinq propositions tirées de cet inventaire ont été fusionnées dans le dépôt OBDb de ce modèle (voir la question 34 de [08-open-questions.md](08-open-questions.md)).
 - Un guide pour les contributeurs montre la méthode étape par étape sur un exemple, voir [11-contributor-guide.md](11-contributor-guide.md).
+- Une image compare les charges réelle, utilisateur et affichée, dans [04-findings.md](04-findings.md).
 - Inventaire en fin de journée : 805 DIDs identifiés, 518 probables, 1 438 inconnus.

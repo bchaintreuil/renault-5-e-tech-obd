@@ -48,6 +48,11 @@ Aucune lecture faite sur la voiture étudiée n'apparaît ici, sauf la plus haut
 
 La charge utilisateur (`DB` `9002`) est la valeur recommandée : elle se lit directement, avec le pas le plus fin. Ce n'est pas le chiffre du tableau de bord, qui est plus bas quand la batterie est basse et plus haut quand elle est presque pleine.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/levels-dark.svg">
+  <img alt="Deux jauges, valeurs calculées avec la loi expérimentale : 97 % utilisateur valent 100 % affichés, 57 % valent 57 %, 10 % valent 7 %. La réelle est de 0 à 5 points au-dessus de l'utilisateur, puis de 1 à 2 en dessous près du plein." src="figures/levels-light.svg" width="400">
+</picture>
+
 ### Charge affichée (expérimental)
 
 **Cette loi a été ajustée sur une seule voiture.** On ignore si elle dépend de la santé de la batterie, de sa température ou du logiciel : ne pas l'employer sur une autre voiture sans la contrôler. Elle remplace la première version, (utilisateur - 2,9) / 0,95 arrondie, qui donnait environ un demi-point de trop près du vide et atteignait 100 % un peu trop tard.
