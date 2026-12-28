@@ -2,11 +2,11 @@
 
 French version: [../fr/03-11-bit-bus.md](../fr/03-11-bit-bus.md)
 
-The 29-bit bus is easy to enumerate: 256 target addresses, one response address each. The 11-bit bus is not, because the response identifier of an ECU cannot be derived from its request identifier. This page explains how the 16 identified 11-bit ECUs, and one unidentified responder, were found, which addresses were tried, and what remains. The resulting inventory is in [02-ecus.md](02-ecus.md).
+The 29-bit bus is easy to enumerate: 256 target addresses, one response address each. The 11-bit bus is not, because the response identifier of an ECU cannot be derived from its request identifier. This page explains how I found the 16 identified 11-bit ECUs, and one unidentified responder, which addresses I tried, and what remains. The resulting inventory is in [02-ecus.md](02-ecus.md).
 
 ## Starting point
 
-Car Scanner tries an internal list of 68 request/response pairs at 500 kbit/s. Thirteen answer on this car (see the appendix for the 55 silent ones). Pelican's PID Detector, given the same thirteen pairs, reads their identification DIDs (`22 F180` to `F1A0`) without trouble.
+Car Scanner tries an internal list of 68 request/response pairs at 500 kbit/s. Thirteen answer on my car (see the appendix for the 55 silent ones). Pelican's PID Detector, given the same thirteen pairs, reads their identification DIDs (`22 F180` to `F1A0`) without trouble.
 
 ## Reference tables
 
@@ -20,9 +20,9 @@ Observed convention: response = request + `0x20` for most addresses in `700`-`75
 
 ## Candidate pairs
 
-Built by taking the reference tables, removing the 68 pairs Car Scanner had tried, and removing pairs with an identifier below `0x700` (Daimler/Smart entries of the table, outside the Renault diagnostic range). We advise against transmitting below `0x700`: those identifiers may belong to functional frames.
+Built by taking the reference tables, removing the 68 pairs Car Scanner had tried, and removing pairs with an identifier below `0x700` (Daimler/Smart entries of the table, outside the Renault diagnostic range). I advise against transmitting below `0x700`: those identifiers may belong to functional frames.
 
-### Lot 1: never tried, plausible on this car
+### Lot 1: never tried, plausible on my car
 
 | Request | Response | Renault acronym | Expected function | Result |
 |---|---|---|---|---|
@@ -92,19 +92,19 @@ Any positive response or any refusal reveals an ECU, and the identifier of the r
 - `7D8` answered `3E 00` positively this time; `7CA` answered `7F 3E 78` (response pending).
 - The 11-bit functional request `7DF` gets no answer to OBD-II mode `01`. Mode `01` is served on the 29-bit bus only.
 
-## What was read so far
+## What I have read so far
 
-| ECU | What was asked | DIDs found |
+| ECU | What I asked | DIDs found |
 |---|---|---|
 | `70C` | the full range, `0000` to `FFFF` | 264 |
 | `723` | `0000` to `ACB1`, about two thirds of the range | 37 |
 | `743` | fifteen DIDs known from other models | 13 |
 | the other identified ECUs | identification DIDs only | |
 
-- Everything was read at standstill and nothing was followed in live logs, so no name of a quantity is checked. No 11-bit DID inventory is published here.
+- I read everything at standstill and followed nothing in live logs, so no name of a quantity is checked. I publish no 11-bit DID inventory here.
 - `70C` describes itself: seventeen DIDs in `DFxx` hold one bit per DID served, and together they announce exactly the 264 DIDs that the sweep found. Many of its answers look like a value followed by a mask of the same size. The names that CanZE gives to the same pair on the Zoe do not carry over.
 - `743`: `020C` and `020D` fit the names of CanZE, a service interval in km and in days; the names of the OBDb signalsets do not fit. `0207`, often called the odometer, reads zero: use `DA` `F4A6` instead. The percentage of the dashboard is in none of these thirteen DIDs.
-- Nothing found on these ECUs helps trip planning, so no further sweep is planned.
+- Nothing I found on these ECUs helps trip planning, so I plan no further sweep.
 
 ## Private data: three ECUs not to sweep
 
@@ -114,7 +114,7 @@ According to the public lists written for the Zoe, some 11-bit ECUs serve person
 - the telematics unit `7CA`: identifiers of the unit and of its SIM card, phone number, codes, position;
 - the wireless charger `7AA`, in one DID (`0106`): identifier of the phone placed on it.
 
-Apart from the identification DIDs, which include the VIN and the serial number, none of this was asked of the R5, and we advise against checking it. Do not sweep `745`, `799` and `7CA`, do not read `0106` on `7AA`, and never share a log that contains their answers. The radar `723` also returns alignment values that belong to one car.
+Apart from the identification DIDs, which include the VIN and the serial number, I asked my R5 for none of this, and I advise against checking it. Do not sweep `745`, `799` and `7CA`, do not read `0106` on `7AA`, and never share a log that contains their answers. The radar `723` also returns alignment values that belong to one car.
 
 ## Limits
 

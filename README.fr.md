@@ -2,11 +2,11 @@
 
 *English version: [README.md](README.md)*
 
-Une investigation ouverte des bus de diagnostic de la Renault 5 E-Tech électrique (plateforme AmpR Small, année-modèle 2026, 52 kWh) : quels calculateurs répondent sur la prise OBD, quels identifiants ils laissent lire, et ce que ces identifiants signifient.
+Je possède une Renault 5 E-Tech électrique (plateforme AmpR Small, année-modèle 2026, 52 kWh), et voici mon investigation ouverte de ses bus de diagnostic : quels calculateurs répondent sur la prise OBD, quels identifiants ils laissent lire, et ce que ces identifiants signifient.
 
-Le but est d'aider les propriétaires et les développeurs à comprendre la voiture et de leur fournir un inventaire des paramètres lisibles (PIDs) des huit calculateurs du bus 29 bits, pour des usages comme la planification de trajet, le suivi de la batterie ou des tableaux de bord. Tout ce qui est ici a été obtenu en lecture seule, avec un téléphone et un adaptateur Bluetooth.
+Mon but est d'aider les autres propriétaires et les développeurs à comprendre la voiture et de leur fournir un inventaire des paramètres lisibles (PIDs) des huit calculateurs du bus 29 bits, pour des usages comme la planification de trajet, le suivi de la batterie ou des tableaux de bord. J'ai tout obtenu en lecture seule, avec un téléphone et un adaptateur Bluetooth.
 
-## Véhicule étudié
+## Ma voiture
 
 | | |
 |---|---|
@@ -24,9 +24,9 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 |---|---|
 | **24 calculateurs** | 8 sur le bus 29 bits, 16 sur le bus 11 bits, avec fonction, fournisseur, références de pièce et de logiciel. Une dix-septième adresse 11 bits répond sans se nommer |
 | **2 761 identifiants lisibles, bus 29 bits seulement** | Tous les DIDs qui répondent au service UDS `22` sur les huit calculateurs 29 bits. Les 16 calculateurs du bus 11 bits sont identifiés, mais aucun inventaire de PIDs n'est publié pour eux : un a été balayé en entier et un autre en partie, à l'arrêt seulement |
-| **805 identifiés, 518 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 438 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : 532 DIDs ont été suivis en direct ou dans un sondage répété et se comportent comme leur sens le dit, et les remarques signalent un sens qui repose sur une source ou une norme seule |
+| **805 identifiés, 518 probables** | Chacun avec son décodage, un indice de certitude et la preuve. 1 438 sont encore inconnus. « Identifié » ne veut pas dire « mesuré » : j'ai suivi 532 DIDs en direct ou dans un sondage répété, et ils se comportent comme leur sens le dit ; les remarques signalent un sens qui repose sur une source ou une norme seule |
 | **Une méthode** | Comment trouver les calculateurs, balayer les identifiants, et confirmer leur signification par des relevés en roulant et en charge |
-| **Des fichiers prêts à l'emploi** | Fichiers de capteurs Car Scanner (essayés sur la voiture étudiée, à l'arrêt), une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
+| **Des fichiers prêts à l'emploi** | Fichiers de capteurs Car Scanner (essayés sur ma voiture, à l'arrêt), une configuration A Better Routeplanner, un script de sondage du bus 11 bits |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/fr/figures/car-dark.svg">
@@ -74,29 +74,29 @@ La désignation suit l'appellation de Renault (en anglais : « Renault 5 E-Tech 
 
 Après une modification du CSV, régénérer les fiches avec `python3 tools/build_sheets.py`, les fichiers Car Scanner avec `python3 tools/build_carscanner.py` et les images avec `python3 tools/build_figures.py`.
 
-## Aucune donnée de la voiture
+## Aucune donnée de ma voiture
 
-Ce dépôt décrit un modèle, pas un véhicule. Rien de ce qui a été lu sur la voiture étudiée n'est publié, sauf la plus haute tension de son pack, arrondie, qui décrit la batterie du modèle :
+Ce dépôt décrit un modèle, pas un véhicule. Je ne publie rien de ce que j'ai lu sur ma voiture, sauf la plus haute tension de son pack, arrondie, qui décrit la batterie du modèle :
 
 - ni VIN, ni numéro de série, ni position, ni kilométrage, ni compteur, ni historique de charge, ni échantillon de mesure, ni code défaut ;
 - la colonne `example` et les exemples des documents utilisent des **valeurs inventées**, choisies seulement pour illustrer une formule ;
-- les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs sont conservés : ils décrivent le modèle et son niveau de logiciel, et ils aident les autres à vérifier si leur voiture correspond.
+- je garde les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs : ils décrivent le modèle et son niveau de logiciel, et ils aident les autres à vérifier si leur voiture correspond.
 
 Si vous contribuez, appliquez la même règle. Les fichiers de scan bruts et les enregistrements des applications contiennent le VIN, des numéros de série et parfois des positions GPS : ne jamais les committer.
 
 ## Lecture seule, à vos risques
 
-La méthode n'envoie que des requêtes de lecture (UDS `22`, `3E 00`, modes OBD-II `01` et `09`). Vous branchez malgré tout un appareil sur votre propre voiture sous votre propre responsabilité. Ne manipulez pas un téléphone en conduisant, et retirez l'adaptateur après chaque séance. Rien ici n'est approuvé par Renault ni par un fournisseur. Les résultats viennent d'une seule voiture et d'un seul niveau de logiciel, et beaucoup d'entrées sont des hypothèses : vérifiez le statut et l'indice de certitude avant de vous fier à une valeur.
+Ma méthode n'envoie que des requêtes de lecture (UDS `22`, `3E 00`, modes OBD-II `01` et `09`). Vous branchez malgré tout un appareil sur votre propre voiture sous votre propre responsabilité. Ne manipulez pas un téléphone en conduisant, et retirez l'adaptateur après chaque séance. Rien ici n'est approuvé par Renault ni par un fournisseur. Mes résultats viennent d'une seule voiture et d'un seul niveau de logiciel, et beaucoup d'entrées sont des hypothèses : vérifiez le statut et l'indice de certitude avant de vous fier à une valeur.
 
 ## Remerciements
 
-Ce travail s'appuie sur des projets ouverts :
+Mon travail s'appuie sur des projets ouverts :
 
 - [OBDb](https://github.com/OBDb), en particulier le signalset Renault R 5 E-Tech, et l'application Pelican de Clutch Engineering. Si vous construisez une application, un outil ou un service à partir de données OBDb, OBDb vous demande de prendre contact avant de publier (par courriel à obdb@clutch.engineering et sur le Discord de Pelican).
 - [CanZE](https://github.com/fesch/CanZE), pour les définitions de la Zoe Ph2.
 - [ddt4all](https://github.com/cedricp/ddt4all), pour la table d'adressage Renault.
 - Les [listes de PIDs d'ABRP](https://github.com/iternio/ev-obd-pids).
-- [OVMS](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) et [WiCAN](https://github.com/meatpiHQ/wican-fw), dont les définitions Renault ont été comparées aux réponses de cette voiture.
+- [OVMS](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) et [WiCAN](https://github.com/meatpiHQ/wican-fw), dont j'ai comparé les définitions Renault aux réponses de ma voiture.
 - Car Scanner, pour ses capteurs personnalisés et ses enregistrements CSV.
 
 ## Licence

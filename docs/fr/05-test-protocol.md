@@ -4,7 +4,7 @@ English version: [../en/05-test-protocol.md](../en/05-test-protocol.md)
 
 But : changer une seule chose à la fois sur la voiture, enregistrer ce que répondent les calculateurs, et en déduire la signification des identifiants encore inconnus. C'est l'étape 4 de la [méthode](01-method.md).
 
-Le protocole a été écrit avant tout essai en direct. La partie réellement menée, et ce qu'elle a appris, est dans la dernière section.
+J'ai écrit le protocole avant tout essai en direct. La partie que j'ai réellement menée, et ce qu'elle m'a appris, est dans la dernière section.
 
 ## 1. Règles de sécurité
 
@@ -19,7 +19,7 @@ Le protocole a été écrit avant tout essai en direct. La partie réellement me
 
 ## 2. Ce que les outils permettent
 
-Débit mesuré avec un adaptateur vLinker (ELM327 v2.3) sur cette voiture :
+Débit que j'ai mesuré avec un adaptateur vLinker (ELM327 v2.3) sur ma voiture :
 
 | Situation | Débit |
 |---|---|
@@ -68,11 +68,11 @@ Jeu complet B1 à B12 : environ 6 min. Jeu réduit (B1, B2, B5, B6) : environ 2 
 
 Déclarer les identifiants à suivre comme signaux provisoires dans un fork du signalset OBDb, laisser Pelican les lire en boucle en roulant, et exporter la session.
 
-Cette méthode a échoué pour nous le 19 décembre 2026 et a fonctionné le 24 décembre avec un nouveau fork (voir [06-tools.md](06-tools.md)). Pelican ne lit pas tous les signaux en boucle : vérifier dans l'export que les vôtres l'ont été.
+Cette méthode a échoué pour moi le 19 décembre 2026 et a fonctionné le 24 décembre avec un nouveau fork (voir [06-tools.md](06-tools.md)). Pelican ne lit pas tous les signaux en boucle : vérifier dans l'export que les vôtres l'ont été.
 
 ### M3. Capteurs personnalisés dans Car Scanner
 
-La méthode utilisée pour presque tous les relevés.
+La méthode que j'ai utilisée pour presque tous les relevés.
 
 - Un fichier d'import (`.csp`, un tableau JSON) contient un capteur par DID : en-tête `DADAF1` pour le superviseur, commande `22` + DID, formule donnant la valeur brute non signée des quatre premiers octets au plus, sans unité. Des listes de ce genre, prêtes à l'emploi, sont `r5-da-raw.csp` et `r5-dd-raw.csp` dans [`data/carscanner/`](../../data/carscanner/). Les fichiers aux capteurs nommés, à côté, ont un autre usage (voir [09-car-scanner.md](09-car-scanner.md)).
 - Les capteurs sont nommés `ECU` + adresse + DID (`ECUDA F449`) pour pouvoir filtrer l'affichage sur un calculateur. Désactiver le profil de base de l'application, sinon ses quelque 150 capteurs sont lus à chaque cycle.
@@ -202,11 +202,11 @@ Les statuts et l'indice de certitude suivent la [méthode](01-method.md) : une v
 
 Les fichiers bruts restent hors de tout dépôt public : les journaux Pelican contiennent le VIN, certains identifiants renvoient des numéros de série, et les enregistrements des applications peuvent contenir des positions.
 
-## 10. Ce qui a été réellement fait
+## 10. Ce que j'ai réellement fait
 
 Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 
-1. **Passage d'élimination.** Tous les DIDs du superviseur relevés à l'arrêt, sur un trajet d'une demi-heure et pendant une charge rapide DC. Environ les trois quarts des DIDs n'ont jamais bougé. Il en est sorti une liste réduite d'environ 300 DIDs qui bougent.
+1. **Passage d'élimination.** J'ai relevé tous les DIDs du superviseur à l'arrêt, sur un trajet d'une demi-heure et pendant une charge rapide DC. Environ les trois quarts des DIDs n'ont jamais bougé. Il en est sorti une liste réduite d'environ 300 DIDs qui bougent.
 2. **Actions annoncées.** Un trajet avec la liste réduite, chaque action annoncée à voix haute (sélecteur, frein, frein de parking, climatisation, niveau de régénération, etc.).
 3. **Essai d'états à l'arrêt.** Une action à la fois sur les DIDs qui ne changent qu'aux transitions.
 4. **Rebalayage complet en roulant**, pour chercher les réglages que la liste réduite avait écartés (régénération, auto hold, climatisation).
@@ -214,25 +214,25 @@ Avec la méthode M3, sur le superviseur `DA` puis sur le chargeur `DD` :
 6. **Charge AC** vue du superviseur, comparée à la charge rapide DC.
 7. **Charge AC vue du chargeur**, avec un arrêt, un débranchement et une reprise.
 8. **Essai d'états à l'arrêt sur les DIDs qui n'avaient jamais bougé.** Environ 800 DIDs du superviseur lus à chaque tour de liste, et une trentaine d'actions faites une à la fois (sélecteur, pédales, direction, modes de conduite, niveaux de régénération, frein de parking, climatisation, feux, régulateur et limiteur, ceinture, porte, états d'alimentation), chacune tenue une minute.
-9. **Confirmation rapide.** Les DIDs qui ont réagi, renommés avec leur hypothèse et lus toutes les 3 s, pendant que le propriétaire refaisait les actions et vérifiait les valeurs à l'écran.
+9. **Confirmation rapide.** Les DIDs qui ont réagi, renommés avec leur hypothèse et lus toutes les 3 s, pendant que je refaisais les actions et vérifiais les valeurs à l'écran.
 10. **Relevé sur route des grandeurs en double.** Environ 400 capteurs sur un roulage libre d'une vingtaine de kilomètres : les grandeurs lues à plusieurs endroits à chaque cycle, les autres doublons un cycle sur quatre, les DIDs variables du superviseur plus rarement. Niveaux de régénération, modes de conduite et régulateur annoncés à la voix.
-11. **Relevé de charge rapide.** Le superviseur en entier, les DIDs d'énergie du BMS et le chargeur, depuis un court trajet d'approche avec navigation vers la borne jusqu'après le débranchement. Relevés de charge pris en photos de l'écran de la borne. La voiture a été éteinte avant le branchement ; la prise a continué de répondre alors que le superviseur se déclarait en veille.
+11. **Relevé de charge rapide.** Le superviseur en entier, les DIDs d'énergie du BMS et le chargeur, depuis un court trajet d'approche avec navigation vers la borne jusqu'après le débranchement. Relevés de charge pris en photos de l'écran de la borne. J'ai éteint la voiture avant le branchement ; la prise a continué de répondre alors que le superviseur se déclarait en veille.
 12. **Relevé de charge alternative à départ programmé.** Même liste sur un boîtier de charge mobile monophasé : trappe ouverte, câble branché pendant que le programmateur retenait la charge, charge forcée, limite de charge baissée puis remontée, câble débranché en charge, rebranché en attente, débranché. Relevés du boîtier pris en captures de son application.
-13. **Analyse croisée.** Tous les relevés, le balayage statique et les sources ouvertes relus ensemble par script (voir [`tools/analysis/`](../../tools/analysis/)) : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures, les horloges des relevés remises à l'heure. Un échantillon des conclusions a ensuite été rejugé sans les connaître. Plusieurs lectures publiées ont été retirées : elles sont listées dans [04-findings.md](04-findings.md).
+13. **Analyse croisée.** Tous les relevés, le balayage statique et les sources ouvertes relus ensemble par script (voir [`tools/analysis/`](../../tools/analysis/)) : chaque DID contre tous les relevés qui le contiennent, chaque grandeur contre ses autres lectures, les horloges des relevés remises à l'heure. Un échantillon des conclusions a ensuite été rejugé sans les connaître. J'ai retiré plusieurs lectures publiées : elles sont listées dans [04-findings.md](04-findings.md).
 14. **Relevés courts après l'analyse croisée.** Avec la méthode M3, la limite de décharge du V2L changée deux fois à l'arrêt, chaque changement annoncé, puis le début d'une charge alternative, BMS et chargeur lus ensemble. Avec la méthode M2, deux sessions Pelican sur de courts trajets, la seconde poursuivie juste après le branchement : elles ont donné les premières lectures en direct de DIDs de `DF`, `98` et `2D` qu'aucune liste Car Scanner ne contenait.
-15. **Près du vide et près du plein.** Avec la méthode M3, le tableau de bord surveillé pendant la lecture de la charge utilisateur, batterie basse, puis à la fin d'une charge alternative lente jusqu'à la batterie pleine : le pourcentage affiché était annoncé ou photographié à quelques moments ; dans le second relevé, seulement au départ et au passage à 100 %. Le premier relevé a donné la loi actuelle du pourcentage affiché, le second l'a contrôlée en haut de l'échelle. Dans ce second relevé, la charge était d'abord arrêtée à la limite du conducteur, elle est repartie quand la limite a été relevée, elle a fini d'elle-même, et le câble est resté branché quelques minutes de plus.
+15. **Près du vide et près du plein.** Avec la méthode M3, le tableau de bord surveillé pendant la lecture de la charge utilisateur, batterie basse, puis à la fin d'une charge alternative lente jusqu'à la batterie pleine : j'ai annoncé ou photographié le pourcentage affiché à quelques moments ; dans le second relevé, seulement au départ et au passage à 100 %. Le premier relevé a donné la loi actuelle du pourcentage affiché, le second l'a contrôlée en haut de l'échelle. Dans ce second relevé, la charge était d'abord arrêtée à la limite que j'avais réglée, elle est repartie quand j'ai relevé la limite, elle a fini d'elle-même, et le câble est resté branché quelques minutes de plus.
 16. **Sondage avec le fichier de capteurs complet.** Le fichier complet de [09-car-scanner.md](09-car-scanner.md) lu deux fois à l'arrêt, à quelques minutes d'intervalle, entre vingt et trente minutes après le débranchement, contact coupé et voiture éveillée, puis comparé au balayage statique : ce qui ne doit pas bouger, ce qui doit avoir grandi, et ce qui suit une lecture indépendante.
 
 Enseignements :
 
-- Le passage d'élimination vaut la peine d'être fait en premier, mais il écarte des DIDs qui ne changent qu'avec un réglage non touché ce jour-là. Le niveau de régénération et l'auto hold ont été recherchés dans la liste complète, et ne sont pas sur le superviseur.
+- Le passage d'élimination vaut la peine d'être fait en premier, mais il écarte des DIDs qui ne changent qu'avec un réglage que je n'ai pas touché ce jour-là. J'ai recherché le niveau de régénération et l'auto hold dans la liste complète, et ils ne sont pas sur le superviseur.
 - Des DIDs d'état lus seulement toutes les 30 s ne servent à rien pour des actions annoncées : les lire à chaque cycle.
-- Les annonces vocales semblaient précéder le relevé de 15 à 40 s, différemment à chaque fois. La cause principale a été trouvée plus tard : l'horloge de l'application avance sur l'heure vraie, d'un écart fixe dans un relevé. Recaler chaque relevé sur un évènement mesuré.
+- Les annonces vocales semblaient précéder le relevé de 15 à 40 s, différemment à chaque fois. J'ai trouvé la cause principale plus tard : l'horloge de l'application avance sur l'heure vraie, d'un écart fixe dans un relevé. Recaler chaque relevé sur un évènement mesuré.
 - Sur environ 800 DIDs constants sur un trajet, environ 760 n'ont réagi à aucune des trente actions. L'essai élimine bien plus qu'il ne trouve, et c'est son intérêt.
 - Un tour de liste d'une demi-minute date une action à une demi-minute près, et un appui de 5 s sur le frein utilisé comme marqueur est manqué la plupart du temps. Tenir le marqueur plus longtemps qu'un tour de liste, ou garder une liste assez courte pour tourner en quelques secondes.
 - Des actions faites à moins d'un tour de liste d'écart ne se distinguent plus après coup.
-- Nommer chaque capteur avec son DID et son hypothèse, valeurs attendues comprises, permet à la personne dans la voiture de le confirmer ou de le rejeter à l'écran en quelques secondes.
-- Le sélecteur de cette voiture n'a pas de position P : l'état de repos est N avec le frein de parking serré.
+- Nommer chaque capteur avec son DID et son hypothèse, valeurs attendues comprises, m'a permis de le confirmer ou de le rejeter à l'écran, dans la voiture, en quelques secondes.
+- Le sélecteur de ma voiture n'a pas de position P : l'état de repos est N avec le frein de parking serré.
 - Mettre les lectures à comparer dans le groupe lu à chaque cycle, l'une à côté de l'autre : deux lectures prises à 50 ms d'écart se comparent en transitoire, deux lectures prises à plusieurs secondes d'écart seulement sur les tronçons stables.
 - Avec 14 capteurs lus à chaque cycle et environ 390 plus lents, la période du groupe rapide était de 2 s en médiane et de plusieurs secondes dès qu'un groupe lent passait. Cela suffit pour classer des sources et mesurer un retard au quart de seconde, pas pour intégrer une énergie avec précision.
 - Vérifier que le profil intégré de l'application est désactivé : sa douzaine de requêtes Mode 01 était encore lue à chaque cycle et coûtait près d'une seconde à chaque fois.

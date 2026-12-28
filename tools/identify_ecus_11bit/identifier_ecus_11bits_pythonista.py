@@ -465,7 +465,7 @@ def remettre_en_etat(elm):
 # Étape 3 : PIDs normalisés (OBD-II, Mode 01)
 # --------------------------------------------------------------------------
 
-# Les deux bus où une requête OBD-II diffusée peut aboutir. Sur cette voiture,
+# Les deux bus où une requête OBD-II diffusée peut aboutir. Sur ma voiture,
 # l'OBD-II légal répond en 29 bits (18DB33F1) ; le 11 bits (7DF) est essayé aussi.
 BUS_OBD = [
     {"nom": "11 bits", "protocole": "ATSP6", "entete": ["ATSH7DF"], "requete": "7DF", "long_id": 3},

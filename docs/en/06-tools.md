@@ -2,7 +2,7 @@
 
 French version: [../fr/06-tools.md](../fr/06-tools.md)
 
-Everything was done with a phone, a Bluetooth OBD adapter and a few scripts. No dealer tool, no CAN tap behind the gateway.
+I did everything with a phone, a Bluetooth OBD adapter and a few scripts. No dealer tool, no CAN tap behind the gateway.
 
 | Tool | Used for |
 |---|---|
@@ -24,14 +24,14 @@ Everything was done with a phone, a Bluetooth OBD adapter and a few scripts. No 
 
 ### Custom signalsets: loaded from a fork
 
-Pelican can take its signal definitions from a fork of an OBDb repository (Parameters, Change source), from the fork's default branch. On 24 December 2026 it loaded ours: a new fork that keeps the name of the upstream repository, read by Pelican 5.3. What the exports of two scan sessions show:
+Pelican can take its signal definitions from a fork of an OBDb repository (Parameters, Change source), from the fork's default branch. On 24 December 2026 it loaded mine: a new fork that keeps the name of the upstream repository, read by Pelican 5.3. What the exports of two scan sessions show:
 
 - **Proof of loading:** table `ZSESSIONEVENT` of the export holds an event of type 16 that names the repository, the file and the commit in use. The `22` requests then follow the fork. A marker word in the name of a signal shows the same thing on the screen.
 - The file held 298 commands, none under a debug filter for the year of the car. In the longer session, each of them got a positive answer at least once.
 - Not everything is read all the time. The 96 commands of the cell voltages and most of the signals tied to a metric of the app were read in a loop, 108 commands in all, at three paces: a few of them every second (pack voltage and current, speed, selector), a few every five seconds, the cells in one block once a minute. The others were read only now and then, probably while they were on the screen. A metric is not a guarantee: tied to the state of charge, `DB` `9002` stayed out of the loop, and the app went on reading PID `5B` of Mode 01. To log a signal without interruption, keep it on the screen, and check in the export that it was read.
 - Pace: about eight reads per second. While the block of cells is read, the voltage and the current of the pack are not: a gap of up to about ten seconds each minute, to be counted when energy is integrated from these logs.
 
-An earlier attempt, on 19 December, failed with another fork: no loading event and no Renault `22` request, with the full list of provisional signals (about 1 000 commands), with a list of 23, with the upstream file plus a single signal, and with a branch identical to upstream. The cause was not found. That fork had another name than the upstream repository, and `raw.githubusercontent.com` may serve the previous version of a file for a minute to a few minutes after a push, which makes quick tests misleading. Look for the loading event before you rely on a log.
+My earlier attempt, on 19 December, failed with another fork: no loading event and no Renault `22` request, with the full list of provisional signals (about 1 000 commands), with a list of 23, with the upstream file plus a single signal, and with a branch identical to upstream. I did not find the cause. That fork had another name than the upstream repository, and `raw.githubusercontent.com` may serve the previous version of a file for a minute to a few minutes after a push, which makes quick tests misleading. Look for the loading event before you rely on a log.
 
 ## Car Scanner
 
@@ -55,21 +55,21 @@ The app imports and exports custom sensors as a `.csp` file, a JSON array with o
 | `Id` | Identifier; the import renumbers them |
 | `ABRPRole` | Role of the sensor for A Better Routeplanner, `0` for none: see [09-car-scanner.md](09-car-scanner.md) |
 
-The other fields were copied unchanged from a sensor exported by the app.
+I copied the other fields unchanged from a sensor exported by the app.
 
 Behaviour observed:
 
-- 29-bit headers work. All imported sensors are read, not only those visible on screen, at 14 to 22 reads per second in our first logs, and at about 12 on average with the named files, the profile of the car being active.
+- 29-bit headers work. All imported sensors are read, not only those visible on screen, at 14 to 22 reads per second in my first logs, and at about 12 on average with the named files, the profile of the car being active.
 - The base profile of the vehicle keeps being read alongside unless it is disabled; it took most of each cycle.
-- Priorities: our lists used 1/1, 1/4, 1/10, 1/15, 1/25, 1/50, 1/75 and 1/100.
+- Priorities: my lists used 1/1, 1/4, 1/10, 1/15, 1/25, 1/50, 1/75 and 1/100.
 - The recording is a CSV with one line per read; the time column is in seconds since local midnight. The clock runs ahead of the true time by an amount fixed within a log, from zero to about a minute.
 - A line holds the result of the sensor formula, not the response: only the bytes named in the formula are known.
-- In our files, the answer to a sensor of the base profile also appears under every custom sensor that has the same command, whatever its header. A custom sensor `010D` sent to one ECU may therefore show the answer of another one. Sensors of service `22` are not concerned.
+- In my files, the answer to a sensor of the base profile also appears under every custom sensor that has the same command, whatever its header. A custom sensor `010D` sent to one ECU may therefore show the answer of another one. Sensors of service `22` are not concerned.
 - PID `9A` is answered by two ECUs, `DA` and `DB`; the values the app keeps look like those of the BMS.
 - `OBD Module Voltage` is measured by the adapter at the socket. It is not an answer of the car.
 - Recordings may include latitude and longitude, sometimes in lines written long after the last OBD reading. Strip them before sharing.
 
-Files with named sensors, in real units, are described in [09-car-scanner.md](09-car-scanner.md). They were tried in the app on 25 December 2026, at standstill.
+Files with named sensors, in real units, are described in [09-car-scanner.md](09-car-scanner.md). I tried them in the app on 25 December 2026, at standstill.
 
 Two lists of raw values, for decoding work, are also provided in [`data/carscanner/`](../../data/carscanner/): `r5-da-raw.csp` (1 028 supervisor DIDs, plus three brake references) and `r5-dd-raw.csp` (127 charger DIDs). Both return raw unsigned values, of the first four bytes at most: in a longer answer, a change further on does not appear (see question 12 of [08-open-questions.md](08-open-questions.md)). They leave out the VIN (`F190`, `F802`), the serial number (`F18C`), the programming fingerprint (`F010`, which holds part of a serial number on the charger) and the opaque blocks `FD00` to `FD04`. The supervisor list also lacks the speed `F40D`, the outside temperature `F446` and the odometer `F4A6`, which are in the full named file. Sensor names are `ECUDA <DID>` and `ECUDD <DID>`.
 
@@ -86,12 +86,12 @@ Notes from writing them:
 
 - The vLinker exposes an ELM327 serial port over BLE on service `18F0` (notify `2AF0`, write `2AF1`). The scripts try the known ELM327 pairs first, then every other characteristic, until `ATI` answers.
 - An adapter that is already connected to another app does not advertise: close the other apps first.
-- In the Pythonista release we used, `cb.write_characteristic_value` fails (a known issue fixed only in the beta), so the iPhone version talks to CoreBluetooth directly through `objc_util`, with the `cb` module kept as a fallback.
-- Only the iPhone version has run against the real car. The desktop version was tested in simulation only.
+- In the Pythonista release I used, `cb.write_characteristic_value` fails (a known issue fixed only in the beta), so the iPhone version talks to CoreBluetooth directly through `objc_util`, with the `cb` module kept as a fallback.
+- Only the iPhone version has run against my real car. I tested the desktop version in simulation only.
 
 ## Analysis scripts
 
-[`tools/analysis/`](../../tools/analysis/) holds the scripts behind the cross-analysis: they index Car Scanner recordings and Pelican logs, try the layouts of open sources on the answers, compare ECUs with each other and grade what is known of each DID. They only read files already recorded, mask private answers, refuse to write inside the repository and run on made-up data with `--self-test`. Their [README](../../tools/analysis/README.md) says what each one does and what it taught us.
+[`tools/analysis/`](../../tools/analysis/) holds the scripts behind the cross-analysis: they index Car Scanner recordings and Pelican logs, try the layouts of open sources on the answers, compare ECUs with each other and grade what is known of each DID. They only read files already recorded, mask private answers, refuse to write inside the repository and run on made-up data with `--self-test`. Their [README](../../tools/analysis/README.md) says what each one does and what it taught me.
 
 ## Sheet generator
 

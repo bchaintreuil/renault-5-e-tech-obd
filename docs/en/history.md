@@ -2,7 +2,7 @@
 
 French version: [../fr/history.md](../fr/history.md)
 
-A short log of what was done and in which order. It shows how the understanding evolved, including the dead ends.
+A short log of what I did and in which order. It shows how my understanding evolved, including the dead ends.
 
 ## 16 December 2026: inventory and static scans
 
@@ -13,7 +13,7 @@ A short log of what was done and in which order. It shows how the understanding 
 - First sort of the 2 761 DIDs by ECU against open sources. Finding: Zoe Ph2 names fit the BMS but not the supervisor or the inverter.
 - List of 11-bit candidate addresses drawn from the Renault addressing table.
 - Test protocol written (standstill, charging, road).
-- Battery signals of the OBDb signalset checked on the 2026 car: most answer; two formulas are corrected (`9005`, `9006`); five commands do not answer.
+- Battery signals of the OBDb signalset checked on my 2026 car: most answer; two formulas are corrected (`9005`, `9006`); five commands do not answer.
 - ABRP configuration analysed, extended to the supervisor (odometer, speed, outside temperature) and tried at standstill and during an AC charge.
 
 ## 17 December 2026: first drive
@@ -22,8 +22,8 @@ A short log of what was done and in which order. It shows how the understanding 
 
 ## 19 December 2026: live logging
 
-- Provisional signals prepared for Pelican, first for the inverter and the supervisor, then for every supervisor DID at the owner's request (work one ECU at a time, starting with the supervisor).
-- Pelican does not load the forked signalset, whatever its content. After several reductions down to a file identical to upstream, the approach is abandoned.
+- Provisional signals prepared for Pelican, first for the inverter and the supervisor, then for every supervisor DID, because I chose to work one ECU at a time, starting with the supervisor.
+- Pelican does not load the forked signalset, whatever its content. After several reductions down to a file identical to upstream, I abandon the approach.
 - Switch to Car Scanner custom sensors, generated from the DID list. Import, 29-bit headers and CSV export validated in a few short recordings.
 - Elimination pass on the supervisor (standstill, road, DC fast charge): about three quarters of the DIDs are constant.
 - Drive with announced actions: first named states (selector, brake pedal, parking brake).
@@ -33,7 +33,7 @@ A short log of what was done and in which order. It shows how the understanding 
 - AC charge seen from the supervisor, then from the charger: mains voltage and frequency, high voltage, 14 V network confirmed; charger state, power and currents proposed.
 - Session review: several guesses made from the static scan are contradicted and withdrawn.
 - 11-bit probe by script with every response listened to: fourteen ECUs, two of them new (multimedia unit, charging PLC modem). The airbag ECU does not answer `3E 00`.
-- Audit of all documents before publication; this repository is created from the audited material, with every reading from the car removed.
+- Audit of all documents before publication; this repository is created from the audited material, with every reading from my car removed.
 
 ## 20 December 2026: test sessions
 
@@ -64,7 +64,7 @@ A short log of what was done and in which order. It shows how the understanding 
 - The distance since the last calibration of the tyre pressure monitoring is confirmed (`2D` `4C21`). The notes of the inventory were compared again with the logs: some fifty rows corrected, statuses unchanged, and the states that the source gives for 47 DIDs of the brake ECU added.
 - A short log of the start of an AC charge, with the BMS and the charger read together, agrees with the earlier charges.
 - Four sensor files for Car Scanner are published with the script that builds them (see [09-car-scanner.md](09-car-scanner.md)). They have not been tried in the app yet.
-- The user state of charge becomes the recommended value everywhere. The law of the displayed one, adjusted on a single car, is now presented as experimental (see [04-findings.md](04-findings.md)); its revision waits for a recording close to full.
+- The user state of charge becomes the recommended value everywhere. The law of the displayed one, adjusted on my car alone, is now presented as experimental (see [04-findings.md](04-findings.md)); its revision waits for a recording close to full.
 - Inventory at the end of the day: 802 DIDs identified, 523 probable, 1 436 unknown.
 
 ## 25 December 2026: full proofreading
@@ -91,12 +91,12 @@ A short log of what was done and in which order. It shows how the understanding 
 ## 27 December 2026: the pressure checked against the weather, signals merged into OBDb
 
 - The scale of the atmospheric pressure (`DA` `038E`) is settled: one unit is 1 hPa, with no offset. At nine stops over two days, the average of each stop fits weather data brought to the GPS altitude. The former note, a fall slower than expected, came from comparisons made on the road, where the value reads low.
-- Five proposals drawn from this inventory were merged into the OBDb repository for this model (see question 34 of [08-open-questions.md](08-open-questions.md)).
+- Five of my proposals, drawn from this inventory, were merged into the OBDb repository for this model (see question 34 of [08-open-questions.md](08-open-questions.md)).
 - A guide for contributors shows the method step by step on one example, see [11-contributor-guide.md](11-contributor-guide.md).
 - A figure compares the real, user and displayed states of charge, in [04-findings.md](04-findings.md).
 - Inventory at the end of the day: 805 DIDs identified, 518 probable, 1 438 unknown.
 
 ## 28 December 2026: a vehicle model for ABRP
 
-- The owner's custom vehicle model for ABRP is published in [07-abrp.md](07-abrp.md#vehicle-model), with its import link, all its values and what each one rests on. The charge curve comes from published tests, the weight and the dimensions from Renault, the aerodynamic setting from simulated trips.
+- I publish my custom vehicle model for ABRP in [07-abrp.md](07-abrp.md#vehicle-model), with its import link, all its values and what each one rests on. The charge curve comes from published tests, the weight and the dimensions from Renault, the aerodynamic setting from simulated trips.
 - A contributor reports that the French essential file imports into Car Scanner on Android.

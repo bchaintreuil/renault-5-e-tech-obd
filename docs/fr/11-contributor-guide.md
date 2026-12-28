@@ -4,7 +4,7 @@ English version: [../en/11-contributor-guide.md](../en/11-contributor-guide.md)
 
 Vous avez une voiture, un adaptateur OBD et un téléphone, et vous voulez aider. Cette page montre comment trouver une lecture sur votre propre voiture, comprendre ce qu'elle veut dire, le prouver, et partager le résultat.
 
-**Vous débutez ?** Lisez les [règles de sécurité](#règles-de-sécurité), [branchez l'adaptateur et connectez-vous](#brancher-et-se-connecter), puis faites l'essai A de [Par où commencer](#par-où-commencer). Vous reviendrez au reste quand vous en aurez besoin. Si votre voiture est de la gamme mise à jour (« 26b » sur le site français de Renault), nous n'en avons aucune lecture : ce premier essai nous apprend déjà quelque chose.
+**Vous débutez ?** Lisez les [règles de sécurité](#règles-de-sécurité), [branchez l'adaptateur et connectez-vous](#brancher-et-se-connecter), puis faites l'essai A de [Par où commencer](#par-où-commencer). Vous reviendrez au reste quand vous en aurez besoin. Si votre voiture est de la gamme mise à jour (« 26b » sur le site français de Renault), je n'en ai aucune lecture : ce premier essai m'apprend déjà quelque chose.
 
 Les exemples emploient deux applications, Pelican et Car Scanner. La méthode est la même avec toute application qui permet d'envoyer une requête de son choix et d'enregistrer les réponses. Les règles complètes sont dans [01-method.md](01-method.md), et la liste des essais dans [05-test-protocol.md](05-test-protocol.md).
 
@@ -41,7 +41,7 @@ Quatre mots à connaître. Un **calculateur** (ECU) est l'un des ordinateurs de 
 | Pelican | iPhone et iPad seulement. Son PID Detector balaie un calculateur. En décembre 2026, il ne fait pas partie de l'offre gratuite |
 | De quoi noter | À l'arrêt, un carnet. Sur la route, un enregistreur vocal : dites ce que vous faites, au moment où vous le faites |
 
-Une seule application à la fois sur l'adaptateur : fermez d'abord l'autre. Les noms d'écrans et de boutons ci-dessous viennent des pages publiques des deux applications en décembre 2026, ou de notre propre usage. Votre version, ou votre langue, peut en montrer d'autres.
+Une seule application à la fois sur l'adaptateur : fermez d'abord l'autre. Les noms d'écrans et de boutons ci-dessous viennent des pages publiques des deux applications en décembre 2026, ou de mon propre usage. Votre version, ou votre langue, peut en montrer d'autres.
 
 ### Brancher et se connecter
 
@@ -79,18 +79,18 @@ Demandez-vous quelle partie de la voiture produit la valeur, ou en a besoin.
 
 Ouvrez [la fiche du calculateur](pids/) et cherchez un mot avec la recherche dans la page de votre navigateur, en français puis en anglais : beaucoup de noms venus de sources ouvertes ne sont pas traduits. Pour chercher dans tous les calculateurs à la fois, téléchargez [`data/pids-29bit.csv`](../../data/pids-29bit.csv) et ouvrez-le dans un tableur : il est trop gros pour que GitHub l'affiche en tableau. Quatre cas :
 
-- **Identifié ou probable, mesuré (`measured`) :** quelqu'un l'a suivi en direct. Refaire l'essai sur votre voiture est utile, surtout si elle diffère de la nôtre.
-- **Connu par une source, jamais mesuré :** les remarques finissent par « source seule, non mesuré ». Il y a un nom, le plus souvent une formule, et personne ne les a vérifiés sur cette voiture. C'est le meilleur point de départ : plus de 200 DIDs attendent, la plupart sur la batterie et les freins.
-- **Hypothèse (`hypothesis`) :** une supposition de notre part. Les remarques disent sur quoi elle repose. Prouvez-la, ou écartez-la.
+- **Identifié ou probable, mesuré (`measured`) :** je l'ai suivi en direct. Refaire l'essai sur votre voiture est utile, surtout si elle diffère de la mienne.
+- **Connu par une source, jamais mesuré :** les remarques finissent par « source seule, non mesuré ». Il y a un nom, le plus souvent une formule, et je ne les ai pas vérifiés sur ma voiture. C'est le meilleur point de départ : plus de 200 DIDs attendent, la plupart sur la batterie et les freins.
+- **Hypothèse (`hypothesis`) :** une supposition de ma part. Les remarques disent sur quoi elle repose. Prouvez-la, ou écartez-la.
 - **Inconnu (`unknown`) :** on n'en sait encore rien.
 
 Sautez les DIDs dont les remarques disent de ne pas publier le contenu : ils contiennent des numéros de la voiture ou de sa batterie, ou son historique d'usage.
 
-**Exemple.** Dans la fiche de `DA`, « détresse » donne `02D2`, identifié et mesuré : 1 allumés, 0 éteints. Dans celle de `2D`, le nom est resté en anglais, et « hazard » donne `4B14` : le même sens dans les définitions de la Zoe, mais jamais mesuré sur la Renault 5. Le second est une vraie question. Le premier vous sert de témoin : s'il reste vide alors qu'un capteur standard de l'application répond, vérifiez les champs « Header » et « Command ». S'ils sont justes, votre voiture ne répond pas comme la nôtre, et c'est un résultat à nous dire.
+**Exemple.** Dans la fiche de `DA`, « détresse » donne `02D2`, identifié et mesuré : 1 allumés, 0 éteints. Dans celle de `2D`, le nom est resté en anglais, et « hazard » donne `4B14` : le même sens dans les définitions de la Zoe, mais jamais mesuré sur la Renault 5. Le second est une vraie question. Le premier vous sert de témoin : s'il reste vide alors qu'un capteur standard de l'application répond, vérifiez les champs « Header » et « Command ». S'ils sont justes, votre voiture ne répond pas comme la mienne, et c'est un résultat à me dire.
 
 ### Balayer un calculateur, avec Pelican
 
-Un balayage demande à un calculateur tous les DIDs d'une plage et garde ceux qui répondent. Il sert à trouver des DIDs que nous n'avons pas vus, sur une voiture différente de la nôtre, ou à comparer deux états de la voiture. Vous n'en avez pas besoin pour commencer : sans iPhone ou sans Pelican, passez à [Sans Pelican](#sans-pelican).
+Un balayage demande à un calculateur tous les DIDs d'une plage et garde ceux qui répondent. Il sert à trouver des DIDs que je n'ai pas vus, sur une voiture différente de la mienne, ou à comparer deux états de la voiture. Vous n'en avez pas besoin pour commencer : sans iPhone ou sans Pelican, passez à [Sans Pelican](#sans-pelican).
 
 1. Garez la voiture : le PID Detector refuse de fonctionner quand elle bouge. Lisez l'avertissement qu'il affiche d'abord : un balayage peut avoir des effets non voulus, et vous seul êtes responsable des dégâts éventuels.
 2. **Strategy :** `Generic 29-bit`. Sur le bus 11 bits, il pourrait aussi balayer les calculateurs qui contiennent des données personnelles.
@@ -140,9 +140,9 @@ La taille est dans la colonne `length_bytes` du CSV et dans les fiches. Les autr
 
 ### Choisir ce qu'on lit
 
-- **Gardez une liste courte.** L'application lit 12 à 22 valeurs par seconde dans nos relevés. Dix capteurs reviennent en une seconde environ, mille en une minute ou plus.
+- **Gardez une liste courte.** L'application lit 12 à 22 valeurs par seconde dans mes relevés. Dix capteurs reviennent en une seconde environ, mille en une minute ou plus.
 - **Ajoutez une ou deux références :** des valeurs déjà comprises qui montreront à quel moment chaque action a eu lieu, comme la vitesse (`2D` `4B04`) sur la route ou le sélecteur (`DA` `020D`) à l'arrêt.
-- **Écartez ce qui ne sert pas :** ouvrez « Tous les capteurs » (« All sensors ») et filtrez la liste sur un mot commun à vos capteurs (`détresse` pour l'exemple). Dans nos relevés, l'application lisait tous les capteurs qui passaient le filtre, à l'écran ou non. Les capteurs du profil de la voiture sont lus aussi, et ralentissent tout.
+- **Écartez ce qui ne sert pas :** ouvrez « Tous les capteurs » (« All sensors ») et filtrez la liste sur un mot commun à vos capteurs (`détresse` pour l'exemple). Dans mes relevés, l'application lisait tous les capteurs qui passaient le filtre, à l'écran ou non. Les capteurs du profil de la voiture sont lus aussi, et ralentissent tout.
 
 ### Enregistrer et exporter
 
@@ -201,11 +201,11 @@ Prenez au moins trois lectures à des valeurs bien différentes, et écrivez la 
 
 Le rapport est constant : la vitesse vaut brut / 100. S'il ne l'est pas, regardez les écarts : avec des valeurs brutes de 60, 75 et 90 à 20, 35 et 50 °C, l'échelle est 1 et le décalage est 40, donc la température vaut brut - 40.
 
-Formules fréquentes sur cette voiture : brut / 10, brut / 100, brut / 2,55 (un pourcentage sur un octet), brut - 40 (une température).
+Formules fréquentes sur ma voiture : brut / 10, brut / 100, brut / 2,55 (un pourcentage sur un octet), brut - 40 (une température).
 
 Une grandeur qui peut être négative prend l'une de deux formes sur deux octets. Soit le zéro est au milieu, et la valeur est brut - 32 768. Soit la valeur brute saute de 0 à un peu moins de 65 536 quand la grandeur passe sous zéro : au-dessus de 32 767, retirez 65 536, ou employez la formule `ShortSigned(A,B)`.
 
-Un seul point ne prouve rien : avec un seul couple de valeurs, on trouve toujours une échelle. Une valeur qui a seulement l'air plausible, 12 pour une batterie de 12 V par exemple, est le piège qui nous a pris le plus souvent.
+Un seul point ne prouve rien : avec un seul couple de valeurs, on trouve toujours une échelle. Une valeur qui a seulement l'air plausible, 12 pour une batterie de 12 V par exemple, est le piège qui m'a pris le plus souvent.
 
 ## Étape 6 : confirmer ou rejeter
 
@@ -236,7 +236,7 @@ Les statuts et les indices de certitude correspondants sont dans [01-method.md](
 | Références de pièces et de logiciels (`F187`, `F188`, `F191`, `F194`, `F195`, `F1A0`) | Enregistrements, fichiers de balayage, sauvegardes et journaux des applications |
 | La preuve, en mots | Captures d'écran des applications |
 
-Gardez pour vous tout fichier de balayage et tout enregistrement, quoi que vous ayez lu. Les fichiers de Pelican contiennent le VIN. Un balayage de `F180` à `F1A0` renvoie le numéro de série et le VIN, et les plages de la méthode M1 sur `DB`, `DD` et `2D` renvoient des numéros de la batterie ou d'autres pièces, et l'historique d'usage. Les enregistrements peuvent contenir votre position, votre kilométrage et vos dernières charges. Nous n'avons pas besoin de ces fichiers, seulement de ce que vous en avez conclu.
+Gardez pour vous tout fichier de balayage et tout enregistrement, quoi que vous ayez lu. Les fichiers de Pelican contiennent le VIN. Un balayage de `F180` à `F1A0` renvoie le numéro de série et le VIN, et les plages de la méthode M1 sur `DB`, `DD` et `2D` renvoient des numéros de la batterie ou d'autres pièces, et l'historique d'usage. Les enregistrements peuvent contenir votre position, votre kilométrage et vos dernières charges. Je n'ai pas besoin de ces fichiers, seulement de ce que vous en avez conclu.
 
 ### Où
 
@@ -266,7 +266,7 @@ En français ou en anglais, comme vous préférez.
 
 Du plus simple au plus long. Pas besoin de décoder quoi que ce soit pour être utile :
 
-| | Il vous faut | Ce qu'il faut faire | Ce qu'il faut nous dire |
+| | Il vous faut | Ce qu'il faut faire | Ce qu'il faut me dire |
 |---|---|---|---|
 | A | Car Scanner, voiture garée, 15 minutes une fois connecté | L'exemple de ce guide : `DA` `02D2`, puis `2D` `4B14`. Pour un premier essai, regarder les valeurs à l'écran suffit | Si chacun suit les feux de détresse, ou reste vide |
 | B | Car Scanner, voiture garée | Importer le fichier essentiel de [09-car-scanner.md](09-car-scanner.md). Sur Android, un contributeur rapporte que le fichier français s'importe, et rien encore sur ses lectures | Quels capteurs restent vides ou montrent une valeur absurde, par leur nom, sans les valeurs |
@@ -274,4 +274,4 @@ Du plus simple au plus long. Pas besoin de décoder quoi que ce soit pour être 
 | D | Pelican, voiture garée | Balayer un calculateur sur une plage du protocole, et comparer avec le CSV | Les DIDs absents ou nouveaux sur votre voiture, et les réponses d'une autre taille. Une longue réponse peut sembler absente parce que l'adaptateur l'a coupée |
 | E | Du temps | Une des [questions ouvertes](08-open-questions.md) | La réponse, ou ce que vous avez écarté |
 
-**Si votre voiture n'est pas comme la nôtre,** c'est celle qui nous manque le plus. Tout ce qui est ici vient d'une seule voiture : une Renault 5 de la gamme 2026 d'avant la mise à jour de fin août 2026, avec la batterie 52 kWh. Nous n'avons aucune lecture des années-modèles d'avant 2026, de la gamme mise à jour, que le site français de Renault appelle « 26b », des batteries 40 kWh et LFP, de l'Alpine A290 ni de la Renault 4. Commencez par A, pour vérifier que les adresses et les numéros sont les mêmes, puis B. « Tout répond comme sur la vôtre » est déjà un résultat nouveau.
+**Si votre voiture n'est pas comme la mienne,** c'est celle qui me manque le plus. Tout ce qui est ici vient d'une seule voiture : une Renault 5 de la gamme 2026 d'avant la mise à jour de fin août 2026, avec la batterie 52 kWh. Je n'ai aucune lecture des années-modèles d'avant 2026, de la gamme mise à jour, que le site français de Renault appelle « 26b », des batteries 40 kWh et LFP, de l'Alpine A290 ni de la Renault 4. Commencez par A, pour vérifier que les adresses et les numéros sont les mêmes, puis B. « Tout répond comme sur la vôtre » est déjà un résultat nouveau.

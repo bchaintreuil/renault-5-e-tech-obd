@@ -2,11 +2,11 @@
 
 French version: [../fr/02-ecus.md](../fr/02-ecus.md)
 
-Vehicle: Renault 5 E-Tech electric, model year 2026, techno trim, comfort range 52 kWh - 150 hp (110 kW), AmpR Small platform, SWEET400 electronic architecture. Machine-readable version: [`data/ecus.csv`](../../data/ecus.csv).
+My car: Renault 5 E-Tech electric, model year 2026, techno trim, comfort range 52 kWh - 150 hp (110 kW), AmpR Small platform, SWEET400 electronic architecture. Machine-readable version: [`data/ecus.csv`](../../data/ecus.csv).
 
 The same ECUs in drawings: [10-architecture.md](10-architecture.md).
 
-Serial numbers and the VIN are left out on purpose: they identify the car.
+I left out the serial numbers and the VIN on purpose: they identify my car.
 
 ## Sources
 
@@ -33,7 +33,7 @@ Serial numbers and the VIN are left out on purpose: they identify the car.
 - In all, 25 diagnostic addresses answer: 8 on the 29-bit bus and 17 on the 11-bit bus. That makes 24 identified ECUs and one responder that is not identified (`7F1`/`7F9`). `DB` and `DC` are two addresses of one unit.
 - The 29-bit bus carries exactly 8 diagnostic ECUs. P29 tried the 256 target addresses with source `F1`: only `2D`, `98`, `D4`, `DA`, `DB`, `DC`, `DD`, `DF` answer. CS finds the same 8. A script probe (`3E 00` then `22 F1A0`, ignition on) finds the same 8 with source `F1` and nothing at all with tester sources `F2` and `F3`.
 - The 29-bit target address is the Renault functional address of the DDT table.
-- ddt4all gives the same address plan to three other cars: the Alpine A290 (project X1316A), the Renault 4 (X1317) and a compact EV for Nissan (X1322). What is found here may hold for them; nobody has checked it.
+- ddt4all gives the same address plan to three other cars: the Alpine A290 (project X1316A), the Renault 4 (X1317) and a compact EV for Nissan (X1322). What I found here may hold for them; nobody has checked it.
 - Three ECUs answer legislated OBD-II (functional request `18DB33F1`): `DA`, `DB`, `DD`. Nothing answers the 11-bit functional request `7DF`.
 - The 11-bit bus carries 16 identified ECUs: the 13 found by CS, plus `714`, `7D8` and `7AA` found by S11. A seventeenth pair, `7F1`/`7F9`, answers but is not identified. The second S11 run probed every address with `3E 00` and `22 F1A0`, so an ECU that ignores `3E 00` no longer escapes; one that answers neither, or only in another vehicle state, still would.
 - No ECU accepts service `21` (`7F 21 11` everywhere). Everything goes through UDS `22`.
@@ -71,13 +71,13 @@ Identification read on each ECU:
 
 Notes:
 
-- `2D`: MK C2 is Continental's decoupled brake system (ABS, ESC and electric booster in one unit). DIDs cluster in `4Axx` to `4Dxx`. The wheel speeds, the vehicle speed and the state of the electric parking brake were confirmed in live logs. The split between regenerative and friction braking and the auto hold were not looked for.
+- `2D`: MK C2 is Continental's decoupled brake system (ABS, ESC and electric booster in one unit). DIDs cluster in `4Axx` to `4Dxx`. The wheel speeds, the vehicle speed and the state of the electric parking brake were confirmed in live logs. I did not look for the split between regenerative and friction braking, nor for the auto hold.
 - `98`: the car already has a cabin climate ECU on the 11-bit bus (`744`, BHTC), so this is a second thermal ECU. Hypothesis: heat pump and battery cooling circuit. One of its readings, `301B`, equals the battery coolant temperature of the BMS within one degree in one log: a clue for the second part, not a proof. The DDT table only says "air conditioning", and no open source describes this ECU. Its exact role is open.
 - `D4`: a secure gateway, probably between the OBD socket and the internal networks; its place in the wiring was not checked. Reading with `22` passes without authentication. 66 of its 118 responses were truncated; their start and their end are known, and nothing in them calls for a second read. It is related to the secure gateway of the Zoe, which sits at address `D2`, with other lengths.
 - `DA`: the equivalent of the Zoe's EVC, the conductor of traction, charging and energy management. It copies many quantities of the other ECUs, which makes it the widest source for trip planners; the battery values are finer on `DB`. The OBDb signalset had three commands for this ECU (`2003`, `20FE`, `21CC`); none answers on the 2026 car.
 - `DB`: the ECU already covered by the OBDb signalset (about 150 commands in `22 9xxx`), same family as the Zoe Ph2 LBC. The 52 kWh pack has 92 cells in series; the BMS exposes 96 voltage slots, the last four read zero. The supplier code `e2cad` reads E2-CAD, a French electronics engineering firm in which Ampere (Renault group) took a 40 % stake in 2024 and which has worked with Renault since the Zoe. The link with the BMS rests on the ECU's own supplier field; the press does not state it.
 - `DC`: same unit as `DB` seen under a second address, with distinct software. Same family as the Zoe Ph2 LBC2, with the high-voltage insulation impedance. Not followed in live logs.
-- `DD`: the OBD name says charger, the network name says DC/DC: the unit combines the on-board AC charger and the high-voltage to 12 V converter. A public teardown summary of the Renault 5 describes a bidirectional "OBC + DC/DC" unit made by EVTECH (Zhejiang EV-Tech), which matches the supplier field and the `ZJEV` of the network name. The DDT table calls this address "Supervisor-DCDC" and keeps another one, `DE`, for a charger: nothing answers there on this car, and `DD` carries both functions.
+- `DD`: the OBD name says charger, the network name says DC/DC: the unit combines the on-board AC charger and the high-voltage to 12 V converter. A public teardown summary of the Renault 5 describes a bidirectional "OBC + DC/DC" unit made by EVTECH (Zhejiang EV-Tech), which matches the supplier field and the `ZJEV` of the network name. The DDT table calls this address "Supervisor-DCDC" and keeps another one, `DE`, for a charger: nothing answers there on my car, and `DD` carries both functions.
 - `DF`: PEB stands for Power Electronics Box. DIDs in `70xx`, `E1xx`, `FDxx`. Only the vehicle speed was followed without interruption in live logs; the high voltage (`7091`, `7092`, `E136`, `E137`), the clock and the odometer were read a few times.
 
 ## 11-bit bus
@@ -104,9 +104,9 @@ Notes:
 
 The Car Scanner name is wrong or misleading for `73F`, `7DC`, `723`, `742` and `7CA`.
 
-The DDT table gives two functions to three of these pairs: `73F`/`761` (parking assistance, address `21`, or pedestrian sounder, `81`), `74D`/`76D` (`27` or `42`, two names of the power distribution unit) and `7DC`/`7DD` ("Side Magic Bumper", `30`, or front camera, `62`). The identification read on the car settles the first and the third.
+The DDT table gives two functions to three of these pairs: `73F`/`761` (parking assistance, address `21`, or pedestrian sounder, `81`), `74D`/`76D` (`27` or `42`, two names of the power distribution unit) and `7DC`/`7DD` ("Side Magic Bumper", `30`, or front camera, `62`). The identification read on my car settles the first and the third.
 
-Readable identifiers: `70C` was swept in full (264 DIDs) and `723` over two thirds of the range (37 DIDs found). Fifteen DIDs known from other models were tried on `743`. The other ECUs only gave their identification. See [03-11-bit-bus.md](03-11-bit-bus.md).
+Readable identifiers: I swept `70C` in full (264 DIDs) and `723` over two thirds of the range (37 DIDs found). I tried fifteen DIDs known from other models on `743`. The other ECUs only gave their identification. See [03-11-bit-bus.md](03-11-bit-bus.md).
 
 | ECU | Part `F187` | Software `F188` | Hardware `F191` | Supplier `F18A` | Software `F194` | Version `F195` | VDIAG |
 |---|---|---|---|---|---|---|---|
@@ -133,7 +133,7 @@ Notes:
 - `714`: found by S11, missing from the Car Scanner list (which looked for multimedia on `747`/`767`).
 - `752`: silent during the first S11 run, it answered both `3E 00` and `22 F1A0` during the second. It therefore does support `3E`; the first silence came from the vehicle state or from a missed frame, not established. Its `F011` reads Veoneer, airbag. The same supplier code appears on the airbag ECU of another Renault model in a public scan.
 - `7AA`: found by the second S11 run only, silent during the first. The network name reads Forvia, and "WCBS" is Renault's wording for the wireless charger base station; Forvia states that it supplies the wireless charger of the Renault 5. `FCE` most likely stands for Faurecia Clarion Electronics: an inference.
-- `7F1`: found by the second S11 run. It refuses `3E 00` (sub-function not supported) and every identification DID (out of range), and serves only `F190`. Its pair follows the request + `8` convention of legislated OBD rather than the Renault one, and no table we know lists it. What it is remains open: a minimal node hosted by another ECU, or something else. Not tested in other vehicle states.
+- `7F1`: found by the second S11 run. It refuses `3E 00` (sub-function not supported) and every identification DID (out of range), and serves only `F190`. Its pair follows the request + `8` convention of legislated OBD rather than the Renault one, and no table I know lists it. What it is remains open: a minimal node hosted by another ECU, or something else. Not tested in other vehicle states.
 - `723`: "Intelligent brake assist" is the Nissan name for radar emergency braking.
 - `73F`: Car Scanner announces stability control, but ESC lives in the brake unit `2D`. The DDT table gives VSP (pedestrian sounder) for this pair.
 - `742`: `NSKCEPS` reads NSK, column EPS: a conventional power steering, not active steering.
@@ -144,4 +144,4 @@ Notes:
 
 ## Expected and not found
 
-No ECU has been identified yet for: reversing camera, driver monitoring camera, rear corner radars, steering-wheel gear selector and stalks. No separate ECU was found for the electric parking brake: its state is read on `2D`. As for the tyres, the owner's manual describes an indirect warning, worked out from the wheel speeds, so there may be no pressure to read. The missing ones are either integrated in a listed ECU, on an address that answers neither probe, or out of reach behind the gateway. One lead was tested and closed: the DDT table addresses several body and driver-assistance ECUs (stalks, steering column, driver monitoring camera, rear-view camera, side radars) on the 29-bit bus with tester source `F2` or `F3`, whereas P29 only used source `F1`. Probing the 256 target addresses with each of these two sources returned no frame, while the same probe with `F1` returned the 8 known ECUs. Either the gateway does not relay these sources from the OBD socket, or these ECUs are not fitted: the test cannot tell which. One vehicle state only.
+I have not identified any ECU yet for: reversing camera, driver monitoring camera, rear corner radars, steering-wheel gear selector and stalks. I found no separate ECU for the electric parking brake: its state is read on `2D`. As for the tyres, the owner's manual describes an indirect warning, worked out from the wheel speeds, so there may be no pressure to read. The missing ones are either integrated in a listed ECU, on an address that answers neither probe, or out of reach behind the gateway. I tested one lead and closed it: the DDT table addresses several body and driver-assistance ECUs (stalks, steering column, driver monitoring camera, rear-view camera, side radars) on the 29-bit bus with tester source `F2` or `F3`, whereas P29 only used source `F1`. Probing the 256 target addresses with each of these two sources returned no frame, while the same probe with `F1` returned the 8 known ECUs. Either the gateway does not relay these sources from the OBD socket, or these ECUs are not fitted: the test cannot tell which. One vehicle state only.

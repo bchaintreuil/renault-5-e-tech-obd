@@ -2,7 +2,7 @@
 
 *English version: [CONTRIBUTING.md](CONTRIBUTING.md)*
 
-Merci de votre aide. Ce dépôt documente ce que la prise OBD de la Renault 5 E-Tech électrique laisse lire. Les contributions utiles sont notamment :
+Merci de votre aide. Dans ce dépôt, je documente ce que la prise OBD de la Renault 5 E-Tech électrique laisse lire. Les contributions utiles sont notamment :
 
 - confirmer ou contredire un décodage sur votre propre voiture ;
 - décoder un identifiant encore inconnu ;
@@ -14,9 +14,9 @@ Vous débutez ? Le [guide du contributeur](docs/fr/11-contributor-guide.md) mèn
 
 ## Trois règles
 
-1. **Lecture seule.** Les contributions doivent venir de requêtes de lecture uniquement (UDS `22`, `3E 00`, modes OBD-II `01` et `09`). Rien de ce qui écrit dans un calculateur, efface des défauts, pilote un actionneur, ouvre une session ou contourne l'accès sécurisé ne sera accepté, ni comme résultat ni comme outil.
+1. **Lecture seule.** Les contributions doivent venir de requêtes de lecture uniquement (UDS `22`, `3E 00`, modes OBD-II `01` et `09`). Je n'accepte rien qui écrive dans un calculateur, efface des défauts, pilote un actionneur, ouvre une session ou contourne l'accès sécurisé, ni comme résultat ni comme outil.
 2. **Aucune donnée qui identifie une voiture.** Ne publiez jamais un VIN, un numéro de série, une position, un numéro d'immatriculation, un kilométrage, un historique de charge ou une liste de défauts, que ce soit dans une pull request, une issue ou une pièce jointe. Les fichiers de scan bruts et les enregistrements des applications contiennent de telles données : ne les joignez pas. Décrivez la preuve en mots (« égale à la tension du pack du Mode 01 ») et utilisez des valeurs inventées dans les exemples. Les références de pièces et de logiciels, les codes fournisseurs et les noms réseau des calculateurs sont bienvenus. Ne balayez pas les calculateurs `745`, `799` et `7CA`, et ne lisez pas `7AA` `0106` : ils peuvent servir des données personnelles (voir [le bus 11 bits](docs/fr/03-11-bit-bus.md)).
-3. **Dites comment vous le savez.** Un décodage sans preuve est une supposition, et il sera consigné comme tel.
+3. **Dites comment vous le savez.** Un décodage sans preuve est une supposition, et je le consignerai comme tel.
 
 ## Signaler un résultat
 
@@ -42,7 +42,7 @@ Ouvrez une issue ou une pull request avec :
 
 ## Langues
 
-L'anglais fait référence. Chaque document de `docs/en/` a un miroir français dans `docs/fr/` avec la même structure, et le CSV a des colonnes `_en` et `_fr`. Si vous ne pouvez écrire que dans une langue, envoyez quand même et dites-le : l'autre sera complétée à la relecture.
+L'anglais fait référence. Chaque document de `docs/en/` a un miroir français dans `docs/fr/` avec la même structure, et le CSV a des colonnes `_en` et `_fr`. Si vous ne pouvez écrire que dans une langue, envoyez quand même et dites-le : je compléterai l'autre à la relecture.
 
 ## Scripts
 

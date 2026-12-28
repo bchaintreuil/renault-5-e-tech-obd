@@ -2,7 +2,7 @@
 
 English version: [../en/06-tools.md](../en/06-tools.md)
 
-Tout a été fait avec un téléphone, un adaptateur OBD Bluetooth et quelques scripts. Aucun outil de concession, aucune prise CAN derrière la passerelle.
+J'ai tout fait avec un téléphone, un adaptateur OBD Bluetooth et quelques scripts. Aucun outil de concession, aucune prise CAN derrière la passerelle.
 
 | Outil | Usage |
 |---|---|
@@ -24,14 +24,14 @@ Tout a été fait avec un téléphone, un adaptateur OBD Bluetooth et quelques s
 
 ### Signalsets personnalisés : chargés depuis un fork
 
-Pelican peut prendre ses définitions de signaux dans un fork d'un dépôt OBDb (Parameters, Change source), sur la branche par défaut du fork. Le 24 décembre 2026, il a chargé le nôtre : un nouveau fork qui garde le nom du dépôt d'origine, lu par Pelican 5.3. Ce que montrent les exports de deux sessions de scan :
+Pelican peut prendre ses définitions de signaux dans un fork d'un dépôt OBDb (Parameters, Change source), sur la branche par défaut du fork. Le 24 décembre 2026, il a chargé le mien : un nouveau fork qui garde le nom du dépôt d'origine, lu par Pelican 5.3. Ce que montrent les exports de deux sessions de scan :
 
 - **Preuve du chargement :** la table `ZSESSIONEVENT` de l'export contient un évènement de type 16 qui nomme le dépôt, le fichier et le commit utilisés. Les requêtes `22` suivent alors le fork. Un mot repère dans le nom d'un signal montre la même chose à l'écran.
 - Le fichier contenait 298 commandes, aucune sous un filtre de débogage pour l'année de la voiture. Dans la session la plus longue, chacune a reçu au moins une réponse positive.
 - Tout n'est pas lu en permanence. Les 96 commandes des tensions de cellules et la plupart des signaux liés à une métrique de l'application ont été lus en boucle, 108 commandes en tout, à trois cadences : quelques-unes chaque seconde (tension et courant du pack, vitesse, sélecteur), quelques-unes toutes les cinq secondes, les cellules en un bloc une fois par minute. Les autres n'ont été lus que de temps en temps, sans doute pendant qu'ils étaient à l'écran. Une métrique ne garantit rien : bien que lié à la métrique de l'état de charge, `DB` `9002` (charge utilisateur) est resté hors de la boucle, et l'application a continué de lire le PID `5B` du Mode 01. Pour enregistrer un signal sans interruption, le garder à l'écran, et vérifier dans l'export qu'il a été lu.
 - Cadence : environ huit lectures par seconde. Pendant la lecture du bloc des cellules, la tension et le courant du pack ne sont pas lus : un trou d'une dizaine de secondes au plus chaque minute, à compter quand on intègre une énergie sur ces relevés.
 
-Un premier essai, le 19 décembre, avait échoué avec un autre fork : ni évènement de chargement ni requête `22` Renault, avec la liste complète de signaux provisoires (environ 1 000 commandes), avec une liste de 23, avec le fichier d'origine plus un seul signal, et avec une branche identique à l'origine. La cause n'a pas été trouvée. Ce fork portait un autre nom que le dépôt d'origine, et `raw.githubusercontent.com` peut servir la version précédente d'un fichier pendant une à quelques minutes après un push, ce qui rend les tests rapides trompeurs. Chercher l'évènement de chargement avant de se fier à un relevé.
+Mon premier essai, le 19 décembre, avait échoué avec un autre fork : ni évènement de chargement ni requête `22` Renault, avec la liste complète de signaux provisoires (environ 1 000 commandes), avec une liste de 23, avec le fichier d'origine plus un seul signal, et avec une branche identique à l'origine. Je n'ai pas trouvé la cause. Ce fork portait un autre nom que le dépôt d'origine, et `raw.githubusercontent.com` peut servir la version précédente d'un fichier pendant une à quelques minutes après un push, ce qui rend les tests rapides trompeurs. Chercher l'évènement de chargement avant de se fier à un relevé.
 
 ## Car Scanner
 
@@ -55,21 +55,21 @@ L'application importe et exporte les capteurs personnalisés dans un fichier `.c
 | `Id` | Identifiant ; l'import les renumérote |
 | `ABRPRole` | Rôle du capteur pour A Better Routeplanner, `0` pour aucun : voir [09-car-scanner.md](09-car-scanner.md) |
 
-Les autres champs ont été recopiés tels quels depuis un capteur exporté par l'application.
+J'ai recopié les autres champs tels quels depuis un capteur exporté par l'application.
 
 Comportement observé :
 
-- Les en-têtes 29 bits fonctionnent. Tous les capteurs importés sont lus, pas seulement ceux visibles à l'écran, à 14 à 22 lectures par seconde dans nos premiers relevés, et à 12 environ en moyenne avec les fichiers nommés, le profil de la voiture étant actif.
+- Les en-têtes 29 bits fonctionnent. Tous les capteurs importés sont lus, pas seulement ceux visibles à l'écran, à 14 à 22 lectures par seconde dans mes premiers relevés, et à 12 environ en moyenne avec les fichiers nommés, le profil de la voiture étant actif.
 - Le profil de base du véhicule continue d'être lu en parallèle tant qu'il n'est pas désactivé ; il prenait l'essentiel de chaque cycle.
-- Priorités : nos listes ont utilisé 1/1, 1/4, 1/10, 1/15, 1/25, 1/50, 1/75 et 1/100.
+- Priorités : mes listes ont utilisé 1/1, 1/4, 1/10, 1/15, 1/25, 1/50, 1/75 et 1/100.
 - L'enregistrement est un CSV avec une ligne par lecture ; la colonne de temps est en secondes depuis minuit, heure locale. L'horloge avance sur l'heure vraie d'un écart fixe dans un relevé, de zéro à une minute environ.
 - Une ligne contient le résultat de la formule du capteur, pas la réponse : seuls les octets nommés dans la formule sont connus.
-- Dans nos fichiers, la réponse à un capteur du profil de base apparaît aussi sous tous les capteurs personnalisés qui ont la même commande, quel que soit leur en-tête. Un capteur personnalisé `010D` envoyé à un calculateur peut donc montrer la réponse d'un autre. Les capteurs du service `22` ne sont pas concernés.
+- Dans mes fichiers, la réponse à un capteur du profil de base apparaît aussi sous tous les capteurs personnalisés qui ont la même commande, quel que soit leur en-tête. Un capteur personnalisé `010D` envoyé à un calculateur peut donc montrer la réponse d'un autre. Les capteurs du service `22` ne sont pas concernés.
 - Deux calculateurs répondent au PID `9A`, `DA` et `DB` ; les valeurs que l'application garde ressemblent à celles du BMS.
 - `OBD Module Voltage` est mesuré par l'adaptateur à la prise. Ce n'est pas une réponse de la voiture.
 - Les enregistrements peuvent inclure la latitude et la longitude, parfois dans des lignes écrites longtemps après la dernière lecture OBD. Les retirer avant de partager.
 
-Des fichiers aux capteurs nommés, en unités réelles, sont décrits dans [09-car-scanner.md](09-car-scanner.md). Ils ont été essayés dans l'application le 25 décembre 2026, à l'arrêt.
+Des fichiers aux capteurs nommés, en unités réelles, sont décrits dans [09-car-scanner.md](09-car-scanner.md). Je les ai essayés dans l'application le 25 décembre 2026, à l'arrêt.
 
 Deux listes de valeurs brutes, pour le travail de décodage, sont aussi fournies dans [`data/carscanner/`](../../data/carscanner/) : `r5-da-raw.csp` (1 028 DIDs du superviseur, plus trois repères du frein) et `r5-dd-raw.csp` (127 DIDs du chargeur). Toutes deux renvoient des valeurs brutes non signées, sur les quatre premiers octets au plus : dans une réponse plus longue, un changement plus loin ne se voit pas (voir la question 12 de [08-open-questions.md](08-open-questions.md)). Elles laissent de côté le VIN (`F190`, `F802`), le numéro de série (`F18C`), l'empreinte de programmation (`F010`, qui contient une partie d'un numéro de série sur le chargeur) et les blocs opaques `FD00` à `FD04`. Il manque aussi à la liste du superviseur la vitesse `F40D`, la température extérieure `F446` et l'odomètre `F4A6`, qui sont dans le fichier nommé complet. Les capteurs s'appellent `ECUDA <DID>` et `ECUDD <DID>`.
 
@@ -86,12 +86,12 @@ Notes d'écriture :
 
 - Le vLinker expose un port série ELM327 en BLE sur le service `18F0` (notification `2AF0`, écriture `2AF1`). Les scripts essaient d'abord les paires ELM327 connues, puis toutes les autres caractéristiques, jusqu'à ce que `ATI` réponde.
 - Un adaptateur déjà connecté à une autre application ne s'annonce plus : fermer d'abord les autres applications.
-- Dans la version de Pythonista que nous avons utilisée, `cb.write_characteristic_value` échoue (problème connu, corrigé seulement dans la bêta), donc la version iPhone parle directement à CoreBluetooth par `objc_util`, le module `cb` étant gardé en secours.
-- Seule la version iPhone a tourné sur la vraie voiture. La version pour ordinateur n'a été testée qu'en simulation.
+- Dans la version de Pythonista que j'ai utilisée, `cb.write_characteristic_value` échoue (problème connu, corrigé seulement dans la bêta), donc la version iPhone parle directement à CoreBluetooth par `objc_util`, le module `cb` étant gardé en secours.
+- Seule la version iPhone a tourné sur ma vraie voiture. Je n'ai testé la version pour ordinateur qu'en simulation.
 
 ## Scripts d'analyse
 
-[`tools/analysis/`](../../tools/analysis/) contient les scripts de l'analyse croisée : ils indexent les relevés Car Scanner et les journaux Pelican, essaient les définitions des sources ouvertes sur les réponses, comparent les calculateurs entre eux et notent ce que l'on sait de chaque DID. Ils ne lisent que des fichiers déjà enregistrés, masquent les réponses privées, refusent d'écrire dans le dépôt et tournent sur des données inventées avec `--self-test`. Leur [README](../../tools/analysis/README.fr.md) dit ce que fait chacun et ce qu'il nous a appris.
+[`tools/analysis/`](../../tools/analysis/) contient les scripts de l'analyse croisée : ils indexent les relevés Car Scanner et les journaux Pelican, essaient les définitions des sources ouvertes sur les réponses, comparent les calculateurs entre eux et notent ce que l'on sait de chaque DID. Ils ne lisent que des fichiers déjà enregistrés, masquent les réponses privées, refusent d'écrire dans le dépôt et tournent sur des données inventées avec `--self-test`. Leur [README](../../tools/analysis/README.fr.md) dit ce que fait chacun et ce qu'il m'a appris.
 
 ## Générateur de fiches
 

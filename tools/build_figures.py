@@ -519,7 +519,7 @@ def levels(_):
     f.text(26, y + 18, _("Which one to read?", "Laquelle lire ?"), 12.5, bold=True)
     row = f.paragraph(26, y + 35, _("The user one: read directly, in very fine steps. This is the recommended value.",
                                     "La charge utilisateur : lue directement, par pas très fins. C'est la valeur recommandée."), WIDTH - 52, 12, leading=15)
-    f.text(26, row + 5, _("On the car studied, the displayed one is computed:", "Sur la voiture étudiée, l'affichée se calcule :"), 12)
+    f.text(26, row + 5, _("On my car, the displayed one is computed:", "Sur ma voiture, l'affichée se calcule :"), 12)
     f.text(26, row + 22, _("(user - 3.45) / 0.94, rounded, 100 at most", "(utilisateur - 3,45) / 0,94, arrondie, 100 au plus"), 12, bold=True)
     f.foot(y + 118, [_("Experimental law, fitted and checked on a single car. Do not use it on another one without checking it.",
                        "Loi expérimentale, ajustée et contrôlée sur une seule voiture. Ne pas l'employer sur une autre sans la contrôler."),
