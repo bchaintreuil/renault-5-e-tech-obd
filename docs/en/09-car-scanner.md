@@ -6,7 +6,7 @@ Four sensor files for the [Car Scanner](https://www.carscanner.info/) app, built
 
 The decodings come from one car: model year 2026, built before the update of the model range announced at the end of August 2026, with the 52 kWh battery of 92 cells. With another battery (40 kWh, or 36.5 kWh with LFP cells) or on a car of another year, some sensors may stay empty or show wrong values.
 
-**These files were tried in the app on 25 December 2026**, on the car studied, at standstill, with one iPhone: every sensor answered. They have not been tried while driving, on Android or on another car, see "What was checked, and what was not". If you try them on your car, tell us in words what you see, without any value read on it. The files show the odometer, the last charges and fault counters, and a recording of the app may also hold positions: do not post recordings, nor screenshots that show such data (see [CONTRIBUTING.md](../../CONTRIBUTING.md)).
+**These files were tried in the app on 25 December 2026**, on the car studied, at standstill, with one iPhone: every sensor answered. On Android, a contributor reports that the essential file with French names imports; nothing has been reported yet about what its sensors read there. The files have not been tried while driving, nor their readings on another car, see "What was checked, and what was not". If you try them on your car, tell us in words what you see, without any value read on it. The files show the odometer, the last charges and fault counters, and a recording of the app may also hold positions: do not post recordings, nor screenshots that show such data (see [CONTRIBUTING.md](../../CONTRIBUTING.md)).
 
 ## Which file
 
@@ -126,7 +126,7 @@ Not checked:
 
 - these files while driving: their pace, and the sensors that read zero at standstill;
 - the files with English names, which differ by the names only;
-- Android;
+- on Android, anything but the import: a contributor reports that `r5-essential-fr.csp` imports there, and nothing yet about its readings;
 - what the app sends to ABRP for each role;
 - another car, another battery, another software level.
 

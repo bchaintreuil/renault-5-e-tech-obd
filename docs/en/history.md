@@ -95,3 +95,8 @@ A short log of what was done and in which order. It shows how the understanding 
 - A guide for contributors shows the method step by step on one example, see [11-contributor-guide.md](11-contributor-guide.md).
 - A figure compares the real, user and displayed states of charge, in [04-findings.md](04-findings.md).
 - Inventory at the end of the day: 805 DIDs identified, 518 probable, 1 438 unknown.
+
+## 28 December 2026: a vehicle model for ABRP
+
+- The owner's custom vehicle model for ABRP is published in [07-abrp.md](07-abrp.md#vehicle-model), with its import link, all its values and what each one rests on. The charge curve comes from published tests, the weight and the dimensions from Renault, the aerodynamic setting from simulated trips.
+- A contributor reports that the French essential file imports into Car Scanner on Android.

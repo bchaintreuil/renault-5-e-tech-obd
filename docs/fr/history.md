@@ -95,3 +95,8 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - Un guide pour les contributeurs montre la méthode étape par étape sur un exemple, voir [11-contributor-guide.md](11-contributor-guide.md).
 - Une image compare les charges réelle, utilisateur et affichée, dans [04-findings.md](04-findings.md).
 - Inventaire en fin de journée : 805 DIDs identifiés, 518 probables, 1 438 inconnus.
+
+## 28 décembre 2026 : un modèle de véhicule pour ABRP
+
+- Le modèle de véhicule personnalisé du propriétaire pour ABRP est publié dans [07-abrp.md](07-abrp.md#modèle-de-véhicule), avec son lien d'import, toutes ses valeurs et ce qui appuie chacune. La courbe de charge vient d'essais publiés, la masse et les dimensions de Renault, le réglage aérodynamique de trajets simulés.
+- Un contributeur rapporte que le fichier essentiel en français s'importe dans Car Scanner sur Android.

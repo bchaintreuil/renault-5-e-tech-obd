@@ -37,7 +37,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 
 - You want to see how the ECUs are organised: [the diagrams](docs/en/10-architecture.md).
 - You want the battery, speed or charging values for an app: [findings](docs/en/04-findings.md), then the sheet of the ECU in [docs/en/pids/](docs/en/pids/).
-- You use A Better Routeplanner: [the configuration, step by step](docs/en/07-abrp.md#step-by-step).
+- You use A Better Routeplanner: [the configuration, step by step](docs/en/07-abrp.md#step-by-step), and [a vehicle model to import](docs/en/07-abrp.md#vehicle-model), which needs no OBD adapter.
 - You use Car Scanner: [the sensor files](docs/en/09-car-scanner.md).
 - You want to help, or to decode a reading on your own car: [the contributor guide, step by step](docs/en/11-contributor-guide.md).
 - You want to go further: [method](docs/en/01-method.md), [test protocol](docs/en/05-test-protocol.md), [tools](docs/en/06-tools.md), [open questions](docs/en/08-open-questions.md).
@@ -52,7 +52,7 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 | [docs/en/04-findings.md](docs/en/04-findings.md) | What is understood, ECU by ECU |
 | [docs/en/05-test-protocol.md](docs/en/05-test-protocol.md) | Standstill, charging and road tests |
 | [docs/en/06-tools.md](docs/en/06-tools.md) | Pelican, Car Scanner, scripts: formats and traps |
-| [docs/en/07-abrp.md](docs/en/07-abrp.md) | A Better Routeplanner: step-by-step setup with screenshots, configuration, behaviour of the app |
+| [docs/en/07-abrp.md](docs/en/07-abrp.md) | A Better Routeplanner: step-by-step setup with screenshots, configuration, behaviour of the app, vehicle model to import |
 | [docs/en/08-open-questions.md](docs/en/08-open-questions.md) | What remains to be done |
 | [docs/en/09-car-scanner.md](docs/en/09-car-scanner.md) | Sensor files for Car Scanner: names, marks, ABRP roles, what was not checked |
 | [docs/en/10-architecture.md](docs/en/10-architecture.md) | The ECUs in drawings: by function, by question, around the supervisor, along the path of the energy |

@@ -4,6 +4,8 @@ English version: [../en/07-abrp.md](../en/07-abrp.md)
 
 Une configuration fonctionnelle de l'« OBD PID editor » d'ABRP pour la Renault 5 E-Tech (52 kWh, année-modèle 2026), construite à partir des décodages de ce dépôt. Lecture seule (service UDS `22`). Toutes les clés ont été lues dans l'application, voiture à l'arrêt, d'abord hors charge, puis au début d'une charge AC, `soc` avec une équation qui a changé depuis (voir « Comportement de l'application »). Ce que l'application affiche avec cette version en roulant, pendant une charge DC et à la fin d'une charge n'a pas encore été contrôlé (voir « Reste à vérifier »). Pour la saisir dans l'application, suivre [Pas à pas](#pas-à-pas).
 
+La page donne aussi un [modèle de véhicule](#modèle-de-véhicule) pour ABRP, qui sert avec ou sans adaptateur OBD.
+
 ## Pas à pas
 
 Comment saisir la [configuration](#configuration) de cette page dans l'application. Les captures ont été prises sur un iPhone en décembre 2026, avec l'application en français : les noms lus à l'écran sont entre guillemets. Les numéros orange sont ceux des étapes. L'heure du téléphone, les identifiants, une autre connexion du véhicule et les valeurs lues sur la voiture sont coupés ou masqués, sauf deux vitesses qui indiquent 0 à l'arrêt. L'interface montrée appartient à la société qui publie ABRP.
@@ -70,7 +72,7 @@ Ensuite :
 
 | Ce que l'on voit | Ce qu'il faut vérifier |
 |---|---|
-| « Adaptateur OBD » n'est pas proposé | Le véhicule choisi dans ABRP : sans cette ligne, ABRP ne prend pas en charge l'OBD pour lui. L'équipe d'ABRP a [annoncé](https://abrp.featurebase.app/p/obd-support-for-renault-5-e-tech) cette prise en charge pour la Renault 5 en juillet 2025, sans nommer les versions. Sur la voiture étudiée, l'OBD a servi avec un modèle personnalisé, tiré de la Renault 5 E-Tech 52 kWh d'ABRP. L'autre voie est Car Scanner, voir [09-car-scanner.md](09-car-scanner.md) |
+| « Adaptateur OBD » n'est pas proposé | Le véhicule choisi dans ABRP : sans cette ligne, ABRP ne prend pas en charge l'OBD pour lui. L'équipe d'ABRP a [annoncé](https://abrp.featurebase.app/p/obd-support-for-renault-5-e-tech) cette prise en charge pour la Renault 5 en juillet 2025, sans nommer les versions. Sur la voiture étudiée, l'OBD a servi avec un modèle personnalisé, tiré de la Renault 5 E-Tech 52 kWh d'ABRP (voir [Modèle de véhicule](#modèle-de-véhicule)). L'autre voie est Car Scanner, voir [09-car-scanner.md](09-car-scanner.md) |
 | L'adaptateur n'est pas trouvé, ou l'initialisation échoue | La voiture est allumée, l'adaptateur est un modèle BLE, le téléphone autorise ABRP à utiliser le Bluetooth, et aucune autre application n'est connectée à l'adaptateur |
 | Le test indique que l'adaptateur n'est pas connecté, alors que « Données temps réel » le montre connecté, avec ses valeurs | Un bug de l'application, vu avec la version 8.0.3 sur un iPhone et [signalé à ABRP](https://abrp.featurebase.app/en/p/obd-pid-editor-unable-to-test-and-save-custom-pids) (un message que les autres utilisateurs ne voyaient pas encore en décembre 2026). L'application semble continuer à lire l'adaptateur en arrière-plan. Débrancher l'adaptateur de la prise OBD, le rebrancher et toucher aussitôt « Démarrer ». Recommencer si nécessaire, jusqu'à ce que le test réussisse : la configuration peut alors être sauvegardée |
 | Toutes les valeurs d'un calculateur manquent | Les trois lignes `AT` placées avant elles, et leur ordre |
@@ -79,6 +81,123 @@ Ensuite :
 | Les données temps réel suivent encore une équation que l'on a changée | Sauvegarder de nouveau, fermer l'application, la rouvrir et regarder l'équation dans l'éditeur. Cela peut ne pas suffire : [un autre utilisateur](https://abrp.featurebase.app/p/obd-pid-editor-custom-soc-equation-not-applied-during-live) l'a fait, le test montrait la nouvelle équation, et les données temps réel gardaient l'ancienne. Ce signalement n'avait pas de solution en décembre 2026 |
 
 Les deux premières lignes suivent les réponses de l'équipe d'ABRP et [son aide](https://abrp.featurebase.app/en/help/articles/8256644-i-cannot-seem-to-link-my-vehicle-via-obd-what). L'échec de connexion, son contournement et l'énergie à zéro ont été vus sur la voiture étudiée. La dernière ligne suit le signalement vers lequel elle renvoie, et n'a pas été vue sur la voiture étudiée. Les autres lignes se déduisent du fonctionnement de la liste.
+
+## Modèle de véhicule
+
+La configuration de cette page dit à ABRP ce que fait la voiture. Le modèle de véhicule lui dit combien la voiture consomme et à quelle vitesse elle se recharge, et c'est là-dessus que repose un trajet planifié. Le modèle d'ABRP pour cette version est « Renault 5 E-Tech », finition « EV52 », année 2025. Le propriétaire l'a modifié dans l'éditeur de modèles personnalisés d'ABRP et partage le résultat, pour que toute personne qui a cette version puisse l'ajouter.
+
+- **Lien d'import :** <https://abetterrouteplanner.com/home/app/vehicles/import/01a1e324-036f-7aee-b1dd-c7f38515ebc9>
+- **Identifiant du modèle (« Vehicle model ID ») :** `01a1e324-036f-7aee-b1dd-c7f38515ebc9`
+
+Par rapport au modèle d'ABRP, il prévoit une consommation plus basse d'environ 3 % à 90 km/h, plus haute de 3 % à 110 km/h et de 8 % à 130 km/h, et il se recharge selon une courbe tirée d'essais publiés. Il s'est montré plus proche de la consommation réelle sur les trajets du propriétaire, en moyenne, mais rien ne le prouve pour une autre voiture. Pour l'importer, les deux parties suivantes suffisent : le reste dit d'où vient chaque valeur.
+
+Il marche sans adaptateur OBD. Pour l'utiliser avec la configuration de cette page, ajouter d'abord le modèle, le choisir dans ABRP, puis connecter l'adaptateur : ABRP rattache l'adaptateur à un véhicule enregistré.
+
+### À quelle voiture il convient
+
+- **La Renault 5 E-Tech 52 kWh, 110 kW (150 ch), d'avant la mise à jour de gamme annoncée fin août 2026** (« 26a » ici). Le nom du modèle dit 2026, mais les essais et les fiches techniques dont il est tiré décrivent des voitures construites depuis 2024, avec la même batterie et le même moteur.
+- **Après cette mise à jour (« 26b »), la consommation qu'il prévoit est sans doute trop haute.** Renault annonce maintenant jusqu'à 430 km WLTP au lieu de 410 km, avec [une garde au sol abaissée, de nouveaux rétroviseurs et une électronique de batterie optimisée](https://www.electrive.com/2026/08/25/renault-5-gains-more-range-and-new-entry-level-lfp-version/). Nous n'avons trouvé aucune annonce d'un changement de la recharge rapide pour cette batterie : Renault donne toujours 100 kW, et 30 minutes de 15 à 80 %.
+- **Ni la version 40 kWh, ni la Five, ni l'Alpine A290,** dont la batterie, la puissance ou la carrosserie diffèrent.
+
+### L'ajouter à ABRP
+
+1. **Ouvrir le lien d'import** dans un navigateur et se connecter à ABRP. Un compte est nécessaire : sans lui, le lien ne mène qu'à la page de connexion.
+2. **Choisir « Add vehicle » (ajouter le véhicule).** La page s'appelle « Enter a vehicle model ID » (saisir l'identifiant d'un modèle), et l'identifiant y est déjà rempli. Elle ne montre pas les valeurs.
+3. **Vérifier les valeurs :** sur la page « Custom Vehicles » (véhicules personnalisés) du site d'ABRP, ouvrir le nouveau véhicule. Son résumé doit correspondre à l'image ci-dessous.
+4. **Le choisir dans l'application :** d'après [l'aide d'ABRP](https://abrp.featurebase.app/en/help/articles/5577371-select-and-save-a-vehicle), les modèles personnalisés sont en haut de la liste des véhicules, sous « Custom vehicles ».
+
+<img alt="Résumé du modèle personnalisé dans ABRP : chaque réglage changé, avec la valeur du modèle d'ABRP puis la nouvelle. Les mêmes valeurs sont dans le tableau plus bas." src="../images/abrp/11-model-summary.png" width="280" align="top">
+
+**Si le lien ne marche pas,** ouvrir [la page des véhicules](https://abetterrouteplanner.com/home/app/vehicles) du site d'ABRP et choisir « Add vehicle », puis « Import from ID » (importer à partir de l'identifiant). Si l'identifiant ne marche pas non plus, partir de « Renault 5 E-Tech », finition « EV52 », et recopier les valeurs qui suivent. Mettre « Physical properties » (propriétés physiques) sur « Custom » : sur « Inherit », ABRP a calculé exactement la consommation de son propre modèle dans nos simulations, comme si l'autonomie saisie ne comptait pas.
+
+Nous avons lu ces étapes dans le code public du site d'ABRP, sans importer le modèle avec un autre compte. ABRP dit que le lien permet aux autres de « créer un véhicule personnalisé avec les mêmes réglages » (en anglais dans le texte) : un modèle importé est donc sans doute une copie à part, qui ne suit pas les changements ultérieurs de l'original.
+
+### Valeurs
+
+Ce sont les valeurs du 28 décembre 2026, pour que le modèle puisse se saisir à la main. L'éditeur utilisé est en anglais : les noms des réglages sont donnés tels quels.
+
+| Réglage | Ce modèle | Modèle d'ABRP | D'où vient la valeur |
+|---|---|---|---|
+| Trim, Model year (finition, année) | 52 kWh 150 ch – 26, 2026 | EV52, 2025 | Nom de la version |
+| Heat pump (pompe à chaleur) | Yes | No | [Fiche technique de Renault](https://cdn.group.renault.com/ren/gb/transversal-assets/brochures/mobile-brochure-tech-spec/mobile-tech-spec-R5.pdf) pour cette version. Ce réglage n'a rien changé dans nos simulations, jusqu'à -5 °C |
+| Charge curve (courbe de charge) | Power curve, 23 points | Générée par ABRP | Essais publiés, voir [Courbe de charge](#courbe-de-charge) |
+| Peak DC (puissance DC maximale) | 100 kW | 103 kW | Fiche technique. C'est le sommet de la courbe, pas un champ à remplir |
+| Max AC power (puissance AC maximale) | 11 kW | Non affiché | Fiche technique |
+| Cycle, puis Range (autonomie) | @110 km/h, 287 km | @110 km/h, 299 km | Estimation, voir [Consommation](#consommation) |
+| Physical properties (propriétés physiques) | Custom | Non affiché | Nécessaire pour les cinq réglages suivants |
+| Kerb weight (masse à vide) | 1449 kg | Non affiché | [Renault](https://cdn.group.renault.com/ren/ie/brochures/r5-brochure.pdf.asset.pdf/1774605299826.pdf) : 1449 à 1460 kg, sans le conducteur |
+| Height (hauteur) | 1498 mm | Non affiché | [Renault](https://www.renault.fr/faq-vehicules/r5-e-tech-electrique/dimensions-poids-habitabilite.html) |
+| Width (largeur) | 1808 mm | Non affiché | La même page. La notice donne cette largeur rétroviseurs repliés, et 1774 mm sans eux |
+| Body shape (carrosserie) | Hatchback/Wagon | Non affiché | Carrosserie à cinq portes |
+| Aerodynamic efficiency (efficacité aérodynamique) | 0 %, curseur tout à gauche (« Boxy ») | 50 % | Trajets simulés, voir [Consommation](#consommation) |
+
+Les autres réglages sont ceux du modèle d'ABRP, et ils correspondent à la voiture : un moteur (single), traction avant (FWD), 52 kWh utilisables, CCS, 400 V, NMC, préconditionnement DC sur « Yes ». Le modèle ne contient aucune tension de batterie : avec une courbe de puissance, l'éditeur n'a pas de champ pour elle.
+
+### Courbe de charge
+
+Dans l'éditeur, choisir « Power curve » (courbe de puissance), puis saisir les 23 points :
+
+| SoC (%) | kW | SoC (%) | kW | SoC (%) | kW |
+|---|---|---|---|---|---|
+| 0 | 85 | 40 | 86 | 80 | 45 |
+| 5 | 95 | 45 | 80 | 85 | 36 |
+| 10 | 100 | 50 | 75 | 90 | 33 |
+| 15 | 100 | 55 | 70 | 92 | 30 |
+| 20 | 100 | 60 | 65 | 95 | 20 |
+| 25 | 98 | 65 | 61 | 98 | 15 |
+| 30 | 95 | 70 | 57 | 100 | 12 |
+| 35 | 90 | 75 | 53 | | |
+
+<img alt="La courbe dans l'éditeur d'ABRP : 85 kW à 0 %, 100 kW de 10 à 20 %, puis une baisse lente jusqu'à 45 kW à 80 % et 12 kW à 100 %." src="../images/abrp/12-model-charge-curve.png" width="400" align="top">
+
+Ces points n'ont pas été lus sur la voiture étudiée. Ils viennent de médianes d'essais et de courbes publiés, arrondies, avec des valeurs interpolées entre elles. En plus des sources du tableau ci-dessous, la courbe de Fastned, deux essais de l'Alpine A290, qui a la même batterie, et les relevés publiés d'un autre propriétaire ont servi. Nous avons rouvert les sources du tableau en décembre 2026 :
+
+| Source | Maximum | À 50 % | À 80 % | 10 à 80 % |
+|---|---|---|---|---|
+| Cette courbe | 100 kW | 75 kW | 45 kW | Environ 31 min, calcul d'ABRP |
+| [Input](https://www.inputmag.dk/elbilguiden/ladekurve/), mesuré à 21 °C | 101 kW | 78 kW | 50 kW (à 79 %) | 31 min |
+| [Automobile Propre](https://www.automobile-propre.com/articles/essai-renault-5-electrique-les-temps-de-recharge-et-de-voyage-de-notre-supertest/), mesuré | 102 kW | 75 kW (graphique) | 49 kW | 30 min |
+| [ADAC](https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf), mesuré | 103 kW | Environ 76 kW (graphique) | 50 kW | 30 min |
+| [Caradisiac](https://www.caradisiac.com/renault-5-electrique-les-vraies-consommations-et-autonomies-sur-route-autoroute-et-en-ville-211982.htm), mesuré | 101 kW | Environ 75 kW (graphique) | 43 kW | 31 min |
+| [evkx](https://evkx.net/models/renault/5/5_e-tech_52kwh_150hp/chargingcurve/), origine de la courbe non indiquée | 100 kW | 75 kW | 45 kW | 31 min |
+
+Ses limites :
+
+- **Elle est plus basse que la médiane de ces sources par endroits.** Les deux concordent à 2 kW près environ de 10 à 75 %. À 80 %, la courbe donne 45 kW et la médiane environ 48 kW ; à 95 %, 20 kW et environ 32 kW. Sous 10 %, elle repose sur evkx seul.
+- **Elle vaut pour une batterie chaude.** Avec une batterie entre 8 et 10 °C, [Automobile Propre](https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/256480-supertest-0-c-la-renault-5-e-tech-a-t-elle-peur-de-lhiver/) a mesuré 36 minutes de 10 à 80 %, et 31 minutes après un préconditionnement. [Auto Express](https://www.autoexpress.co.uk/renault/5) n'a jamais vu plus de 87 kW.
+- **Elle n'est contrôlée qu'en partie sur la voiture étudiée.** Pendant la seule charge rapide suivie en détail sur le calculateur de la batterie (BMS), la puissance correspondait à la courbe sur la plus grande partie de la charge. Elle était plus faible au début, quand la batterie n'était pas encore chaude. Ni la partie à 100 kW ni la fin de la courbe n'ont été suivies en détail. Les autres charges rapides, sauf celles qui sont allées jusqu'à 100 %, ont duré quelques pour cent de plus que le calcul d'ABRP.
+- **La toute fin est incertaine.** La courbe donne environ 25 minutes de 80 à 100 %. Les essais d'Input et d'Automobile Propre affichent 100 % au bout de 20 à 22 minutes, mais dans le second la charge ne s'est arrêtée qu'au bout de 33 minutes, et Auto Express compte 34 minutes. Sur la voiture étudiée aussi, la fin d'une charge jusqu'à 100 % a duré plus longtemps que le calcul. Ne pas se fier à cette courbe pour prévoir une charge rapide jusqu'à 100 %.
+
+### Consommation
+
+- **Autonomie à 110 km/h.** 52 kWh sur 287 km font 181 Wh/km, ce qu'ABRP appelle la [consommation de référence](https://abrp.featurebase.app/en/help/articles/3305478-reference-consumption). C'est une estimation tirée de deux séries d'essais publiés, celles d'Automobile Propre et de Bjørn Nyland, et le calibrage d'ABRP sur la voiture étudiée concordait avec elle. Avec une troisième série, celle d'ArenaEV, la moyenne serait plus proche de 295 km. C'est un point de départ : avec des données en direct, ABRP peut calibrer cette valeur sur votre voiture.
+- **Efficacité aérodynamique.** Des trajets du propriétaire ont été simulés dans ABRP avec six positions de ce curseur : plus il est à gauche, plus les prévisions se rapprochent de la consommation réelle, en moyenne. Les mesures de l'ADAC vont dans le même sens : un coefficient de traînée de 0,32 et une surface frontale de 2,33 m². Pour cette carrosserie, le code public de l'éditeur d'ABRP va de 0,33 à 0 % jusqu'à 0,23 à 100 %, et tire de cette hauteur et de cette largeur une surface frontale de 2,30 m². ABRP ne documente pas ce curseur, et nous ne savons pas si son planificateur utilise les mêmes nombres.
+- **Limites de ce réglage.** Les six positions ont été simulées à des vitesses supérieures de 5 % aux limites, ce qui avantage la prévision la plus basse, et l'essai n'a pas été refait aux limites. La façon dont la consommation monte avec la vitesse dans les essais publiés conviendrait plutôt à une position entre 15 et 65 %. L'effet est faible : entre 0 et 50 %, moins de 2 % à une vitesse stable de 90 à 130 km/h, et environ 3 % en ville.
+
+### Est-il plus précis que le modèle d'ABRP ?
+
+Sur les trajets du propriétaire, oui, en moyenne. Rien ne le prouve pour une autre voiture. Les deux modèles ont été comparés en décembre 2026 par des consommations calculées par ABRP.
+
+**Sur les trajets de la voiture étudiée,** rejoués sur une quinzaine d'itinéraires :
+
+- l'énergie totale était juste à 2 % près avec les deux modèles ;
+- itinéraire par itinéraire, l'erreur moyenne était plus petite avec ce modèle, le plus proche des deux sur un peu plus de la moitié des itinéraires. Il évite surtout les plus grosses erreurs : le modèle d'ABRP avait un peu plus d'itinéraires à moins de 10 % de la consommation réelle ;
+- le modèle d'ABRP comptait trop à basse vitesse et pas assez sur autoroute. Ce modèle a le même défaut, mais son erreur est plus de deux fois plus petite ;
+- limites : un conducteur, une voiture, un automne, très peu d'autoroute, environ la moitié des itinéraires parcourus une seule fois, et des simulations sans vent ni circulation.
+
+**Sur un parcours presque plat, surtout sur autoroute, à 20 °C,** en Wh/km, à côté des consommations publiées par des essais à ces vitesses, faits entre 14 et 20 °C quand la température est donnée :
+
+| Vitesse | Ce modèle | Modèle d'ABRP | Essais publiés |
+|---|---|---|---|
+| 90 km/h | 143 | 147 | [126](https://www.arenaev.com/renault_5_etech_real_world_range_test-news-5004.php), [136](https://www.zerofy.net/ev-database.html), [145](https://www.automobile-propre.com/articles/essai-renault-5-electrique-toutes-les-consommations-et-autonomies-mesurees-de-notre-supertest/) |
+| 110 km/h | 185 | 179 | 186 |
+| 130 km/h | 236 | 219 | 199, 216, [234](https://www.largus.fr/actualite-automobile/renault-5-electrique-2024-quelle-est-son-autonomie-reelle-30036597.html), 236 |
+
+Ce modèle suit les essais aux consommations les plus élevées, ceux d'Automobile Propre (145, 186 et 236) et de L'argus (234). L'article d'hiver d'Automobile Propre donne 226 au lieu de 236 pour la même mesure. À 130 km/h, le modèle d'ABRP est plus proche d'ArenaEV (216) et de Caradisiac (199).
+
+À vitesse stable, ce modèle est donc du côté prudent des essais publiés. Sur les trajets autoroutiers de la voiture étudiée, sa prévision était encore un peu trop basse : garder une marge à l'arrivée.
+
+La courbe de charge du modèle d'ABRP n'a pas été comparée à des charges réelles.
 
 ## Ce que propose l'éditeur
 
@@ -227,11 +346,13 @@ Chaque grandeur a ensuite été comparée sur le superviseur, sur le calculateur
 3. Dans l'application, la vitesse lue sur `01F0` et `is_parked` en roulant, et le sélecteur `020D` à la place du frein de parking pour `is_parked`. Ces DIDs ont été suivis sur route, mais dans Car Scanner et Pelican.
 4. La formule expérimentale du pourcentage affiché : à d'autres températures, avec d'autres niveaux logiciels et sur d'autres voitures.
 5. Le rôle de `soc_bms` et `soc_factor` dans l'application.
+6. Le modèle de véhicule : ce que son lien d'import montre à un autre compte ABRP, si un modèle importé suit les changements de l'original, et ce qu'il vaut face au modèle d'ABRP sur d'autres voitures.
 
 ## Sources
 
 - Aide d'ABRP, « OBD PID editor » : https://abrp.featurebase.app/en/help/articles/2478825-obd-pid-editor
 - Aide d'ABRP, « Link your vehicle via an OBD device » : https://abrp.featurebase.app/en/help/articles/8378485-link-your-vehicle-via-an-obd-device
 - Aide d'ABRP, « I cannot seem to link my vehicle via OBD » : https://abrp.featurebase.app/en/help/articles/8256644-i-cannot-seem-to-link-my-vehicle-via-obd-what
+- Article d'ABRP, « Vehicle Missing in ABRP? Now You Can Add it Yourself. », sur les modèles personnalisés : https://abetterrouteplanner.com/resources/article/2026-10-05_custom-vehicle-models
 - Listes de PIDs d'ABRP, `renault/zoe2.json` comme modèle : https://github.com/iternio/ev-obd-pids
 - API Telemetry d'ABRP : https://documenter.getpostman.com/view/7396339/SWTK5a8w
