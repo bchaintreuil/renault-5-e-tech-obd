@@ -2,11 +2,11 @@
 
 *Version française : [README.fr.md](README.fr.md)*
 
-An open investigation of the diagnostic buses of the Renault 5 E-Tech electric (AmpR Small platform, model year 2026, 52 kWh): which ECUs answer on the OBD socket, which identifiers they let you read, and what those identifiers mean.
+I own a Renault 5 E-Tech electric (AmpR Small platform, model year 2026, 52 kWh), and this is my open investigation of its diagnostic buses: which ECUs answer on the OBD socket, which identifiers they let you read, and what those identifiers mean.
 
-The aim is to help owners and developers understand the car and to give them an inventory of the readable parameters (PIDs) of the eight ECUs of the 29-bit bus, for uses such as trip planning, battery monitoring or dashboards. Everything here was obtained by reading only, with a phone and a Bluetooth adapter.
+My aim is to help other owners and developers understand the car and to give them an inventory of the readable parameters (PIDs) of the eight ECUs of the 29-bit bus, for uses such as trip planning, battery monitoring or dashboards. I obtained everything here by reading only, with a phone and a Bluetooth adapter.
 
-## Vehicle studied
+## My car
 
 | | |
 |---|---|
@@ -24,9 +24,9 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 |---|---|
 | **24 ECUs** | 8 on the 29-bit bus, 16 on the 11-bit bus, with function, supplier, part and software references. A seventeenth 11-bit address answers without naming itself |
 | **2 761 readable identifiers, 29-bit bus only** | Every DID that answers UDS service `22` on the eight 29-bit ECUs. The 16 ECUs of the 11-bit bus are identified, but no PID inventory is published for them: one was swept in full and one in part, at standstill only |
-| **805 identified, 518 probable** | Each with its decoding, a confidence index and the evidence. 1 438 are still unknown. "Identified" does not mean "measured": 532 DIDs were followed in live logs or in a repeated survey and behave as their meaning says, and the notes tell when a meaning rests on a source or a standard alone |
+| **805 identified, 518 probable** | Each with its decoding, a confidence index and the evidence. 1 438 are still unknown. "Identified" does not mean "measured": I followed 532 DIDs in live logs or in a repeated survey, and they behave as their meaning says; the notes tell when a meaning rests on a source or a standard alone |
 | **A method** | How to find ECUs, sweep identifiers, and confirm their meaning by logging while driving and charging |
-| **Ready-to-use files** | Car Scanner sensor files (tried on the car studied, at standstill), an A Better Routeplanner configuration, a probe script for the 11-bit bus |
+| **Ready-to-use files** | Car Scanner sensor files (tried on my car, at standstill), an A Better Routeplanner configuration, a probe script for the 11-bit bus |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/en/figures/car-dark.svg">
@@ -74,29 +74,29 @@ The designation follows Renault's own naming (in French: « Renault 5 E-Tech él
 
 After editing the CSV, regenerate the sheets with `python3 tools/build_sheets.py`, the Car Scanner files with `python3 tools/build_carscanner.py` and the figures with `python3 tools/build_figures.py`.
 
-## No data from the car
+## No data from my car
 
-This repository describes a model, not a vehicle. Nothing read on the car that was studied is published, except the highest voltage of its pack, rounded, which describes the battery of the model:
+This repository describes a model, not a vehicle. I publish nothing that I read on my car, except the highest voltage of its pack, rounded, which describes the battery of the model:
 
 - no VIN, no serial number, no position, no odometer reading, no counter, no charge history, no measurement sample, no fault code;
 - the `example` column and the examples in the documents use **made-up values**, chosen only to illustrate a formula;
-- part numbers, software references, supplier codes and network names of the ECUs are kept: they describe the model and its software level, and they help others check whether their car matches.
+- I keep the part numbers, software references, supplier codes and network names of the ECUs: they describe the model and its software level, and they help others check whether their car matches.
 
 If you contribute, apply the same rule. Raw scan files and app recordings contain the VIN, serial numbers and sometimes GPS positions: never commit them.
 
 ## Read only, at your own risk
 
-The method sends only read requests (UDS `22`, `3E 00`, OBD-II modes `01` and `09`). Even so, you plug a device into your own car under your own responsibility. Do not handle a phone while driving, and remove the adapter after each session. Nothing here is endorsed by Renault or by any supplier. Results come from a single car and a single software level, and many entries are hypotheses: check the status and the confidence index before relying on a value.
+My method sends only read requests (UDS `22`, `3E 00`, OBD-II modes `01` and `09`). Even so, you plug a device into your own car under your own responsibility. Do not handle a phone while driving, and remove the adapter after each session. Nothing here is endorsed by Renault or by any supplier. My results come from a single car and a single software level, and many entries are hypotheses: check the status and the confidence index before relying on a value.
 
 ## Credits
 
-This work stands on open projects:
+My work stands on open projects:
 
 - [OBDb](https://github.com/OBDb), in particular the Renault R 5 E-Tech signalset, and the Pelican app by Clutch Engineering. If you build an app, a tool or a service from OBDb data, OBDb asks you to get in touch before shipping (by email at obdb@clutch.engineering and in the Pelican Discord).
 - [CanZE](https://github.com/fesch/CanZE), for the Zoe Ph2 definitions.
 - [ddt4all](https://github.com/cedricp/ddt4all), for the Renault addressing table.
 - [ABRP PID lists](https://github.com/iternio/ev-obd-pids).
-- [OVMS](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) and [WiCAN](https://github.com/meatpiHQ/wican-fw), whose Renault definitions were compared with the answers of this car.
+- [OVMS](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) and [WiCAN](https://github.com/meatpiHQ/wican-fw), whose Renault definitions I compared with the answers of my car.
 - Car Scanner, for its custom sensors and CSV recordings.
 
 ## Licence

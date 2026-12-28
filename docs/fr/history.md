@@ -2,7 +2,7 @@
 
 English version: [../en/history.md](../en/history.md)
 
-Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la compréhension a évolué, impasses comprises.
+Un court journal de ce que j'ai fait et dans quel ordre. Il montre comment ma compréhension a évolué, impasses comprises.
 
 ## 16 décembre 2026 : inventaire et scans statiques
 
@@ -13,7 +13,7 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - Premier tri des 2 761 DIDs par calculateur face aux sources ouvertes. Constat : les noms de la Zoe Ph2 conviennent au BMS mais pas au superviseur ni à l'onduleur.
 - Liste d'adresses candidates 11 bits tirée de la table d'adressage Renault.
 - Protocole d'essais rédigé (arrêt, charge, route).
-- Signaux batterie du signalset OBDb vérifiés sur la voiture 2026 : la plupart répondent ; deux formules sont corrigées (`9005`, `9006`) ; cinq commandes ne répondent pas.
+- Signaux batterie du signalset OBDb vérifiés sur ma voiture de 2026 : la plupart répondent ; deux formules sont corrigées (`9005`, `9006`) ; cinq commandes ne répondent pas.
 - Configuration ABRP analysée, étendue au superviseur (odomètre, vitesse, température extérieure) et essayée à l'arrêt et pendant une charge AC.
 
 ## 17 décembre 2026 : premier trajet
@@ -22,8 +22,8 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 
 ## 19 décembre 2026 : relevés en direct
 
-- Signaux provisoires préparés pour Pelican, d'abord pour l'onduleur et le superviseur, puis pour tous les DIDs du superviseur à la demande du propriétaire (travail un calculateur à la fois, en commençant par le superviseur).
-- Pelican ne charge pas le signalset forké, quel que soit son contenu. Après plusieurs réductions jusqu'à un fichier identique à l'origine, l'approche est abandonnée.
+- Signaux provisoires préparés pour Pelican, d'abord pour l'onduleur et le superviseur, puis pour tous les DIDs du superviseur, car j'ai choisi de travailler un calculateur à la fois, en commençant par le superviseur.
+- Pelican ne charge pas le signalset forké, quel que soit son contenu. Après plusieurs réductions jusqu'à un fichier identique à l'origine, j'abandonne cette approche.
 - Bascule vers les capteurs personnalisés de Car Scanner, générés à partir de la liste de DIDs. Import, en-têtes 29 bits et export CSV validés en quelques enregistrements courts.
 - Passage d'élimination sur le superviseur (arrêt, route, charge rapide DC) : environ les trois quarts des DIDs sont constants.
 - Trajet avec actions annoncées : premiers états nommés (sélecteur, pédale de frein, frein de parking).
@@ -33,7 +33,7 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - Charge AC vue du superviseur, puis du chargeur : tension et fréquence du secteur, haute tension, réseau 14 V confirmés ; état du chargeur, puissance et courants proposés.
 - Bilan de la séance : plusieurs suppositions tirées du scan statique sont contredites et retirées.
 - Sondage 11 bits par script en écoutant toutes les réponses : quatorze calculateurs, dont deux nouveaux (unité multimédia, modem CPL de charge). Le calculateur d'airbag ne répond pas à `3E 00`.
-- Audit de tous les documents avant publication ; ce dépôt est créé à partir du matériau audité, toutes les lectures faites sur la voiture étant retirées.
+- Audit de tous les documents avant publication ; ce dépôt est créé à partir du matériau audité, toutes les lectures faites sur ma voiture étant retirées.
 
 ## 20 décembre 2026 : séances d'essais
 
@@ -64,7 +64,7 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 - La distance depuis le dernier étalonnage de la surveillance des pneus est confirmée (`2D` `4C21`). Les remarques de l'inventaire ont été de nouveau comparées aux relevés : une cinquantaine de lignes corrigées, statuts inchangés, et les états que la source donne pour 47 DIDs du calculateur de frein ajoutés.
 - Un court relevé du début d'une charge alternative, BMS et chargeur lus ensemble, s'accorde avec les charges précédentes.
 - Quatre fichiers de capteurs pour Car Scanner sont publiés avec le script qui les fabrique (voir [09-car-scanner.md](09-car-scanner.md)). Ils n'ont pas encore été essayés dans l'application.
-- La charge utilisateur devient partout la valeur recommandée. La loi de la charge affichée, ajustée sur une seule voiture, est maintenant présentée comme expérimentale (voir [04-findings.md](04-findings.md)) ; sa révision attend un relevé près du plein.
+- La charge utilisateur devient partout la valeur recommandée. La loi de la charge affichée, ajustée sur ma seule voiture, est maintenant présentée comme expérimentale (voir [04-findings.md](04-findings.md)) ; sa révision attend un relevé près du plein.
 - Inventaire en fin de journée : 802 DIDs identifiés, 523 probables, 1 436 inconnus.
 
 ## 25 décembre 2026 : relecture complète
@@ -91,12 +91,12 @@ Un court journal de ce qui a été fait et dans quel ordre. Il montre comment la
 ## 27 décembre 2026 : la pression contrôlée avec la météo, des signaux fusionnés chez OBDb
 
 - L'échelle de la pression atmosphérique (`DA` `038E`) est réglée : une unité vaut 1 hPa, sans décalage. À neuf arrêts sur deux jours, la moyenne de chaque arrêt correspond à des données météo ramenées à l'altitude GPS. L'ancienne remarque, une baisse plus lente que prévu, venait de comparaisons faites sur la route, où la valeur se lit trop bas.
-- Cinq propositions tirées de cet inventaire ont été fusionnées dans le dépôt OBDb de ce modèle (voir la question 34 de [08-open-questions.md](08-open-questions.md)).
+- Cinq de mes propositions, tirées de cet inventaire, ont été fusionnées dans le dépôt OBDb de ce modèle (voir la question 34 de [08-open-questions.md](08-open-questions.md)).
 - Un guide pour les contributeurs montre la méthode étape par étape sur un exemple, voir [11-contributor-guide.md](11-contributor-guide.md).
 - Une image compare les charges réelle, utilisateur et affichée, dans [04-findings.md](04-findings.md).
 - Inventaire en fin de journée : 805 DIDs identifiés, 518 probables, 1 438 inconnus.
 
 ## 28 décembre 2026 : un modèle de véhicule pour ABRP
 
-- Le modèle de véhicule personnalisé du propriétaire pour ABRP est publié dans [07-abrp.md](07-abrp.md#modèle-de-véhicule), avec son lien d'import, toutes ses valeurs et ce qui appuie chacune. La courbe de charge vient d'essais publiés, la masse et les dimensions de Renault, le réglage aérodynamique de trajets simulés.
+- Je publie mon modèle de véhicule personnalisé pour ABRP dans [07-abrp.md](07-abrp.md#modèle-de-véhicule), avec son lien d'import, toutes ses valeurs et ce qui appuie chacune. La courbe de charge vient d'essais publiés, la masse et les dimensions de Renault, le réglage aérodynamique de trajets simulés.
 - Un contributeur rapporte que le fichier essentiel en français s'importe dans Car Scanner sur Android.

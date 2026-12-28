@@ -2,7 +2,7 @@
 
 English version: [../en/10-architecture.md](../en/10-architecture.md)
 
-Ces schémas montrent les adresses qui répondent au diagnostic et les valeurs que nous avons comparées. Ce n'est pas un plan de câblage : ni les réseaux de données internes, ni la place des calculateurs dans la voiture n'ont été relevés. Une seule voiture a été étudiée (année-modèle 2026, 52 kWh), à un seul niveau de logiciel, et un calculateur muet pendant nos sondages n'apparaît pas ici.
+Ces schémas montrent les adresses qui répondent au diagnostic et les valeurs que j'ai comparées. Ce n'est pas un plan de câblage : je n'ai relevé ni les réseaux de données internes, ni la place des calculateurs dans la voiture. Je n'ai étudié qu'une voiture, la mienne (année-modèle 2026, 52 kWh), à un seul niveau de logiciel, et un calculateur muet pendant mes sondages n'apparaît pas ici.
 
 Mots utiles : un calculateur se joint par une adresse, de format 29 ou 11 bits. Le Mode 01 pose des questions normalisées, le service 22 des questions propres au constructeur. Un PID ou un DID est le numéro d'une lecture.
 
@@ -51,7 +51,7 @@ block
   class E7F1 gris
 ```
 
-Bleu : adresse 29 bits. Vert : adresse 11 bits. Gris : adresse 11 bits qui répond sans se nommer. Bordure jaune en pointillés : fonction déduite (indice 3 ou 4) ; les autres se nomment elles-mêmes (indice 5). `DB` et `DC` sont deux adresses d'un même boîtier ; `DC` n'a rien à voir avec le courant continu. Le classement par fonction est le nôtre.
+Bleu : adresse 29 bits. Vert : adresse 11 bits. Gris : adresse 11 bits qui répond sans se nommer. Bordure jaune en pointillés : fonction déduite (indice 3 ou 4) ; les autres se nomment elles-mêmes (indice 5). `DB` et `DC` sont deux adresses d'un même boîtier ; `DC` n'a rien à voir avec le courant continu. Le classement par fonction est le mien.
 
 ## Ce qui répond, selon la question
 
@@ -80,7 +80,7 @@ block
   class v1,v2 vide
 ```
 
-Bleu : 29 bits. Vert : 11 bits. Les 2 761 DIDs sont ceux des huit adresses 29 bits, pas de toute la voiture ; en 11 bits, un calculateur a été balayé en entier et un autre en partie. Posée en 11 bits, la question du Mode 01 reste sans réponse. La liste du bas est partielle : ces fonctions sont peut-être dans un autre calculateur, à une adresse muette, hors d'atteinte ou absentes de cette voiture. La passerelle `D4` est sans doute entre la prise et les réseaux internes ; sa place n'a pas été vérifiée.
+Bleu : 29 bits. Vert : 11 bits. Les 2 761 DIDs sont ceux des huit adresses 29 bits, pas de toute la voiture ; en 11 bits, un calculateur a été balayé en entier et un autre en partie. Posée en 11 bits, la question du Mode 01 reste sans réponse. La liste du bas est partielle : ces fonctions sont peut-être dans un autre calculateur, à une adresse muette, hors d'atteinte ou absentes de ma voiture. La passerelle `D4` est sans doute entre la prise et les réseaux internes ; sa place n'a pas été vérifiée.
 
 ## Ce que le superviseur recopie
 
@@ -107,7 +107,7 @@ block
   class v0,v1 vide
 ```
 
-Une flèche signifie que la même valeur a été lue des deux côtés. Le sens est déduit du rôle de chaque calculateur et, pour la batterie, des décimales perdues ou d'un retard : aucun message interne n'a été observé. D'autres échanges existent, par exemple l'odomètre que la batterie recopie.
+Une flèche signifie que la même valeur a été lue des deux côtés. Le sens est déduit du rôle de chaque calculateur et, pour la batterie, des décimales perdues ou d'un retard : je n'ai observé aucun message interne. D'autres échanges existent, par exemple l'odomètre que la batterie recopie.
 
 ## Le chemin de l'énergie
 
@@ -135,9 +135,9 @@ block
   class v0,v1 vide
 ```
 
-Bleu : élément dont nous lisons le calculateur. Gris : autre élément du circuit. `DD` apparaît deux fois : le même boîtier recharge la batterie sur le secteur et alimente le réseau 12 V. Une flèche double marque une énergie qui va dans les deux sens.
+Bleu : élément dont je lis le calculateur. Gris : autre élément du circuit. `DD` apparaît deux fois : le même boîtier recharge la batterie sur le secteur et alimente le réseau 12 V. Une flèche double marque une énergie qui va dans les deux sens.
 
-C'est un schéma de principe, pas un plan électrique. Nos bilans de puissance confirment les grands échanges, pas les points de branchement : la place des contacteurs de la batterie et l'arrivée exacte de la borne rapide ne sont pas établies. L'aller-retour vers le moteur est déduit du couple, du régime et de l'énergie récupérée. Le chauffage de l'habitacle et l'alimentation d'un appareil par la voiture (V2L) n'ont pas été mesurés.
+C'est un schéma de principe, pas un plan électrique. Mes bilans de puissance confirment les grands échanges, pas les points de branchement : la place des contacteurs de la batterie et l'arrivée exacte de la borne rapide ne sont pas établies. L'aller-retour vers le moteur est déduit du couple, du régime et de l'énergie récupérée. Je n'ai mesuré ni le chauffage de l'habitacle ni l'alimentation d'un appareil par la voiture (V2L).
 
 ## Une valeur, trois lectures
 
@@ -168,4 +168,4 @@ block
   class v0,v1,v2,v3 vide
 ```
 
-La lecture conseillée est la colonne de gauche. Le Mode 01 vient du même calculateur, mais il tronque la valeur et arrive plus tard. Les écarts ont été relevés sur une voiture, quand la valeur est stable. La charge utilisateur n'est pas le pourcentage du tableau de bord.
+La lecture conseillée est la colonne de gauche. Le Mode 01 vient du même calculateur, mais il tronque la valeur et arrive plus tard. J'ai relevé les écarts sur ma seule voiture, quand la valeur était stable. La charge utilisateur n'est pas le pourcentage du tableau de bord.

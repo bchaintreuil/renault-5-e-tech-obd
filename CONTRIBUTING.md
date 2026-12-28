@@ -2,7 +2,7 @@
 
 *Version française : [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md)*
 
-Thank you for helping. This repository documents what the OBD socket of the Renault 5 E-Tech electric lets you read. Useful contributions include:
+Thank you for helping. In this repository, I document what the OBD socket of the Renault 5 E-Tech electric lets you read. Useful contributions include:
 
 - confirming or contradicting a decoding on your own car;
 - decoding an identifier that is still unknown;
@@ -14,9 +14,9 @@ New to this? The [contributor guide](docs/en/11-contributor-guide.md) goes step 
 
 ## Three rules
 
-1. **Read only.** Contributions must come from read requests only (UDS `22`, `3E 00`, OBD-II modes `01` and `09`). Nothing that writes to an ECU, clears faults, drives an actuator, opens a session or bypasses security access will be accepted, neither as a result nor as a tool.
+1. **Read only.** Contributions must come from read requests only (UDS `22`, `3E 00`, OBD-II modes `01` and `09`). I accept nothing that writes to an ECU, clears faults, drives an actuator, opens a session or bypasses security access, neither as a result nor as a tool.
 2. **No data that identifies a car.** Never post a VIN, a serial number, a position, a registration number, an odometer reading, a charge history or a fault list, in a pull request, an issue or an attachment. Raw scan files and app recordings contain such data: do not attach them. Describe the evidence in words ("matches the Mode 01 pack voltage") and use made-up values in examples. Part numbers, software references, supplier codes and ECU network names are welcome. Do not sweep the ECUs `745`, `799` and `7CA`, and do not read `7AA` `0106`: they may serve personal data (see [the 11-bit bus](docs/en/03-11-bit-bus.md)).
-3. **Say how you know.** A decoding without evidence is a guess, and it will be recorded as one.
+3. **Say how you know.** A decoding without evidence is a guess, and I will record it as one.
 
 ## Reporting a result
 
@@ -42,7 +42,7 @@ Open an issue or a pull request with:
 
 ## Languages
 
-English is the reference. Each document in `docs/en/` has a French mirror in `docs/fr/` with the same structure, and the CSV has `_en` and `_fr` columns. If you can only write one language, send it anyway and say so: the other one will be completed during review.
+English is the reference. Each document in `docs/en/` has a French mirror in `docs/fr/` with the same structure, and the CSV has `_en` and `_fr` columns. If you can only write one language, send it anyway and say so: I will complete the other one during review.
 
 ## Scripts
 

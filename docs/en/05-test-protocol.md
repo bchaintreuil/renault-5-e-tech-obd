@@ -4,7 +4,7 @@ French version: [../fr/05-test-protocol.md](../fr/05-test-protocol.md)
 
 Goal: change one thing at a time on the car, record what the ECUs answer, and deduce the meaning of the identifiers that are still unknown. This is step 4 of the [method](01-method.md).
 
-The protocol was written before any live test. The part that was actually carried out, and what it taught, is in the last section.
+I wrote the protocol before any live test. The part that I actually carried out, and what it taught me, is in the last section.
 
 ## 1. Safety rules
 
@@ -19,7 +19,7 @@ The protocol was written before any live test. The part that was actually carrie
 
 ## 2. What the tools allow
 
-Throughput measured with a vLinker adapter (ELM327 v2.3) on this car:
+Throughput I measured with a vLinker adapter (ELM327 v2.3) on my car:
 
 | Situation | Throughput |
 |---|---|
@@ -68,11 +68,11 @@ Full set B1 to B12: about 6 min. Reduced set (B1, B2, B5, B6): about 2 min 15. C
 
 Declare the identifiers to follow as provisional signals in a fork of the OBDb signalset, let Pelican read them in a loop while driving, and export the session.
 
-This method failed for us on 19 December 2026 and worked on 24 December with a new fork (see [06-tools.md](06-tools.md)). Pelican does not read every signal in a loop: check in the export that yours were.
+This method failed for me on 19 December 2026 and worked on 24 December with a new fork (see [06-tools.md](06-tools.md)). Pelican does not read every signal in a loop: check in the export that yours were.
 
 ### M3. Custom sensors in Car Scanner
 
-The method used for nearly all the logs.
+The method I used for nearly all the logs.
 
 - An import file (`.csp`, a JSON array) holds one sensor per DID: header `DADAF1` for the supervisor, command `22` + DID, formula giving the unsigned raw value of the first four bytes at most, no unit. Ready-made lists of this kind are `r5-da-raw.csp` and `r5-dd-raw.csp` in [`data/carscanner/`](../../data/carscanner/). The files with named sensors next to them serve another purpose (see [09-car-scanner.md](09-car-scanner.md)).
 - Sensors are named `ECU` + address + DID (`ECUDA F449`) so that the display can be filtered on one ECU. Disable the app's base profile, otherwise its 150 or so sensors are read at every cycle.
@@ -202,11 +202,11 @@ Statuses and the confidence index follow the [method](01-method.md): a measured 
 
 Raw files stay out of any public repository: Pelican logs contain the VIN, some identifiers return serial numbers, and app recordings may contain positions.
 
-## 10. What was actually done
+## 10. What I actually did
 
 With method M3, on the supervisor `DA` then on the charger `DD`:
 
-1. **Elimination pass.** All supervisor DIDs logged at standstill, on a half-hour drive and during a DC fast charge. About three quarters of the DIDs never moved. A reduced list of about 300 moving DIDs came out of it.
+1. **Elimination pass.** I logged all the supervisor DIDs at standstill, on a half-hour drive and during a DC fast charge. About three quarters of the DIDs never moved. A reduced list of about 300 moving DIDs came out of it.
 2. **Announced actions.** A drive with the reduced list, each action announced aloud (selector, brake, parking brake, air conditioning, regeneration level and so on).
 3. **Standstill state test.** One action at a time on the DIDs that only change at transitions.
 4. **Full re-sweep while driving**, to look for settings that the reduced list had discarded (regeneration, auto hold, climate).
@@ -214,25 +214,25 @@ With method M3, on the supervisor `DA` then on the charger `DD`:
 6. **AC charge** seen from the supervisor, compared with the DC fast charge.
 7. **AC charge seen from the charger**, with a stop, an unplug and a restart.
 8. **State test at standstill on the DIDs that had never moved.** About 800 supervisor DIDs read on every list turn, and about thirty actions done one at a time (selector, pedals, steering, drive modes, regeneration levels, parking brake, climate, lights, cruise control and limiter, seat belt, door, power states), each held for a minute.
-9. **Quick confirmation.** The DIDs that reacted, renamed with their hypothesis and read every 3 s, while the owner repeated the actions and checked the values on screen.
+9. **Quick confirmation.** The DIDs that reacted, renamed with their hypothesis and read every 3 s, while I repeated the actions and checked the values on screen.
 10. **Road log of duplicated quantities.** About 400 sensors on a free drive of some 20 km: the quantities read in several places every cycle, the other duplicates every fourth cycle, the varying supervisor DIDs more rarely. Regeneration levels, drive modes and cruise control announced by voice.
-11. **DC fast charge log.** The whole supervisor, the BMS energy DIDs and the charger, from a short approach drive with navigation to the station until after unplugging. Charge readings taken as photos of the station screen. The car was switched off before plugging in; the socket kept answering while the supervisor reported itself asleep.
+11. **DC fast charge log.** The whole supervisor, the BMS energy DIDs and the charger, from a short approach drive with navigation to the station until after unplugging. Charge readings taken as photos of the station screen. I switched the car off before plugging in; the socket kept answering while the supervisor reported itself asleep.
 12. **AC charge log with a scheduled start.** Same list on a single-phase portable charging unit: flap opened, cable plugged in while the scheduler held the charge, charge forced, charge limit lowered and raised, cable unplugged while charging, plugged back in waiting, unplugged. Readings of the charging unit taken as screenshots of its app.
-13. **Cross-analysis.** All the logs, the static sweep and the open sources read together by script (see [`tools/analysis/`](../../tools/analysis/)): each DID against every log that holds it, each quantity against its other readings, the clocks of the logs set right. A sample of the conclusions was then judged again without sight of them. Several published readings were withdrawn: they are listed in [04-findings.md](04-findings.md).
+13. **Cross-analysis.** All the logs, the static sweep and the open sources read together by script (see [`tools/analysis/`](../../tools/analysis/)): each DID against every log that holds it, each quantity against its other readings, the clocks of the logs set right. A sample of the conclusions was then judged again without sight of them. I withdrew several published readings: they are listed in [04-findings.md](04-findings.md).
 14. **Short logs after the cross-analysis.** With method M3, the discharge limit of the V2L changed twice at standstill, each change announced, then the start of an AC charge with the BMS and the charger read together. With method M2, two Pelican sessions on short drives, the second one until just after the car was plugged in: they gave the first live readings of `DF`, `98` and `2D` DIDs that no Car Scanner list held.
-15. **Close to empty and close to full.** With method M3, the dashboard watched while the user state of charge was read, with a low battery, then at the end of a slow AC charge up to a full battery: the displayed percentage was announced or photographed at a few moments; in the second log, only at the start and at the passage to 100 %. The first log gave the present law of the displayed percentage, the second one checked it at the top of the scale. In that second log, the charge was first stopped at the limit of the driver, started again when the limit was raised, ended by itself, and the cable stayed in for a few more minutes.
+15. **Close to empty and close to full.** With method M3, the dashboard watched while the user state of charge was read, with a low battery, then at the end of a slow AC charge up to a full battery: I announced or photographed the displayed percentage at a few moments; in the second log, only at the start and at the passage to 100 %. The first log gave the present law of the displayed percentage, the second one checked it at the top of the scale. In that second log, the charge was first stopped at the limit I had set, started again when I raised the limit, ended by itself, and the cable stayed in for a few more minutes.
 16. **Survey with the full sensor file.** The full file of [09-car-scanner.md](09-car-scanner.md) read twice at standstill, a few minutes apart, between twenty and thirty minutes after unplugging, ignition off and car awake, then compared with the static scan: what should not move, what should have grown, and what follows an independent reading.
 
 Lessons:
 
-- The elimination pass is worth doing first, but it discards DIDs that only change with a setting not touched that day. Regeneration level and auto hold were searched again in the full list, and are not on the supervisor.
+- The elimination pass is worth doing first, but it discards DIDs that only change with a setting I did not touch that day. I searched again for the regeneration level and the auto hold in the full list, and they are not on the supervisor.
 - State DIDs read only every 30 s are useless for announced actions: read them at every cycle.
-- Voice announcements seemed to run 15 to 40 s ahead of the log, differently each time. The main cause was found later: the clock of the app is ahead of the true time, by an amount fixed within a log. Re-align each log on a measured event.
+- Voice announcements seemed to run 15 to 40 s ahead of the log, differently each time. I found the main cause later: the clock of the app is ahead of the true time, by an amount fixed within a log. Re-align each log on a measured event.
 - Of about 800 DIDs that are constant on a trip, about 760 reacted to none of the thirty actions. The test eliminates far more than it finds, and that is its value.
 - A list turn of half a minute dates an action to half a minute, and a 5 s brake press used as a marker is missed most of the time. Hold the marker longer than a list turn, or keep the list short enough to turn in a few seconds.
 - Actions done less than a list turn apart cannot be told apart afterwards.
-- Naming each sensor with its DID and its hypothesis, expected values included, lets the person in the car confirm or reject it on screen in seconds.
-- The selector of this car has no P position: the rest state is N with the parking brake applied.
+- Naming each sensor with its DID and its hypothesis, expected values included, let me confirm or reject it on screen, in the car, in seconds.
+- The selector of my car has no P position: the rest state is N with the parking brake applied.
 - Put the readings to compare in the every-cycle group, next to each other: two readings taken 50 ms apart can be compared in transients, two readings taken seconds apart only on steady stretches.
 - With 14 every-cycle sensors and about 390 slower ones, the every-cycle period was 2 s in the median and several seconds whenever a slow group came up. This is enough to rank sources and to measure a lag to a quarter of a second, not to integrate energy precisely.
 - Check that the app's built-in profile is switched off: its dozen Mode 01 requests were still read every cycle and cost almost a second each time.

@@ -5,7 +5,7 @@ Read-only probe of the 11-bit diagnostic bus (500 kbit/s) through an ELM327-comp
 | File | Runs on | Needs |
 |---|---|---|
 | `identifier_ecus_11bits.py` | Desktop (tested on macOS, in simulation only) | Python 3 and `bleak` |
-| `identifier_ecus_11bits_pythonista.py` | iPhone or iPad, in Pythonista (the version that ran on the car) | Nothing to install |
+| `identifier_ecus_11bits_pythonista.py` | iPhone or iPad, in Pythonista (the version that ran on my car) | Nothing to install |
 
 What they do:
 

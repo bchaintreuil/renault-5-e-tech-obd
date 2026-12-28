@@ -2,9 +2,9 @@
 
 French version: [../fr/04-findings.md](../fr/04-findings.md)
 
-This page summarises what is understood so far, ECU by ECU. The DID inventory covers the eight ECUs of the 29-bit bus only; the 11-bit bus is described in [03-11-bit-bus.md](03-11-bit-bus.md). For the 29-bit ECUs, the reference is [`data/pids-29bit.csv`](../../data/pids-29bit.csv) and the generated sheets in [pids/](pids/): if this page and the CSV disagree, the CSV wins.
+This page summarises what I understand so far, ECU by ECU. The DID inventory covers the eight ECUs of the 29-bit bus only; the 11-bit bus is described in [03-11-bit-bus.md](03-11-bit-bus.md). For the 29-bit ECUs, the reference is [`data/pids-29bit.csv`](../../data/pids-29bit.csv) and the generated sheets in [pids/](pids/): if this page and the CSV disagree, the CSV wins.
 
-No reading from the studied car appears here, except the highest voltage of its pack, rounded, because it describes the battery of the model. Evidence is described in words ("matches the Mode 01 pack voltage"), and encodings of states (`2` = R) are kept because they are part of the decoding. In the decodings, "raw" is the number as read, before any conversion, and the bytes of an answer are numbered from 1 after the DID.
+No reading from my car appears here, except the highest voltage of its pack, rounded, because it describes the battery of the model. Evidence is described in words ("matches the Mode 01 pack voltage"), and encodings of states (`2` = R) are kept because they are part of the decoding. In the decodings, "raw" is the number as read, before any conversion, and the bytes of an answer are numbered from 1 after the DID.
 
 ## Overview
 
@@ -20,7 +20,7 @@ No reading from the studied car appears here, except the highest voltage of its 
 | `D4` | Gateway | 118 | 15 | 13 | 90 | no, but one DID compared in two surveys |
 | Total, 29-bit bus | | 2 761 | 805 | 518 | 1 438 | |
 
-"Identified" does not mean "measured". After the cross-analysis of December 2026 and the logs of 24 and 25 December, 532 DIDs have been followed in the live logs or in a repeated survey with a behaviour that fits the meaning given: 307 on the supervisor, 145 on the BMS, 36 on the charger, 28 on the brake ECU, ten on the inverter, four on the second entity of the BMS, one on the second thermal ECU and one on the gateway. For some thirty of them, most on ECUs seldom read, the proof is a comparison between two surveys only: the static scan of 16 December, and the reading of the full Car Scanner file on 25 December, several drives and charges later. The other identified DIDs are identification data, maps of the DIDs served, standard mirrors, or quantities named by an open source for the same ECU family. The notes of these last ones say "source only, not measured" or "standard only, not measured".
+"Identified" does not mean "measured". After the cross-analysis of December 2026 and the logs of 24 and 25 December, I have followed 532 DIDs in the live logs or in a repeated survey, with a behaviour that fits the meaning given: 307 on the supervisor, 145 on the BMS, 36 on the charger, 28 on the brake ECU, ten on the inverter, four on the second entity of the BMS, one on the second thermal ECU and one on the gateway. For some thirty of them, most on ECUs seldom read, the proof is a comparison between two surveys only: the static scan of 16 December, and the reading of the full Car Scanner file on 25 December, several drives and charges later. The other identified DIDs are identification data, maps of the DIDs served, standard mirrors, or quantities named by an open source for the same ECU family. The notes of these last ones say "source only, not measured" or "standard only, not measured".
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/coverage-dark.svg">
@@ -31,11 +31,11 @@ No reading from the studied car appears here, except the highest voltage of its 
 
 - **`F4xx` uses the encoding of Mode 01, but is not a copy of it.** On the supervisor, DID `F4nn` carries the quantity of the SAE J1979 PID `nn` with the standard encoding. Checked live for speed (`F40D`), odometer (`F4A6`), pedal (`F449`, `F44A`), state of charge (`F45B`), 12 V voltage (`F442`), outside temperature (`F446`), pack voltage and current (`F49A`) and battery temperatures (`F4B7`). The value may still differ from the one Mode 01 returns: `F45B` is rounded where the PID `5B`, answered by the BMS, is truncated. Two mirrors exist but are not fed: demanded torque (`F461`) and actual gear (`F4A4`) stay constant in every situation. Most of the value mirrors of the supervisor are not announced by its own support masks (`F400`, `F420`...), so the masks do not list everything that can be read.
 - **Three ECUs answer Mode 01**, each for its own PIDs: the charger `DD` (speed `0D`, pedal `49`, the counters `21`, `30`, `31` and a few others), the BMS `DB` (`5B`, `9A`, `B2`, `BE`) and the supervisor `DA` (`51`, `9A`). The inverter `DF` holds `F4xx` mirrors but does not answer Mode 01. Outside temperature, odometer and 12 V voltage are not available in Mode 01, although the charger announces PID `42`: read them on the supervisor through service `22`.
-- **`F8xx` mirrors Mode 09** (InfoTypes). `F802` is the VIN: do not publish it. CanZE names `0F` (type approval number) and `10` (protocol identification). The [manual of an OBD simulator](https://www.auelectronics.com/downloads/usermanual_simobd2can.pdf) (tables 2-7 and 4-13) names them too, as well as `17` (distance and fuel used) and `1C` (grid energy), with the lengths and the words found here. We found no name for `16`, `19`, `1D`, `8B` and `96`: on the supervisor, they are described from their behaviour or their content. The others are not decoded.
-- **Zoe Ph2 names carry over to the BMS, and with caution to the brake ECU.** Of the DID numbers that `DB`, `DC` and `2D` share with the Zoe Ph2, more than nine out of ten have the same length. On `2D`, two formulas had to be dropped and several scales, signs or zeros corrected. On the BMS, the published scales of `9130`, `9268` and `9269` give impossible or implausible values: the notes say so. `DA`, `DF` and `DD` reuse Zoe DID numbers with other contents: every name of a quantity or state published for the Zoe or the Captur was tried on the supervisor, and none was confirmed.
+- **`F8xx` mirrors Mode 09** (InfoTypes). `F802` is the VIN: do not publish it. CanZE names `0F` (type approval number) and `10` (protocol identification). The [manual of an OBD simulator](https://www.auelectronics.com/downloads/usermanual_simobd2can.pdf) (tables 2-7 and 4-13) names them too, as well as `17` (distance and fuel used) and `1C` (grid energy), with the lengths and the words found here. I found no name for `16`, `19`, `1D`, `8B` and `96`: on the supervisor, they are described from their behaviour or their content. The others are not decoded.
+- **Zoe Ph2 names carry over to the BMS, and with caution to the brake ECU.** Of the DID numbers that `DB`, `DC` and `2D` share with the Zoe Ph2, more than nine out of ten have the same length. On `2D`, two formulas had to be dropped and several scales, signs or zeros corrected. On the BMS, the published scales of `9130`, `9268` and `9269` give impossible or implausible values: the notes say so. `DA`, `DF` and `DD` reuse Zoe DID numbers with other contents: I tried on the supervisor every name of a quantity or state published for the Zoe or the Captur, and none was confirmed.
 - **DID maps.** Several ECUs hold bitmaps that list the DIDs they serve, one bit per DID. On the inverter, 138 masks announce exactly the DIDs that answered the sweep in the ranges they cover; 165 other DIDs, among them the whole `FDxx` block, are in no mask.
 - **Offsets.** Several 32-bit counters carry an offset of `0x80000000` (or `0xFF800000` for minutes). Many signed quantities are sent unsigned with an offset (`32768`, `20000`, `30000`).
-- **The pack has 92 cells in series.** The BMS exposes 96 cell-voltage slots; the last four read zero. The highest pack voltage read so far, at the end of the one full charge logged (slow, in AC), is about 396 V, or 4.30 V per cell on average. It is an observation on one car, not a limit published by the manufacturer.
+- **The pack has 92 cells in series.** The BMS exposes 96 cell-voltage slots; the last four read zero. The highest pack voltage read so far, at the end of the one full charge logged (slow, in AC), is about 396 V, or 4.30 V per cell on average. It is an observation on my car alone, not a limit published by the manufacturer.
 - **A sleeping supervisor still answers.** With `012C` at 0, some states are stale or wrong: the brake pedal reads "pressed" with no press. Read `012C` first.
 
 ## State of charge: real, user, displayed
@@ -55,13 +55,13 @@ The user state of charge (`DB` `9002`) is the recommended value: it is read dire
 
 ### Displayed state of charge (experimental)
 
-**This law was adjusted on a single car.** Whether it depends on the health of the battery, on its temperature or on the software is not known: do not use it on another car without checking it. It replaces the first version, (user - 2.9) / 0.95 rounded, which read about half a point too high near empty and reached 100 % slightly too late.
+**I adjusted this law on a single car, mine.** I do not know whether it depends on the health of the battery, on its temperature or on the software: do not use it on another car without checking it. It replaces the first version, (user - 2.9) / 0.95 rounded, which read about half a point too high near empty and reached 100 % slightly too late.
 
-The percentage of the dashboard was found in no DID of the 29-bit bus, but on this car it can be computed from the user state of charge:
+The percentage of the dashboard was found in no DID of the 29-bit bus, but on my car it can be computed from the user state of charge:
 
 > displayed = (user - 3.45) / 0.94, rounded to the nearest whole number and capped at 100
 
-The law gives the exact displayed figure in the 66 comparisons made between 4 and 99 % displayed. It was adjusted on those made up to 24 December, then it told in advance, to within a tenth of a point, the user state of charge at which the dashboard went to 100 % on 25 December: the formula gets there one or two steps of `9002` after the dashboard. Nothing was read below 4 % displayed. The whole part of (user - 2.98) / 0.94 gives the same figures: the readings do not tell which of the two the car computes. The user state of charge moves by steps of 0.07 point, so the last decimals have no meaning. The two scales cross near 57 %.
+The law gives the exact displayed figure in the 66 comparisons made between 4 and 99 % displayed. I adjusted it on those made up to 24 December, then it told in advance, to within a tenth of a point, the user state of charge at which the dashboard went to 100 % on 25 December: the formula gets there one or two steps of `9002` after the dashboard. I read nothing below 4 % displayed. The whole part of (user - 2.98) / 0.94 gives the same figures: the readings do not tell which of the two the car computes. The user state of charge moves by steps of 0.07 point, so the last decimals have no meaning. The two scales cross near 57 %.
 
 In other words, the car keeps a margin of about 3 points on both sides that the dashboard does not show: 100 % displayed comes near 97 % of user state of charge, and by extension of the law 0 % displayed near 3 %. In the one full charge logged, a slow one, the current went on for some forty minutes after the dashboard had reached 100 %; during the last ten or so of them, the user state of charge stood at 100 % too. Above about 97.5 % of user state of charge, the formula without its cap gives more than 100. No source describes the exact role of this margin.
 
@@ -71,7 +71,7 @@ The gap between the real and the user state of charge is not constant, and it ch
 
 ## BMS `DB`
 
-The best source for the battery: the finest values, with no lag. Already covered by the OBDb signalset; the work here was to check it against a 2026 car.
+The best source for the battery: the finest values, with no lag. Already covered by the OBDb signalset; my work here was to check it against my 2026 car.
 
 | DID | Quantity | Decoding | Status | Evidence |
 |---|---|---|---|---|
@@ -101,7 +101,7 @@ Commands of the original signalset that do not answer on the 2026 car (`7F 22 31
 
 ## BMS second entity `DC`
 
-Same physical unit as `DB` under a second address, with its own software reference. It corresponds to the Zoe Ph2 LBC2: high-voltage insulation measurement and a subset of the `9xxx` family. Sixty-seven of its 93 DIDs have a name in CanZE. None was followed live: four of them (`9007`, `9009`, `9261`, `9262`) were compared with `DB` in two surveys, and the names of the others rest on the source or a standard alone, except `920B`, which is only a guess.
+Same physical unit as `DB` under a second address, with its own software reference. It corresponds to the Zoe Ph2 LBC2: high-voltage insulation measurement and a subset of the `9xxx` family. Sixty-seven of its 93 DIDs have a name in CanZE. I followed none of them live: I compared four (`9007`, `9009`, `9261`, `9262`) with `DB` in two surveys, and the names of the others rest on the source or a standard alone, except `920B`, which is only a guess.
 
 ## Supervisor `DA`
 
@@ -191,9 +191,9 @@ The most useful ECU and the largest: 1 040 DIDs. It coordinates traction and cha
   <img alt="Grid: DIDs 3058, 305A, 304B, 3050 and 30A2 of the supervisor, flap open, AC plug waiting and active, DC plug active and ended." src="figures/charging-light.svg" width="400">
 </picture>
 
-`3048` was first published here as the charging power received, which is wrong. In a DC fast charge it is the whole part of the power the battery allows (`DB` `9018`), also when the battery receives less. In an AC charge it is set before the current starts, far below that limit. To know what the battery receives, multiply its voltage by its current.
+I first published `3048` here as the charging power received, which is wrong. In a DC fast charge it is the whole part of the power the battery allows (`DB` `9018`), also when the battery receives less. In an AC charge it is set before the current starts, far below that limit. To know what the battery receives, multiply its voltage by its current.
 
-No DID read so far gives the time left: `5009` only keeps the duration estimated at the start.
+No DID I have read so far gives the time left: `5009` only keeps the duration estimated at the start.
 
 ### History of the last ten charges
 
@@ -206,7 +206,7 @@ The supervisor keeps ten charges, the most recent first. Each DID returns a list
 - **Since the previous charge:** energy spent on traction `01D0`, energy recovered `01CE`.
 - **Why it ended:** `308D`, a hypothesis drawn from few cases.
 
-These lists are a record of the owner's habits: never publish their content.
+These lists are a record of your habits: never publish their content.
 
 ### Usage counters
 
@@ -284,12 +284,12 @@ What follows from it:
 - `03DB` is the only other pack current found on the supervisor. Its scale is checked at standstill and while charging, not on the road.
 - Speed, voltage, state of charge, odometer and battery temperatures can be read on the supervisor alone if whole degrees are enough. The available energy, a fine state of health and a current without lag exist only on the BMS.
 - The cost of a read does not separate the BMS, the supervisor and the charger: about 45 ms each, and about as much again when the next read goes to another ECU. The brake ECU takes about 60 ms. A Mode 01 request takes about 65 ms among others of its kind, and 150 to 300 ms between two service `22` requests.
-- Energy in a DC fast charge: the BMS counter `9243` rises by about 98 % of the energy metered by the station; a little more than half of the difference went into heating the battery in the first minutes. In a single-phase AC charge it rises by about 90 % of the energy metered by the charging unit. One charge of each type was measured; the first minutes of another AC charge give about the same share, against the power measured by the charger.
+- Energy in a DC fast charge: the BMS counter `9243` rises by about 98 % of the energy metered by the station; a little more than half of the difference went into heating the battery in the first minutes. In a single-phase AC charge it rises by about 90 % of the energy metered by the charging unit. I measured one charge of each type; the first minutes of another AC charge give about the same share, against the power measured by the charger.
 - Traction: the battery power follows torque times motor speed within a few percent, plus the auxiliaries.
 
 ### Earlier readings corrected
 
-Meanings published here before the cross-analysis of December 2026, or taken from another model, that the logs contradict. They are kept because the same traps will catch others.
+Meanings that I published here before the cross-analysis of December 2026, or took from another model, and that the logs contradict. I keep them because the same traps will catch others.
 
 | DIDs | Earlier reading | What the logs show |
 |---|---|---|
@@ -331,11 +331,11 @@ Regeneration level, One Pedal, auto hold, steering angle, low beams, automatic w
 
 Also not found: the percentage of the dashboard (it can be computed), the time left to the end of a charge, the range announced to the driver, and a park position (the car has none; the parking brake is the closest state).
 
-Most of the DIDs that stay unknown never changed in any log. They may be settings, or functions that this car does not have: nothing proves it. A few change without explanation, for example `0174`, `01C8`, `0293`, `1243` and `E107`.
+Most of the DIDs that stay unknown never changed in any log. They may be settings, or functions that my car does not have: nothing proves it. A few change without explanation, for example `0174`, `01C8`, `0293`, `1243` and `E107`.
 
 ## Charger and DC/DC `DD`
 
-Its family is not the one of the Zoe charger: most of the published names are contradicted and none is confirmed. The decoding below comes from the logs of two AC charges, one DC fast charge, one drive and tests at standstill.
+Its family is not the one of the Zoe charger: most of the published names are contradicted and none is confirmed. The decoding below comes from my logs of two AC charges, one DC fast charge, one drive and tests at standstill.
 
 | DIDs | Quantity | Decoding | Status |
 |---|---|---|---|
@@ -360,7 +360,7 @@ In the one AC charge followed with the BMS alongside, about 94 % of the power dr
 
 ## Inverter `DF`
 
-Only the vehicle speed (`F40D`) was followed without interruption. A few DIDs were read twice in a Pelican session of 24 December, and 41 were read again on 25 December, at standstill with a full battery. Everything else comes from the static scan:
+I followed only the vehicle speed (`F40D`) without interruption. I read a few DIDs twice in a Pelican session of 24 December, and read 41 again on 25 December, at standstill with a full battery. Everything else comes from the static scan:
 
 - 138 DIDs are masks that list the DIDs served.
 - Of the 135 DID numbers it shares with the Zoe Ph2, more than half have another length: the Zoe names do not carry over.
@@ -372,12 +372,12 @@ Only the vehicle speed (`F40D`) was followed without interruption. A few DIDs we
 
 ## Brake system `2D`
 
-Same family as the brake ECU of the Zoe Ph2: 93 % of the DIDs they share have the same length. Its names carry over with caution. Fifteen DIDs were followed live, four of them on a few readings, and thirteen others were compared in two surveys, before and after a calibration of the tyre pressure monitoring.
+Same family as the brake ECU of the Zoe Ph2: 93 % of the DIDs they share have the same length. Its names carry over with caution. I followed fifteen DIDs live, four of them on a few readings, and compared thirteen others in two surveys, before and after a calibration of the tyre pressure monitoring.
 
 - **Confirmed:** the four wheel speeds `4B00` to `4B03` and the vehicle speed `4B04` (raw / 100, km/h); the parking brake `4D11`, `4D12` (2 applied, 3 released) and its lamp `4D1F`; the reference speed of the parking brake `4D1E` (raw / 100, km/h, not whole km/h); the distance since the last calibration of the tyre pressure monitoring `4C21` (km).
 - **Probable:** the odometer `4B06`, equal to the one of the BMS in two surveys; the time since the last calibration of the tyre pressure monitoring `4C20` (days), and the records of the past calibrations (`4C08` to `4C0B`, `4C10` to `4C13`, `4C18` to `4C1A`), which moved down by one place with the new one; the longitudinal acceleration `4B07`, an accelerometer that also sees the slope, with a scale checked against the speed and a zero that does not fall at the 127 of the source; the brake pressure `4B0E`, a signed value whose scale in bar comes from the source alone; the brake pedal `4B11` (1 pressed); the clamping force of the parking brake `4D0B`, `4D0C`, zero when released, unit assumed.
 - **Dropped:** the Zoe formula of the yaw rate `4B0C`, which gives an impossible value at standstill, and the scale of `4C2C`, a share of time that would exceed 100 %.
-- **Not measured:** the 120 or so other names, which rest on the source alone. For 47 of them the source gives a list of states, and the value of the full scan belongs to it. In two surveys, the tyre warnings `4C00` to `4C07` read neither 0 nor 1, and `4C04` to `4C07`, the slow leak warnings of the source, changed between the two: their meaning is not established. The history slots of these warnings (`4C0C` to `4C0F`, `4C14` to `4C17`, `4C1C` to `4C1F`) hold a filler value. Do not take any of them for warnings. The split between regenerative and friction braking and the auto hold have not been looked for.
+- **Not measured:** the 120 or so other names, which rest on the source alone. For 47 of them the source gives a list of states, and the value of the full scan belongs to it. In two surveys, the tyre warnings `4C00` to `4C07` read neither 0 nor 1, and `4C04` to `4C07`, the slow leak warnings of the source, changed between the two: their meaning is not established. The history slots of these warnings (`4C0C` to `4C0F`, `4C14` to `4C17`, `4C1C` to `4C1F`) hold a filler value. Do not take any of them for warnings. I have not looked for the split between regenerative and friction braking, nor for the auto hold.
 
 This ECU answers only part of the requests during charges, down to one in five in a DC fast charge: do not build a charging display on it.
 
@@ -392,9 +392,9 @@ Ninety long answers were cut by the adapter during the sweep: 66 on `D4`, 20 on 
 
 ## 11-bit ECUs
 
-Identification was read on every ECU. Two were swept, one in full and one in part, fifteen known DIDs were tried on a third, and nothing was followed live. See [02-ecus.md](02-ecus.md) and [03-11-bit-bus.md](03-11-bit-bus.md).
+I read the identification of every ECU. I swept two of them, one in full and one in part, tried fifteen known DIDs on a third, and followed nothing live. See [02-ecus.md](02-ecus.md) and [03-11-bit-bus.md](03-11-bit-bus.md).
 
-## What the open sources are worth on this car
+## What the open sources are worth on my car
 
 Almost everything published on these ECUs goes back to one source, the definitions of the Zoe Ph2, which CanZE publishes and which OBDb, OVMS, WiCAN and the ABRP lists rewrite in part. An agreement between these projects counts as one witness. The pack current `9284`, absent from CanZE, is the notable exception.
 
@@ -411,8 +411,8 @@ Almost everything published on these ECUs goes back to one source, the definitio
 
 ## Limits of these results
 
-- One car, one software level, three days of recordings in a mild winter, plus a few logs of 24 and 25 December (V2L limit, low battery and start of an AC charge, two Pelican sessions, end of a full charge). The logs of those three days cover mid-range states of charge. Close to empty and with a full battery, everything was read at standstill: in the first case some 600 supervisor DIDs, the cell voltages and a few other BMS DIDs; in the second the DIDs of the full sensor file, in two short readings. Nothing was read in hard frost, or at 7 or 11 kW in AC.
-- Four charges were followed, two AC and two DC, only two of them with the BMS read alongside; the first minutes of two more AC charges were read with it on 24 December, and the end of one, up to a full battery, on 25 December. One wallbox rating was seen.
+- One car, one software level, three days of recordings in a mild winter, plus a few logs of 24 and 25 December (V2L limit, low battery and start of an AC charge, two Pelican sessions, end of a full charge). The logs of those three days cover mid-range states of charge. Close to empty and with a full battery, I read everything at standstill: in the first case some 600 supervisor DIDs, the cell voltages and a few other BMS DIDs; in the second the DIDs of the full sensor file, in two short readings. I read nothing in hard frost, or at 7 or 11 kW in AC.
+- I followed four charges, two AC and two DC, only two of them with the BMS read alongside; I read the first minutes of two more AC charges with it on 24 December, and the end of one, up to a full battery, on 25 December. I saw one wallbox rating only.
 - The state of health never moved: its scale comes from a source, not from a measurement.
-- `DC` and `D4` were not followed live: four DIDs of the first and one of the second were compared in two surveys only. The inverter, `98` and the brake ECU were followed on ten, one and 28 DIDs only, most of them in those two surveys.
+- I did not follow `DC` and `D4` live: I only compared four DIDs of the first and one of the second in two surveys. I followed the inverter, `98` and the brake ECU on ten, one and 28 DIDs only, most of them in those two surveys.
 - Each DID was checked against the recordings that contain it, and a sample of the conclusions was judged again without access to them. An error contained in the recordings themselves would escape both.

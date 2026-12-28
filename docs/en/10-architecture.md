@@ -2,7 +2,7 @@
 
 French version: [../fr/10-architecture.md](../fr/10-architecture.md)
 
-These diagrams show the diagnostic addresses that answer and the values we compared. This is not a wiring diagram: neither the internal data networks nor the place of the ECUs in the car was surveyed. A single car was studied (model year 2026, 52 kWh), at a single software level, and an ECU that stayed silent during our probes does not appear here.
+These diagrams show the diagnostic addresses that answer and the values I compared. This is not a wiring diagram: I surveyed neither the internal data networks nor the place of the ECUs in the car. I studied a single car, mine (model year 2026, 52 kWh), at a single software level, and an ECU that stayed silent during my probes does not appear here.
 
 Useful words: an ECU is reached through an address, in 29-bit or 11-bit format. Mode 01 asks standard questions, service 22 asks questions specific to the manufacturer. A PID or a DID is the number of a reading.
 
@@ -51,7 +51,7 @@ block
   class E7F1 gris
 ```
 
-Blue: 29-bit address. Green: 11-bit address. Grey: 11-bit address that answers without naming itself. Dashed yellow border: deduced function (index 3 or 4); the others name themselves (index 5). `DB` and `DC` are two addresses of the same unit; `DC` has nothing to do with direct current. The sorting by function is ours.
+Blue: 29-bit address. Green: 11-bit address. Grey: 11-bit address that answers without naming itself. Dashed yellow border: deduced function (index 3 or 4); the others name themselves (index 5). `DB` and `DC` are two addresses of the same unit; `DC` has nothing to do with direct current. The sorting by function is mine.
 
 ## What answers, depending on the question
 
@@ -80,7 +80,7 @@ block
   class v1,v2 vide
 ```
 
-Blue: 29 bits. Green: 11 bits. The 2 761 DIDs are those of the eight 29-bit addresses, not of the whole car; on 11 bits, one ECU was swept in full and another in part. Asked on 11 bits, the Mode 01 question gets no answer. The list at the bottom is partial: these functions may be in another ECU, at a silent address, out of reach or absent from this car. The gateway `D4` is probably between the socket and the internal networks; its place was not checked.
+Blue: 29 bits. Green: 11 bits. The 2 761 DIDs are those of the eight 29-bit addresses, not of the whole car; on 11 bits, one ECU was swept in full and another in part. Asked on 11 bits, the Mode 01 question gets no answer. The list at the bottom is partial: these functions may be in another ECU, at a silent address, out of reach or absent from my car. The gateway `D4` is probably between the socket and the internal networks; its place was not checked.
 
 ## What the supervisor copies
 
@@ -107,7 +107,7 @@ block
   class v0,v1 vide
 ```
 
-An arrow means that the same value was read on both sides. The direction is deduced from the role of each ECU and, for the battery, from lost decimals or from a delay: no internal message was observed. Other exchanges exist, for example the odometer that the battery copies.
+An arrow means that the same value was read on both sides. The direction is deduced from the role of each ECU and, for the battery, from lost decimals or from a delay: I observed no internal message. Other exchanges exist, for example the odometer that the battery copies.
 
 ## The path of the energy
 
@@ -135,9 +135,9 @@ block
   class v0,v1 vide
 ```
 
-Blue: element whose ECU we read. Grey: other element of the circuit. `DD` appears twice: the same unit charges the battery from the mains and feeds the 12 V network. A double arrow marks energy that goes both ways.
+Blue: element whose ECU I read. Grey: other element of the circuit. `DD` appears twice: the same unit charges the battery from the mains and feeds the 12 V network. A double arrow marks energy that goes both ways.
 
-This is a schematic, not an electrical diagram. Our power balances confirm the main exchanges, not the connection points: the place of the battery contactors and the exact point where the fast charger connects are not established. The two-way path to the motor is deduced from the torque, the motor speed and the recovered energy. The cabin heating and the supply of a device by the car (V2L) were not measured.
+This is a schematic, not an electrical diagram. My power balances confirm the main exchanges, not the connection points: the place of the battery contactors and the exact point where the fast charger connects are not established. The two-way path to the motor is deduced from the torque, the motor speed and the recovered energy. I measured neither the cabin heating nor the supply of a device by the car (V2L).
 
 ## One value, three readings
 
@@ -168,4 +168,4 @@ block
   class v0,v1,v2,v3 vide
 ```
 
-The recommended reading is the left column. Mode 01 comes from the same ECU, but it truncates the value and arrives later. The gaps were recorded on one car, while the value was steady. The user state of charge is not the percentage of the dashboard.
+The recommended reading is the left column. Mode 01 comes from the same ECU, but it truncates the value and arrives later. I recorded the gaps on my car alone, while the value was steady. The user state of charge is not the percentage of the dashboard.

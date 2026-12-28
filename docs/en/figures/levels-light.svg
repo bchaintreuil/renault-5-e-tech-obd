@@ -67,7 +67,7 @@
 <text x="26" y="566" font-size="12.5" fill="#1f2328" font-weight="600">Which one to read?</text>
 <text x="26" y="583" font-size="12" fill="#1f2328">The user one: read directly, in very fine steps. This is</text>
 <text x="26" y="598" font-size="12" fill="#1f2328">the recommended value.</text>
-<text x="26" y="618" font-size="12" fill="#1f2328">On the car studied, the displayed one is computed:</text>
+<text x="26" y="618" font-size="12" fill="#1f2328">On my car, the displayed one is computed:</text>
 <text x="26" y="635" font-size="12" fill="#1f2328" font-weight="600">(user - 3.45) / 0.94, rounded, 100 at most</text>
 <path d="M16 666H344" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="16" y="683" font-size="11" fill="#59636e">Experimental law, fitted and checked on a single car. Do not</text>

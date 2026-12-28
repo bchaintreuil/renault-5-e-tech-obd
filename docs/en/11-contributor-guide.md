@@ -4,7 +4,7 @@ French version: [../fr/11-contributor-guide.md](../fr/11-contributor-guide.md)
 
 You have a car, an OBD adapter and a phone, and you want to help. This page shows how to find a reading on your own car, work out what it means, prove it, and share the result.
 
-**New here?** Read the [safety rules](#safety-rules), [plug in and connect](#plug-in-and-connect), then do test A of [Where to begin](#where-to-begin). Come back to the rest when you need it. If your car belongs to the updated range ("26b" on Renault's French site), we have no reading of it at all: this first test already teaches us something.
+**New here?** Read the [safety rules](#safety-rules), [plug in and connect](#plug-in-and-connect), then do test A of [Where to begin](#where-to-begin). Come back to the rest when you need it. If your car belongs to the updated range ("26b" on Renault's French site), I have no reading of it at all: this first test already teaches me something.
 
 The examples use two apps, Pelican and Car Scanner. The method is the same with any app that lets you send a request of your choice and record the answers. The full rules are in [01-method.md](01-method.md), and the list of tests in [05-test-protocol.md](05-test-protocol.md).
 
@@ -41,7 +41,7 @@ Four words to know. An **ECU** is one of the computers of the car, reached throu
 | Pelican | iPhone and iPad only. Its PID Detector sweeps an ECU. In December 2026, it is not part of the free plan |
 | Something to take notes with | At standstill, a notebook. On the road, a voice recorder: say what you do, when you do it |
 
-One app at a time on the adapter: close the other one first. The names of screens and buttons below come from the public pages of the two apps in December 2026, or from our own use. Your version, or your language, may show others.
+One app at a time on the adapter: close the other one first. The names of screens and buttons below come from the public pages of the two apps in December 2026, or from my own use. Your version, or your language, may show others.
 
 ### Plug in and connect
 
@@ -79,18 +79,18 @@ Ask yourself which part of the car produces the value, or needs it.
 
 Open [the sheet of the ECU](pids/) and search for a word with the "Find in page" function of your browser. To search all the ECUs at once, download [`data/pids-29bit.csv`](../../data/pids-29bit.csv) and open it in a spreadsheet: it is too large for GitHub to show it as a table. Four cases:
 
-- **Identified or probable, `measured`:** someone followed it live. Repeating the test on your car is useful, above all if your car differs from ours.
-- **Known from a source, never measured:** the notes end with "source only, not measured". There is a name, most often a formula, and nobody has checked them on this car. This is the best place to start: more than 200 DIDs are waiting, most of them on the battery and the brakes.
-- **`hypothesis`:** a guess of ours. The notes say what it rests on. Prove it, or rule it out.
+- **Identified or probable, `measured`:** I followed it live. Repeating the test on your car is useful, above all if your car differs from mine.
+- **Known from a source, never measured:** the notes end with "source only, not measured". There is a name, most often a formula, and I have not checked them on my car. This is the best place to start: more than 200 DIDs are waiting, most of them on the battery and the brakes.
+- **`hypothesis`:** a guess of mine. The notes say what it rests on. Prove it, or rule it out.
 - **`unknown`:** nothing is known yet.
 
 Skip the DIDs whose notes say never to publish the content: they hold numbers of the car or of its battery, or its usage history.
 
-**Example.** In the sheet of `DA`, "hazard" gives `02D2`, identified and measured: 1 on, 0 off. In the sheet of `2D`, "hazard" gives `4B14`: the same meaning in the definitions of the Zoe, but never measured on the Renault 5. The second is a real question. The first is your control: if it stays empty while a standard sensor of the app answers, check the header and the command. If they are right, your car does not answer as ours does, and that is a result to report.
+**Example.** In the sheet of `DA`, "hazard" gives `02D2`, identified and measured: 1 on, 0 off. In the sheet of `2D`, "hazard" gives `4B14`: the same meaning in the definitions of the Zoe, but never measured on the Renault 5. The second is a real question. The first is your control: if it stays empty while a standard sensor of the app answers, check the header and the command. If they are right, your car does not answer as mine does, and that is a result to report.
 
 ### Sweep an ECU, with Pelican
 
-A sweep asks an ECU for every DID of a range and keeps those that answer. It serves to find DIDs that we have not seen, on a car that differs from ours, or to compare two states of the car. You do not need it to begin: without an iPhone or without Pelican, go to [Without Pelican](#without-pelican).
+A sweep asks an ECU for every DID of a range and keeps those that answer. It serves to find DIDs that I have not seen, on a car that differs from mine, or to compare two states of the car. You do not need it to begin: without an iPhone or without Pelican, go to [Without Pelican](#without-pelican).
 
 1. Park the car: the PID Detector refuses to work while it moves. Read the warning it shows first: a sweep may have unintended effects, and you alone are responsible for any damage.
 2. **Strategy:** `Generic 29-bit`. On the 11-bit bus, it could also sweep the ECUs that hold personal data.
@@ -140,9 +140,9 @@ The size is in the column `length_bytes` of the CSV and in the sheets. The other
 
 ### Choose what to read
 
-- **Keep the list short.** The app reads 12 to 22 values per second in our logs. Ten sensors come back in about a second, a thousand in a minute or more.
+- **Keep the list short.** The app reads 12 to 22 values per second in my logs. Ten sensors come back in about a second, a thousand in a minute or more.
 - **Add one or two references:** values already understood that will show when each action took place, such as the speed (`2D` `4B04`) on the road or the selector (`DA` `020D`) at standstill.
-- **Set aside what you do not need:** open "All sensors" and filter the list on a word that your sensors share (`hazard` for the example). In our recordings, the app read every sensor that passed the filter, on screen or not. The sensors of the car's profile are read as well, and slow everything down.
+- **Set aside what you do not need:** open "All sensors" and filter the list on a word that your sensors share (`hazard` for the example). In my recordings, the app read every sensor that passed the filter, on screen or not. The sensors of the car's profile are read as well, and slow everything down.
 
 ### Record and export
 
@@ -201,11 +201,11 @@ Take at least three readings at very different values, and write the raw value n
 
 The ratio is constant: the speed is raw / 100. If it is not, look at the differences: with raw values of 60, 75 and 90 at 20, 35 and 50 °C, the scale is 1 and the offset is 40, so the temperature is raw - 40.
 
-Formulas seen often on this car: raw / 10, raw / 100, raw / 2.55 (a percentage in one byte), raw - 40 (a temperature).
+Formulas seen often on my car: raw / 10, raw / 100, raw / 2.55 (a percentage in one byte), raw - 40 (a temperature).
 
 A quantity that can be negative takes one of two forms in two bytes. Either zero sits in the middle, and the value is raw - 32 768. Or the raw value jumps from 0 to just under 65 536 when the quantity goes below zero: above 32 767, subtract 65 536, or use `ShortSigned(A,B)` as the formula.
 
-One point proves nothing: with a single pair, a scale can always be found. A value that only looks plausible, 12 for a 12 V battery for example, is the trap that caught us most often.
+One point proves nothing: with a single pair, a scale can always be found. A value that only looks plausible, 12 for a 12 V battery for example, is the trap that caught me most often.
 
 ## Step 6: confirm or reject
 
@@ -236,7 +236,7 @@ The matching statuses and confidence indexes are in [01-method.md](01-method.md#
 | Part numbers and software references (`F187`, `F188`, `F191`, `F194`, `F195`, `F1A0`) | Recordings, sweep files, backups and logs of the apps |
 | The evidence, in words | Screenshots of the apps |
 
-Keep every sweep file and every recording private, whatever you read. Pelican files hold the VIN. A sweep of `F180` to `F1A0` returns the serial number and the VIN, and the ranges of method M1 on `DB`, `DD` and `2D` return numbers of the battery or of other parts, and the usage history. Recordings may hold your position, your odometer and your last charges. We do not need these files, only what you concluded from them.
+Keep every sweep file and every recording private, whatever you read. Pelican files hold the VIN. A sweep of `F180` to `F1A0` returns the serial number and the VIN, and the ranges of method M1 on `DB`, `DD` and `2D` return numbers of the battery or of other parts, and the usage history. Recordings may hold your position, your odometer and your last charges. I do not need these files, only what you concluded from them.
 
 ### Where
 
@@ -274,4 +274,4 @@ From the easiest to the longest. No need to decode anything to be useful:
 | D | Pelican, parked | Sweep one ECU over a range of the protocol, and compare with the CSV | The DIDs that are missing or new on your car, and the answers of another size. A long answer may seem missing because the adapter cut it |
 | E | Time | One of the [open questions](08-open-questions.md) | The answer, or what you ruled out |
 
-**If your car is not like ours,** it is the one we need most. Everything here comes from one car: a Renault 5 of the 2026 range before the update of the end of August 2026, with the 52 kWh battery. We have no reading of the model years before 2026, of the updated range, which Renault's French site calls "26b", of the 40 kWh and LFP batteries, of the Alpine A290 or of the Renault 4. Start with A, to check that the addresses and the numbers are the same, then B. "Everything answers as on yours" is already a new result.
+**If your car is not like mine,** it is the one I need most. Everything here comes from one car: a Renault 5 of the 2026 range before the update of the end of August 2026, with the 52 kWh battery. I have no reading of the model years before 2026, of the updated range, which Renault's French site calls "26b", of the 40 kWh and LFP batteries, of the Alpine A290 or of the Renault 4. Start with A, to check that the addresses and the numbers are the same, then B. "Everything answers as on yours" is already a new result.

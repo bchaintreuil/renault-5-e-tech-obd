@@ -2,11 +2,11 @@
 
 English version: [../en/03-11-bit-bus.md](../en/03-11-bit-bus.md)
 
-Le bus 29 bits s'énumère facilement : 256 adresses cibles, une adresse de réponse pour chacune. Le bus 11 bits non, parce que l'identifiant de réponse d'un calculateur ne se déduit pas de son identifiant de requête. Cette page explique comment les 16 calculateurs 11 bits identifiés, et un répondeur non identifié, ont été trouvés, quelles adresses ont été essayées, et ce qui reste. L'inventaire qui en résulte est dans [02-ecus.md](02-ecus.md).
+Le bus 29 bits s'énumère facilement : 256 adresses cibles, une adresse de réponse pour chacune. Le bus 11 bits non, parce que l'identifiant de réponse d'un calculateur ne se déduit pas de son identifiant de requête. Cette page explique comment j'ai trouvé les 16 calculateurs 11 bits identifiés, et un répondeur non identifié, quelles adresses j'ai essayées, et ce qui reste. L'inventaire qui en résulte est dans [02-ecus.md](02-ecus.md).
 
 ## Point de départ
 
-Car Scanner essaie une liste interne de 68 paires requête/réponse à 500 kbit/s. Treize répondent sur cette voiture (les 55 muettes sont en annexe). Le PID Detector de Pelican, avec les mêmes treize paires, lit sans difficulté leurs DIDs d'identification (`22 F180` à `F1A0`).
+Car Scanner essaie une liste interne de 68 paires requête/réponse à 500 kbit/s. Treize répondent sur ma voiture (les 55 muettes sont en annexe). Le PID Detector de Pelican, avec les mêmes treize paires, lit sans difficulté leurs DIDs d'identification (`22 F180` à `F1A0`).
 
 ## Tables de référence
 
@@ -20,9 +20,9 @@ Convention observée : réponse = requête + `0x20` pour la plupart des adresses
 
 ## Paires candidates
 
-Construites en prenant les tables de référence, en retirant les 68 paires que Car Scanner avait essayées, et en retirant les paires dont un identifiant est sous `0x700` (entrées Daimler/Smart de la table, hors de la plage de diagnostic Renault). Nous déconseillons d'émettre sous `0x700` : ces identifiants peuvent être ceux de trames fonctionnelles.
+Construites en prenant les tables de référence, en retirant les 68 paires que Car Scanner avait essayées, et en retirant les paires dont un identifiant est sous `0x700` (entrées Daimler/Smart de la table, hors de la plage de diagnostic Renault). Je déconseille d'émettre sous `0x700` : ces identifiants peuvent être ceux de trames fonctionnelles.
 
-### Lot 1 : jamais essayées, plausibles sur cette voiture
+### Lot 1 : jamais essayées, plausibles sur ma voiture
 
 | Requête | Réponse | Sigle Renault | Fonction attendue | Résultat |
 |---|---|---|---|---|
@@ -92,19 +92,19 @@ Toute réponse positive ou tout refus révèle un calculateur, et l'identifiant 
 - `7D8` a répondu positivement à `3E 00` cette fois ; `7CA` a répondu `7F 3E 78` (réponse en attente).
 - La requête fonctionnelle 11 bits `7DF` n'obtient aucune réponse au mode `01` de l'OBD-II. Le mode `01` n'est servi que sur le bus 29 bits.
 
-## Ce qui a été lu jusqu'ici
+## Ce que j'ai lu jusqu'ici
 
-| Calculateur | Ce qui a été demandé | DIDs trouvés |
+| Calculateur | Ce que j'ai demandé | DIDs trouvés |
 |---|---|---|
 | `70C` | toute la plage, de `0000` à `FFFF` | 264 |
 | `723` | de `0000` à `ACB1`, environ les deux tiers de la plage | 37 |
 | `743` | quinze DIDs connus par d'autres modèles | 13 |
 | les autres calculateurs identifiés | les DIDs d'identification seulement | |
 
-- Tout a été lu à l'arrêt et rien n'a été suivi en direct : aucun nom de grandeur n'est donc contrôlé. Aucun inventaire de DIDs 11 bits n'est publié ici.
+- J'ai tout lu à l'arrêt et je n'ai rien suivi en direct : aucun nom de grandeur n'est donc contrôlé. Je ne publie ici aucun inventaire de DIDs 11 bits.
 - `70C` se décrit lui-même : dix-sept DIDs en `DFxx` contiennent un bit par DID servi, et ils annoncent à eux tous exactement les 264 DIDs que le balayage a trouvés. Beaucoup de ses réponses ressemblent à une valeur suivie d'un masque de même taille. Les noms que CanZE donne à la même paire sur la Zoe ne se transposent pas.
 - `743` : `020C` et `020D` vont avec les noms de CanZE, un intervalle d'entretien en km et en jours ; les noms des signalsets OBDb ne vont pas. `0207`, souvent appelé l'odomètre, se lit à zéro : utiliser plutôt `DA` `F4A6`. Le pourcentage du tableau de bord n'est dans aucun de ces treize DIDs.
-- Rien de ce qui a été trouvé sur ces calculateurs n'aide à la planification de trajet : aucun autre balayage n'est donc prévu.
+- Rien de ce que j'ai trouvé sur ces calculateurs n'aide à la planification de trajet : je ne prévois donc aucun autre balayage.
 
 ## Données privées : trois calculateurs à ne pas balayer
 
@@ -114,7 +114,7 @@ D'après les listes publiques écrites pour la Zoe, certains calculateurs 11 bit
 - le boîtier télématique `7CA` : identifiants du boîtier et de sa carte SIM, numéro de téléphone, codes, position ;
 - le chargeur à induction `7AA`, dans un DID (`0106`) : identifiant du téléphone posé dessus.
 
-À part les DIDs d'identification, dont le VIN et le numéro de série font partie, rien de cela n'a été demandé à la R5, et nous déconseillons de le vérifier. Ne pas balayer `745`, `799` et `7CA`, ne pas lire `0106` sur `7AA`, et ne jamais partager un journal qui contient leurs réponses. Le radar `723` rend aussi des valeurs d'alignement propres à une voiture.
+À part les DIDs d'identification, dont le VIN et le numéro de série font partie, je n'ai rien demandé de tout cela à ma R5, et je déconseille de le vérifier. Ne pas balayer `745`, `799` et `7CA`, ne pas lire `0106` sur `7AA`, et ne jamais partager un journal qui contient leurs réponses. Le radar `723` rend aussi des valeurs d'alignement propres à une voiture.
 
 ## Limites
 
