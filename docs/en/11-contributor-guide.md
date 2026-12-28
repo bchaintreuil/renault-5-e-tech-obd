@@ -269,7 +269,7 @@ From the easiest to the longest. No need to decode anything to be useful:
 | | You need | What to do | What to report |
 |---|---|---|---|
 | A | Car Scanner, parked, 15 minutes once connected | The example of this guide: `DA` `02D2`, then `2D` `4B14`. For a first try, watching the values on the screen is enough | Whether each one follows the hazard lights, or stays empty |
-| B | Car Scanner, parked | Import the essential file of [09-car-scanner.md](09-car-scanner.md). It has not been tried on Android yet: whether it imports is also a result | Which sensors stay empty or show an absurd value, by name, without the values |
+| B | Car Scanner, parked | Import the essential file of [09-car-scanner.md](09-car-scanner.md). On Android, one contributor reports that the French file imports, and nothing yet about its readings | Which sensors stay empty or show an absurd value, by name, without the values |
 | C | Car Scanner | In the full file, pick a sensor marked `(source)` or `?`, set its priority to `1/1`, filter the list on its DID, and test it. Otherwise it is read about once every ten minutes | Whether the name holds |
 | D | Pelican, parked | Sweep one ECU over a range of the protocol, and compare with the CSV | The DIDs that are missing or new on your car, and the answers of another size. A long answer may seem missing because the adapter cut it |
 | E | Time | One of the [open questions](08-open-questions.md) | The answer, or what you ruled out |

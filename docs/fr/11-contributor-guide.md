@@ -269,7 +269,7 @@ Du plus simple au plus long. Pas besoin de décoder quoi que ce soit pour être 
 | | Il vous faut | Ce qu'il faut faire | Ce qu'il faut nous dire |
 |---|---|---|---|
 | A | Car Scanner, voiture garée, 15 minutes une fois connecté | L'exemple de ce guide : `DA` `02D2`, puis `2D` `4B14`. Pour un premier essai, regarder les valeurs à l'écran suffit | Si chacun suit les feux de détresse, ou reste vide |
-| B | Car Scanner, voiture garée | Importer le fichier essentiel de [09-car-scanner.md](09-car-scanner.md). Il n'a pas encore été essayé sur Android : dire s'il s'importe est aussi un résultat | Quels capteurs restent vides ou montrent une valeur absurde, par leur nom, sans les valeurs |
+| B | Car Scanner, voiture garée | Importer le fichier essentiel de [09-car-scanner.md](09-car-scanner.md). Sur Android, un contributeur rapporte que le fichier français s'importe, et rien encore sur ses lectures | Quels capteurs restent vides ou montrent une valeur absurde, par leur nom, sans les valeurs |
 | C | Car Scanner | Dans le fichier complet, choisir un capteur marqué `(source)` ou `?`, mettre sa priorité à `1/1`, filtrer la liste sur son DID, et l'essayer. Sinon, il n'est lu qu'une fois toutes les dix minutes environ | Si le nom tient |
 | D | Pelican, voiture garée | Balayer un calculateur sur une plage du protocole, et comparer avec le CSV | Les DIDs absents ou nouveaux sur votre voiture, et les réponses d'une autre taille. Une longue réponse peut sembler absente parce que l'adaptateur l'a coupée |
 | E | Du temps | Une des [questions ouvertes](08-open-questions.md) | La réponse, ou ce que vous avez écarté |

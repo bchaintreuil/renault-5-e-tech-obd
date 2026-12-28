@@ -6,7 +6,7 @@ Quatre fichiers de capteurs pour l'application [Car Scanner](https://www.carscan
 
 Les décodages viennent d'une seule voiture : année-modèle 2026, construite avant la mise à jour de gamme annoncée fin août 2026, avec la batterie de 52 kWh à 92 cellules. Avec une autre batterie (40 kWh, ou 36,5 kWh à cellules LFP) ou sur une voiture d'une autre année, certains capteurs peuvent rester vides ou montrer des valeurs fausses.
 
-**Ces fichiers ont été essayés dans l'application le 25 décembre 2026**, sur la voiture étudiée, à l'arrêt, avec un iPhone : tous les capteurs ont répondu. Ils n'ont été essayés ni en roulant, ni sur Android, ni sur une autre voiture, voir « Ce qui a été contrôlé, et ce qui ne l'a pas été ». Si vous les essayez sur votre voiture, dites-nous avec des mots ce que vous voyez, sans aucune valeur lue sur elle. Les fichiers montrent l'odomètre, les dernières charges et des compteurs de défauts, et un enregistrement de l'application peut aussi contenir des positions : ne publiez ni enregistrement, ni capture d'écran qui montre de telles données (voir [CONTRIBUTING.fr.md](../../CONTRIBUTING.fr.md)).
+**Ces fichiers ont été essayés dans l'application le 25 décembre 2026**, sur la voiture étudiée, à l'arrêt, avec un iPhone : tous les capteurs ont répondu. Sur Android, un contributeur rapporte que le fichier essentiel aux noms français s'importe ; rien n'a encore été rapporté sur ce que ses capteurs y lisent. Les fichiers n'ont pas été essayés en roulant, ni leurs lectures sur une autre voiture, voir « Ce qui a été contrôlé, et ce qui ne l'a pas été ». Si vous les essayez sur votre voiture, dites-nous avec des mots ce que vous voyez, sans aucune valeur lue sur elle. Les fichiers montrent l'odomètre, les dernières charges et des compteurs de défauts, et un enregistrement de l'application peut aussi contenir des positions : ne publiez ni enregistrement, ni capture d'écran qui montre de telles données (voir [CONTRIBUTING.fr.md](../../CONTRIBUTING.fr.md)).
 
 ## Quel fichier choisir
 
@@ -126,7 +126,7 @@ Pas contrôlé :
 
 - ces fichiers en roulant : leur rythme, et les capteurs qui lisent zéro à l'arrêt ;
 - les fichiers aux noms anglais, qui ne diffèrent que par les noms ;
-- Android ;
+- sur Android, tout sauf l'import : un contributeur rapporte que `r5-essential-fr.csp` s'y importe, et rien encore sur ses lectures ;
 - ce que l'application envoie à ABRP pour chaque rôle ;
 - une autre voiture, une autre batterie, un autre niveau de logiciel.
 
